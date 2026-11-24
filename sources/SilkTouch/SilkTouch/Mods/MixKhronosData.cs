@@ -2028,7 +2028,7 @@ public partial class MixKhronosData(
                     attributeLists = attributeLists
                         .AddNameAffix(
                             NameAffixType.Suffix,
-                            NameAffixCategories.KhronosHandleType,
+                            NameAffixes.KhronosHandleType,
                             handleSuffix,
                             true
                         )
@@ -2049,7 +2049,7 @@ public partial class MixKhronosData(
                         var identifiedSuffix = trimmedName[^vendor.Length..];
                         attributeLists = attributeLists.AddNameAffix(
                             NameAffixType.Suffix,
-                            NameAffixCategories.KhronosVendor,
+                            NameAffixes.KhronosVendor,
                             identifiedSuffix
                         );
                         trimmedName = trimmedName[..^identifiedSuffix.Length];
@@ -2075,7 +2075,7 @@ public partial class MixKhronosData(
                         var identifiedSuffix = trimmedName[^suffix.Length..];
                         attributeLists = attributeLists.AddNameAffix(
                             NameAffixType.Suffix,
-                            NameAffixCategories.KhronosNonVendor,
+                            NameAffixes.KhronosNonVendor,
                             identifiedSuffix,
                             true
                         );
@@ -2095,7 +2095,7 @@ public partial class MixKhronosData(
                     var identifiedSuffix = trimmedName[match.Index..];
                     attributeLists = attributeLists.AddNameAffix(
                         NameAffixType.Suffix,
-                        NameAffixCategories.KhronosFunctionDataType,
+                        NameAffixes.KhronosFunctionDataType,
                         identifiedSuffix,
                         true
                     );
@@ -2146,7 +2146,7 @@ public partial class MixKhronosData(
                 managedTypeName.EndsWith(s, vendorSuffixComparison)
             );
             var hasTypeSuffix = typeVendor != null;
-            var vendorAffixType = NameAffixCategories.KhronosVendor;
+            var vendorAffixType = NameAffixes.KhronosVendor;
 
             // Identify the namespace enum
             // Eg: GLEnum, ALEnum
@@ -2155,7 +2155,7 @@ public partial class MixKhronosData(
                 node = node.WithAttributeLists(
                     node.AttributeLists.AddNameAffix(
                         NameAffixType.Prefix,
-                        NameAffixCategories.KhronosNamespaceEnum,
+                        NameAffixes.KhronosNamespaceEnum,
                         groupInfo.Namespace
                     )
                 );
@@ -2194,7 +2194,7 @@ public partial class MixKhronosData(
                 if (isVendorMismatch && isSafeToTrimType)
                 {
                     // Identify the affix as a non exclusive vendor since it isn't actually exclusive
-                    vendorAffixType = NameAffixCategories.KhronosNonExclusiveVendor;
+                    vendorAffixType = NameAffixes.KhronosNonExclusiveVendor;
 
                     // Assume that non exclusive vendor suffixes are trimmed
                     hasTypeSuffix = false;
@@ -2257,7 +2257,7 @@ public partial class MixKhronosData(
                             return member.WithAttributeLists(
                                 member.AttributeLists.AddNameAffix(
                                     NameAffixType.Suffix,
-                                    NameAffixCategories.KhronosImpliedVendor,
+                                    NameAffixes.KhronosImpliedVendor,
                                     member.Identifier.Text[^typeVendor.Length..],
                                     true
                                 )
