@@ -306,8 +306,8 @@ public class PrettifyNames(ILogger<PrettifyNames> logger, PrettifyNames.Configur
             MemberDeclarationSyntax memberDeclaration
         )
         {
-            var scopeName = _scope?.Identifier.ToString() ?? "";
-            var memberName = memberIdentifier.ToString();
+            var scopeName = _scope?.Identifier.ToString().TrimStart('@') ?? "";
+            var memberName = memberIdentifier.ToString().TrimStart('@');
             var affixes = memberAttributeLists.GetNameAffixes();
 
             if (!Names.TryGetValue(scopeName, out var members))
