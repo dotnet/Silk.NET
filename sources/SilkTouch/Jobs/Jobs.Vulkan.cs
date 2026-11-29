@@ -126,6 +126,8 @@ internal static partial class Jobs
                                 ["VkPipelineCreateFlags2"] = "VK_PIPELINE_CREATE_2",
                                 ["VkMemoryDecompressionMethodFlagsEXT"] =
                                     "VK_MEMORY_DECOMPRESSION_METHOD",
+                                ["VkExportMetalObjectTypeFlagsEXT"] =
+                                    "VK_EXPORT_METAL_OBJECT_TYPE_METAL",
                             },
                         }
                     )
