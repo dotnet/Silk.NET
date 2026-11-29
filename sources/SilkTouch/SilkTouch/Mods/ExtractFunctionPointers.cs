@@ -221,8 +221,6 @@ public partial class ExtractFunctionPointers(
             }
 
             // As above, get the native type name if we can and also get a fallback name based on context.
-            const string functionPointerNameFallbackParent =
-                NameAffixes.FunctionPointerNameFallbackParent;
             string? currentNativeTypeName = null;
             string? fallback = null;
             SyntaxList<AttributeListSyntax> fallbackPfnAttrLists = default;
@@ -239,7 +237,7 @@ public partial class ExtractFunctionPointers(
                     {
                         fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
                             NameAffixType.Prefix,
-                            functionPointerNameFallbackParent,
+                            NameAffixes.FunctionPointerNameFallbackParent,
                             $"{type.Identifier}.{meth.Identifier}"
                         );
                     }
@@ -255,7 +253,7 @@ public partial class ExtractFunctionPointers(
                     {
                         fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
                             NameAffixType.Prefix,
-                            functionPointerNameFallbackParent,
+                            NameAffixes.FunctionPointerNameFallbackParent,
                             $"{type.Identifier}.{meth.Identifier}"
                         );
                     }
@@ -272,7 +270,7 @@ public partial class ExtractFunctionPointers(
                     fallback = $"{type.Identifier}_{vardec.Variables[0].Identifier}";
                     fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
                         NameAffixType.Prefix,
-                        functionPointerNameFallbackParent,
+                        NameAffixes.FunctionPointerNameFallbackParent,
                         $"{type.Identifier}"
                     );
 
