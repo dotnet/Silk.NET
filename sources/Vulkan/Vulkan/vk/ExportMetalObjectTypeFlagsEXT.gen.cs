@@ -17,25 +17,25 @@ public enum ExportMetalObjectTypeFlagsEXT : uint
 
     [NativeName("VK_EXPORT_METAL_OBJECT_TYPE_METAL_DEVICE_BIT_EXT")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
-    MetalDeviceBit = 0x1,
+    DeviceBit = 0x1,
 
     [NativeName("VK_EXPORT_METAL_OBJECT_TYPE_METAL_COMMAND_QUEUE_BIT_EXT")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
-    MetalCommandQueueBit = 0x2,
+    CommandQueueBit = 0x2,
 
     [NativeName("VK_EXPORT_METAL_OBJECT_TYPE_METAL_BUFFER_BIT_EXT")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
-    MetalBufferBit = 0x4,
+    BufferBit = 0x4,
 
     [NativeName("VK_EXPORT_METAL_OBJECT_TYPE_METAL_TEXTURE_BIT_EXT")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
-    MetalTextureBit = 0x8,
+    TextureBit = 0x8,
 
     [NativeName("VK_EXPORT_METAL_OBJECT_TYPE_METAL_IOSURFACE_BIT_EXT")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
-    MetalIosurfaceBit = 0x10,
+    IosurfaceBit = 0x10,
 
     [NativeName("VK_EXPORT_METAL_OBJECT_TYPE_METAL_SHARED_EVENT_BIT_EXT")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
-    MetalSharedEventBit = 0x20,
+    SharedEventBit = 0x20,
 }
