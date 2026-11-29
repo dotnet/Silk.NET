@@ -14,7 +14,7 @@ public unsafe partial struct IcdSurfaceMacOS
 {
     [NativeName("@base")]
     [SupportedApiProfile("vulkan")]
-    public IcdSurfaceBase @base;
+    public IcdSurfaceBase Base;
 
     [NativeName("pView")]
     [SupportedApiProfile("vulkan")]

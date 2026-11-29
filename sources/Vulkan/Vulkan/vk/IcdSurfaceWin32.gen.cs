@@ -14,7 +14,7 @@ public unsafe partial struct IcdSurfaceWin32
 {
     [NativeName("@base")]
     [SupportedApiProfile("vulkan")]
-    public IcdSurfaceBase @base;
+    public IcdSurfaceBase Base;
 
     [NativeName("hinstance")]
     [SupportedApiProfile("vulkan")]

@@ -26,7 +26,7 @@ public unsafe partial struct DebugMarkerObjectTagInfoEXT
 
     [NativeName("@object")]
     [SupportedApiProfile("vulkan", ["VK_EXT_debug_marker"], ImpliesSets = ["VK_EXT_debug_report"])]
-    public ulong @object;
+    public ulong Object;
 
     [NativeName("tagName")]
     [SupportedApiProfile("vulkan", ["VK_EXT_debug_marker"], ImpliesSets = ["VK_EXT_debug_report"])]

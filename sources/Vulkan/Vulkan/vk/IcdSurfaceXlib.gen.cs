@@ -14,7 +14,7 @@ public unsafe partial struct IcdSurfaceXlib
 {
     [NativeName("@base")]
     [SupportedApiProfile("vulkan")]
-    public IcdSurfaceBase @base;
+    public IcdSurfaceBase Base;
 
     [NativeName("dpy")]
     [SupportedApiProfile("vulkan")]

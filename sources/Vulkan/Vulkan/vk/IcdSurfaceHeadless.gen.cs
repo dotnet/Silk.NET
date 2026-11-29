@@ -14,5 +14,5 @@ public partial struct IcdSurfaceHeadless
 {
     [NativeName("@base")]
     [SupportedApiProfile("vulkan")]
-    public IcdSurfaceBase @base;
+    public IcdSurfaceBase Base;
 }

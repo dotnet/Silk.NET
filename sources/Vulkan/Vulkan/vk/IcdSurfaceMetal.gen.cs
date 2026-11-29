@@ -14,7 +14,7 @@ public unsafe partial struct IcdSurfaceMetal
 {
     [NativeName("@base")]
     [SupportedApiProfile("vulkan")]
-    public IcdSurfaceBase @base;
+    public IcdSurfaceBase Base;
 
     [NativeName("pLayer")]
     [SupportedApiProfile("vulkan")]
