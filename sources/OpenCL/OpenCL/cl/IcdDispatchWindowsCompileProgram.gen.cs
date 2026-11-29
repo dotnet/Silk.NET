@@ -23,7 +23,7 @@ public readonly unsafe struct IcdDispatchWindowsCompileProgram : IDisposable
         uint,
         ProgramHandle*,
         sbyte**,
-        IcdDispatchWindowsClCompileProgramP7,
+        IcdDispatchWindowsCompileProgramP7,
         void*,
         int> Handle =>
         ref *(delegate* unmanaged<
@@ -34,7 +34,7 @@ public readonly unsafe struct IcdDispatchWindowsCompileProgram : IDisposable
             uint,
             ProgramHandle*,
             sbyte**,
-            IcdDispatchWindowsClCompileProgramP7,
+            IcdDispatchWindowsCompileProgramP7,
             void*,
             int>*)Pointer;
 
@@ -47,7 +47,7 @@ public readonly unsafe struct IcdDispatchWindowsCompileProgram : IDisposable
             uint,
             ProgramHandle*,
             sbyte**,
-            IcdDispatchWindowsClCompileProgramP7,
+            IcdDispatchWindowsCompileProgramP7,
             void*,
             int> ptr
     ) => Pointer = ptr;
@@ -66,7 +66,7 @@ public readonly unsafe struct IcdDispatchWindowsCompileProgram : IDisposable
             uint,
             ProgramHandle*,
             sbyte**,
-            IcdDispatchWindowsClCompileProgramP7,
+            IcdDispatchWindowsCompileProgramP7,
             void*,
             int> pfn
     ) => new(pfn);
@@ -79,7 +79,7 @@ public readonly unsafe struct IcdDispatchWindowsCompileProgram : IDisposable
         uint,
         ProgramHandle*,
         sbyte**,
-        IcdDispatchWindowsClCompileProgramP7,
+        IcdDispatchWindowsCompileProgramP7,
         void*,
         int>(IcdDispatchWindowsCompileProgram pfn) =>
         (delegate* unmanaged<
@@ -90,7 +90,7 @@ public readonly unsafe struct IcdDispatchWindowsCompileProgram : IDisposable
             uint,
             ProgramHandle*,
             sbyte**,
-            IcdDispatchWindowsClCompileProgramP7,
+            IcdDispatchWindowsCompileProgramP7,
             void*,
             int>)
             pfn.Pointer;

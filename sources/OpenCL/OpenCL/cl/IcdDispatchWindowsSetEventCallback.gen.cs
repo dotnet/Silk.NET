@@ -18,23 +18,18 @@ public readonly unsafe struct IcdDispatchWindowsSetEventCallback : IDisposable
     public ref delegate* unmanaged<
         EventHandle,
         int,
-        IcdDispatchWindowsClSetEventCallbackP2,
+        IcdDispatchWindowsSetEventCallbackP2,
         void*,
         int> Handle =>
         ref *(delegate* unmanaged<
             EventHandle,
             int,
-            IcdDispatchWindowsClSetEventCallbackP2,
+            IcdDispatchWindowsSetEventCallbackP2,
             void*,
             int>*)Pointer;
 
     public IcdDispatchWindowsSetEventCallback(
-        delegate* unmanaged<
-            EventHandle,
-            int,
-            IcdDispatchWindowsClSetEventCallbackP2,
-            void*,
-            int> ptr
+        delegate* unmanaged<EventHandle, int, IcdDispatchWindowsSetEventCallbackP2, void*, int> ptr
     ) => Pointer = ptr;
 
     public IcdDispatchWindowsSetEventCallback(IcdDispatchWindowsSetEventCallbackDelegate proc) =>
@@ -43,20 +38,15 @@ public readonly unsafe struct IcdDispatchWindowsSetEventCallback : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator IcdDispatchWindowsSetEventCallback(
-        delegate* unmanaged<
-            EventHandle,
-            int,
-            IcdDispatchWindowsClSetEventCallbackP2,
-            void*,
-            int> pfn
+        delegate* unmanaged<EventHandle, int, IcdDispatchWindowsSetEventCallbackP2, void*, int> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         EventHandle,
         int,
-        IcdDispatchWindowsClSetEventCallbackP2,
+        IcdDispatchWindowsSetEventCallbackP2,
         void*,
         int>(IcdDispatchWindowsSetEventCallback pfn) =>
-        (delegate* unmanaged<EventHandle, int, IcdDispatchWindowsClSetEventCallbackP2, void*, int>)
+        (delegate* unmanaged<EventHandle, int, IcdDispatchWindowsSetEventCallbackP2, void*, int>)
             pfn.Pointer;
 }

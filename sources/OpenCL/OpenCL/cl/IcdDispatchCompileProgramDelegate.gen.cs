@@ -18,6 +18,6 @@ public unsafe delegate int IcdDispatchCompileProgramDelegate(
     uint arg4,
     ProgramHandle* arg5,
     sbyte** arg6,
-    IcdDispatchClCompileProgramP7 arg7,
+    IcdDispatchCompileProgramP7 arg7,
     void* arg8
 );

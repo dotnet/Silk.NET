@@ -17,17 +17,17 @@ public readonly unsafe struct IcdDispatchSetProgramReleaseCallback : IDisposable
     [UnscopedRef]
     public ref delegate* unmanaged<
         ProgramHandle,
-        IcdDispatchClSetProgramReleaseCallbackP1,
+        IcdDispatchSetProgramReleaseCallbackP1,
         void*,
         int> Handle =>
         ref *(delegate* unmanaged<
             ProgramHandle,
-            IcdDispatchClSetProgramReleaseCallbackP1,
+            IcdDispatchSetProgramReleaseCallbackP1,
             void*,
             int>*)Pointer;
 
     public IcdDispatchSetProgramReleaseCallback(
-        delegate* unmanaged<ProgramHandle, IcdDispatchClSetProgramReleaseCallbackP1, void*, int> ptr
+        delegate* unmanaged<ProgramHandle, IcdDispatchSetProgramReleaseCallbackP1, void*, int> ptr
     ) => Pointer = ptr;
 
     public IcdDispatchSetProgramReleaseCallback(
@@ -37,14 +37,14 @@ public readonly unsafe struct IcdDispatchSetProgramReleaseCallback : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator IcdDispatchSetProgramReleaseCallback(
-        delegate* unmanaged<ProgramHandle, IcdDispatchClSetProgramReleaseCallbackP1, void*, int> pfn
+        delegate* unmanaged<ProgramHandle, IcdDispatchSetProgramReleaseCallbackP1, void*, int> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         ProgramHandle,
-        IcdDispatchClSetProgramReleaseCallbackP1,
+        IcdDispatchSetProgramReleaseCallbackP1,
         void*,
         int>(IcdDispatchSetProgramReleaseCallback pfn) =>
-        (delegate* unmanaged<ProgramHandle, IcdDispatchClSetProgramReleaseCallbackP1, void*, int>)
+        (delegate* unmanaged<ProgramHandle, IcdDispatchSetProgramReleaseCallbackP1, void*, int>)
             pfn.Pointer;
 }

@@ -17,7 +17,7 @@ public readonly unsafe struct IcdDispatchWindowsEnqueueNativeKernel : IDisposabl
     [UnscopedRef]
     public ref delegate* unmanaged<
         CommandQueueHandle,
-        IcdDispatchWindowsClEnqueueNativeKernelP1,
+        IcdDispatchWindowsEnqueueNativeKernelP1,
         void*,
         nuint,
         uint,
@@ -29,7 +29,7 @@ public readonly unsafe struct IcdDispatchWindowsEnqueueNativeKernel : IDisposabl
         int> Handle =>
         ref *(delegate* unmanaged<
             CommandQueueHandle,
-            IcdDispatchWindowsClEnqueueNativeKernelP1,
+            IcdDispatchWindowsEnqueueNativeKernelP1,
             void*,
             nuint,
             uint,
@@ -43,7 +43,7 @@ public readonly unsafe struct IcdDispatchWindowsEnqueueNativeKernel : IDisposabl
     public IcdDispatchWindowsEnqueueNativeKernel(
         delegate* unmanaged<
             CommandQueueHandle,
-            IcdDispatchWindowsClEnqueueNativeKernelP1,
+            IcdDispatchWindowsEnqueueNativeKernelP1,
             void*,
             nuint,
             uint,
@@ -64,7 +64,7 @@ public readonly unsafe struct IcdDispatchWindowsEnqueueNativeKernel : IDisposabl
     public static implicit operator IcdDispatchWindowsEnqueueNativeKernel(
         delegate* unmanaged<
             CommandQueueHandle,
-            IcdDispatchWindowsClEnqueueNativeKernelP1,
+            IcdDispatchWindowsEnqueueNativeKernelP1,
             void*,
             nuint,
             uint,
@@ -78,7 +78,7 @@ public readonly unsafe struct IcdDispatchWindowsEnqueueNativeKernel : IDisposabl
 
     public static implicit operator delegate* unmanaged<
         CommandQueueHandle,
-        IcdDispatchWindowsClEnqueueNativeKernelP1,
+        IcdDispatchWindowsEnqueueNativeKernelP1,
         void*,
         nuint,
         uint,
@@ -90,7 +90,7 @@ public readonly unsafe struct IcdDispatchWindowsEnqueueNativeKernel : IDisposabl
         int>(IcdDispatchWindowsEnqueueNativeKernel pfn) =>
         (delegate* unmanaged<
             CommandQueueHandle,
-            IcdDispatchWindowsClEnqueueNativeKernelP1,
+            IcdDispatchWindowsEnqueueNativeKernelP1,
             void*,
             nuint,
             uint,

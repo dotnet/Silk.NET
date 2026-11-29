@@ -14,7 +14,7 @@ public unsafe delegate ContextHandle IcdDispatchCreateContextDelegate(
     nint* arg0,
     uint arg1,
     DeviceIdHandle* arg2,
-    IcdDispatchClCreateContextP3 arg3,
+    IcdDispatchCreateContextP3 arg3,
     void* arg4,
     int* arg5
 );

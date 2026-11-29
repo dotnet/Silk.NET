@@ -22,7 +22,7 @@ public readonly unsafe struct IcdDispatchWindowsLinkProgram : IDisposable
         sbyte*,
         uint,
         ProgramHandle*,
-        IcdDispatchWindowsClLinkProgramP6,
+        IcdDispatchWindowsLinkProgramP6,
         void*,
         int*,
         ProgramHandle> Handle =>
@@ -33,7 +33,7 @@ public readonly unsafe struct IcdDispatchWindowsLinkProgram : IDisposable
             sbyte*,
             uint,
             ProgramHandle*,
-            IcdDispatchWindowsClLinkProgramP6,
+            IcdDispatchWindowsLinkProgramP6,
             void*,
             int*,
             ProgramHandle>*)Pointer;
@@ -46,7 +46,7 @@ public readonly unsafe struct IcdDispatchWindowsLinkProgram : IDisposable
             sbyte*,
             uint,
             ProgramHandle*,
-            IcdDispatchWindowsClLinkProgramP6,
+            IcdDispatchWindowsLinkProgramP6,
             void*,
             int*,
             ProgramHandle> ptr
@@ -65,7 +65,7 @@ public readonly unsafe struct IcdDispatchWindowsLinkProgram : IDisposable
             sbyte*,
             uint,
             ProgramHandle*,
-            IcdDispatchWindowsClLinkProgramP6,
+            IcdDispatchWindowsLinkProgramP6,
             void*,
             int*,
             ProgramHandle> pfn
@@ -78,7 +78,7 @@ public readonly unsafe struct IcdDispatchWindowsLinkProgram : IDisposable
         sbyte*,
         uint,
         ProgramHandle*,
-        IcdDispatchWindowsClLinkProgramP6,
+        IcdDispatchWindowsLinkProgramP6,
         void*,
         int*,
         ProgramHandle>(IcdDispatchWindowsLinkProgram pfn) =>
@@ -89,7 +89,7 @@ public readonly unsafe struct IcdDispatchWindowsLinkProgram : IDisposable
             sbyte*,
             uint,
             ProgramHandle*,
-            IcdDispatchWindowsClLinkProgramP6,
+            IcdDispatchWindowsLinkProgramP6,
             void*,
             int*,
             ProgramHandle>)

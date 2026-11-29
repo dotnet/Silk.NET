@@ -15,6 +15,6 @@ public unsafe delegate int IcdDispatchWindowsBuildProgramDelegate(
     uint arg1,
     DeviceIdHandle* arg2,
     sbyte* arg3,
-    IcdDispatchWindowsClBuildProgramP4 arg4,
+    IcdDispatchWindowsBuildProgramP4 arg4,
     void* arg5
 );

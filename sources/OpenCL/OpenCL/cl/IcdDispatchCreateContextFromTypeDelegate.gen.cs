@@ -13,7 +13,7 @@ namespace Silk.NET.OpenCL;
 public unsafe delegate ContextHandle IcdDispatchCreateContextFromTypeDelegate(
     nint* arg0,
     ulong arg1,
-    IcdDispatchClCreateContextFromTypeP2 arg2,
+    IcdDispatchCreateContextFromTypeP2 arg2,
     void* arg3,
     int* arg4
 );

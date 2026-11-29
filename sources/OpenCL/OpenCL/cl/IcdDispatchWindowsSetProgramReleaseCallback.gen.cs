@@ -17,19 +17,19 @@ public readonly unsafe struct IcdDispatchWindowsSetProgramReleaseCallback : IDis
     [UnscopedRef]
     public ref delegate* unmanaged<
         ProgramHandle,
-        IcdDispatchWindowsClSetProgramReleaseCallbackP1,
+        IcdDispatchWindowsSetProgramReleaseCallbackP1,
         void*,
         int> Handle =>
         ref *(delegate* unmanaged<
             ProgramHandle,
-            IcdDispatchWindowsClSetProgramReleaseCallbackP1,
+            IcdDispatchWindowsSetProgramReleaseCallbackP1,
             void*,
             int>*)Pointer;
 
     public IcdDispatchWindowsSetProgramReleaseCallback(
         delegate* unmanaged<
             ProgramHandle,
-            IcdDispatchWindowsClSetProgramReleaseCallbackP1,
+            IcdDispatchWindowsSetProgramReleaseCallbackP1,
             void*,
             int> ptr
     ) => Pointer = ptr;
@@ -43,19 +43,19 @@ public readonly unsafe struct IcdDispatchWindowsSetProgramReleaseCallback : IDis
     public static implicit operator IcdDispatchWindowsSetProgramReleaseCallback(
         delegate* unmanaged<
             ProgramHandle,
-            IcdDispatchWindowsClSetProgramReleaseCallbackP1,
+            IcdDispatchWindowsSetProgramReleaseCallbackP1,
             void*,
             int> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         ProgramHandle,
-        IcdDispatchWindowsClSetProgramReleaseCallbackP1,
+        IcdDispatchWindowsSetProgramReleaseCallbackP1,
         void*,
         int>(IcdDispatchWindowsSetProgramReleaseCallback pfn) =>
         (delegate* unmanaged<
             ProgramHandle,
-            IcdDispatchWindowsClSetProgramReleaseCallbackP1,
+            IcdDispatchWindowsSetProgramReleaseCallbackP1,
             void*,
             int>)
             pfn.Pointer;

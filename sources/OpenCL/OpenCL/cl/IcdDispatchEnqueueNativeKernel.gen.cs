@@ -17,7 +17,7 @@ public readonly unsafe struct IcdDispatchEnqueueNativeKernel : IDisposable
     [UnscopedRef]
     public ref delegate* unmanaged<
         CommandQueueHandle,
-        IcdDispatchClEnqueueNativeKernelP1,
+        IcdDispatchEnqueueNativeKernelP1,
         void*,
         nuint,
         uint,
@@ -29,7 +29,7 @@ public readonly unsafe struct IcdDispatchEnqueueNativeKernel : IDisposable
         int> Handle =>
         ref *(delegate* unmanaged<
             CommandQueueHandle,
-            IcdDispatchClEnqueueNativeKernelP1,
+            IcdDispatchEnqueueNativeKernelP1,
             void*,
             nuint,
             uint,
@@ -43,7 +43,7 @@ public readonly unsafe struct IcdDispatchEnqueueNativeKernel : IDisposable
     public IcdDispatchEnqueueNativeKernel(
         delegate* unmanaged<
             CommandQueueHandle,
-            IcdDispatchClEnqueueNativeKernelP1,
+            IcdDispatchEnqueueNativeKernelP1,
             void*,
             nuint,
             uint,
@@ -63,7 +63,7 @@ public readonly unsafe struct IcdDispatchEnqueueNativeKernel : IDisposable
     public static implicit operator IcdDispatchEnqueueNativeKernel(
         delegate* unmanaged<
             CommandQueueHandle,
-            IcdDispatchClEnqueueNativeKernelP1,
+            IcdDispatchEnqueueNativeKernelP1,
             void*,
             nuint,
             uint,
@@ -77,7 +77,7 @@ public readonly unsafe struct IcdDispatchEnqueueNativeKernel : IDisposable
 
     public static implicit operator delegate* unmanaged<
         CommandQueueHandle,
-        IcdDispatchClEnqueueNativeKernelP1,
+        IcdDispatchEnqueueNativeKernelP1,
         void*,
         nuint,
         uint,
@@ -89,7 +89,7 @@ public readonly unsafe struct IcdDispatchEnqueueNativeKernel : IDisposable
         int>(IcdDispatchEnqueueNativeKernel pfn) =>
         (delegate* unmanaged<
             CommandQueueHandle,
-            IcdDispatchClEnqueueNativeKernelP1,
+            IcdDispatchEnqueueNativeKernelP1,
             void*,
             nuint,
             uint,

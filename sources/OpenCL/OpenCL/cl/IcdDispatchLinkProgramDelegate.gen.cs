@@ -17,7 +17,7 @@ public unsafe delegate ProgramHandle IcdDispatchLinkProgramDelegate(
     sbyte* arg3,
     uint arg4,
     ProgramHandle* arg5,
-    IcdDispatchClLinkProgramP6 arg6,
+    IcdDispatchLinkProgramP6 arg6,
     void* arg7,
     int* arg8
 );

@@ -14,7 +14,7 @@ public unsafe delegate int IcdDispatchWindowsEnqueueSvmFreeDelegate(
     CommandQueueHandle arg0,
     uint arg1,
     void** arg2,
-    IcdDispatchWindowsClEnqueueSvmFreeP3 arg3,
+    IcdDispatchWindowsEnqueueSvmFreeP3 arg3,
     void* arg4,
     uint arg5,
     EventHandle* arg6,
