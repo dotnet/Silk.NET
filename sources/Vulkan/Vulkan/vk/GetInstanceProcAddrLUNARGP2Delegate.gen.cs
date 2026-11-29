@@ -11,4 +11,4 @@ namespace Silk.NET.Vulkan;
 
 [NativeName("PFN_vkGetInstanceProcAddrLUNARG_p2")]
 [SupportedApiProfile("vulkan")]
-public unsafe delegate void GetInstanceProcAddrLunargP2Delegate();
+public unsafe delegate void GetInstanceProcAddrLUNARGP2Delegate();
