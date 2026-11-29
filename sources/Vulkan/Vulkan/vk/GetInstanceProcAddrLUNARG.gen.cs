@@ -18,12 +18,12 @@ public readonly unsafe struct GetInstanceProcAddrLUNARG : IDisposable
 
     [UnscopedRef]
     [SupportedApiProfile("vulkan", ["VK_LUNARG_direct_driver_loading"])]
-    public ref delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLunargP2> Handle =>
-        ref *(delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLunargP2>*)Pointer;
+    public ref delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLUNARGP2> Handle =>
+        ref *(delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLUNARGP2>*)Pointer;
 
     [SupportedApiProfile("vulkan", ["VK_LUNARG_direct_driver_loading"])]
     public GetInstanceProcAddrLUNARG(
-        delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLunargP2> ptr
+        delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLUNARGP2> ptr
     ) => Pointer = ptr;
 
     [SupportedApiProfile("vulkan", ["VK_LUNARG_direct_driver_loading"])]
@@ -35,13 +35,13 @@ public readonly unsafe struct GetInstanceProcAddrLUNARG : IDisposable
 
     [SupportedApiProfile("vulkan", ["VK_LUNARG_direct_driver_loading"])]
     public static implicit operator GetInstanceProcAddrLUNARG(
-        delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLunargP2> pfn
+        delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLUNARGP2> pfn
     ) => new(pfn);
 
     [SupportedApiProfile("vulkan", ["VK_LUNARG_direct_driver_loading"])]
     public static implicit operator delegate* unmanaged<
         InstanceHandle,
         sbyte*,
-        GetInstanceProcAddrLunargP2>(GetInstanceProcAddrLUNARG pfn) =>
-        (delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLunargP2>)pfn.Pointer;
+        GetInstanceProcAddrLUNARGP2>(GetInstanceProcAddrLUNARG pfn) =>
+        (delegate* unmanaged<InstanceHandle, sbyte*, GetInstanceProcAddrLUNARGP2>)pfn.Pointer;
 }
