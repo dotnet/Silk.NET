@@ -14,7 +14,7 @@ public unsafe partial struct IcdSurfaceXcb
 {
     [NativeName("@base")]
     [SupportedApiProfile("vulkan")]
-    public IcdSurfaceBase @base;
+    public IcdSurfaceBase Base;
 
     [NativeName("connection")]
     [SupportedApiProfile("vulkan")]

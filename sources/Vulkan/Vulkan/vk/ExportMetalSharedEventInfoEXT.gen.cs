@@ -26,7 +26,7 @@ public unsafe partial struct ExportMetalSharedEventInfoEXT
 
     [NativeName("@event")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
-    public EventHandle @event;
+    public EventHandle Event;
 
     [NativeName("mtlSharedEvent")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]

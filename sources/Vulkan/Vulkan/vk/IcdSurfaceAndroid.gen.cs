@@ -14,7 +14,7 @@ public unsafe partial struct IcdSurfaceAndroid
 {
     [NativeName("@base")]
     [SupportedApiProfile("vulkan")]
-    public IcdSurfaceBase @base;
+    public IcdSurfaceBase Base;
 
     [NativeName("window")]
     [SupportedApiProfile("vulkan")]
