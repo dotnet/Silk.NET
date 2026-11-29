@@ -189,7 +189,7 @@ public partial class ExtractFunctionPointers(
     private partial class Rewriter(ILogger logger) : CSharpSyntaxRewriter
     {
         private string? _typeNameFromOuterFunctionPointer;
-        private string? _fallbackFromOuterFunctionPointer;
+        private FallbackName? _fallbackFromOuterFunctionPointer;
 
         public Dictionary<string, ExtractedFunctionPointerType> FunctionPointerTypes { get; } = [];
 
@@ -220,8 +220,7 @@ public partial class ExtractFunctionPointers(
 
             // As above, get the native type name if we can and also get a fallback name based on context.
             string? currentNativeTypeName = null;
-            string? fallback = null;
-            SyntaxList<AttributeListSyntax> fallbackPfnAttrLists = default;
+            var fallback = new FallbackName();
             switch (current)
             {
                 case MethodDeclarationSyntax meth:
@@ -230,10 +229,10 @@ public partial class ExtractFunctionPointers(
                         SyntaxKind.ReturnKeyword
                     );
 
-                    fallback = $"{meth.Identifier}_r";
+                    fallback.Name = $"{meth.Identifier}_r";
                     if (meth.Parent is TypeDeclarationSyntax type)
                     {
-                        fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
+                        fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
                             NameAffixType.Prefix,
                             NameAffixes.FunctionPointerNameFallbackParent,
                             $"{type.Identifier}.{meth.Identifier}"
@@ -246,10 +245,10 @@ public partial class ExtractFunctionPointers(
                 {
                     currentNativeTypeName = param.AttributeLists.GetNativeTypeName();
 
-                    fallback = $"{meth.Identifier}_{param.Identifier}";
+                    fallback.Name = $"{meth.Identifier}_{param.Identifier}";
                     if (meth.Parent is TypeDeclarationSyntax type)
                     {
-                        fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
+                        fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
                             NameAffixType.Prefix,
                             NameAffixes.FunctionPointerNameFallbackParent,
                             $"{type.Identifier}.{meth.Identifier}"
@@ -265,8 +264,8 @@ public partial class ExtractFunctionPointers(
                 {
                     currentNativeTypeName = fld.AttributeLists.GetNativeTypeName();
 
-                    fallback = $"{type.Identifier}_{vardec.Variables[0].Identifier}";
-                    fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
+                    fallback.Name = $"{type.Identifier}_{vardec.Variables[0].Identifier}";
+                    fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
                         NameAffixType.Prefix,
                         NameAffixes.FunctionPointerNameFallbackParent,
                         $"{type.Identifier}"
@@ -280,14 +279,15 @@ public partial class ExtractFunctionPointers(
             // should pass the native type name down when recursing.
             fallback = _fallbackFromOuterFunctionPointer ?? fallback;
             currentNativeTypeName =
-                (_typeNameFromOuterFunctionPointer ?? currentNativeTypeName)?.Trim() ?? fallback;
+                (_typeNameFromOuterFunctionPointer ?? currentNativeTypeName)?.Trim()
+                ?? fallback.Name;
             string[]? recursiveTypeNames = null;
             if (currentNativeTypeName.AsSpan().ContainsAnyExcept(NameUtils.IdentifierChars))
             {
                 var match = FunctionPointerNativeTypeNameRegex().Match(currentNativeTypeName!);
                 if (match.Success)
                 {
-                    currentNativeTypeName = fallback;
+                    currentNativeTypeName = fallback.Name;
 
                     // NOTE: We expect the groups to be as follows:
                     // 0 = everything
@@ -344,7 +344,7 @@ public partial class ExtractFunctionPointers(
                             && bad.Count(' ') == bad.Length - indirectionLevels
                         )
                             ? idSpan[..badStart].ToString()
-                            : fallback;
+                            : fallback.Name;
                 }
             }
 
@@ -377,8 +377,14 @@ public partial class ExtractFunctionPointers(
                                     var typeNameBefore = _typeNameFromOuterFunctionPointer;
                                     var fallbackBefore = _fallbackFromOuterFunctionPointer;
                                     _typeNameFromOuterFunctionPointer = recursiveTypeNames?[i];
-                                    _fallbackFromOuterFunctionPointer =
-                                        $"{currentNativeTypeName}_p{i}";
+                                    _fallbackFromOuterFunctionPointer = new FallbackName(
+                                        $"{currentNativeTypeName}_p{i}",
+                                        default(SyntaxList<AttributeListSyntax>).AddReferencedNameAffix(
+                                            NameAffixType.Prefix,
+                                            NameAffixes.FunctionPointerNameFallbackParent,
+                                            currentNativeTypeName
+                                        )
+                                    );
                                     var ret = base.Visit(x);
                                     _typeNameFromOuterFunctionPointer = typeNameBefore;
                                     _fallbackFromOuterFunctionPointer = fallbackBefore;
@@ -397,7 +403,7 @@ public partial class ExtractFunctionPointers(
                     pfnName: currentNativeTypeName,
                     delegateName: $"{currentNativeTypeName}Delegate",
                     pfnAttrLists: (
-                        currentNativeTypeName == fallback
+                        currentNativeTypeName == fallback.Name
                             ? (SyntaxList<AttributeListSyntax>)
                                 [
                                     AttributeList(
@@ -405,12 +411,12 @@ public partial class ExtractFunctionPointers(
                                             Attribute(IdentifierName("Transformed"))
                                         )
                                     ),
-                                    .. fallbackPfnAttrLists,
+                                    .. fallback.PfnAttrLists,
                                 ]
                             : default
                     ).WithNativeName(currentNativeTypeName),
                     delegateAttrLists: (
-                        currentNativeTypeName == fallback
+                        currentNativeTypeName == fallback.Name
                             ? SingletonList(
                                 AttributeList(
                                     SingletonSeparatedList(Attribute(IdentifierName("Transformed")))
@@ -667,6 +673,13 @@ public partial class ExtractFunctionPointers(
             @"^((?:[A-Za-z0-9\s\*_]|\[[0-9]*\])+)\((\*)+\)\(((?:(?:[A-Za-z0-9\s\*_]|\[[0-9]*\])+,?)*)\)"
         )]
         private partial Regex FunctionPointerNativeTypeNameRegex();
+
+        /// <param name="Name">The fallback name to be used.</param>
+        /// <param name="PfnAttrLists">The attributes to be added to the function pointer struct.</param>
+        private record struct FallbackName(
+            string? Name,
+            SyntaxList<AttributeListSyntax> PfnAttrLists
+        );
     }
 
     private class ExpressionRewriter(
