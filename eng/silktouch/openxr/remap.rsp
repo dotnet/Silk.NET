@@ -1,5 +1,6 @@
 @../../shared/remap-stdint.rsp
 
+@../../shared/remap-android-to-primitive.rsp
 @../../shared/remap-gl-to-primitive.rsp
 @../../shared/remap-unix-to-primitive.rsp
 @../../shared/remap-vulkan-to-primitive.rsp

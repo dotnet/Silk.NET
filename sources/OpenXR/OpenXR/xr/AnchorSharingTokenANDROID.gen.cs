@@ -22,7 +22,7 @@ public unsafe partial struct AnchorSharingTokenANDROID
 
     [NativeName("token")]
     [SupportedApiProfile("openxr", ["XR_ANDROID_anchor_sharing_export"])]
-    public AIBinderHandle Token;
+    public void* Token;
 
     [SupportedApiProfile("openxr", ["XR_ANDROID_anchor_sharing_export"])]
     public AnchorSharingTokenANDROID() { }
