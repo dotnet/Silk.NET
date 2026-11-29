@@ -12,7 +12,7 @@ namespace Silk.NET.Vulkan;
 [SupportedApiProfile("vulkan")]
 public unsafe partial struct IcdSurfaceDisplay
 {
-    [NativeName("@base")]
+    [NativeName("base")]
     [SupportedApiProfile("vulkan")]
     public IcdSurfaceBase Base;
 

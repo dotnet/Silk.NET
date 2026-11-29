@@ -24,7 +24,7 @@ public unsafe partial struct ExportMetalSharedEventInfoEXT
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
     public SemaphoreHandle Semaphore;
 
-    [NativeName("@event")]
+    [NativeName("event")]
     [SupportedApiProfile("vulkan", ["VK_EXT_metal_objects"])]
     public EventHandle Event;
 

@@ -12,7 +12,7 @@ namespace Silk.NET.OpenCL;
 [NativeName("_cl_kernel_allocation_info_intel")]
 public unsafe partial struct KernelAllocationInfoINTEL
 {
-    [NativeName("@base")]
+    [NativeName("base")]
     public void* Base;
 
     [NativeName("size")]
