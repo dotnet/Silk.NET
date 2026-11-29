@@ -154,4 +154,38 @@ public class ExtractFunctionPointersTests
         // The reference in clGetPlatformID property should be updated to point to Anonymous1.clGetPlatformIDs.Handle
         await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
+
+    [Test]
+    public async Task IdentifiesFunctionPointerParentForNestedDelegate()
+    {
+        var inputDocName = "_cl_icd_dispatch.gen.cs";
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                inputDocName,
+                """
+                public unsafe partial struct _cl_icd_dispatch
+                {
+                    [NativeTypeName("clBuildProgram_t *")]
+                    public delegate* unmanaged<cl_program*, uint, cl_device_id**, sbyte*, delegate* unmanaged<cl_program*, void*, void>, void*, int> clBuildProgram;
+                }
+                """,
+                // ExtractFunctionPointers requires the file path to be set and that the document is under a subfolder
+                filePath: $"OpenCL/{inputDocName}"
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+        var documentFactories = new DummyDocumentFactories();
+
+        var extractFunctionPointers = new ExtractFunctionPointers(
+            NullLogger<ExtractFunctionPointers>.Instance,
+            documentFactories
+        );
+
+        await extractFunctionPointers.ExecuteAsync(context);
+
+        // _cl_icd_dispatch_clBuildProgram_p4 should be marked [NameAffix("Prefix", "FunctionPointerParent", nameof(_cl_icd_dispatch_clBuildProgram))]
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
 }
