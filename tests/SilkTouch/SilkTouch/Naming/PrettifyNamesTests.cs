@@ -18,6 +18,35 @@ public class PrettifyNamesTests
     }
 
     [Test]
+    public async Task AtPrefixedNames()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "IcdSurfaceAndroid.gen.cs",
+                """
+                public unsafe partial struct IcdSurfaceAndroid
+                {
+                    public IcdSurfaceBase @base;
+                }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // @base should be prettified as Base
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
     public async Task Regression_UnexpectedCasingChangesInFormatEnums()
     {
         var project = TestUtils
