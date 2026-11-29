@@ -12,6 +12,6 @@ namespace Silk.NET.OpenCL;
 [NativeName("_cl_icd_dispatch_windows_clSetContextDestructorCallback")]
 public unsafe delegate int IcdDispatchWindowsSetContextDestructorCallbackDelegate(
     ContextHandle arg0,
-    IcdDispatchWindowsClSetContextDestructorCallbackP1 arg1,
+    IcdDispatchWindowsSetContextDestructorCallbackP1 arg1,
     void* arg2
 );

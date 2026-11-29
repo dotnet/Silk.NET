@@ -13,6 +13,6 @@ namespace Silk.NET.OpenCL;
 public unsafe delegate int IcdDispatchWindowsSetEventCallbackDelegate(
     EventHandle arg0,
     int arg1,
-    IcdDispatchWindowsClSetEventCallbackP2 arg2,
+    IcdDispatchWindowsSetEventCallbackP2 arg2,
     void* arg3
 );

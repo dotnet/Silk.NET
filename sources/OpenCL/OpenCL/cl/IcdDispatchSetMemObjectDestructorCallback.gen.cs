@@ -17,21 +17,17 @@ public readonly unsafe struct IcdDispatchSetMemObjectDestructorCallback : IDispo
     [UnscopedRef]
     public ref delegate* unmanaged<
         MemHandle,
-        IcdDispatchClSetMemObjectDestructorCallbackP1,
+        IcdDispatchSetMemObjectDestructorCallbackP1,
         void*,
         int> Handle =>
         ref *(delegate* unmanaged<
             MemHandle,
-            IcdDispatchClSetMemObjectDestructorCallbackP1,
+            IcdDispatchSetMemObjectDestructorCallbackP1,
             void*,
             int>*)Pointer;
 
     public IcdDispatchSetMemObjectDestructorCallback(
-        delegate* unmanaged<
-            MemHandle,
-            IcdDispatchClSetMemObjectDestructorCallbackP1,
-            void*,
-            int> ptr
+        delegate* unmanaged<MemHandle, IcdDispatchSetMemObjectDestructorCallbackP1, void*, int> ptr
     ) => Pointer = ptr;
 
     public IcdDispatchSetMemObjectDestructorCallback(
@@ -41,18 +37,14 @@ public readonly unsafe struct IcdDispatchSetMemObjectDestructorCallback : IDispo
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator IcdDispatchSetMemObjectDestructorCallback(
-        delegate* unmanaged<
-            MemHandle,
-            IcdDispatchClSetMemObjectDestructorCallbackP1,
-            void*,
-            int> pfn
+        delegate* unmanaged<MemHandle, IcdDispatchSetMemObjectDestructorCallbackP1, void*, int> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         MemHandle,
-        IcdDispatchClSetMemObjectDestructorCallbackP1,
+        IcdDispatchSetMemObjectDestructorCallbackP1,
         void*,
         int>(IcdDispatchSetMemObjectDestructorCallback pfn) =>
-        (delegate* unmanaged<MemHandle, IcdDispatchClSetMemObjectDestructorCallbackP1, void*, int>)
+        (delegate* unmanaged<MemHandle, IcdDispatchSetMemObjectDestructorCallbackP1, void*, int>)
             pfn.Pointer;
 }

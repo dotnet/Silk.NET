@@ -18,14 +18,14 @@ public readonly unsafe struct IcdDispatchCreateContextFromType : IDisposable
     public ref delegate* unmanaged<
         nint*,
         ulong,
-        IcdDispatchClCreateContextFromTypeP2,
+        IcdDispatchCreateContextFromTypeP2,
         void*,
         int*,
         ContextHandle> Handle =>
         ref *(delegate* unmanaged<
             nint*,
             ulong,
-            IcdDispatchClCreateContextFromTypeP2,
+            IcdDispatchCreateContextFromTypeP2,
             void*,
             int*,
             ContextHandle>*)Pointer;
@@ -34,7 +34,7 @@ public readonly unsafe struct IcdDispatchCreateContextFromType : IDisposable
         delegate* unmanaged<
             nint*,
             ulong,
-            IcdDispatchClCreateContextFromTypeP2,
+            IcdDispatchCreateContextFromTypeP2,
             void*,
             int*,
             ContextHandle> ptr
@@ -49,7 +49,7 @@ public readonly unsafe struct IcdDispatchCreateContextFromType : IDisposable
         delegate* unmanaged<
             nint*,
             ulong,
-            IcdDispatchClCreateContextFromTypeP2,
+            IcdDispatchCreateContextFromTypeP2,
             void*,
             int*,
             ContextHandle> pfn
@@ -58,14 +58,14 @@ public readonly unsafe struct IcdDispatchCreateContextFromType : IDisposable
     public static implicit operator delegate* unmanaged<
         nint*,
         ulong,
-        IcdDispatchClCreateContextFromTypeP2,
+        IcdDispatchCreateContextFromTypeP2,
         void*,
         int*,
         ContextHandle>(IcdDispatchCreateContextFromType pfn) =>
         (delegate* unmanaged<
             nint*,
             ulong,
-            IcdDispatchClCreateContextFromTypeP2,
+            IcdDispatchCreateContextFromTypeP2,
             void*,
             int*,
             ContextHandle>)

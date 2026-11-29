@@ -12,6 +12,6 @@ namespace Silk.NET.OpenCL;
 [NativeName("_cl_icd_dispatch_windows_clSetMemObjectDestructorCallback")]
 public unsafe delegate int IcdDispatchWindowsSetMemObjectDestructorCallbackDelegate(
     MemHandle arg0,
-    IcdDispatchWindowsClSetMemObjectDestructorCallbackP1 arg1,
+    IcdDispatchWindowsSetMemObjectDestructorCallbackP1 arg1,
     void* arg2
 );

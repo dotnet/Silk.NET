@@ -19,7 +19,7 @@ public readonly unsafe struct IcdDispatchWindowsCreateContext : IDisposable
         nint*,
         uint,
         DeviceIdHandle*,
-        IcdDispatchWindowsClCreateContextP3,
+        IcdDispatchWindowsCreateContextP3,
         void*,
         int*,
         ContextHandle> Handle =>
@@ -27,7 +27,7 @@ public readonly unsafe struct IcdDispatchWindowsCreateContext : IDisposable
             nint*,
             uint,
             DeviceIdHandle*,
-            IcdDispatchWindowsClCreateContextP3,
+            IcdDispatchWindowsCreateContextP3,
             void*,
             int*,
             ContextHandle>*)Pointer;
@@ -37,7 +37,7 @@ public readonly unsafe struct IcdDispatchWindowsCreateContext : IDisposable
             nint*,
             uint,
             DeviceIdHandle*,
-            IcdDispatchWindowsClCreateContextP3,
+            IcdDispatchWindowsCreateContextP3,
             void*,
             int*,
             ContextHandle> ptr
@@ -53,7 +53,7 @@ public readonly unsafe struct IcdDispatchWindowsCreateContext : IDisposable
             nint*,
             uint,
             DeviceIdHandle*,
-            IcdDispatchWindowsClCreateContextP3,
+            IcdDispatchWindowsCreateContextP3,
             void*,
             int*,
             ContextHandle> pfn
@@ -63,7 +63,7 @@ public readonly unsafe struct IcdDispatchWindowsCreateContext : IDisposable
         nint*,
         uint,
         DeviceIdHandle*,
-        IcdDispatchWindowsClCreateContextP3,
+        IcdDispatchWindowsCreateContextP3,
         void*,
         int*,
         ContextHandle>(IcdDispatchWindowsCreateContext pfn) =>
@@ -71,7 +71,7 @@ public readonly unsafe struct IcdDispatchWindowsCreateContext : IDisposable
             nint*,
             uint,
             DeviceIdHandle*,
-            IcdDispatchWindowsClCreateContextP3,
+            IcdDispatchWindowsCreateContextP3,
             void*,
             int*,
             ContextHandle>)

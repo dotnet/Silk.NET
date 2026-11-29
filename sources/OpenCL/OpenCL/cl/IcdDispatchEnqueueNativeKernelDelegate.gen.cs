@@ -12,7 +12,7 @@ namespace Silk.NET.OpenCL;
 [NativeName("_cl_icd_dispatch_clEnqueueNativeKernel")]
 public unsafe delegate int IcdDispatchEnqueueNativeKernelDelegate(
     CommandQueueHandle arg0,
-    IcdDispatchClEnqueueNativeKernelP1 arg1,
+    IcdDispatchEnqueueNativeKernelP1 arg1,
     void* arg2,
     nuint arg3,
     uint arg4,

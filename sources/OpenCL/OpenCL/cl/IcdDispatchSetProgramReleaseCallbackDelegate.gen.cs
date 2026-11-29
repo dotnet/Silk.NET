@@ -12,6 +12,6 @@ namespace Silk.NET.OpenCL;
 [NativeName("_cl_icd_dispatch_clSetProgramReleaseCallback")]
 public unsafe delegate int IcdDispatchSetProgramReleaseCallbackDelegate(
     ProgramHandle arg0,
-    IcdDispatchClSetProgramReleaseCallbackP1 arg1,
+    IcdDispatchSetProgramReleaseCallbackP1 arg1,
     void* arg2
 );

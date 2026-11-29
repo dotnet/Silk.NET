@@ -17,19 +17,19 @@ public readonly unsafe struct IcdDispatchSetContextDestructorCallback : IDisposa
     [UnscopedRef]
     public ref delegate* unmanaged<
         ContextHandle,
-        IcdDispatchClSetContextDestructorCallbackP1,
+        IcdDispatchSetContextDestructorCallbackP1,
         void*,
         int> Handle =>
         ref *(delegate* unmanaged<
             ContextHandle,
-            IcdDispatchClSetContextDestructorCallbackP1,
+            IcdDispatchSetContextDestructorCallbackP1,
             void*,
             int>*)Pointer;
 
     public IcdDispatchSetContextDestructorCallback(
         delegate* unmanaged<
             ContextHandle,
-            IcdDispatchClSetContextDestructorCallbackP1,
+            IcdDispatchSetContextDestructorCallbackP1,
             void*,
             int> ptr
     ) => Pointer = ptr;
@@ -43,20 +43,16 @@ public readonly unsafe struct IcdDispatchSetContextDestructorCallback : IDisposa
     public static implicit operator IcdDispatchSetContextDestructorCallback(
         delegate* unmanaged<
             ContextHandle,
-            IcdDispatchClSetContextDestructorCallbackP1,
+            IcdDispatchSetContextDestructorCallbackP1,
             void*,
             int> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         ContextHandle,
-        IcdDispatchClSetContextDestructorCallbackP1,
+        IcdDispatchSetContextDestructorCallbackP1,
         void*,
         int>(IcdDispatchSetContextDestructorCallback pfn) =>
-        (delegate* unmanaged<
-            ContextHandle,
-            IcdDispatchClSetContextDestructorCallbackP1,
-            void*,
-            int>)
+        (delegate* unmanaged<ContextHandle, IcdDispatchSetContextDestructorCallbackP1, void*, int>)
             pfn.Pointer;
 }
