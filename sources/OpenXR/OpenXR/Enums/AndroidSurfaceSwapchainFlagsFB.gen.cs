@@ -14,4 +14,10 @@ namespace Silk.NET.OpenXR;
 public enum AndroidSurfaceSwapchainFlagsFB : ulong
 {
     None = 0x0,
+
+    [NativeName("XR_ANDROID_SURFACE_SWAPCHAIN_SYNCHRONOUS_BIT_FB")]
+    SynchronousBit = 0x1,
+
+    [NativeName("XR_ANDROID_SURFACE_SWAPCHAIN_USE_TIMESTAMPS_BIT_FB")]
+    UseTimestampsBit = 0x2,
 }
