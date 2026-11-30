@@ -12,3 +12,4 @@ VkImage_T*=void*
 VkInstanceCreateInfo*=void*
 VkInstance_T*=void*
 VkPhysicalDevice_T*=void*
+VkSurfaceKHR_T*=void*
