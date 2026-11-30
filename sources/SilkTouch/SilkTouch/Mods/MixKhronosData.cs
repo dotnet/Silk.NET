@@ -13,7 +13,7 @@ using Silk.NET.SilkTouch.Mods.Metadata;
 using Silk.NET.SilkTouch.Mods.Transformation;
 using Silk.NET.SilkTouch.Naming;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
-using static Silk.NET.SilkTouch.SilkConstants;
+using static Silk.NET.SilkTouch.SilkTouchConstants;
 
 namespace Silk.NET.SilkTouch.Mods;
 

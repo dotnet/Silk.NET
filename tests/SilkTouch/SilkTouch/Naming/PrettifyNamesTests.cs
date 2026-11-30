@@ -3,7 +3,7 @@
 
 using Microsoft.Extensions.Logging.Abstractions;
 using Silk.NET.SilkTouch.Mods;
-using static Silk.NET.SilkTouch.SilkConstants;
+using static Silk.NET.SilkTouch.SilkTouchConstants;
 
 namespace Silk.NET.SilkTouch.UnitTests.Naming;
 

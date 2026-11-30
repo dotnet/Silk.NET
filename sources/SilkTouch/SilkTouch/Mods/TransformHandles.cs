@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 using Silk.NET.SilkTouch.Mods.LocationTransformation;
 using Silk.NET.SilkTouch.Naming;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
-using static Silk.NET.SilkTouch.SilkConstants;
+using static Silk.NET.SilkTouch.SilkTouchConstants;
 
 namespace Silk.NET.SilkTouch.Mods;
 

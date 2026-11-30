@@ -6,7 +6,7 @@ namespace Silk.NET.SilkTouch;
 /// <summary>
 /// Contains constants used by SilkTouch.
 /// </summary>
-public static class SilkConstants
+public static class SilkTouchConstants
 {
     /// <summary>
     /// Contains the name affix category names used by SilkTouch.
