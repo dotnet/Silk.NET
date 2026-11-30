@@ -68,11 +68,11 @@ public unsafe partial struct Scene
     [NativeName("mPrivate")]
     public void* MPrivate;
 
-    [DllImport("assimp", EntryPoint = "_ZN7aiSceneC1Ev", ExactSpelling = true)]
+    [DllImport("assimp", EntryPoint = "??0aiScene@@QEAA@XZ", ExactSpelling = true)]
     public static extern aiScene(Scene* pThis);
 
     [NativeName("Dispose")]
-    [DllImport("assimp", EntryPoint = "_ZN7aiSceneD1Ev", ExactSpelling = true)]
+    [DllImport("assimp", EntryPoint = "??_DaiScene@@QEAAXXZ", ExactSpelling = true)]
     public static extern void Dispose(Scene* pThis);
 
     [NativeName("HasMeshes")]

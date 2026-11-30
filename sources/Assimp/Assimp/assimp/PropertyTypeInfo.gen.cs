@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiPropertyTypeInfo")]
-public enum PropertyTypeInfo : uint
+public enum PropertyTypeInfo
 {
     [NativeName("aiPTI_Float")]
     Float = 1,

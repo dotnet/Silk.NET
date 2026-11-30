@@ -20,15 +20,19 @@ public unsafe partial struct Material
     [NativeName("mNumAllocated")]
     public uint MNumAllocated;
 
-    [DllImport("assimp", EntryPoint = "_ZN10aiMaterialC1Ev", ExactSpelling = true)]
+    [DllImport("assimp", EntryPoint = "??0aiMaterial@@QEAA@XZ", ExactSpelling = true)]
     public static extern aiMaterial(Material* pThis);
 
     [NativeName("Dispose")]
-    [DllImport("assimp", EntryPoint = "_ZN10aiMaterialD1Ev", ExactSpelling = true)]
+    [DllImport("assimp", EntryPoint = "??_DaiMaterial@@QEAAXXZ", ExactSpelling = true)]
     public static extern void Dispose(Material* pThis);
 
     [NativeName("GetName")]
-    [DllImport("assimp", EntryPoint = "_ZNK10aiMaterial7GetNameEv", ExactSpelling = true)]
+    [DllImport(
+        "assimp",
+        EntryPoint = "?GetName@aiMaterial@@QEBA?AUaiString@@XZ",
+        ExactSpelling = true
+    )]
     public static extern readonly String GetName(Material* pThis);
 
     [NativeName("Get")]
@@ -139,7 +143,7 @@ public unsafe partial struct Material
     [NativeName("AddBinaryProperty")]
     [DllImport(
         "assimp",
-        EntryPoint = "_ZN10aiMaterial17AddBinaryPropertyEPKvjPKcjj18aiPropertyTypeInfo",
+        EntryPoint = "?AddBinaryProperty@aiMaterial@@QEAA?AW4aiReturn@@PEBXIPEBDIIW4aiPropertyTypeInfo@@@Z",
         ExactSpelling = true
     )]
     public static extern Return AddBinaryProperty(
@@ -155,7 +159,7 @@ public unsafe partial struct Material
     [NativeName("AddProperty")]
     [DllImport(
         "assimp",
-        EntryPoint = "_ZN10aiMaterial11AddPropertyEPK8aiStringPKcjj",
+        EntryPoint = "?AddProperty@aiMaterial@@QEAA?AW4aiReturn@@PEBUaiString@@PEBDII@Z",
         ExactSpelling = true
     )]
     public static extern Return AddProperty(
@@ -302,7 +306,7 @@ public unsafe partial struct Material
     [NativeName("RemoveProperty")]
     [DllImport(
         "assimp",
-        EntryPoint = "_ZN10aiMaterial14RemovePropertyEPKcjj",
+        EntryPoint = "?RemoveProperty@aiMaterial@@QEAA?AW4aiReturn@@PEBDII@Z",
         ExactSpelling = true
     )]
     public static extern Return RemoveProperty(
@@ -313,13 +317,13 @@ public unsafe partial struct Material
     );
 
     [NativeName("Clear")]
-    [DllImport("assimp", EntryPoint = "_ZN10aiMaterial5ClearEv", ExactSpelling = true)]
+    [DllImport("assimp", EntryPoint = "?Clear@aiMaterial@@QEAAXXZ", ExactSpelling = true)]
     public static extern void Clear(Material* pThis);
 
     [NativeName("CopyPropertyList")]
     [DllImport(
         "assimp",
-        EntryPoint = "_ZN10aiMaterial16CopyPropertyListEPS_PKS_",
+        EntryPoint = "?CopyPropertyList@aiMaterial@@SAXPEAU1@PEBU1@@Z",
         ExactSpelling = true
     )]
     public static extern void CopyPropertyList(Material* pcDest, Material* pcSrc);

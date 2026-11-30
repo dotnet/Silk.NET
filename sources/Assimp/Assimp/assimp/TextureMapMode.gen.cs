@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiTextureMapMode")]
-public enum TextureMapMode : uint
+public enum TextureMapMode
 {
     [NativeName("aiTextureMapMode_Wrap")]
     Wrap = 0,

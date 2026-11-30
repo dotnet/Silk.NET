@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiDefaultLogStream")]
-public enum DefaultLogStream : uint
+public enum DefaultLogStream
 {
     [NativeName("aiDefaultLogStream_FILE")]
     DefaultLogStreamFile = 1,
