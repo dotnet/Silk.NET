@@ -8,6 +8,7 @@ TODO_DEFINE_MACROS=HERE
 
 --include-directory
 ../../../submodules/assimp/include
+../include
 
 --with-callconv
 *=Winapi
