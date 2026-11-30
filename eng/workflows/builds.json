@@ -59,6 +59,20 @@
       "sources/SilkTouch/**"
     ],
     "jobs": {
+      "Assimp": {
+        "submodules": [
+          "eng/submodules/assimp"
+        ],
+        "caches": {
+          "windows-latest": [
+            "assimp-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.Assimp.cs",
+          "eng/silktouch/assimp/**"
+        ]
+      },
       "OpenAL": {
         "submodules": [
           "eng/submodules/openal-soft"
