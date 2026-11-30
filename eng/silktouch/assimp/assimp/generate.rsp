@@ -17,4 +17,17 @@ Silk.NET.Assimp
 ../../../../tests/Assimp/assimp
 
 --traverse
-../../../submodules/sdl/include/SDL3/SDL_assert.h
+../../../submodules/assimp/include/assimp/anim.h
+../../../submodules/assimp/include/assimp/camera.h
+../../../submodules/assimp/include/assimp/cexport.h
+../../../submodules/assimp/include/assimp/cfileio.h
+../../../submodules/assimp/include/assimp/cimport.h
+../../../submodules/assimp/include/assimp/light.h
+../../../submodules/assimp/include/assimp/material.h
+../../../submodules/assimp/include/assimp/material.h
+../../../submodules/assimp/include/assimp/mesh.h
+../../../submodules/assimp/include/assimp/metadata.h
+../../../submodules/assimp/include/assimp/scene.h
+../../../submodules/assimp/include/assimp/texture.h
+../../../submodules/assimp/include/assimp/types.h
+../../../submodules/assimp/include/assimp/version.h
