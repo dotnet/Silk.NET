@@ -192,7 +192,9 @@ public static class SilkTouchRegistrationExtensions
             IdentifySharedPrefixes.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<IdentifySharedPrefixes>(config);
+            context.Services.AddSingletonAsHierarchyAndInterfaces<IdentifySharedPrefixes>(
+                config ?? new()
+            );
             return context;
         }
 
@@ -203,7 +205,9 @@ public static class SilkTouchRegistrationExtensions
             InterceptNativeFunctions.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<InterceptNativeFunctions>(config);
+            context.Services.AddSingletonAsHierarchyAndInterfaces<InterceptNativeFunctions>(
+                config ?? new()
+            );
             return context;
         }
 
@@ -289,17 +293,21 @@ public static class SilkTouchRegistrationExtensions
             TransformProperties.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<TransformProperties>(config);
+            context.Services.AddSingletonAsHierarchyAndInterfaces<TransformProperties>(
+                config ?? new()
+            );
             return context;
         }
     }
 
     extension(IServiceCollection services)
     {
-        private IServiceCollection AddSingletonAsInterfaces<T>(object? parameter = null)
-            where T : class => services.AddSingletonAs<T>(typeof(T).GetInterfaces(), parameter);
+        private IServiceCollection AddSingletonAsInterfaces<T>(params object[] parameters)
+            where T : class => services.AddSingletonAs<T>(typeof(T).GetInterfaces(), parameters);
 
-        private IServiceCollection AddSingletonAsHierarchyAndInterfaces<T>(object? parameter = null)
+        private IServiceCollection AddSingletonAsHierarchyAndInterfaces<T>(
+            params object[] parameters
+        )
             where T : class
         {
             var types = new HashSet<Type>(typeof(T).GetInterfaces());
@@ -310,14 +318,16 @@ public static class SilkTouchRegistrationExtensions
                 current = current.BaseType;
             }
 
-            return services.AddSingletonAs<T>(types, parameter);
+            return services.AddSingletonAs<T>(types, parameters);
         }
 
-        private IServiceCollection AddSingletonAs<T>(IEnumerable<Type> types, object? parameter)
+        private IServiceCollection AddSingletonAs<T>(
+            IEnumerable<Type> types,
+            params object[] parameters
+        )
             where T : class
         {
             var key = new object();
-            object[] parameters = parameter is null ? [] : [parameter];
 
             services.AddKeyedSingleton(
                 typeof(T),
