@@ -15,7 +15,7 @@ internal static partial class Jobs
                 Solution = "Silk.NET.slnx",
                 SourceProject = "sources/Assimp/Assimp/Silk.NET.Assimp.csproj",
                 TestProject = "tests/Assimp/Assimp/Silk.NET.Assimp.UnitTests.csproj",
-                DefaultLicenseHeader = "eng/silktouch/sdl/header.txt",
+                DefaultLicenseHeader = "eng/silktouch/assimp/header.txt",
                 DefaultNamespace = "Silk.NET.Assimp",
                 DefaultTestNamespace = "Silk.NET.Assimp.UnitTests",
             },
@@ -28,7 +28,7 @@ internal static partial class Jobs
                         {
                             ScrapeIf = static () => OperatingSystem.IsWindows(),
 
-                            ClangSharpResponseFiles = ["eng/silktouch/sdl/**/generate.rsp"],
+                            ClangSharpResponseFiles = ["eng/silktouch/assimp/**/generate.rsp"],
                             InputSourceRoot = "sources/Assimp",
                             InputTestRoot = "tests/Assimp",
                         }
@@ -40,8 +40,8 @@ internal static partial class Jobs
                     .ExtractFunctionPointers()
                     .TransformHandles(new() { UseDsl = true })
                     .TransformFunctions()
-                    .TransformProperties(new() { BoolTypes = new() { ["Assimp_bool"] = null } })
-                    .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["Assimp"] })
+                    .TransformProperties()
+                    .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["ai"] })
                     .PrettifyNames(
                         new()
                         {
