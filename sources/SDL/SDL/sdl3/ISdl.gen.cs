@@ -10204,7 +10204,7 @@ public unsafe partial interface ISdl
             WindowHandle window,
             void* instance,
             void* allocator,
-            ulong* surface
+            void** surface
         );
 
         [NativeName("SDL_Vulkan_CreateSurface")]
@@ -10213,16 +10213,16 @@ public unsafe partial interface ISdl
             WindowHandle window,
             Ref instance,
             Ref allocator,
-            Ref<ulong> surface
+            Ref2D surface
         );
 
         [NativeName("SDL_Vulkan_DestroySurface")]
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
-        static abstract void VulkanDestroySurface(void* instance, ulong surface, void* allocator);
+        static abstract void VulkanDestroySurface(void* instance, void* surface, void* allocator);
 
         [NativeName("SDL_Vulkan_DestroySurface")]
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
-        static abstract void VulkanDestroySurface(Ref instance, ulong surface, Ref allocator);
+        static abstract void VulkanDestroySurface(Ref instance, Ref surface, Ref allocator);
 
         [NativeName("SDL_Vulkan_GetInstanceExtensions")]
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetInstanceExtensions")]
@@ -10236,7 +10236,7 @@ public unsafe partial interface ISdl
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
         static abstract byte VulkanGetPresentationSupport(
             void* instance,
-            ulong physicalDevice,
+            void* physicalDevice,
             uint queueFamilyIndex
         );
 
@@ -10244,7 +10244,7 @@ public unsafe partial interface ISdl
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
         static abstract MaybeBool<byte> VulkanGetPresentationSupport(
             Ref instance,
-            ulong physicalDevice,
+            Ref physicalDevice,
             uint queueFamilyIndex
         );
 
@@ -19890,7 +19890,7 @@ public unsafe partial interface ISdl
 
     [NativeName("SDL_Vulkan_CreateSurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_CreateSurface")]
-    byte VulkanCreateSurface(WindowHandle window, void* instance, void* allocator, ulong* surface);
+    byte VulkanCreateSurface(WindowHandle window, void* instance, void* allocator, void** surface);
 
     [NativeName("SDL_Vulkan_CreateSurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_CreateSurface")]
@@ -19898,16 +19898,16 @@ public unsafe partial interface ISdl
         WindowHandle window,
         Ref instance,
         Ref allocator,
-        Ref<ulong> surface
+        Ref2D surface
     );
 
     [NativeName("SDL_Vulkan_DestroySurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
-    void VulkanDestroySurface(void* instance, ulong surface, void* allocator);
+    void VulkanDestroySurface(void* instance, void* surface, void* allocator);
 
     [NativeName("SDL_Vulkan_DestroySurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
-    void VulkanDestroySurface(Ref instance, ulong surface, Ref allocator);
+    void VulkanDestroySurface(Ref instance, Ref surface, Ref allocator);
 
     [NativeName("SDL_Vulkan_GetInstanceExtensions")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetInstanceExtensions")]
@@ -19919,13 +19919,13 @@ public unsafe partial interface ISdl
 
     [NativeName("SDL_Vulkan_GetPresentationSupport")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
-    byte VulkanGetPresentationSupport(void* instance, ulong physicalDevice, uint queueFamilyIndex);
+    byte VulkanGetPresentationSupport(void* instance, void* physicalDevice, uint queueFamilyIndex);
 
     [NativeName("SDL_Vulkan_GetPresentationSupport")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
     MaybeBool<byte> VulkanGetPresentationSupport(
         Ref instance,
-        ulong physicalDevice,
+        Ref physicalDevice,
         uint queueFamilyIndex
     );
 
