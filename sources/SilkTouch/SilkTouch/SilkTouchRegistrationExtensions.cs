@@ -53,9 +53,9 @@ public static class SilkTouchRegistrationExtensions
             BoolTransformer.Configuration? boolTransformerConfig = null
         )
         {
-            context.Services.AddSingletonAsInterfaces<BoolTransformer>(
-                boolTransformerConfig ?? new()
-            );
+            context.Services.AddSingletonAsInterfaces<BoolTransformer>([
+                boolTransformerConfig ?? new(),
+            ]);
             return context;
         }
 
@@ -80,7 +80,9 @@ public static class SilkTouchRegistrationExtensions
             AddApiProfiles.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<AddApiProfiles>(config ?? new());
+            context.Services.AddSingletonAsHierarchyAndInterfaces<AddApiProfiles>([
+                config ?? new(),
+            ]);
             return context;
         }
 
@@ -89,7 +91,7 @@ public static class SilkTouchRegistrationExtensions
         /// </summary>
         public SilkTouchRegistrationContext ClangScraper(ClangScraper.Configuration config)
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<ClangScraper>(config);
+            context.Services.AddSingletonAsHierarchyAndInterfaces<ClangScraper>([config]);
             return context;
         }
 
@@ -98,7 +100,7 @@ public static class SilkTouchRegistrationExtensions
         /// </summary>
         public SilkTouchRegistrationContext AddIncludes(AddIncludes.Configuration? config = null)
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<AddIncludes>(config ?? new());
+            context.Services.AddSingletonAsHierarchyAndInterfaces<AddIncludes>([config ?? new()]);
             return context;
         }
 
@@ -107,7 +109,7 @@ public static class SilkTouchRegistrationExtensions
         /// </summary>
         public SilkTouchRegistrationContext AddOpaqueStructs(AddOpaqueStructs.Configuration config)
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<AddOpaqueStructs>(config);
+            context.Services.AddSingletonAsHierarchyAndInterfaces<AddOpaqueStructs>([config]);
             return context;
         }
 
@@ -116,7 +118,7 @@ public static class SilkTouchRegistrationExtensions
         /// </summary>
         public SilkTouchRegistrationContext AddVTables(AddVTables.Configuration? config = null)
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<AddVTables>(config ?? new());
+            context.Services.AddSingletonAsHierarchyAndInterfaces<AddVTables>([config ?? new()]);
             return context;
         }
 
@@ -125,7 +127,7 @@ public static class SilkTouchRegistrationExtensions
         /// </summary>
         public SilkTouchRegistrationContext BakeSourceSets(BakeSourceSets.Configuration config)
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<BakeSourceSets>(config);
+            context.Services.AddSingletonAsHierarchyAndInterfaces<BakeSourceSets>([config]);
             return context;
         }
 
@@ -134,7 +136,7 @@ public static class SilkTouchRegistrationExtensions
         /// </summary>
         public SilkTouchRegistrationContext ChangeNamespace(ChangeNamespace.Configuration config)
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<ChangeNamespace>(config);
+            context.Services.AddSingletonAsHierarchyAndInterfaces<ChangeNamespace>([config]);
             return context;
         }
 
@@ -145,7 +147,7 @@ public static class SilkTouchRegistrationExtensions
             ChangeNativeClass.Configuration config
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<ChangeNativeClass>(config);
+            context.Services.AddSingletonAsHierarchyAndInterfaces<ChangeNativeClass>([config]);
             return context;
         }
 
@@ -192,9 +194,9 @@ public static class SilkTouchRegistrationExtensions
             IdentifySharedPrefixes.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<IdentifySharedPrefixes>(
-                config ?? new()
-            );
+            context.Services.AddSingletonAsHierarchyAndInterfaces<IdentifySharedPrefixes>([
+                config ?? new(),
+            ]);
             return context;
         }
 
@@ -205,9 +207,9 @@ public static class SilkTouchRegistrationExtensions
             InterceptNativeFunctions.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<InterceptNativeFunctions>(
-                config ?? new()
-            );
+            context.Services.AddSingletonAsHierarchyAndInterfaces<InterceptNativeFunctions>([
+                config ?? new(),
+            ]);
             return context;
         }
 
@@ -227,7 +229,9 @@ public static class SilkTouchRegistrationExtensions
             MixKhronosData.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<MixKhronosData>(config ?? new());
+            context.Services.AddSingletonAsHierarchyAndInterfaces<MixKhronosData>([
+                config ?? new(),
+            ]);
             return context;
         }
 
@@ -238,7 +242,7 @@ public static class SilkTouchRegistrationExtensions
             PrettifyNames.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<PrettifyNames>(config ?? new());
+            context.Services.AddSingletonAsHierarchyAndInterfaces<PrettifyNames>([config ?? new()]);
             return context;
         }
 
@@ -249,7 +253,9 @@ public static class SilkTouchRegistrationExtensions
             StripAttributes.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<StripAttributes>(config ?? new());
+            context.Services.AddSingletonAsHierarchyAndInterfaces<StripAttributes>([
+                config ?? new(),
+            ]);
             return context;
         }
 
@@ -260,7 +266,9 @@ public static class SilkTouchRegistrationExtensions
             TransformEnums.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<TransformEnums>(config ?? new());
+            context.Services.AddSingletonAsHierarchyAndInterfaces<TransformEnums>([
+                config ?? new(),
+            ]);
             return context;
         }
 
@@ -280,9 +288,9 @@ public static class SilkTouchRegistrationExtensions
             TransformHandles.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<TransformHandles>(
-                config ?? new()
-            );
+            context.Services.AddSingletonAsHierarchyAndInterfaces<TransformHandles>([
+                config ?? new(),
+            ]);
             return context;
         }
 
@@ -293,20 +301,20 @@ public static class SilkTouchRegistrationExtensions
             TransformProperties.Configuration? config = null
         )
         {
-            context.Services.AddSingletonAsHierarchyAndInterfaces<TransformProperties>(
-                config ?? new()
-            );
+            context.Services.AddSingletonAsHierarchyAndInterfaces<TransformProperties>([
+                config ?? new(),
+            ]);
             return context;
         }
     }
 
     extension(IServiceCollection services)
     {
-        private IServiceCollection AddSingletonAsInterfaces<T>(params object[] parameters)
+        private IServiceCollection AddSingletonAsInterfaces<T>(object[]? parameters = null)
             where T : class => services.AddSingletonAs<T>(typeof(T).GetInterfaces(), parameters);
 
         private IServiceCollection AddSingletonAsHierarchyAndInterfaces<T>(
-            params object[] parameters
+            object[]? parameters = null
         )
             where T : class
         {
@@ -323,7 +331,7 @@ public static class SilkTouchRegistrationExtensions
 
         private IServiceCollection AddSingletonAs<T>(
             IEnumerable<Type> types,
-            params object[] parameters
+            object[]? parameters = null
         )
             where T : class
         {
@@ -332,7 +340,7 @@ public static class SilkTouchRegistrationExtensions
             services.AddKeyedSingleton(
                 typeof(T),
                 key,
-                (sp, _) => ActivatorUtilities.CreateInstance<T>(sp, parameters)
+                (sp, _) => ActivatorUtilities.CreateInstance<T>(sp, parameters ?? [])
             );
 
             services.AddSingleton(typeof(T), sp => sp.GetRequiredKeyedService<T>(key));
