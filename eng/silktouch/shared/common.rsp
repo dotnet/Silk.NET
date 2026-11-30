@@ -15,6 +15,7 @@
 exclude-com-proxies
 exclude-empty-records
 exclude-enum-operators
+exclude-funcs-with-body
 exclude-using-statics-for-enums
 generate-aggressive-inlining
 generate-cpp-attributes
