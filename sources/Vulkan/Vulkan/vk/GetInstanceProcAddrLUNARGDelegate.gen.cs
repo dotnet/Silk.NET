@@ -3,6 +3,7 @@
 // Ported from the Vulkan headers and corresponding dependencies.
 // Original source is Copyright 2015-2025 The Khronos Group Inc. Licensed under the MIT license.
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -10,7 +11,7 @@ namespace Silk.NET.Vulkan;
 
 [NativeName("PFN_vkGetInstanceProcAddrLUNARG")]
 [SupportedApiProfile("vulkan")]
-public unsafe delegate GetInstanceProcAddrLunargP2 GetInstanceProcAddrLUNARGDelegate(
+public unsafe delegate GetInstanceProcAddrLUNARGP2 GetInstanceProcAddrLUNARGDelegate(
     InstanceHandle arg0,
     sbyte* arg1
 );

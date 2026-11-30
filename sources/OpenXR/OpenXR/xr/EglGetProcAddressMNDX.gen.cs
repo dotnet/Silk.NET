@@ -3,6 +3,7 @@
 // Ported from the OpenXR headers and corresponding dependencies.
 // Original source is Copyright 2017-2026 The Khronos Group Inc. Licensed under the MIT license.
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -15,12 +16,13 @@ public readonly unsafe struct EglGetProcAddressMNDX : IDisposable
     [SupportedApiProfile("openxr")]
     private readonly void* Pointer;
 
+    [UnscopedRef]
     [SupportedApiProfile("openxr")]
-    public delegate* unmanaged<sbyte*, EglGetProcAddressMndxP1> Handle =>
-        (delegate* unmanaged<sbyte*, EglGetProcAddressMndxP1>)Pointer;
+    public ref delegate* unmanaged<sbyte*, EglGetProcAddressMNDXP1> Handle =>
+        ref *(delegate* unmanaged<sbyte*, EglGetProcAddressMNDXP1>*)Pointer;
 
     [SupportedApiProfile("openxr")]
-    public EglGetProcAddressMNDX(delegate* unmanaged<sbyte*, EglGetProcAddressMndxP1> ptr) =>
+    public EglGetProcAddressMNDX(delegate* unmanaged<sbyte*, EglGetProcAddressMNDXP1> ptr) =>
         Pointer = ptr;
 
     [SupportedApiProfile("openxr")]
@@ -32,11 +34,11 @@ public readonly unsafe struct EglGetProcAddressMNDX : IDisposable
 
     [SupportedApiProfile("openxr")]
     public static implicit operator EglGetProcAddressMNDX(
-        delegate* unmanaged<sbyte*, EglGetProcAddressMndxP1> pfn
+        delegate* unmanaged<sbyte*, EglGetProcAddressMNDXP1> pfn
     ) => new(pfn);
 
     [SupportedApiProfile("openxr")]
-    public static implicit operator delegate* unmanaged<sbyte*, EglGetProcAddressMndxP1>(
+    public static implicit operator delegate* unmanaged<sbyte*, EglGetProcAddressMNDXP1>(
         EglGetProcAddressMNDX pfn
-    ) => (delegate* unmanaged<sbyte*, EglGetProcAddressMndxP1>)pfn.Pointer;
+    ) => (delegate* unmanaged<sbyte*, EglGetProcAddressMNDXP1>)pfn.Pointer;
 }

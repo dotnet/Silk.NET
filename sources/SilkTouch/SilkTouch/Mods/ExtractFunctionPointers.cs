@@ -10,6 +10,7 @@ using Microsoft.Extensions.Logging;
 using Silk.NET.SilkTouch.Naming;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 using static Silk.NET.SilkTouch.SilkConstants;
+using ILogger = Microsoft.Extensions.Logging.ILogger;
 
 namespace Silk.NET.SilkTouch.Mods;
 
@@ -70,32 +71,104 @@ public partial class ExtractFunctionPointers(
             )
             .ToList();
 
+        documentFactories.Source.AddUsing("System.Diagnostics.CodeAnalysis");
+
+        var addedDocumentIds = new List<DocumentId>();
         foreach (var (typeDecl, identifier, fileDirs, namespaces) in extractedFunctionPointers)
         {
             var ns = NameUtils.FindCommonPrefix(namespaces, true, false, true);
             var dir = NameUtils.FindCommonPrefix(fileDirs, true, false, true).TrimEnd('/');
-            project = project
-                .AddDocument(
-                    $"{identifier}.gen.cs",
-                    documentFactories.Source.PopulateDocument(
-                        CompilationUnit()
-                            .WithMembers(
-                                ns is { Length: > 0 }
-                                    ? SingletonList<MemberDeclarationSyntax>(
-                                        FileScopedNamespaceDeclaration(
-                                                ModUtils.NamespaceIntoIdentifierName(
-                                                    ns.TrimEnd('.')
-                                                )
-                                            )
-                                            .WithMembers(SingletonList(typeDecl))
-                                    )
-                                    : SingletonList(typeDecl)
-                            )
-                    ),
-                    // Place extracted function pointer types in the directory common to where the types are referenced from
-                    filePath: project.FullPath($"{dir}/{identifier}.gen.cs")
+
+            var doc = project.AddDocument(
+                $"{identifier}.gen.cs",
+                documentFactories.Source.PopulateDocument(
+                    CompilationUnit()
+                        .WithMembers(
+                            ns is { Length: > 0 }
+                                ? SingletonList<MemberDeclarationSyntax>(
+                                    FileScopedNamespaceDeclaration(
+                                            ModUtils.NamespaceIntoIdentifierName(ns.TrimEnd('.'))
+                                        )
+                                        .WithMembers(SingletonList(typeDecl))
+                                )
+                                : SingletonList(typeDecl)
+                        )
+                ),
+                // Place extracted function pointer types in the directory common to where the types are referenced from
+                filePath: project.FullPath($"{dir}/{identifier}.gen.cs")
+            );
+
+            addedDocumentIds.Add(doc.Id);
+            project = doc.Project;
+        }
+
+        // Update invocation expressions and other expressions with similar issues
+        // Unmanaged delegates are invocable, but once we wrap them with a struct, we handle to invoke the .Handle property instead
+        // Eg: pfnNextLayer() becomes pfnNextLayer.Handle()
+        var compilation = await project.GetCompilationAsync(ct);
+        if (compilation != null)
+        {
+            // Gather function pointer struct symbols
+            var addedStructSymbols = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
+            foreach (var addedDocumentId in addedDocumentIds)
+            {
+                var document = project.GetDocument(addedDocumentId);
+                if (document == null)
+                {
+                    continue;
+                }
+
+                var tree = await document.GetSyntaxTreeAsync(ct);
+                if (tree == null)
+                {
+                    continue;
+                }
+
+                var root = await tree.GetRootAsync(ct);
+                if (
+                    root.DescendantNodes().FirstOrDefault(x => x is StructDeclarationSyntax)
+                    is not StructDeclarationSyntax structDeclaration
                 )
-                .Project;
+                {
+                    continue;
+                }
+
+                var semanticModel = compilation.GetSemanticModel(tree);
+                var symbol = semanticModel.GetDeclaredSymbol(structDeclaration, ct);
+                if (symbol == null)
+                {
+                    continue;
+                }
+
+                addedStructSymbols.Add(symbol);
+            }
+
+            // Rewrite all docs
+            foreach (var docId in project.DocumentIds)
+            {
+                var doc = project.GetDocument(docId);
+                if (doc == null)
+                {
+                    continue;
+                }
+
+                var tree = await doc.GetSyntaxTreeAsync(ct);
+                if (tree == null)
+                {
+                    continue;
+                }
+
+                var semanticModel = compilation.GetSemanticModel(tree);
+                var invocationExpressionRewriter = new ExpressionRewriter(
+                    semanticModel,
+                    addedStructSymbols
+                );
+
+                project = doc.WithSyntaxRoot(
+                    invocationExpressionRewriter.Visit(await doc.GetSyntaxRootAsync(ct))
+                        ?? throw new InvalidOperationException("Visit returned null.")
+                ).Project;
+            }
         }
 
         ctx.SourceProject = project;
@@ -118,7 +191,7 @@ public partial class ExtractFunctionPointers(
     private partial class Rewriter(ILogger logger) : CSharpSyntaxRewriter
     {
         private string? _typeNameFromOuterFunctionPointer;
-        private string? _fallbackFromOuterFunctionPointer;
+        private FallbackName? _fallbackFromOuterFunctionPointer;
 
         public Dictionary<string, ExtractedFunctionPointerType> FunctionPointerTypes { get; } = [];
 
@@ -148,11 +221,8 @@ public partial class ExtractFunctionPointers(
             }
 
             // As above, get the native type name if we can and also get a fallback name based on context.
-            const string functionPointerNameFallbackParent =
-                NameAffixes.FunctionPointerNameFallbackParent;
             string? currentNativeTypeName = null;
-            string? fallback = null;
-            SyntaxList<AttributeListSyntax> fallbackPfnAttrLists = default;
+            var fallback = new FallbackName();
             switch (current)
             {
                 case MethodDeclarationSyntax meth:
@@ -161,12 +231,12 @@ public partial class ExtractFunctionPointers(
                         SyntaxKind.ReturnKeyword
                     );
 
-                    fallback = $"{meth.Identifier}_r";
+                    fallback.Name = $"{meth.Identifier}_r";
                     if (meth.Parent is TypeDeclarationSyntax type)
                     {
-                        fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
+                        fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
                             NameAffixType.Prefix,
-                            functionPointerNameFallbackParent,
+                            NameAffixes.FunctionPointerNameFallbackParent,
                             $"{type.Identifier}.{meth.Identifier}"
                         );
                     }
@@ -177,12 +247,12 @@ public partial class ExtractFunctionPointers(
                 {
                     currentNativeTypeName = param.AttributeLists.GetNativeTypeName();
 
-                    fallback = $"{meth.Identifier}_{param.Identifier}";
+                    fallback.Name = $"{meth.Identifier}_{param.Identifier}";
                     if (meth.Parent is TypeDeclarationSyntax type)
                     {
-                        fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
+                        fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
                             NameAffixType.Prefix,
-                            functionPointerNameFallbackParent,
+                            NameAffixes.FunctionPointerNameFallbackParent,
                             $"{type.Identifier}.{meth.Identifier}"
                         );
                     }
@@ -196,10 +266,10 @@ public partial class ExtractFunctionPointers(
                 {
                     currentNativeTypeName = fld.AttributeLists.GetNativeTypeName();
 
-                    fallback = $"{type.Identifier}_{vardec.Variables[0].Identifier}";
-                    fallbackPfnAttrLists = fallbackPfnAttrLists.AddReferencedNameAffix(
+                    fallback.Name = $"{type.Identifier}_{vardec.Variables[0].Identifier}";
+                    fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
                         NameAffixType.Prefix,
-                        functionPointerNameFallbackParent,
+                        NameAffixes.FunctionPointerNameFallbackParent,
                         $"{type.Identifier}"
                     );
 
@@ -211,14 +281,15 @@ public partial class ExtractFunctionPointers(
             // should pass the native type name down when recursing.
             fallback = _fallbackFromOuterFunctionPointer ?? fallback;
             currentNativeTypeName =
-                (_typeNameFromOuterFunctionPointer ?? currentNativeTypeName)?.Trim() ?? fallback;
+                (_typeNameFromOuterFunctionPointer ?? currentNativeTypeName)?.Trim()
+                ?? fallback.Name;
             string[]? recursiveTypeNames = null;
             if (currentNativeTypeName.AsSpan().ContainsAnyExcept(NameUtils.IdentifierChars))
             {
                 var match = FunctionPointerNativeTypeNameRegex().Match(currentNativeTypeName!);
                 if (match.Success)
                 {
-                    currentNativeTypeName = fallback;
+                    currentNativeTypeName = fallback.Name;
 
                     // NOTE: We expect the groups to be as follows:
                     // 0 = everything
@@ -275,7 +346,7 @@ public partial class ExtractFunctionPointers(
                             && bad.Count(' ') == bad.Length - indirectionLevels
                         )
                             ? idSpan[..badStart].ToString()
-                            : fallback;
+                            : fallback.Name;
                 }
             }
 
@@ -308,8 +379,14 @@ public partial class ExtractFunctionPointers(
                                     var typeNameBefore = _typeNameFromOuterFunctionPointer;
                                     var fallbackBefore = _fallbackFromOuterFunctionPointer;
                                     _typeNameFromOuterFunctionPointer = recursiveTypeNames?[i];
-                                    _fallbackFromOuterFunctionPointer =
-                                        $"{currentNativeTypeName}_p{i}";
+                                    _fallbackFromOuterFunctionPointer = new FallbackName(
+                                        $"{currentNativeTypeName}_p{i}",
+                                        default(SyntaxList<AttributeListSyntax>).AddReferencedNameAffix(
+                                            NameAffixType.Prefix,
+                                            NameAffixes.FunctionPointerNameFallbackParent,
+                                            currentNativeTypeName
+                                        )
+                                    );
                                     var ret = base.Visit(x);
                                     _typeNameFromOuterFunctionPointer = typeNameBefore;
                                     _fallbackFromOuterFunctionPointer = fallbackBefore;
@@ -328,7 +405,7 @@ public partial class ExtractFunctionPointers(
                     pfnName: currentNativeTypeName,
                     delegateName: $"{currentNativeTypeName}Delegate",
                     pfnAttrLists: (
-                        currentNativeTypeName == fallback
+                        currentNativeTypeName == fallback.Name
                             ? (SyntaxList<AttributeListSyntax>)
                                 [
                                     AttributeList(
@@ -336,12 +413,12 @@ public partial class ExtractFunctionPointers(
                                             Attribute(IdentifierName("Transformed"))
                                         )
                                     ),
-                                    .. fallbackPfnAttrLists,
+                                    .. fallback.PfnAttrLists,
                                 ]
                             : default
                     ).WithNativeName(currentNativeTypeName),
                     delegateAttrLists: (
-                        currentNativeTypeName == fallback
+                        currentNativeTypeName == fallback.Name
                             ? SingletonList(
                                 AttributeList(
                                     SingletonSeparatedList(Attribute(IdentifierName("Transformed")))
@@ -419,11 +496,20 @@ public partial class ExtractFunctionPointers(
                                     Token(SyntaxKind.ReadOnlyKeyword)
                                 )
                             ),
-                        PropertyDeclaration(rawPfn, "Handle")
+                        PropertyDeclaration(RefType(rawPfn), "Handle")
+                            .WithAttributeLists([AttributeUtils.UnscopedRef])
                             .WithModifiers(TokenList(Token(SyntaxKind.PublicKeyword)))
                             .WithExpressionBody(
                                 ArrowExpressionClause(
-                                    CastExpression(rawPfn, IdentifierName("_pointer"))
+                                    RefExpression(
+                                        PrefixUnaryExpression(
+                                            SyntaxKind.PointerIndirectionExpression,
+                                            CastExpression(
+                                                PointerType(rawPfn),
+                                                IdentifierName("_pointer")
+                                            )
+                                        )
+                                    )
                                 )
                             )
                             .WithSemicolonToken(Token(SyntaxKind.SemicolonToken)),
@@ -589,5 +675,59 @@ public partial class ExtractFunctionPointers(
             @"^((?:[A-Za-z0-9\s\*_]|\[[0-9]*\])+)\((\*)+\)\(((?:(?:[A-Za-z0-9\s\*_]|\[[0-9]*\])+,?)*)\)"
         )]
         private partial Regex FunctionPointerNativeTypeNameRegex();
+
+        /// <param name="Name">The fallback name to be used.</param>
+        /// <param name="PfnAttrLists">The attributes to be added to the function pointer struct.</param>
+        private record struct FallbackName(
+            string? Name,
+            SyntaxList<AttributeListSyntax> PfnAttrLists
+        );
+    }
+
+    private class ExpressionRewriter(
+        SemanticModel semanticModel,
+        HashSet<INamedTypeSymbol> addedStructSymbols
+    ) : CSharpSyntaxRewriter
+    {
+        // Expressions are apparently very broad so this rewriter only addresses the cases found so far
+        // Not all expressions represent instances being accessed
+
+        public override SyntaxNode VisitInvocationExpression(InvocationExpressionSyntax node)
+        {
+            var expressionType = semanticModel.GetTypeInfo(node.Expression).Type;
+            node = (InvocationExpressionSyntax)base.VisitInvocationExpression(node)!;
+
+            if (addedStructSymbols.Contains(expressionType, SymbolEqualityComparer.Default))
+            {
+                node = node.WithExpression(
+                    MemberAccessExpression(
+                        SyntaxKind.SimpleMemberAccessExpression,
+                        node.Expression,
+                        IdentifierName("Handle")
+                    )
+                );
+            }
+
+            return node;
+        }
+
+        public override SyntaxNode VisitRefExpression(RefExpressionSyntax node)
+        {
+            var expressionType = semanticModel.GetTypeInfo(node.Expression).Type;
+            node = (RefExpressionSyntax)base.VisitRefExpression(node)!;
+
+            if (addedStructSymbols.Contains(expressionType, SymbolEqualityComparer.Default))
+            {
+                node = node.WithExpression(
+                    MemberAccessExpression(
+                        SyntaxKind.SimpleMemberAccessExpression,
+                        node.Expression,
+                        IdentifierName("Handle")
+                    )
+                );
+            }
+
+            return node;
+        }
     }
 }
