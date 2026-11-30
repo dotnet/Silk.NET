@@ -7,13 +7,10 @@ TODO_DEFINE_MACROS=HERE
 ../header.txt
 
 --include-directory
-../../../submodules/sdl/include
-../../../include/glcompat
-../../../submodules/opengl/api
-../../../submodules/egl/api
+../../../submodules/assimp/include
 
 --with-callconv
 *=Winapi
 
 --with-librarypath
-*=SDL3
+*=assimp
