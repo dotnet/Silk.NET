@@ -52,6 +52,10 @@
     <Folder Name="/sources/Maths/">
         <Project Path="sources/Maths/Maths/Silk.NET.Maths.csproj" />
     </Folder>
+    <Folder Name="/sources/Assimp/">
+        <Project Path="sources/Assimp/Assimp/Silk.NET.Assimp.csproj" />
+        <Project Path="sources/Assimp/Native/Silk.NET.Assimp.Native.csproj" />
+    </Folder>
     <Folder Name="/sources/OpenAL/">
         <Project Path="sources/OpenAL/OpenAL/Silk.NET.OpenAL.csproj" />
         <Project Path="sources/OpenAL/Soft.Native/Silk.NET.OpenAL.Soft.Native.csproj" />
@@ -89,6 +93,9 @@
     </Folder>
     <Folder Name="/tests/Maths/">
         <Project Path="tests/Maths/Maths/Silk.NET.Maths.Tests.csproj" />
+    </Folder>
+    <Folder Name="/tests/Assimp/">
+        <Project Path="tests/Assimp/Assimp/Silk.NET.Assimp.UnitTests.csproj" />
     </Folder>
     <Folder Name="/tests/OpenAL/">
         <Project Path="tests/OpenAL/OpenAL/Silk.NET.OpenAL.UnitTests.csproj" />
