@@ -220,9 +220,9 @@ public unsafe partial struct Metadata
     public Metadata* OpAssign(Metadata rhs)
     {
         ;
-        valuevalueswap(&MNumProperties, &rhs.MNumProperties);
-        valuevalueswap(MKeys, rhs.MKeys);
-        valuevalueswap(MValues, rhs.MValues);
+        swap(&MNumProperties, &rhs.MNumProperties);
+        swap(MKeys, rhs.MKeys);
+        swap(MValues, rhs.MValues);
         return (Metadata*)Unsafe.AsPointer(ref this);
     }
 

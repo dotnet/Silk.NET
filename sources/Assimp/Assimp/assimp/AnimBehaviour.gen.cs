@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiAnimBehaviour")]
-public enum AnimBehaviour : uint
+public enum AnimBehaviour
 {
     [NativeName("aiAnimBehaviour_DEFAULT")]
     Default = 0,

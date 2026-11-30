@@ -2082,7 +2082,7 @@ public unsafe partial struct String
         Data[Length] = (sbyte)('\0');
     }
 
-    public String(basic_string<sbyte>* pString)
+    public String(basic_string<sbyte, char_traits<sbyte>, @allocator<sbyte>>* pString)
     {
         Length = (uint)(pString->length());
         Data = new sbyte[1024]
@@ -3118,7 +3118,7 @@ public unsafe partial struct String
     }
 
     [NativeName("Set")]
-    public void Set(basic_string<sbyte>* pString)
+    public void Set(basic_string<sbyte, char_traits<sbyte>, @allocator<sbyte>>* pString)
     {
         if (pString->length() > AI_MAXLEN - 1)
         {
@@ -3186,7 +3186,7 @@ public unsafe partial struct String
     }
 
     [NativeName("op_Assign")]
-    public String* OpAssign(basic_string<sbyte>* pString)
+    public String* OpAssign(basic_string<sbyte, char_traits<sbyte>, @allocator<sbyte>>* pString)
     {
         Set(pString);
         return (String*)Unsafe.AsPointer(ref this);

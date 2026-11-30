@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiTextureOp")]
-public enum TextureOp : uint
+public enum TextureOp
 {
     [NativeName("aiTextureOp_Multiply")]
     Multiply = 0,

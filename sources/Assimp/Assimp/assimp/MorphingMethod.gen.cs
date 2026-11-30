@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiMorphingMethod")]
-public enum MorphingMethod : uint
+public enum MorphingMethod
 {
     [NativeName("aiMorphingMethod_UNKNOWN")]
     Unknown = 0,

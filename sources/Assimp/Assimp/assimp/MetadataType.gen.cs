@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiMetadataType")]
-public enum MetadataType : uint
+public enum MetadataType
 {
     [NativeName("AI_BOOL")]
     Bool = 0,
