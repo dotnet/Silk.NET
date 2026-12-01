@@ -354,6 +354,23 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             }
         }
 
+        [NativeName("aiGetImporterDesc")]
+        [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiGetImporterDesc")]
+        public static extern ImporterDesc* GetImporterDesc(sbyte* extension);
+
+        [NativeName("aiGetImporterDesc")]
+        [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static Ptr<ImporterDesc> GetImporterDesc(Ref<sbyte> extension)
+        {
+            fixed (sbyte* __dsl_extension = extension)
+            {
+                return (ImporterDesc*)GetImporterDesc(__dsl_extension);
+            }
+        }
+
         [NativeName("aiGetImportFormatCount")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiGetImportFormatCount")]
         public static extern nuint GetImportFormatCount();
@@ -363,12 +380,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static Ptr<aiImporterDesc> GetImportFormatDescription(nuint pIndex) =>
-            (aiImporterDesc*)GetImportFormatDescriptionRaw(pIndex);
+        public static Ptr<ImporterDesc> GetImportFormatDescription(nuint pIndex) =>
+            (ImporterDesc*)GetImportFormatDescriptionRaw(pIndex);
 
         [NativeName("aiGetImportFormatDescription")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiGetImportFormatDescription")]
-        public static extern aiImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex);
+        public static extern ImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex);
 
         [NativeName("aiGetLegalString")]
         [NativeFunction("assimp", EntryPoint = "aiGetLegalString")]
@@ -3087,6 +3104,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public void GetExtensionList(Ref<String> szOut) => T.GetExtensionList(szOut);
 
+        [NativeName("aiGetImporterDesc")]
+        [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public ImporterDesc* GetImporterDesc(sbyte* extension) => T.GetImporterDesc(extension);
+
+        [NativeName("aiGetImporterDesc")]
+        [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public Ptr<ImporterDesc> GetImporterDesc(Ref<sbyte> extension) =>
+            T.GetImporterDesc(extension);
+
         [NativeName("aiGetImportFormatCount")]
         [NativeFunction("assimp", EntryPoint = "aiGetImportFormatCount")]
         [MethodImpl(
@@ -3099,7 +3131,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public Ptr<aiImporterDesc> GetImportFormatDescription(nuint pIndex) =>
+        public Ptr<ImporterDesc> GetImportFormatDescription(nuint pIndex) =>
             T.GetImportFormatDescription(pIndex);
 
         [NativeName("aiGetImportFormatDescription")]
@@ -3107,7 +3139,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public aiImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex) =>
+        public ImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex) =>
             T.GetImportFormatDescriptionRaw(pIndex);
 
         [NativeName("aiGetLegalString")]
@@ -5484,6 +5516,27 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             }
         }
 
+        [NativeName("aiGetImporterDesc")]
+        [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static ImporterDesc* GetImporterDesc(sbyte* extension) =>
+            Underlying.Value!.GetImporterDesc(extension);
+
+        [NativeName("aiGetImporterDesc")]
+        [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static Ptr<ImporterDesc> GetImporterDesc(Ref<sbyte> extension)
+        {
+            fixed (sbyte* __dsl_extension = extension)
+            {
+                return (ImporterDesc*)GetImporterDesc(__dsl_extension);
+            }
+        }
+
         [NativeName("aiGetImportFormatCount")]
         [NativeFunction("assimp", EntryPoint = "aiGetImportFormatCount")]
         [MethodImpl(
@@ -5496,7 +5549,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static Ptr<aiImporterDesc> GetImportFormatDescription(nuint pIndex) =>
+        public static Ptr<ImporterDesc> GetImportFormatDescription(nuint pIndex) =>
             Underlying.Value!.GetImportFormatDescription(pIndex);
 
         [NativeName("aiGetImportFormatDescription")]
@@ -5504,7 +5557,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static aiImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex) =>
+        public static ImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex) =>
             Underlying.Value!.GetImportFormatDescriptionRaw(pIndex);
 
         [NativeName("aiGetLegalString")]
@@ -9293,15 +9346,50 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetExtensionList(Ref<String> szOut) => DllImport.GetExtensionList(szOut);
 
+    [NativeName("aiGetImporterDesc")]
+    [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    ImporterDesc* IAssimp.GetImporterDesc(sbyte* extension) =>
+        (
+            (delegate* unmanaged<sbyte*, ImporterDesc*>)(
+                _slots[20] is not null and var loadedFnPtr
+                    ? loadedFnPtr
+                    : _slots[20] = nativeContext.LoadFunction("aiGetImporterDesc", "assimp")
+            )
+        )(extension);
+
+    [NativeName("aiGetImporterDesc")]
+    [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static ImporterDesc* GetImporterDesc(sbyte* extension) =>
+        DllImport.GetImporterDesc(extension);
+
+    [NativeName("aiGetImporterDesc")]
+    [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    Ptr<ImporterDesc> IAssimp.GetImporterDesc(Ref<sbyte> extension)
+    {
+        fixed (sbyte* __dsl_extension = extension)
+        {
+            return (ImporterDesc*)((IAssimp)this).GetImporterDesc(__dsl_extension);
+        }
+    }
+
+    [NativeName("aiGetImporterDesc")]
+    [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static Ptr<ImporterDesc> GetImporterDesc(Ref<sbyte> extension) =>
+        DllImport.GetImporterDesc(extension);
+
     [NativeName("aiGetImportFormatCount")]
     [NativeFunction("assimp", EntryPoint = "aiGetImportFormatCount")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     nuint IAssimp.GetImportFormatCount() =>
         (
             (delegate* unmanaged<nuint>)(
-                _slots[20] is not null and var loadedFnPtr
+                _slots[21] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[20] = nativeContext.LoadFunction("aiGetImportFormatCount", "assimp")
+                    : _slots[21] = nativeContext.LoadFunction("aiGetImportFormatCount", "assimp")
             )
         )();
 
@@ -9313,24 +9401,24 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiGetImportFormatDescription")]
     [NativeFunction("assimp", EntryPoint = "aiGetImportFormatDescription")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<aiImporterDesc> IAssimp.GetImportFormatDescription(nuint pIndex) =>
-        (aiImporterDesc*)((IAssimp)this).GetImportFormatDescriptionRaw(pIndex);
+    Ptr<ImporterDesc> IAssimp.GetImportFormatDescription(nuint pIndex) =>
+        (ImporterDesc*)((IAssimp)this).GetImportFormatDescriptionRaw(pIndex);
 
     [NativeName("aiGetImportFormatDescription")]
     [NativeFunction("assimp", EntryPoint = "aiGetImportFormatDescription")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static Ptr<aiImporterDesc> GetImportFormatDescription(nuint pIndex) =>
+    public static Ptr<ImporterDesc> GetImportFormatDescription(nuint pIndex) =>
         DllImport.GetImportFormatDescription(pIndex);
 
     [NativeName("aiGetImportFormatDescription")]
     [NativeFunction("assimp", EntryPoint = "aiGetImportFormatDescription")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    aiImporterDesc* IAssimp.GetImportFormatDescriptionRaw(nuint pIndex) =>
+    ImporterDesc* IAssimp.GetImportFormatDescriptionRaw(nuint pIndex) =>
         (
-            (delegate* unmanaged<nuint, aiImporterDesc*>)(
-                _slots[21] is not null and var loadedFnPtr
+            (delegate* unmanaged<nuint, ImporterDesc*>)(
+                _slots[22] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[21] = nativeContext.LoadFunction(
+                    : _slots[22] = nativeContext.LoadFunction(
                         "aiGetImportFormatDescription",
                         "assimp"
                     )
@@ -9340,7 +9428,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiGetImportFormatDescription")]
     [NativeFunction("assimp", EntryPoint = "aiGetImportFormatDescription")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static aiImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex) =>
+    public static ImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex) =>
         DllImport.GetImportFormatDescriptionRaw(pIndex);
 
     [NativeName("aiGetLegalString")]
@@ -9359,9 +9447,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     sbyte* IAssimp.GetLegalStringRaw() =>
         (
             (delegate* unmanaged<sbyte*>)(
-                _slots[22] is not null and var loadedFnPtr
+                _slots[23] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[22] = nativeContext.LoadFunction("aiGetLegalString", "assimp")
+                    : _slots[23] = nativeContext.LoadFunction("aiGetLegalString", "assimp")
             )
         )();
 
@@ -9382,9 +9470,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<Material*, sbyte*, uint, uint, System.Numerics.Vector4*, Return>)(
-                _slots[23] is not null and var loadedFnPtr
+                _slots[24] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[23] = nativeContext.LoadFunction("aiGetMaterialColor", "assimp")
+                    : _slots[24] = nativeContext.LoadFunction("aiGetMaterialColor", "assimp")
             )
         )(pMat, pKey, type, index, pOut);
 
@@ -9443,9 +9531,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<Material*, sbyte*, uint, uint, float*, uint*, Return>)(
-                _slots[24] is not null and var loadedFnPtr
+                _slots[25] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[24] = nativeContext.LoadFunction("aiGetMaterialFloatArray", "assimp")
+                    : _slots[25] = nativeContext.LoadFunction("aiGetMaterialFloatArray", "assimp")
             )
         )(pMat, pKey, type, index, pOut, pMax);
 
@@ -9515,9 +9603,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<Material*, sbyte*, uint, uint, int*, uint*, Return>)(
-                _slots[25] is not null and var loadedFnPtr
+                _slots[26] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[25] = nativeContext.LoadFunction("aiGetMaterialIntegerArray", "assimp")
+                    : _slots[26] = nativeContext.LoadFunction("aiGetMaterialIntegerArray", "assimp")
             )
         )(pMat, pKey, type, index, pOut, pMax);
 
@@ -9586,9 +9674,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<Material*, sbyte*, uint, uint, MaterialProperty**, Return>)(
-                _slots[26] is not null and var loadedFnPtr
+                _slots[27] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[26] = nativeContext.LoadFunction("aiGetMaterialProperty", "assimp")
+                    : _slots[27] = nativeContext.LoadFunction("aiGetMaterialProperty", "assimp")
             )
         )(pMat, pKey, type, index, pPropOut);
 
@@ -9652,9 +9740,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<Material*, sbyte*, uint, uint, String*, Return>)(
-                _slots[27] is not null and var loadedFnPtr
+                _slots[28] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[27] = nativeContext.LoadFunction("aiGetMaterialString", "assimp")
+                    : _slots[28] = nativeContext.LoadFunction("aiGetMaterialString", "assimp")
             )
         )(pMat, pKey, type, index, pOut);
 
@@ -9728,9 +9816,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 TextureMapMode*,
                 uint*,
                 Return>)(
-                _slots[28] is not null and var loadedFnPtr
+                _slots[29] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[28] = nativeContext.LoadFunction("aiGetMaterialTexture", "assimp")
+                    : _slots[29] = nativeContext.LoadFunction("aiGetMaterialTexture", "assimp")
             )
         )(mat, type, index, path, mapping, uvindex, blend, op, mapmode, flags);
 
@@ -9837,9 +9925,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     uint IAssimp.GetMaterialTextureCount(Material* pMat, TextureType type) =>
         (
             (delegate* unmanaged<Material*, TextureType, uint>)(
-                _slots[29] is not null and var loadedFnPtr
+                _slots[30] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[29] = nativeContext.LoadFunction("aiGetMaterialTextureCount", "assimp")
+                    : _slots[30] = nativeContext.LoadFunction("aiGetMaterialTextureCount", "assimp")
             )
         )(pMat, type);
 
@@ -9878,9 +9966,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<Material*, sbyte*, uint, uint, UVTransform*, Return>)(
-                _slots[30] is not null and var loadedFnPtr
+                _slots[31] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[30] = nativeContext.LoadFunction("aiGetMaterialUVTransform", "assimp")
+                    : _slots[31] = nativeContext.LoadFunction("aiGetMaterialUVTransform", "assimp")
             )
         )(pMat, pKey, type, index, pOut);
 
@@ -9938,9 +10026,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.GetMemoryRequirements(Scene* pIn, MemoryInfo* @in) =>
         (
             (delegate* unmanaged<Scene*, MemoryInfo*, void>)(
-                _slots[31] is not null and var loadedFnPtr
+                _slots[32] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[31] = nativeContext.LoadFunction("aiGetMemoryRequirements", "assimp")
+                    : _slots[32] = nativeContext.LoadFunction("aiGetMemoryRequirements", "assimp")
             )
         )(pIn, @in);
 
@@ -9974,9 +10062,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     LogStream IAssimp.GetPredefinedLogStream(DefaultLogStream pStreams, sbyte* file) =>
         (
             (delegate* unmanaged<DefaultLogStream, sbyte*, LogStream>)(
-                _slots[32] is not null and var loadedFnPtr
+                _slots[33] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[32] = nativeContext.LoadFunction("aiGetPredefinedLogStream", "assimp")
+                    : _slots[33] = nativeContext.LoadFunction("aiGetPredefinedLogStream", "assimp")
             )
         )(pStreams, file);
 
@@ -10009,9 +10097,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     uint IAssimp.GetVersionMajor() =>
         (
             (delegate* unmanaged<uint>)(
-                _slots[33] is not null and var loadedFnPtr
+                _slots[34] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[33] = nativeContext.LoadFunction("aiGetVersionMajor", "assimp")
+                    : _slots[34] = nativeContext.LoadFunction("aiGetVersionMajor", "assimp")
             )
         )();
 
@@ -10026,9 +10114,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     uint IAssimp.GetVersionMinor() =>
         (
             (delegate* unmanaged<uint>)(
-                _slots[34] is not null and var loadedFnPtr
+                _slots[35] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[34] = nativeContext.LoadFunction("aiGetVersionMinor", "assimp")
+                    : _slots[35] = nativeContext.LoadFunction("aiGetVersionMinor", "assimp")
             )
         )();
 
@@ -10043,9 +10131,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     uint IAssimp.GetVersionPatch() =>
         (
             (delegate* unmanaged<uint>)(
-                _slots[35] is not null and var loadedFnPtr
+                _slots[36] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[35] = nativeContext.LoadFunction("aiGetVersionPatch", "assimp")
+                    : _slots[36] = nativeContext.LoadFunction("aiGetVersionPatch", "assimp")
             )
         )();
 
@@ -10060,9 +10148,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     uint IAssimp.GetVersionRevision() =>
         (
             (delegate* unmanaged<uint>)(
-                _slots[36] is not null and var loadedFnPtr
+                _slots[37] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[36] = nativeContext.LoadFunction("aiGetVersionRevision", "assimp")
+                    : _slots[37] = nativeContext.LoadFunction("aiGetVersionRevision", "assimp")
             )
         )();
 
@@ -10077,9 +10165,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.IdentityMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         (
             (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, void>)(
-                _slots[37] is not null and var loadedFnPtr
+                _slots[38] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[37] = nativeContext.LoadFunction("aiIdentityMatrix3", "assimp")
+                    : _slots[38] = nativeContext.LoadFunction("aiIdentityMatrix3", "assimp")
             )
         )(mat);
 
@@ -10112,9 +10200,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.IdentityMatrix4(System.Numerics.Matrix4x4* mat) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, void>)(
-                _slots[38] is not null and var loadedFnPtr
+                _slots[39] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[38] = nativeContext.LoadFunction("aiIdentityMatrix4", "assimp")
+                    : _slots[39] = nativeContext.LoadFunction("aiIdentityMatrix4", "assimp")
             )
         )(mat);
 
@@ -10147,9 +10235,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     Scene* IAssimp.ImportFile(sbyte* pFile, uint pFlags) =>
         (
             (delegate* unmanaged<sbyte*, uint, Scene*>)(
-                _slots[39] is not null and var loadedFnPtr
+                _slots[40] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[39] = nativeContext.LoadFunction("aiImportFile", "assimp")
+                    : _slots[40] = nativeContext.LoadFunction("aiImportFile", "assimp")
             )
         )(pFile, pFlags);
 
@@ -10182,9 +10270,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     Scene* IAssimp.ImportFileEx(sbyte* pFile, uint pFlags, FileIO* pFS) =>
         (
             (delegate* unmanaged<sbyte*, uint, FileIO*, Scene*>)(
-                _slots[40] is not null and var loadedFnPtr
+                _slots[41] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[40] = nativeContext.LoadFunction("aiImportFileEx", "assimp")
+                    : _slots[41] = nativeContext.LoadFunction("aiImportFileEx", "assimp")
             )
         )(pFile, pFlags, pFS);
 
@@ -10223,9 +10311,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<sbyte*, uint, FileIO*, PropertyStore*, Scene*>)(
-                _slots[41] is not null and var loadedFnPtr
+                _slots[42] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[41] = nativeContext.LoadFunction(
+                    : _slots[42] = nativeContext.LoadFunction(
                         "aiImportFileExWithProperties",
                         "assimp"
                     )
@@ -10282,9 +10370,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     Scene* IAssimp.ImportFileFromMemory(sbyte* pBuffer, uint pLength, uint pFlags, sbyte* pHint) =>
         (
             (delegate* unmanaged<sbyte*, uint, uint, sbyte*, Scene*>)(
-                _slots[42] is not null and var loadedFnPtr
+                _slots[43] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[42] = nativeContext.LoadFunction("aiImportFileFromMemory", "assimp")
+                    : _slots[43] = nativeContext.LoadFunction("aiImportFileFromMemory", "assimp")
             )
         )(pBuffer, pLength, pFlags, pHint);
 
@@ -10338,9 +10426,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<sbyte*, uint, uint, sbyte*, PropertyStore*, Scene*>)(
-                _slots[43] is not null and var loadedFnPtr
+                _slots[44] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[43] = nativeContext.LoadFunction(
+                    : _slots[44] = nativeContext.LoadFunction(
                         "aiImportFileFromMemoryWithProperties",
                         "assimp"
                     )
@@ -10401,9 +10489,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     int IAssimp.IsExtensionSupported(sbyte* szExtension) =>
         (
             (delegate* unmanaged<sbyte*, int>)(
-                _slots[44] is not null and var loadedFnPtr
+                _slots[45] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[44] = nativeContext.LoadFunction("aiIsExtensionSupported", "assimp")
+                    : _slots[45] = nativeContext.LoadFunction("aiIsExtensionSupported", "assimp")
             )
         )(szExtension);
 
@@ -10442,9 +10530,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 Silk.NET.Maths.Matrix3X3<float>*,
                 Silk.NET.Maths.Matrix3X3<float>*,
                 int>)(
-                _slots[45] is not null and var loadedFnPtr
+                _slots[46] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[45] = nativeContext.LoadFunction("aiMatrix3AreEqual", "assimp")
+                    : _slots[46] = nativeContext.LoadFunction("aiMatrix3AreEqual", "assimp")
             )
         )(a, b);
 
@@ -10493,9 +10581,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 Silk.NET.Maths.Matrix3X3<float>*,
                 float,
                 int>)(
-                _slots[46] is not null and var loadedFnPtr
+                _slots[47] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[46] = nativeContext.LoadFunction("aiMatrix3AreEqualEpsilon", "assimp")
+                    : _slots[47] = nativeContext.LoadFunction("aiMatrix3AreEqualEpsilon", "assimp")
             )
         )(a, b, epsilon);
 
@@ -10539,9 +10627,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     float IAssimp.Matrix3Determinant(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         (
             (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, float>)(
-                _slots[47] is not null and var loadedFnPtr
+                _slots[48] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[47] = nativeContext.LoadFunction("aiMatrix3Determinant", "assimp")
+                    : _slots[48] = nativeContext.LoadFunction("aiMatrix3Determinant", "assimp")
             )
         )(mat);
 
@@ -10580,9 +10668,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 Silk.NET.Maths.Matrix3X3<float>*,
                 System.Numerics.Matrix4x4*,
                 void>)(
-                _slots[48] is not null and var loadedFnPtr
+                _slots[49] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[48] = nativeContext.LoadFunction("aiMatrix3FromMatrix4", "assimp")
+                    : _slots[49] = nativeContext.LoadFunction("aiMatrix3FromMatrix4", "assimp")
             )
         )(dst, mat);
 
@@ -10623,9 +10711,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix3FromQuaternion(Silk.NET.Maths.Matrix3X3<float>* mat, AssimpQuaternion* q) =>
         (
             (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, AssimpQuaternion*, void>)(
-                _slots[49] is not null and var loadedFnPtr
+                _slots[50] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[49] = nativeContext.LoadFunction("aiMatrix3FromQuaternion", "assimp")
+                    : _slots[50] = nativeContext.LoadFunction("aiMatrix3FromQuaternion", "assimp")
             )
         )(mat, q);
 
@@ -10674,9 +10762,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 System.Numerics.Vector3*,
                 float,
                 void>)(
-                _slots[50] is not null and var loadedFnPtr
+                _slots[51] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[50] = nativeContext.LoadFunction(
+                    : _slots[51] = nativeContext.LoadFunction(
                         "aiMatrix3FromRotationAroundAxis",
                         "assimp"
                     )
@@ -10731,9 +10819,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
                 void>)(
-                _slots[51] is not null and var loadedFnPtr
+                _slots[52] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[51] = nativeContext.LoadFunction("aiMatrix3FromTo", "assimp")
+                    : _slots[52] = nativeContext.LoadFunction("aiMatrix3FromTo", "assimp")
             )
         )(mat, from, to);
 
@@ -10778,9 +10866,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix3Inverse(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         (
             (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, void>)(
-                _slots[52] is not null and var loadedFnPtr
+                _slots[53] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[52] = nativeContext.LoadFunction("aiMatrix3Inverse", "assimp")
+                    : _slots[53] = nativeContext.LoadFunction("aiMatrix3Inverse", "assimp")
             )
         )(mat);
 
@@ -10813,9 +10901,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix3RotationZ(Silk.NET.Maths.Matrix3X3<float>* mat, float angle) =>
         (
             (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, float, void>)(
-                _slots[53] is not null and var loadedFnPtr
+                _slots[54] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[53] = nativeContext.LoadFunction("aiMatrix3RotationZ", "assimp")
+                    : _slots[54] = nativeContext.LoadFunction("aiMatrix3RotationZ", "assimp")
             )
         )(mat, angle);
 
@@ -10851,9 +10939,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, System.Numerics.Vector2*, void>)(
-                _slots[54] is not null and var loadedFnPtr
+                _slots[55] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[54] = nativeContext.LoadFunction("aiMatrix3Translation", "assimp")
+                    : _slots[55] = nativeContext.LoadFunction("aiMatrix3Translation", "assimp")
             )
         )(mat, translation);
 
@@ -10894,9 +10982,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix4Add(System.Numerics.Matrix4x4* dst, System.Numerics.Matrix4x4* src) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Matrix4x4*, void>)(
-                _slots[55] is not null and var loadedFnPtr
+                _slots[56] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[55] = nativeContext.LoadFunction("aiMatrix4Add", "assimp")
+                    : _slots[56] = nativeContext.LoadFunction("aiMatrix4Add", "assimp")
             )
         )(dst, src);
 
@@ -10932,9 +11020,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     int IAssimp.Matrix4AreEqual(System.Numerics.Matrix4x4* a, System.Numerics.Matrix4x4* b) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Matrix4x4*, int>)(
-                _slots[56] is not null and var loadedFnPtr
+                _slots[57] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[56] = nativeContext.LoadFunction("aiMatrix4AreEqual", "assimp")
+                    : _slots[57] = nativeContext.LoadFunction("aiMatrix4AreEqual", "assimp")
             )
         )(a, b);
 
@@ -10978,9 +11066,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 System.Numerics.Matrix4x4*,
                 float,
                 int>)(
-                _slots[57] is not null and var loadedFnPtr
+                _slots[58] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[57] = nativeContext.LoadFunction("aiMatrix4AreEqualEpsilon", "assimp")
+                    : _slots[58] = nativeContext.LoadFunction("aiMatrix4AreEqualEpsilon", "assimp")
             )
         )(a, b, epsilon);
 
@@ -11036,9 +11124,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 float*,
                 System.Numerics.Vector3*,
                 void>)(
-                _slots[58] is not null and var loadedFnPtr
+                _slots[59] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[58] = nativeContext.LoadFunction(
+                    : _slots[59] = nativeContext.LoadFunction(
                         "aiMatrix4DecomposeIntoScalingAxisAnglePosition",
                         "assimp"
                     )
@@ -11112,9 +11200,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
                 void>)(
-                _slots[59] is not null and var loadedFnPtr
+                _slots[60] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[59] = nativeContext.LoadFunction(
+                    : _slots[60] = nativeContext.LoadFunction(
                         "aiMatrix4DecomposeIntoScalingEulerAnglesPosition",
                         "assimp"
                     )
@@ -11179,9 +11267,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 AssimpQuaternion*,
                 System.Numerics.Vector3*,
                 void>)(
-                _slots[60] is not null and var loadedFnPtr
+                _slots[61] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[60] = nativeContext.LoadFunction(
+                    : _slots[61] = nativeContext.LoadFunction(
                         "aiMatrix4DecomposeNoScaling",
                         "assimp"
                     )
@@ -11229,9 +11317,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     float IAssimp.Matrix4Determinant(System.Numerics.Matrix4x4* mat) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, float>)(
-                _slots[61] is not null and var loadedFnPtr
+                _slots[62] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[61] = nativeContext.LoadFunction("aiMatrix4Determinant", "assimp")
+                    : _slots[62] = nativeContext.LoadFunction("aiMatrix4Determinant", "assimp")
             )
         )(mat);
 
@@ -11269,9 +11357,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, float, float, float, void>)(
-                _slots[62] is not null and var loadedFnPtr
+                _slots[63] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[62] = nativeContext.LoadFunction("aiMatrix4FromEulerAngles", "assimp")
+                    : _slots[63] = nativeContext.LoadFunction("aiMatrix4FromEulerAngles", "assimp")
             )
         )(mat, x, y, z);
 
@@ -11323,9 +11411,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 System.Numerics.Matrix4x4*,
                 Silk.NET.Maths.Matrix3X3<float>*,
                 void>)(
-                _slots[63] is not null and var loadedFnPtr
+                _slots[64] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[63] = nativeContext.LoadFunction("aiMatrix4FromMatrix3", "assimp")
+                    : _slots[64] = nativeContext.LoadFunction("aiMatrix4FromMatrix3", "assimp")
             )
         )(dst, mat);
 
@@ -11374,9 +11462,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 System.Numerics.Vector3*,
                 float,
                 void>)(
-                _slots[64] is not null and var loadedFnPtr
+                _slots[65] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[64] = nativeContext.LoadFunction(
+                    : _slots[65] = nativeContext.LoadFunction(
                         "aiMatrix4FromRotationAroundAxis",
                         "assimp"
                     )
@@ -11433,9 +11521,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 AssimpQuaternion*,
                 System.Numerics.Vector3*,
                 void>)(
-                _slots[65] is not null and var loadedFnPtr
+                _slots[66] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[65] = nativeContext.LoadFunction(
+                    : _slots[66] = nativeContext.LoadFunction(
                         "aiMatrix4FromScalingQuaternionPosition",
                         "assimp"
                     )
@@ -11500,9 +11588,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
                 void>)(
-                _slots[66] is not null and var loadedFnPtr
+                _slots[67] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[66] = nativeContext.LoadFunction("aiMatrix4FromTo", "assimp")
+                    : _slots[67] = nativeContext.LoadFunction("aiMatrix4FromTo", "assimp")
             )
         )(mat, from, to);
 
@@ -11547,9 +11635,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix4Inverse(System.Numerics.Matrix4x4* mat) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, void>)(
-                _slots[67] is not null and var loadedFnPtr
+                _slots[68] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[67] = nativeContext.LoadFunction("aiMatrix4Inverse", "assimp")
+                    : _slots[68] = nativeContext.LoadFunction("aiMatrix4Inverse", "assimp")
             )
         )(mat);
 
@@ -11582,9 +11670,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     int IAssimp.Matrix4IsIdentity(System.Numerics.Matrix4x4* mat) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, int>)(
-                _slots[68] is not null and var loadedFnPtr
+                _slots[69] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[68] = nativeContext.LoadFunction("aiMatrix4IsIdentity", "assimp")
+                    : _slots[69] = nativeContext.LoadFunction("aiMatrix4IsIdentity", "assimp")
             )
         )(mat);
 
@@ -11617,9 +11705,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix4RotationX(System.Numerics.Matrix4x4* mat, float angle) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, float, void>)(
-                _slots[69] is not null and var loadedFnPtr
+                _slots[70] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[69] = nativeContext.LoadFunction("aiMatrix4RotationX", "assimp")
+                    : _slots[70] = nativeContext.LoadFunction("aiMatrix4RotationX", "assimp")
             )
         )(mat, angle);
 
@@ -11652,9 +11740,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix4RotationY(System.Numerics.Matrix4x4* mat, float angle) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, float, void>)(
-                _slots[70] is not null and var loadedFnPtr
+                _slots[71] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[70] = nativeContext.LoadFunction("aiMatrix4RotationY", "assimp")
+                    : _slots[71] = nativeContext.LoadFunction("aiMatrix4RotationY", "assimp")
             )
         )(mat, angle);
 
@@ -11687,9 +11775,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix4RotationZ(System.Numerics.Matrix4x4* mat, float angle) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, float, void>)(
-                _slots[71] is not null and var loadedFnPtr
+                _slots[72] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[71] = nativeContext.LoadFunction("aiMatrix4RotationZ", "assimp")
+                    : _slots[72] = nativeContext.LoadFunction("aiMatrix4RotationZ", "assimp")
             )
         )(mat, angle);
 
@@ -11722,9 +11810,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix4Scaling(System.Numerics.Matrix4x4* mat, System.Numerics.Vector3* scaling) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Vector3*, void>)(
-                _slots[72] is not null and var loadedFnPtr
+                _slots[73] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[72] = nativeContext.LoadFunction("aiMatrix4Scaling", "assimp")
+                    : _slots[73] = nativeContext.LoadFunction("aiMatrix4Scaling", "assimp")
             )
         )(mat, scaling);
 
@@ -11768,9 +11856,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Vector3*, void>)(
-                _slots[73] is not null and var loadedFnPtr
+                _slots[74] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[73] = nativeContext.LoadFunction("aiMatrix4Translation", "assimp")
+                    : _slots[74] = nativeContext.LoadFunction("aiMatrix4Translation", "assimp")
             )
         )(mat, translation);
 
@@ -11817,9 +11905,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 Silk.NET.Maths.Matrix3X3<float>*,
                 Silk.NET.Maths.Matrix3X3<float>*,
                 void>)(
-                _slots[74] is not null and var loadedFnPtr
+                _slots[75] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[74] = nativeContext.LoadFunction("aiMultiplyMatrix3", "assimp")
+                    : _slots[75] = nativeContext.LoadFunction("aiMultiplyMatrix3", "assimp")
             )
         )(dst, src);
 
@@ -11860,9 +11948,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.MultiplyMatrix4(System.Numerics.Matrix4x4* dst, System.Numerics.Matrix4x4* src) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Matrix4x4*, void>)(
-                _slots[75] is not null and var loadedFnPtr
+                _slots[76] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[75] = nativeContext.LoadFunction("aiMultiplyMatrix4", "assimp")
+                    : _slots[76] = nativeContext.LoadFunction("aiMultiplyMatrix4", "assimp")
             )
         )(dst, src);
 
@@ -11903,9 +11991,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     int IAssimp.QuaternionAreEqual(AssimpQuaternion* a, AssimpQuaternion* b) =>
         (
             (delegate* unmanaged<AssimpQuaternion*, AssimpQuaternion*, int>)(
-                _slots[76] is not null and var loadedFnPtr
+                _slots[77] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[76] = nativeContext.LoadFunction("aiQuaternionAreEqual", "assimp")
+                    : _slots[77] = nativeContext.LoadFunction("aiQuaternionAreEqual", "assimp")
             )
         )(a, b);
 
@@ -11943,9 +12031,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<AssimpQuaternion*, AssimpQuaternion*, float, int>)(
-                _slots[77] is not null and var loadedFnPtr
+                _slots[78] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[77] = nativeContext.LoadFunction(
+                    : _slots[78] = nativeContext.LoadFunction(
                         "aiQuaternionAreEqualEpsilon",
                         "assimp"
                     )
@@ -11992,9 +12080,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.QuaternionConjugate(AssimpQuaternion* q) =>
         (
             (delegate* unmanaged<AssimpQuaternion*, void>)(
-                _slots[78] is not null and var loadedFnPtr
+                _slots[79] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[78] = nativeContext.LoadFunction("aiQuaternionConjugate", "assimp")
+                    : _slots[79] = nativeContext.LoadFunction("aiQuaternionConjugate", "assimp")
             )
         )(q);
 
@@ -12030,9 +12118,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<AssimpQuaternion*, System.Numerics.Vector3*, float, void>)(
-                _slots[79] is not null and var loadedFnPtr
+                _slots[80] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[79] = nativeContext.LoadFunction("aiQuaternionFromAxisAngle", "assimp")
+                    : _slots[80] = nativeContext.LoadFunction("aiQuaternionFromAxisAngle", "assimp")
             )
         )(q, axis, angle);
 
@@ -12076,9 +12164,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.QuaternionFromEulerAngles(AssimpQuaternion* q, float x, float y, float z) =>
         (
             (delegate* unmanaged<AssimpQuaternion*, float, float, float, void>)(
-                _slots[80] is not null and var loadedFnPtr
+                _slots[81] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[80] = nativeContext.LoadFunction(
+                    : _slots[81] = nativeContext.LoadFunction(
                         "aiQuaternionFromEulerAngles",
                         "assimp"
                     )
@@ -12121,9 +12209,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<AssimpQuaternion*, System.Numerics.Vector3*, void>)(
-                _slots[81] is not null and var loadedFnPtr
+                _slots[82] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[81] = nativeContext.LoadFunction(
+                    : _slots[82] = nativeContext.LoadFunction(
                         "aiQuaternionFromNormalizedQuaternion",
                         "assimp"
                     )
@@ -12177,9 +12265,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 AssimpQuaternion*,
                 float,
                 void>)(
-                _slots[82] is not null and var loadedFnPtr
+                _slots[83] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[82] = nativeContext.LoadFunction("aiQuaternionInterpolate", "assimp")
+                    : _slots[83] = nativeContext.LoadFunction("aiQuaternionInterpolate", "assimp")
             )
         )(dst, start, end, factor);
 
@@ -12227,9 +12315,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.QuaternionMultiply(AssimpQuaternion* dst, AssimpQuaternion* q) =>
         (
             (delegate* unmanaged<AssimpQuaternion*, AssimpQuaternion*, void>)(
-                _slots[83] is not null and var loadedFnPtr
+                _slots[84] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[83] = nativeContext.LoadFunction("aiQuaternionMultiply", "assimp")
+                    : _slots[84] = nativeContext.LoadFunction("aiQuaternionMultiply", "assimp")
             )
         )(dst, q);
 
@@ -12263,9 +12351,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.QuaternionNormalize(AssimpQuaternion* q) =>
         (
             (delegate* unmanaged<AssimpQuaternion*, void>)(
-                _slots[84] is not null and var loadedFnPtr
+                _slots[85] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[84] = nativeContext.LoadFunction("aiQuaternionNormalize", "assimp")
+                    : _slots[85] = nativeContext.LoadFunction("aiQuaternionNormalize", "assimp")
             )
         )(q);
 
@@ -12297,9 +12385,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.ReleaseExportBlob(ExportDataBlob* pData) =>
         (
             (delegate* unmanaged<ExportDataBlob*, void>)(
-                _slots[85] is not null and var loadedFnPtr
+                _slots[86] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[85] = nativeContext.LoadFunction("aiReleaseExportBlob", "assimp")
+                    : _slots[86] = nativeContext.LoadFunction("aiReleaseExportBlob", "assimp")
             )
         )(pData);
 
@@ -12332,9 +12420,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.ReleaseExportFormatDescription(ExportFormatDesc* desc) =>
         (
             (delegate* unmanaged<ExportFormatDesc*, void>)(
-                _slots[86] is not null and var loadedFnPtr
+                _slots[87] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[86] = nativeContext.LoadFunction(
+                    : _slots[87] = nativeContext.LoadFunction(
                         "aiReleaseExportFormatDescription",
                         "assimp"
                     )
@@ -12370,9 +12458,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.ReleaseImport(Scene* pScene) =>
         (
             (delegate* unmanaged<Scene*, void>)(
-                _slots[87] is not null and var loadedFnPtr
+                _slots[88] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[87] = nativeContext.LoadFunction("aiReleaseImport", "assimp")
+                    : _slots[88] = nativeContext.LoadFunction("aiReleaseImport", "assimp")
             )
         )(pScene);
 
@@ -12403,9 +12491,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.ReleasePropertyStore(PropertyStore* p) =>
         (
             (delegate* unmanaged<PropertyStore*, void>)(
-                _slots[88] is not null and var loadedFnPtr
+                _slots[89] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[88] = nativeContext.LoadFunction("aiReleasePropertyStore", "assimp")
+                    : _slots[89] = nativeContext.LoadFunction("aiReleasePropertyStore", "assimp")
             )
         )(p);
 
@@ -12437,9 +12525,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.SetImportPropertyFloat(PropertyStore* store, sbyte* szName, float value) =>
         (
             (delegate* unmanaged<PropertyStore*, sbyte*, float, void>)(
-                _slots[89] is not null and var loadedFnPtr
+                _slots[90] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[89] = nativeContext.LoadFunction("aiSetImportPropertyFloat", "assimp")
+                    : _slots[90] = nativeContext.LoadFunction("aiSetImportPropertyFloat", "assimp")
             )
         )(store, szName, value);
 
@@ -12476,9 +12564,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.SetImportPropertyInteger(PropertyStore* store, sbyte* szName, int value) =>
         (
             (delegate* unmanaged<PropertyStore*, sbyte*, int, void>)(
-                _slots[90] is not null and var loadedFnPtr
+                _slots[91] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[90] = nativeContext.LoadFunction(
+                    : _slots[91] = nativeContext.LoadFunction(
                         "aiSetImportPropertyInteger",
                         "assimp"
                     )
@@ -12522,9 +12610,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<PropertyStore*, sbyte*, System.Numerics.Matrix4x4*, void>)(
-                _slots[91] is not null and var loadedFnPtr
+                _slots[92] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[91] = nativeContext.LoadFunction("aiSetImportPropertyMatrix", "assimp")
+                    : _slots[92] = nativeContext.LoadFunction("aiSetImportPropertyMatrix", "assimp")
             )
         )(store, szName, mat);
 
@@ -12569,9 +12657,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.SetImportPropertyString(PropertyStore* store, sbyte* szName, String* st) =>
         (
             (delegate* unmanaged<PropertyStore*, sbyte*, String*, void>)(
-                _slots[92] is not null and var loadedFnPtr
+                _slots[93] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[92] = nativeContext.LoadFunction("aiSetImportPropertyString", "assimp")
+                    : _slots[93] = nativeContext.LoadFunction("aiSetImportPropertyString", "assimp")
             )
         )(store, szName, st);
 
@@ -12625,9 +12713,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     sbyte* IAssimp.TextureTypeToStringRaw(TextureType @in) =>
         (
             (delegate* unmanaged<TextureType, sbyte*>)(
-                _slots[93] is not null and var loadedFnPtr
+                _slots[94] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[93] = nativeContext.LoadFunction("aiTextureTypeToString", "assimp")
+                    : _slots[94] = nativeContext.LoadFunction("aiTextureTypeToString", "assimp")
             )
         )(@in);
 
@@ -12646,9 +12734,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, Silk.NET.Maths.Matrix3X3<float>*, void>)(
-                _slots[94] is not null and var loadedFnPtr
+                _slots[95] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[94] = nativeContext.LoadFunction("aiTransformVecByMatrix3", "assimp")
+                    : _slots[95] = nativeContext.LoadFunction("aiTransformVecByMatrix3", "assimp")
             )
         )(vec, mat);
 
@@ -12692,9 +12780,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Matrix4x4*, void>)(
-                _slots[95] is not null and var loadedFnPtr
+                _slots[96] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[95] = nativeContext.LoadFunction("aiTransformVecByMatrix4", "assimp")
+                    : _slots[96] = nativeContext.LoadFunction("aiTransformVecByMatrix4", "assimp")
             )
         )(vec, mat);
 
@@ -12735,9 +12823,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.TransposeMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         (
             (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, void>)(
-                _slots[96] is not null and var loadedFnPtr
+                _slots[97] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[96] = nativeContext.LoadFunction("aiTransposeMatrix3", "assimp")
+                    : _slots[97] = nativeContext.LoadFunction("aiTransposeMatrix3", "assimp")
             )
         )(mat);
 
@@ -12770,9 +12858,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.TransposeMatrix4(System.Numerics.Matrix4x4* mat) =>
         (
             (delegate* unmanaged<System.Numerics.Matrix4x4*, void>)(
-                _slots[97] is not null and var loadedFnPtr
+                _slots[98] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[97] = nativeContext.LoadFunction("aiTransposeMatrix4", "assimp")
+                    : _slots[98] = nativeContext.LoadFunction("aiTransposeMatrix4", "assimp")
             )
         )(mat);
 
@@ -12805,9 +12893,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector2Add(System.Numerics.Vector2* dst, System.Numerics.Vector2* src) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, System.Numerics.Vector2*, void>)(
-                _slots[98] is not null and var loadedFnPtr
+                _slots[99] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[98] = nativeContext.LoadFunction("aiVector2Add", "assimp")
+                    : _slots[99] = nativeContext.LoadFunction("aiVector2Add", "assimp")
             )
         )(dst, src);
 
@@ -12843,9 +12931,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     int IAssimp.Vector2AreEqual(System.Numerics.Vector2* a, System.Numerics.Vector2* b) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, System.Numerics.Vector2*, int>)(
-                _slots[99] is not null and var loadedFnPtr
+                _slots[100] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[99] = nativeContext.LoadFunction("aiVector2AreEqual", "assimp")
+                    : _slots[100] = nativeContext.LoadFunction("aiVector2AreEqual", "assimp")
             )
         )(a, b);
 
@@ -12885,9 +12973,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, System.Numerics.Vector2*, float, int>)(
-                _slots[100] is not null and var loadedFnPtr
+                _slots[101] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[100] = nativeContext.LoadFunction("aiVector2AreEqualEpsilon", "assimp")
+                    : _slots[101] = nativeContext.LoadFunction("aiVector2AreEqualEpsilon", "assimp")
             )
         )(a, b, epsilon);
 
@@ -12931,9 +13019,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector2DivideByScalar(System.Numerics.Vector2* dst, float s) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, float, void>)(
-                _slots[101] is not null and var loadedFnPtr
+                _slots[102] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[101] = nativeContext.LoadFunction("aiVector2DivideByScalar", "assimp")
+                    : _slots[102] = nativeContext.LoadFunction("aiVector2DivideByScalar", "assimp")
             )
         )(dst, s);
 
@@ -12966,9 +13054,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector2DivideByVector(System.Numerics.Vector2* dst, System.Numerics.Vector2* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, System.Numerics.Vector2*, void>)(
-                _slots[102] is not null and var loadedFnPtr
+                _slots[103] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[102] = nativeContext.LoadFunction("aiVector2DivideByVector", "assimp")
+                    : _slots[103] = nativeContext.LoadFunction("aiVector2DivideByVector", "assimp")
             )
         )(dst, v);
 
@@ -13009,9 +13097,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     float IAssimp.Vector2DotProduct(System.Numerics.Vector2* a, System.Numerics.Vector2* b) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, System.Numerics.Vector2*, float>)(
-                _slots[103] is not null and var loadedFnPtr
+                _slots[104] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[103] = nativeContext.LoadFunction("aiVector2DotProduct", "assimp")
+                    : _slots[104] = nativeContext.LoadFunction("aiVector2DotProduct", "assimp")
             )
         )(a, b);
 
@@ -13047,9 +13135,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     float IAssimp.Vector2Length(System.Numerics.Vector2* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, float>)(
-                _slots[104] is not null and var loadedFnPtr
+                _slots[105] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[104] = nativeContext.LoadFunction("aiVector2Length", "assimp")
+                    : _slots[105] = nativeContext.LoadFunction("aiVector2Length", "assimp")
             )
         )(v);
 
@@ -13080,9 +13168,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector2Negate(System.Numerics.Vector2* dst) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, void>)(
-                _slots[105] is not null and var loadedFnPtr
+                _slots[106] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[105] = nativeContext.LoadFunction("aiVector2Negate", "assimp")
+                    : _slots[106] = nativeContext.LoadFunction("aiVector2Negate", "assimp")
             )
         )(dst);
 
@@ -13114,9 +13202,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector2Normalize(System.Numerics.Vector2* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, void>)(
-                _slots[106] is not null and var loadedFnPtr
+                _slots[107] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[106] = nativeContext.LoadFunction("aiVector2Normalize", "assimp")
+                    : _slots[107] = nativeContext.LoadFunction("aiVector2Normalize", "assimp")
             )
         )(v);
 
@@ -13149,9 +13237,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector2Scale(System.Numerics.Vector2* dst, float s) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, float, void>)(
-                _slots[107] is not null and var loadedFnPtr
+                _slots[108] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[107] = nativeContext.LoadFunction("aiVector2Scale", "assimp")
+                    : _slots[108] = nativeContext.LoadFunction("aiVector2Scale", "assimp")
             )
         )(dst, s);
 
@@ -13184,9 +13272,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     float IAssimp.Vector2SquareLength(System.Numerics.Vector2* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, float>)(
-                _slots[108] is not null and var loadedFnPtr
+                _slots[109] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[108] = nativeContext.LoadFunction("aiVector2SquareLength", "assimp")
+                    : _slots[109] = nativeContext.LoadFunction("aiVector2SquareLength", "assimp")
             )
         )(v);
 
@@ -13219,9 +13307,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector2Subtract(System.Numerics.Vector2* dst, System.Numerics.Vector2* src) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, System.Numerics.Vector2*, void>)(
-                _slots[109] is not null and var loadedFnPtr
+                _slots[110] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[109] = nativeContext.LoadFunction("aiVector2Subtract", "assimp")
+                    : _slots[110] = nativeContext.LoadFunction("aiVector2Subtract", "assimp")
             )
         )(dst, src);
 
@@ -13259,9 +13347,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector2SymMul(System.Numerics.Vector2* dst, System.Numerics.Vector2* other) =>
         (
             (delegate* unmanaged<System.Numerics.Vector2*, System.Numerics.Vector2*, void>)(
-                _slots[110] is not null and var loadedFnPtr
+                _slots[111] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[110] = nativeContext.LoadFunction("aiVector2SymMul", "assimp")
+                    : _slots[111] = nativeContext.LoadFunction("aiVector2SymMul", "assimp")
             )
         )(dst, other);
 
@@ -13299,9 +13387,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3Add(System.Numerics.Vector3* dst, System.Numerics.Vector3* src) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Vector3*, void>)(
-                _slots[111] is not null and var loadedFnPtr
+                _slots[112] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[111] = nativeContext.LoadFunction("aiVector3Add", "assimp")
+                    : _slots[112] = nativeContext.LoadFunction("aiVector3Add", "assimp")
             )
         )(dst, src);
 
@@ -13337,9 +13425,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     int IAssimp.Vector3AreEqual(System.Numerics.Vector3* a, System.Numerics.Vector3* b) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Vector3*, int>)(
-                _slots[112] is not null and var loadedFnPtr
+                _slots[113] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[112] = nativeContext.LoadFunction("aiVector3AreEqual", "assimp")
+                    : _slots[113] = nativeContext.LoadFunction("aiVector3AreEqual", "assimp")
             )
         )(a, b);
 
@@ -13379,9 +13467,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Vector3*, float, int>)(
-                _slots[113] is not null and var loadedFnPtr
+                _slots[114] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[113] = nativeContext.LoadFunction("aiVector3AreEqualEpsilon", "assimp")
+                    : _slots[114] = nativeContext.LoadFunction("aiVector3AreEqualEpsilon", "assimp")
             )
         )(a, b, epsilon);
 
@@ -13433,9 +13521,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
                 void>)(
-                _slots[114] is not null and var loadedFnPtr
+                _slots[115] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[114] = nativeContext.LoadFunction("aiVector3CrossProduct", "assimp")
+                    : _slots[115] = nativeContext.LoadFunction("aiVector3CrossProduct", "assimp")
             )
         )(dst, a, b);
 
@@ -13480,9 +13568,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3DivideByScalar(System.Numerics.Vector3* dst, float s) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, float, void>)(
-                _slots[115] is not null and var loadedFnPtr
+                _slots[116] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[115] = nativeContext.LoadFunction("aiVector3DivideByScalar", "assimp")
+                    : _slots[116] = nativeContext.LoadFunction("aiVector3DivideByScalar", "assimp")
             )
         )(dst, s);
 
@@ -13515,9 +13603,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3DivideByVector(System.Numerics.Vector3* dst, System.Numerics.Vector3* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Vector3*, void>)(
-                _slots[116] is not null and var loadedFnPtr
+                _slots[117] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[116] = nativeContext.LoadFunction("aiVector3DivideByVector", "assimp")
+                    : _slots[117] = nativeContext.LoadFunction("aiVector3DivideByVector", "assimp")
             )
         )(dst, v);
 
@@ -13558,9 +13646,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     float IAssimp.Vector3DotProduct(System.Numerics.Vector3* a, System.Numerics.Vector3* b) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Vector3*, float>)(
-                _slots[117] is not null and var loadedFnPtr
+                _slots[118] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[117] = nativeContext.LoadFunction("aiVector3DotProduct", "assimp")
+                    : _slots[118] = nativeContext.LoadFunction("aiVector3DotProduct", "assimp")
             )
         )(a, b);
 
@@ -13596,9 +13684,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     float IAssimp.Vector3Length(System.Numerics.Vector3* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, float>)(
-                _slots[118] is not null and var loadedFnPtr
+                _slots[119] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[118] = nativeContext.LoadFunction("aiVector3Length", "assimp")
+                    : _slots[119] = nativeContext.LoadFunction("aiVector3Length", "assimp")
             )
         )(v);
 
@@ -13629,9 +13717,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     int IAssimp.Vector3LessThan(System.Numerics.Vector3* a, System.Numerics.Vector3* b) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Vector3*, int>)(
-                _slots[119] is not null and var loadedFnPtr
+                _slots[120] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[119] = nativeContext.LoadFunction("aiVector3LessThan", "assimp")
+                    : _slots[120] = nativeContext.LoadFunction("aiVector3LessThan", "assimp")
             )
         )(a, b);
 
@@ -13667,9 +13755,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3Negate(System.Numerics.Vector3* dst) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, void>)(
-                _slots[120] is not null and var loadedFnPtr
+                _slots[121] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[120] = nativeContext.LoadFunction("aiVector3Negate", "assimp")
+                    : _slots[121] = nativeContext.LoadFunction("aiVector3Negate", "assimp")
             )
         )(dst);
 
@@ -13701,9 +13789,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3Normalize(System.Numerics.Vector3* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, void>)(
-                _slots[121] is not null and var loadedFnPtr
+                _slots[122] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[121] = nativeContext.LoadFunction("aiVector3Normalize", "assimp")
+                    : _slots[122] = nativeContext.LoadFunction("aiVector3Normalize", "assimp")
             )
         )(v);
 
@@ -13736,9 +13824,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3NormalizeSafe(System.Numerics.Vector3* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, void>)(
-                _slots[122] is not null and var loadedFnPtr
+                _slots[123] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[122] = nativeContext.LoadFunction("aiVector3NormalizeSafe", "assimp")
+                    : _slots[123] = nativeContext.LoadFunction("aiVector3NormalizeSafe", "assimp")
             )
         )(v);
 
@@ -13771,9 +13859,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3RotateByQuaternion(System.Numerics.Vector3* v, AssimpQuaternion* q) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, AssimpQuaternion*, void>)(
-                _slots[123] is not null and var loadedFnPtr
+                _slots[124] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[123] = nativeContext.LoadFunction(
+                    : _slots[124] = nativeContext.LoadFunction(
                         "aiVector3RotateByQuaternion",
                         "assimp"
                     )
@@ -13812,9 +13900,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3Scale(System.Numerics.Vector3* dst, float s) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, float, void>)(
-                _slots[124] is not null and var loadedFnPtr
+                _slots[125] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[124] = nativeContext.LoadFunction("aiVector3Scale", "assimp")
+                    : _slots[125] = nativeContext.LoadFunction("aiVector3Scale", "assimp")
             )
         )(dst, s);
 
@@ -13847,9 +13935,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     float IAssimp.Vector3SquareLength(System.Numerics.Vector3* v) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, float>)(
-                _slots[125] is not null and var loadedFnPtr
+                _slots[126] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[125] = nativeContext.LoadFunction("aiVector3SquareLength", "assimp")
+                    : _slots[126] = nativeContext.LoadFunction("aiVector3SquareLength", "assimp")
             )
         )(v);
 
@@ -13882,9 +13970,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3Subtract(System.Numerics.Vector3* dst, System.Numerics.Vector3* src) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Vector3*, void>)(
-                _slots[126] is not null and var loadedFnPtr
+                _slots[127] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[126] = nativeContext.LoadFunction("aiVector3Subtract", "assimp")
+                    : _slots[127] = nativeContext.LoadFunction("aiVector3Subtract", "assimp")
             )
         )(dst, src);
 
@@ -13922,9 +14010,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Vector3SymMul(System.Numerics.Vector3* dst, System.Numerics.Vector3* other) =>
         (
             (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Vector3*, void>)(
-                _slots[127] is not null and var loadedFnPtr
+                _slots[128] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[127] = nativeContext.LoadFunction("aiVector3SymMul", "assimp")
+                    : _slots[128] = nativeContext.LoadFunction("aiVector3SymMul", "assimp")
             )
         )(dst, other);
 
