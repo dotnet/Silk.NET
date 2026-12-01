@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiPlane")]
-public unsafe partial struct Plane
+public partial struct Plane
 {
     [NativeName("a")]
     public float A;
@@ -22,28 +22,4 @@ public unsafe partial struct Plane
 
     [NativeName("d")]
     public float D;
-
-    public Plane()
-    {
-        A = 0.0f;
-        B = 0.0f;
-        C = 0.0f;
-        D = 0.0f;
-    }
-
-    public Plane(float _a, float _b, float _c, float _d)
-    {
-        A = _a;
-        B = _b;
-        C = _c;
-        D = _d;
-    }
-
-    public Plane(Plane* o)
-    {
-        this.A = o->A;
-        this.B = o->B;
-        this.C = o->C;
-        this.D = o->D;
-    }
 }

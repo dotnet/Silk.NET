@@ -34,16 +34,4 @@ public partial struct MemoryInfo
 
     [NativeName("total")]
     public uint Total;
-
-    public MemoryInfo()
-    {
-        Textures = 0;
-        Materials = 0;
-        Meshes = 0;
-        Nodes = 0;
-        Animations = 0;
-        Cameras = 0;
-        Lights = 0;
-        Total = 0;
-    }
 }

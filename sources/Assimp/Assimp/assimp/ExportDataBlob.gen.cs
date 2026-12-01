@@ -22,17 +22,4 @@ public unsafe partial struct ExportDataBlob
 
     [NativeName("next")]
     public ExportDataBlob* Next;
-
-    public ExportDataBlob()
-    {
-        Size = 0;
-        Data = Next = null;
-    }
-
-    [NativeName("Dispose")]
-    public void Dispose()
-    {
-        cxx_delete(unchecked((byte*)(Data)));
-        cxx_delete(Next);
-    }
 }

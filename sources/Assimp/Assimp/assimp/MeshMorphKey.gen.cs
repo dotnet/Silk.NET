@@ -22,22 +22,4 @@ public unsafe partial struct MeshMorphKey
 
     [NativeName("mNumValuesAndWeights")]
     public uint MNumValuesAndWeights;
-
-    public MeshMorphKey()
-    {
-        MTime = 0.0;
-        MValues = null;
-        MWeights = null;
-        MNumValuesAndWeights = 0;
-    }
-
-    [NativeName("Dispose")]
-    public void Dispose()
-    {
-        if ((MNumValuesAndWeights) != 0 && (MValues) != null && (MWeights) != null)
-        {
-            cxx_delete(MValues);
-            cxx_delete(MWeights);
-        }
-    }
 }

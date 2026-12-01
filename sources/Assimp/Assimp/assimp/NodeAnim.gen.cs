@@ -37,24 +37,4 @@ public unsafe partial struct NodeAnim
 
     [NativeName("mPostState")]
     public AnimBehaviour MPostState;
-
-    public NodeAnim()
-    {
-        MNumPositionKeys = 0;
-        MPositionKeys = null;
-        MNumRotationKeys = 0;
-        MRotationKeys = null;
-        MNumScalingKeys = 0;
-        MScalingKeys = null;
-        MPreState = AnimBehaviour.Default;
-        MPostState = AnimBehaviour.Default;
-    }
-
-    [NativeName("Dispose")]
-    public void Dispose()
-    {
-        cxx_delete(MPositionKeys);
-        cxx_delete(MRotationKeys);
-        cxx_delete(MScalingKeys);
-    }
 }

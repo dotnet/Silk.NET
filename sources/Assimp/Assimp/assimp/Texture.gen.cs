@@ -25,29 +25,4 @@ public unsafe partial struct Texture
 
     [NativeName("mFilename")]
     public String MFilename;
-
-    public Texture()
-    {
-        MWidth = 0;
-        MHeight = 0;
-        PcData = null;
-        MFilename = new String();
-        AchFormatHint = default;
-    }
-
-    [NativeName("Dispose")]
-    public void Dispose()
-    {
-        cxx_delete(PcData);
-    }
-
-    [NativeName("CheckFormat")]
-    public readonly bool CheckFormat(sbyte* s)
-    {
-        if (null == s)
-        {
-            return false;
-        }
-        return (0 == strncmp(&AchFormatHint, s, (uint)(sizeof(sbyte))));
-    }
 }

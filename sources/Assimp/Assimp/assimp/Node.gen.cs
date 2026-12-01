@@ -53,42 +53,8 @@ public unsafe partial struct Node
     public static extern void Dispose(Node* pThis);
 
     [NativeName("FindNode")]
-    public readonly Node* FindNode(String* name)
-    {
-        return FindNode(&name->Data);
-    }
-
-    [NativeName("FindNode")]
     [DllImport("assimp", EntryPoint = "?FindNode@aiNode@@QEBAPEBU1@PEBD@Z", ExactSpelling = true)]
     public static extern readonly Node* FindNode(Node* pThis, sbyte* name);
-
-    [NativeName("findBoneNode")]
-    public readonly Node* FindBoneNode(Bone* bone)
-    {
-        if (bone == null)
-        {
-            return null;
-        }
-        if (MName.Equals(&bone->MName))
-        {
-            return this;
-        }
-        for (uint i = 0; i < MNumChildren; ++i)
-        {
-            Node* aChild = MChildren[i];
-            if (aChild == null)
-            {
-                continue;
-            }
-            Node* foundFromChild = null;
-            foundFromChild = aChild->FindBoneNode(bone);
-            if ((foundFromChild) != null)
-            {
-                return foundFromChild;
-            }
-        }
-        return null;
-    }
 
     [NativeName("addChildren")]
     [DllImport(

@@ -19,12 +19,4 @@ public unsafe partial struct MeshMorphAnim
 
     [NativeName("mKeys")]
     public MeshMorphKey* MKeys;
-
-    public MeshMorphAnim() { }
-
-    [NativeName("Dispose")]
-    public void Dispose()
-    {
-        cxx_delete(MKeys);
-    }
 }

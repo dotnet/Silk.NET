@@ -16,10 +16,4 @@ public unsafe partial struct MetadataEntry
 
     [NativeName("mData")]
     public void* MData;
-
-    public MetadataEntry()
-    {
-        MType = MetadataType.MetaMax;
-        MData = null;
-    }
 }

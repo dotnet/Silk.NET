@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiTexel")]
-public unsafe partial struct Texel
+public partial struct Texel
 {
     [NativeName("b")]
     public byte B;
@@ -22,22 +22,4 @@ public unsafe partial struct Texel
 
     [NativeName("a")]
     public byte A;
-
-    [NativeName("Equals")]
-    public readonly bool Equals(Texel* other)
-    {
-        return B == other->B && R == other->R && G == other->G && A == other->A;
-    }
-
-    [NativeName("NotEquals")]
-    public readonly bool NotEquals(Texel* other)
-    {
-        return B != other->B || R != other->R || G != other->G || A != other->A;
-    }
-
-    [NativeName("ToaiColor4t")]
-    public readonly aiColor4t<float> ToaiColor4T<Single>()
-    {
-        return new aiColor4t(R / 255.0f, G / 255.0f, B / 255.0f, A / 255.0f);
-    }
 }
