@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiTextureType")]
-public enum TextureType
+public enum TextureType : uint
 {
     [NativeName("aiTextureType_NONE")]
     None = 0,

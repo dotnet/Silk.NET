@@ -35,32 +35,25 @@ public unsafe partial struct Node
     [NativeName("mMetaData")]
     public Metadata* MMetaData;
 
-    [DllImport("assimp", EntryPoint = "??0aiNode@@QEAA@XZ", ExactSpelling = true)]
+    [DllImport("assimp", EntryPoint = "_ZN6aiNodeC1Ev", ExactSpelling = true)]
     public static extern aiNode(Node* pThis);
 
     [DllImport(
         "assimp",
-        EntryPoint = "??0aiNode@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        EntryPoint = "_ZN6aiNodeC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
         ExactSpelling = true
     )]
-    public static extern aiNode(
-        Node* pThis,
-        basic_string<sbyte, char_traits<sbyte>, @allocator<sbyte>>* name
-    );
+    public static extern aiNode(Node* pThis, basic_string<sbyte>* name);
 
     [NativeName("Dispose")]
-    [DllImport("assimp", EntryPoint = "??_DaiNode@@QEAAXXZ", ExactSpelling = true)]
+    [DllImport("assimp", EntryPoint = "_ZN6aiNodeD1Ev", ExactSpelling = true)]
     public static extern void Dispose(Node* pThis);
 
     [NativeName("FindNode")]
-    [DllImport("assimp", EntryPoint = "?FindNode@aiNode@@QEBAPEBU1@PEBD@Z", ExactSpelling = true)]
+    [DllImport("assimp", EntryPoint = "_ZNK6aiNode8FindNodeEPKc", ExactSpelling = true)]
     public static extern readonly Node* FindNode(Node* pThis, sbyte* name);
 
     [NativeName("addChildren")]
-    [DllImport(
-        "assimp",
-        EntryPoint = "?addChildren@aiNode@@QEAAXIPEAPEAU1@@Z",
-        ExactSpelling = true
-    )]
+    [DllImport("assimp", EntryPoint = "_ZN6aiNode11addChildrenEjPPS_", ExactSpelling = true)]
     public static extern void AddChildren(Node* pThis, uint numChildren, Node** children);
 }

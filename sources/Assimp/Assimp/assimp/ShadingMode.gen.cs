@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiShadingMode")]
-public enum ShadingMode
+public enum ShadingMode : uint
 {
     [NativeName("aiShadingMode_Flat")]
     Flat = 1,

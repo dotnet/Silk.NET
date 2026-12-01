@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiOrigin")]
-public enum Origin
+public enum Origin : uint
 {
     [NativeName("aiOrigin_SET")]
     Set = 0,
