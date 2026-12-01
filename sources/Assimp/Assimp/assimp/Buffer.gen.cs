@@ -16,10 +16,4 @@ public unsafe partial struct Buffer
 
     [NativeName("end")]
     public sbyte* End;
-
-    public Buffer()
-    {
-        Data = null;
-        End = null;
-    }
 }

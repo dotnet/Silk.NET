@@ -34,35 +34,4 @@ public unsafe partial struct SkeletonBone
 
     [NativeName("mLocalMatrix")]
     public aiMatrix4x4t<float> MLocalMatrix;
-
-    public SkeletonBone()
-    {
-        MParent = -1;
-        MArmature = null;
-        MNode = null;
-        MNumnWeights = 0;
-        MMeshId = null;
-        MWeights = null;
-        MOffsetMatrix = new aiMatrix4x4t();
-        MLocalMatrix = new aiMatrix4x4t();
-    }
-
-    public SkeletonBone(uint parent)
-    {
-        MParent = parent;
-        MArmature = null;
-        MNode = null;
-        MNumnWeights = 0;
-        MMeshId = null;
-        MWeights = null;
-        MOffsetMatrix = new aiMatrix4x4t();
-        MLocalMatrix = new aiMatrix4x4t();
-    }
-
-    [NativeName("Dispose")]
-    public void Dispose()
-    {
-        cxx_delete(MWeights);
-        MWeights = null;
-    }
 }

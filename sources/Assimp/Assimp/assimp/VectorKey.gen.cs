@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiVectorKey")]
-public unsafe partial struct VectorKey
+public partial struct VectorKey
 {
     [NativeName("mTime")]
     public double MTime;
@@ -19,42 +19,4 @@ public unsafe partial struct VectorKey
 
     [NativeName("mInterpolation")]
     public AnimInterpolation MInterpolation;
-
-    public VectorKey()
-    {
-        MTime = 0.0;
-        MValue = new aiVector3t();
-        MInterpolation = AnimInterpolation.Linear;
-    }
-
-    public VectorKey(double time, aiVector3t<float>* value)
-    {
-        MTime = time;
-        MValue = value;
-        MInterpolation = AnimInterpolation.Linear;
-    }
-
-    [NativeName("Equals")]
-    public readonly bool Equals(VectorKey* rhs)
-    {
-        return rhs->MValue.Equals(&this.MValue);
-    }
-
-    [NativeName("NotEquals")]
-    public readonly bool NotEquals(VectorKey* rhs)
-    {
-        return rhs->MValue.NotEquals(&this.MValue);
-    }
-
-    [NativeName("LessThan")]
-    public readonly bool LessThan(VectorKey* rhs)
-    {
-        return MTime < rhs->MTime;
-    }
-
-    [NativeName("GreaterThan")]
-    public readonly bool GreaterThan(VectorKey* rhs)
-    {
-        return MTime > rhs->MTime;
-    }
 }

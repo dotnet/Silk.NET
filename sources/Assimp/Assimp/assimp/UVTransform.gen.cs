@@ -19,11 +19,4 @@ public partial struct UVTransform
 
     [NativeName("mRotation")]
     public float MRotation;
-
-    public UVTransform()
-    {
-        MTranslation = new aiVector2t(0.0, 0.0);
-        MScaling = new aiVector2t(1.0, 1.0);
-        MRotation = 0.0;
-    }
 }

@@ -9,25 +9,11 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiRay")]
-public unsafe partial struct Ray
+public partial struct Ray
 {
     [NativeName("pos")]
     public aiVector3t<float> Pos;
 
     [NativeName("dir")]
     public aiVector3t<float> Dir;
-
-    public Ray() { }
-
-    public Ray(aiVector3t<float>* _pos, aiVector3t<float>* _dir)
-    {
-        Pos = _pos;
-        Dir = _dir;
-    }
-
-    public Ray(Ray* o)
-    {
-        Pos = o->Pos;
-        Dir = o->Dir;
-    }
 }

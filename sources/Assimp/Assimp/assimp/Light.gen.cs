@@ -52,15 +52,4 @@ public partial struct Light
 
     [NativeName("mSize")]
     public aiVector2t<float> MSize;
-
-    public Light()
-    {
-        MType = LightSourceType.Undefined;
-        MAttenuationConstant = 0.0f;
-        MAttenuationLinear = 1.0f;
-        MAttenuationQuadratic = 0.0f;
-        MAngleInnerCone = (float)((3.141592653589793238462643383279) * 2.0);
-        MAngleOuterCone = (float)((3.141592653589793238462643383279) * 2.0);
-        MSize = new aiVector2t(0.0f, 0.0f);
-    }
 }

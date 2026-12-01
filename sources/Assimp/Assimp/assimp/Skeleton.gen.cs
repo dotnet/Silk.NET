@@ -19,17 +19,4 @@ public unsafe partial struct Skeleton
 
     [NativeName("mBones")]
     public SkeletonBone** MBones;
-
-    public Skeleton()
-    {
-        MName = new String();
-        MNumBones = 0;
-        MBones = null;
-    }
-
-    [NativeName("Dispose")]
-    public void Dispose()
-    {
-        cxx_delete(MBones);
-    }
 }

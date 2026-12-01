@@ -28,20 +28,4 @@ public unsafe partial struct MaterialProperty
 
     [NativeName("mData")]
     public sbyte* MData;
-
-    public MaterialProperty()
-    {
-        MSemantic = 0;
-        MIndex = 0;
-        MDataLength = 0;
-        MType = PropertyTypeInfo.Float;
-        MData = null;
-    }
-
-    [NativeName("Dispose")]
-    public void Dispose()
-    {
-        cxx_delete(MData);
-        MData = null;
-    }
 }
