@@ -15,7 +15,7 @@ public partial struct QuatKey
     public double MTime;
 
     [NativeName("mValue")]
-    public aiQuaterniont<float> MValue;
+    public AssimpQuaternion MValue;
 
     [NativeName("mInterpolation")]
     public AnimInterpolation MInterpolation;

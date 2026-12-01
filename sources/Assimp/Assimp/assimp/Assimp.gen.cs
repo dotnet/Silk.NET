@@ -82,7 +82,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiCreateQuaternionFromMatrix")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiCreateQuaternionFromMatrix")]
         public static extern void CreateQuaternionFromMatrix(
-            aiQuaterniont<float>* quat,
+            AssimpQuaternion* quat,
             aiMatrix3x3t<float>* mat
         );
 
@@ -92,12 +92,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CreateQuaternionFromMatrix(
-            Ref<aiQuaterniont<float>> quat,
+            Ref<AssimpQuaternion> quat,
             Ref<aiMatrix3x3t<float>> mat
         )
         {
             fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
-            fixed (aiQuaterniont<float>* __dsl_quat = quat)
+            fixed (AssimpQuaternion* __dsl_quat = quat)
             {
                 CreateQuaternionFromMatrix(__dsl_quat, __dsl_mat);
             }
@@ -108,7 +108,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static extern void DecomposeMatrix(
             aiMatrix4x4t<float>* mat,
             System.Numerics.Vector3* scaling,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         );
 
@@ -120,12 +120,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void DecomposeMatrix(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<System.Numerics.Vector3> scaling,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         )
         {
             fixed (System.Numerics.Vector3* __dsl_position = position)
-            fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+            fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
             fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
             {
@@ -1005,7 +1005,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3FromQuaternion")]
         public static extern void Matrix3FromQuaternion(
             aiMatrix3x3t<float>* mat,
-            aiQuaterniont<float>* q
+            AssimpQuaternion* q
         );
 
         [NativeName("aiMatrix3FromQuaternion")]
@@ -1015,10 +1015,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void Matrix3FromQuaternion(
             Ref<aiMatrix3x3t<float>> mat,
-            Ref<aiQuaterniont<float>> q
+            Ref<AssimpQuaternion> q
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
             {
                 Matrix3FromQuaternion(__dsl_mat, __dsl_q);
@@ -1284,7 +1284,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4DecomposeNoScaling")]
         public static extern void Matrix4DecomposeNoScaling(
             aiMatrix4x4t<float>* mat,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         );
 
@@ -1295,12 +1295,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void Matrix4DecomposeNoScaling(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         )
         {
             fixed (System.Numerics.Vector3* __dsl_position = position)
-            fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+            fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
             {
                 Matrix4DecomposeNoScaling(__dsl_mat, __dsl_rotation, __dsl_position);
@@ -1410,7 +1410,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static extern void Matrix4FromScalingQuaternionPosition(
             aiMatrix4x4t<float>* mat,
             System.Numerics.Vector3* scaling,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         );
 
@@ -1422,12 +1422,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void Matrix4FromScalingQuaternionPosition(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<System.Numerics.Vector3> scaling,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         )
         {
             fixed (System.Numerics.Vector3* __dsl_position = position)
-            fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+            fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
             fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
             {
@@ -1650,23 +1650,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiQuaternionAreEqual")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiQuaternionAreEqual")]
-        public static extern int QuaternionAreEqual(
-            aiQuaterniont<float>* a,
-            aiQuaterniont<float>* b
-        );
+        public static extern int QuaternionAreEqual(AssimpQuaternion* a, AssimpQuaternion* b);
 
         [NativeName("aiQuaternionAreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int QuaternionAreEqual(
-            Ref<aiQuaterniont<float>> a,
-            Ref<aiQuaterniont<float>> b
-        )
+        public static int QuaternionAreEqual(Ref<AssimpQuaternion> a, Ref<AssimpQuaternion> b)
         {
-            fixed (aiQuaterniont<float>* __dsl_b = b)
-            fixed (aiQuaterniont<float>* __dsl_a = a)
+            fixed (AssimpQuaternion* __dsl_b = b)
+            fixed (AssimpQuaternion* __dsl_a = a)
             {
                 return (int)QuaternionAreEqual(__dsl_a, __dsl_b);
             }
@@ -1675,8 +1669,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiQuaternionAreEqualEpsilon")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiQuaternionAreEqualEpsilon")]
         public static extern int QuaternionAreEqualEpsilon(
-            aiQuaterniont<float>* a,
-            aiQuaterniont<float>* b,
+            AssimpQuaternion* a,
+            AssimpQuaternion* b,
             float epsilon
         );
 
@@ -1686,13 +1680,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int QuaternionAreEqualEpsilon(
-            Ref<aiQuaterniont<float>> a,
-            Ref<aiQuaterniont<float>> b,
+            Ref<AssimpQuaternion> a,
+            Ref<AssimpQuaternion> b,
             float epsilon
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_b = b)
-            fixed (aiQuaterniont<float>* __dsl_a = a)
+            fixed (AssimpQuaternion* __dsl_b = b)
+            fixed (AssimpQuaternion* __dsl_a = a)
             {
                 return (int)QuaternionAreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
             }
@@ -1700,16 +1694,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiQuaternionConjugate")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiQuaternionConjugate")]
-        public static extern void QuaternionConjugate(aiQuaterniont<float>* q);
+        public static extern void QuaternionConjugate(AssimpQuaternion* q);
 
         [NativeName("aiQuaternionConjugate")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionConjugate(Ref<aiQuaterniont<float>> q)
+        public static void QuaternionConjugate(Ref<AssimpQuaternion> q)
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionConjugate(__dsl_q);
             }
@@ -1718,7 +1712,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiQuaternionFromAxisAngle")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiQuaternionFromAxisAngle")]
         public static extern void QuaternionFromAxisAngle(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             System.Numerics.Vector3* axis,
             float angle
         );
@@ -1729,13 +1723,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromAxisAngle(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             Ref<System.Numerics.Vector3> axis,
             float angle
         )
         {
             fixed (System.Numerics.Vector3* __dsl_axis = axis)
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionFromAxisAngle(__dsl_q, __dsl_axis, angle);
             }
@@ -1744,7 +1738,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiQuaternionFromEulerAngles")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiQuaternionFromEulerAngles")]
         public static extern void QuaternionFromEulerAngles(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             float x,
             float y,
             float z
@@ -1756,13 +1750,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromEulerAngles(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             float x,
             float y,
             float z
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionFromEulerAngles(__dsl_q, x, y, z);
             }
@@ -1775,7 +1769,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             EntryPoint = "aiQuaternionFromNormalizedQuaternion"
         )]
         public static extern void QuaternionFromNormalizedQuaternion(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             System.Numerics.Vector3* normalized
         );
 
@@ -1785,12 +1779,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromNormalizedQuaternion(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             Ref<System.Numerics.Vector3> normalized
         )
         {
             fixed (System.Numerics.Vector3* __dsl_normalized = normalized)
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionFromNormalizedQuaternion(__dsl_q, __dsl_normalized);
             }
@@ -1799,9 +1793,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiQuaternionInterpolate")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiQuaternionInterpolate")]
         public static extern void QuaternionInterpolate(
-            aiQuaterniont<float>* dst,
-            aiQuaterniont<float>* start,
-            aiQuaterniont<float>* end,
+            AssimpQuaternion* dst,
+            AssimpQuaternion* start,
+            AssimpQuaternion* end,
             float factor
         );
 
@@ -1811,15 +1805,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionInterpolate(
-            Ref<aiQuaterniont<float>> dst,
-            Ref<aiQuaterniont<float>> start,
-            Ref<aiQuaterniont<float>> end,
+            Ref<AssimpQuaternion> dst,
+            Ref<AssimpQuaternion> start,
+            Ref<AssimpQuaternion> end,
             float factor
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_end = end)
-            fixed (aiQuaterniont<float>* __dsl_start = start)
-            fixed (aiQuaterniont<float>* __dsl_dst = dst)
+            fixed (AssimpQuaternion* __dsl_end = end)
+            fixed (AssimpQuaternion* __dsl_start = start)
+            fixed (AssimpQuaternion* __dsl_dst = dst)
             {
                 QuaternionInterpolate(__dsl_dst, __dsl_start, __dsl_end, factor);
             }
@@ -1827,23 +1821,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiQuaternionMultiply")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiQuaternionMultiply")]
-        public static extern void QuaternionMultiply(
-            aiQuaterniont<float>* dst,
-            aiQuaterniont<float>* q
-        );
+        public static extern void QuaternionMultiply(AssimpQuaternion* dst, AssimpQuaternion* q);
 
         [NativeName("aiQuaternionMultiply")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionMultiply(
-            Ref<aiQuaterniont<float>> dst,
-            Ref<aiQuaterniont<float>> q
-        )
+        public static void QuaternionMultiply(Ref<AssimpQuaternion> dst, Ref<AssimpQuaternion> q)
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
-            fixed (aiQuaterniont<float>* __dsl_dst = dst)
+            fixed (AssimpQuaternion* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_dst = dst)
             {
                 QuaternionMultiply(__dsl_dst, __dsl_q);
             }
@@ -1851,16 +1839,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiQuaternionNormalize")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiQuaternionNormalize")]
-        public static extern void QuaternionNormalize(aiQuaterniont<float>* q);
+        public static extern void QuaternionNormalize(AssimpQuaternion* q);
 
         [NativeName("aiQuaternionNormalize")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionNormalize(Ref<aiQuaterniont<float>> q)
+        public static void QuaternionNormalize(Ref<AssimpQuaternion> q)
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionNormalize(__dsl_q);
             }
@@ -2668,7 +2656,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiVector3RotateByQuaternion")]
         public static extern void Vector3RotateByQuaternion(
             System.Numerics.Vector3* v,
-            aiQuaterniont<float>* q
+            AssimpQuaternion* q
         );
 
         [NativeName("aiVector3RotateByQuaternion")]
@@ -2678,10 +2666,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void Vector3RotateByQuaternion(
             Ref<System.Numerics.Vector3> v,
-            Ref<aiQuaterniont<float>> q
+            Ref<AssimpQuaternion> q
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             fixed (System.Numerics.Vector3* __dsl_v = v)
             {
                 Vector3RotateByQuaternion(__dsl_v, __dsl_q);
@@ -2837,10 +2825,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void CreateQuaternionFromMatrix(
-            aiQuaterniont<float>* quat,
-            aiMatrix3x3t<float>* mat
-        ) => T.CreateQuaternionFromMatrix(quat, mat);
+        public void CreateQuaternionFromMatrix(AssimpQuaternion* quat, aiMatrix3x3t<float>* mat) =>
+            T.CreateQuaternionFromMatrix(quat, mat);
 
         [NativeName("aiCreateQuaternionFromMatrix")]
         [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
@@ -2848,7 +2834,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void CreateQuaternionFromMatrix(
-            Ref<aiQuaterniont<float>> quat,
+            Ref<AssimpQuaternion> quat,
             Ref<aiMatrix3x3t<float>> mat
         ) => T.CreateQuaternionFromMatrix(quat, mat);
 
@@ -2860,7 +2846,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public void DecomposeMatrix(
             aiMatrix4x4t<float>* mat,
             System.Numerics.Vector3* scaling,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         ) => T.DecomposeMatrix(mat, scaling, rotation, position);
 
@@ -2872,7 +2858,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public void DecomposeMatrix(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<System.Numerics.Vector3> scaling,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         ) => T.DecomposeMatrix(mat, scaling, rotation, position);
 
@@ -3633,7 +3619,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, aiQuaterniont<float>* q) =>
+        public void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q) =>
             T.Matrix3FromQuaternion(mat, q);
 
         [NativeName("aiMatrix3FromQuaternion")]
@@ -3641,10 +3627,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix3FromQuaternion(
-            Ref<aiMatrix3x3t<float>> mat,
-            Ref<aiQuaterniont<float>> q
-        ) => T.Matrix3FromQuaternion(mat, q);
+        public void Matrix3FromQuaternion(Ref<aiMatrix3x3t<float>> mat, Ref<AssimpQuaternion> q) =>
+            T.Matrix3FromQuaternion(mat, q);
 
         [NativeName("aiMatrix3FromRotationAroundAxis")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
@@ -3851,7 +3835,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public void Matrix4DecomposeNoScaling(
             aiMatrix4x4t<float>* mat,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         ) => T.Matrix4DecomposeNoScaling(mat, rotation, position);
 
@@ -3862,7 +3846,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public void Matrix4DecomposeNoScaling(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         ) => T.Matrix4DecomposeNoScaling(mat, rotation, position);
 
@@ -3948,7 +3932,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public void Matrix4FromScalingQuaternionPosition(
             aiMatrix4x4t<float>* mat,
             System.Numerics.Vector3* scaling,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         ) => T.Matrix4FromScalingQuaternionPosition(mat, scaling, rotation, position);
 
@@ -3960,7 +3944,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public void Matrix4FromScalingQuaternionPosition(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<System.Numerics.Vector3> scaling,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         ) => T.Matrix4FromScalingQuaternionPosition(mat, scaling, rotation, position);
 
@@ -4137,7 +4121,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int QuaternionAreEqual(aiQuaterniont<float>* a, aiQuaterniont<float>* b) =>
+        public int QuaternionAreEqual(AssimpQuaternion* a, AssimpQuaternion* b) =>
             T.QuaternionAreEqual(a, b);
 
         [NativeName("aiQuaternionAreEqual")]
@@ -4145,7 +4129,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int QuaternionAreEqual(Ref<aiQuaterniont<float>> a, Ref<aiQuaterniont<float>> b) =>
+        public int QuaternionAreEqual(Ref<AssimpQuaternion> a, Ref<AssimpQuaternion> b) =>
             T.QuaternionAreEqual(a, b);
 
         [NativeName("aiQuaternionAreEqualEpsilon")]
@@ -4154,8 +4138,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public int QuaternionAreEqualEpsilon(
-            aiQuaterniont<float>* a,
-            aiQuaterniont<float>* b,
+            AssimpQuaternion* a,
+            AssimpQuaternion* b,
             float epsilon
         ) => T.QuaternionAreEqualEpsilon(a, b, epsilon);
 
@@ -4165,8 +4149,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public int QuaternionAreEqualEpsilon(
-            Ref<aiQuaterniont<float>> a,
-            Ref<aiQuaterniont<float>> b,
+            Ref<AssimpQuaternion> a,
+            Ref<AssimpQuaternion> b,
             float epsilon
         ) => T.QuaternionAreEqualEpsilon(a, b, epsilon);
 
@@ -4175,14 +4159,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void QuaternionConjugate(aiQuaterniont<float>* q) => T.QuaternionConjugate(q);
+        public void QuaternionConjugate(AssimpQuaternion* q) => T.QuaternionConjugate(q);
 
         [NativeName("aiQuaternionConjugate")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void QuaternionConjugate(Ref<aiQuaterniont<float>> q) => T.QuaternionConjugate(q);
+        public void QuaternionConjugate(Ref<AssimpQuaternion> q) => T.QuaternionConjugate(q);
 
         [NativeName("aiQuaternionFromAxisAngle")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
@@ -4190,7 +4174,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void QuaternionFromAxisAngle(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             System.Numerics.Vector3* axis,
             float angle
         ) => T.QuaternionFromAxisAngle(q, axis, angle);
@@ -4201,7 +4185,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void QuaternionFromAxisAngle(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             Ref<System.Numerics.Vector3> axis,
             float angle
         ) => T.QuaternionFromAxisAngle(q, axis, angle);
@@ -4211,7 +4195,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void QuaternionFromEulerAngles(aiQuaterniont<float>* q, float x, float y, float z) =>
+        public void QuaternionFromEulerAngles(AssimpQuaternion* q, float x, float y, float z) =>
             T.QuaternionFromEulerAngles(q, x, y, z);
 
         [NativeName("aiQuaternionFromEulerAngles")]
@@ -4219,12 +4203,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void QuaternionFromEulerAngles(
-            Ref<aiQuaterniont<float>> q,
-            float x,
-            float y,
-            float z
-        ) => T.QuaternionFromEulerAngles(q, x, y, z);
+        public void QuaternionFromEulerAngles(Ref<AssimpQuaternion> q, float x, float y, float z) =>
+            T.QuaternionFromEulerAngles(q, x, y, z);
 
         [NativeName("aiQuaternionFromNormalizedQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
@@ -4232,7 +4212,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void QuaternionFromNormalizedQuaternion(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             System.Numerics.Vector3* normalized
         ) => T.QuaternionFromNormalizedQuaternion(q, normalized);
 
@@ -4242,7 +4222,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void QuaternionFromNormalizedQuaternion(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             Ref<System.Numerics.Vector3> normalized
         ) => T.QuaternionFromNormalizedQuaternion(q, normalized);
 
@@ -4252,9 +4232,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void QuaternionInterpolate(
-            aiQuaterniont<float>* dst,
-            aiQuaterniont<float>* start,
-            aiQuaterniont<float>* end,
+            AssimpQuaternion* dst,
+            AssimpQuaternion* start,
+            AssimpQuaternion* end,
             float factor
         ) => T.QuaternionInterpolate(dst, start, end, factor);
 
@@ -4264,9 +4244,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void QuaternionInterpolate(
-            Ref<aiQuaterniont<float>> dst,
-            Ref<aiQuaterniont<float>> start,
-            Ref<aiQuaterniont<float>> end,
+            Ref<AssimpQuaternion> dst,
+            Ref<AssimpQuaternion> start,
+            Ref<AssimpQuaternion> end,
             float factor
         ) => T.QuaternionInterpolate(dst, start, end, factor);
 
@@ -4275,7 +4255,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void QuaternionMultiply(aiQuaterniont<float>* dst, aiQuaterniont<float>* q) =>
+        public void QuaternionMultiply(AssimpQuaternion* dst, AssimpQuaternion* q) =>
             T.QuaternionMultiply(dst, q);
 
         [NativeName("aiQuaternionMultiply")]
@@ -4283,24 +4263,22 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void QuaternionMultiply(
-            Ref<aiQuaterniont<float>> dst,
-            Ref<aiQuaterniont<float>> q
-        ) => T.QuaternionMultiply(dst, q);
+        public void QuaternionMultiply(Ref<AssimpQuaternion> dst, Ref<AssimpQuaternion> q) =>
+            T.QuaternionMultiply(dst, q);
 
         [NativeName("aiQuaternionNormalize")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void QuaternionNormalize(aiQuaterniont<float>* q) => T.QuaternionNormalize(q);
+        public void QuaternionNormalize(AssimpQuaternion* q) => T.QuaternionNormalize(q);
 
         [NativeName("aiQuaternionNormalize")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void QuaternionNormalize(Ref<aiQuaterniont<float>> q) => T.QuaternionNormalize(q);
+        public void QuaternionNormalize(Ref<AssimpQuaternion> q) => T.QuaternionNormalize(q);
 
         [NativeName("aiReleaseExportBlob")]
         [NativeFunction("assimp", EntryPoint = "aiReleaseExportBlob")]
@@ -4951,10 +4929,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Vector3RotateByQuaternion(
-            System.Numerics.Vector3* v,
-            aiQuaterniont<float>* q
-        ) => T.Vector3RotateByQuaternion(v, q);
+        public void Vector3RotateByQuaternion(System.Numerics.Vector3* v, AssimpQuaternion* q) =>
+            T.Vector3RotateByQuaternion(v, q);
 
         [NativeName("aiVector3RotateByQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
@@ -4963,7 +4939,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public void Vector3RotateByQuaternion(
             Ref<System.Numerics.Vector3> v,
-            Ref<aiQuaterniont<float>> q
+            Ref<AssimpQuaternion> q
         ) => T.Vector3RotateByQuaternion(v, q);
 
         [NativeName("aiVector3Scale")]
@@ -5121,7 +5097,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CreateQuaternionFromMatrix(
-            aiQuaterniont<float>* quat,
+            AssimpQuaternion* quat,
             aiMatrix3x3t<float>* mat
         ) => Underlying.Value!.CreateQuaternionFromMatrix(quat, mat);
 
@@ -5131,12 +5107,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CreateQuaternionFromMatrix(
-            Ref<aiQuaterniont<float>> quat,
+            Ref<AssimpQuaternion> quat,
             Ref<aiMatrix3x3t<float>> mat
         )
         {
             fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
-            fixed (aiQuaterniont<float>* __dsl_quat = quat)
+            fixed (AssimpQuaternion* __dsl_quat = quat)
             {
                 CreateQuaternionFromMatrix(__dsl_quat, __dsl_mat);
             }
@@ -5150,7 +5126,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void DecomposeMatrix(
             aiMatrix4x4t<float>* mat,
             System.Numerics.Vector3* scaling,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         ) => Underlying.Value!.DecomposeMatrix(mat, scaling, rotation, position);
 
@@ -5162,12 +5138,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void DecomposeMatrix(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<System.Numerics.Vector3> scaling,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         )
         {
             fixed (System.Numerics.Vector3* __dsl_position = position)
-            fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+            fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
             fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
             {
@@ -6202,10 +6178,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3FromQuaternion(
-            aiMatrix3x3t<float>* mat,
-            aiQuaterniont<float>* q
-        ) => Underlying.Value!.Matrix3FromQuaternion(mat, q);
+        public static void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q) =>
+            Underlying.Value!.Matrix3FromQuaternion(mat, q);
 
         [NativeName("aiMatrix3FromQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
@@ -6214,10 +6188,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void Matrix3FromQuaternion(
             Ref<aiMatrix3x3t<float>> mat,
-            Ref<aiQuaterniont<float>> q
+            Ref<AssimpQuaternion> q
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
             {
                 Matrix3FromQuaternion(__dsl_mat, __dsl_q);
@@ -6525,7 +6499,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void Matrix4DecomposeNoScaling(
             aiMatrix4x4t<float>* mat,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         ) => Underlying.Value!.Matrix4DecomposeNoScaling(mat, rotation, position);
 
@@ -6536,12 +6510,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void Matrix4DecomposeNoScaling(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         )
         {
             fixed (System.Numerics.Vector3* __dsl_position = position)
-            fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+            fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
             {
                 Matrix4DecomposeNoScaling(__dsl_mat, __dsl_rotation, __dsl_position);
@@ -6661,7 +6635,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void Matrix4FromScalingQuaternionPosition(
             aiMatrix4x4t<float>* mat,
             System.Numerics.Vector3* scaling,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         ) =>
             Underlying.Value!.Matrix4FromScalingQuaternionPosition(
@@ -6679,12 +6653,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void Matrix4FromScalingQuaternionPosition(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<System.Numerics.Vector3> scaling,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         )
         {
             fixed (System.Numerics.Vector3* __dsl_position = position)
-            fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+            fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
             fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
             {
@@ -6941,7 +6915,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int QuaternionAreEqual(aiQuaterniont<float>* a, aiQuaterniont<float>* b) =>
+        public static int QuaternionAreEqual(AssimpQuaternion* a, AssimpQuaternion* b) =>
             Underlying.Value!.QuaternionAreEqual(a, b);
 
         [NativeName("aiQuaternionAreEqual")]
@@ -6949,13 +6923,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int QuaternionAreEqual(
-            Ref<aiQuaterniont<float>> a,
-            Ref<aiQuaterniont<float>> b
-        )
+        public static int QuaternionAreEqual(Ref<AssimpQuaternion> a, Ref<AssimpQuaternion> b)
         {
-            fixed (aiQuaterniont<float>* __dsl_b = b)
-            fixed (aiQuaterniont<float>* __dsl_a = a)
+            fixed (AssimpQuaternion* __dsl_b = b)
+            fixed (AssimpQuaternion* __dsl_a = a)
             {
                 return (int)QuaternionAreEqual(__dsl_a, __dsl_b);
             }
@@ -6967,8 +6938,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int QuaternionAreEqualEpsilon(
-            aiQuaterniont<float>* a,
-            aiQuaterniont<float>* b,
+            AssimpQuaternion* a,
+            AssimpQuaternion* b,
             float epsilon
         ) => Underlying.Value!.QuaternionAreEqualEpsilon(a, b, epsilon);
 
@@ -6978,13 +6949,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int QuaternionAreEqualEpsilon(
-            Ref<aiQuaterniont<float>> a,
-            Ref<aiQuaterniont<float>> b,
+            Ref<AssimpQuaternion> a,
+            Ref<AssimpQuaternion> b,
             float epsilon
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_b = b)
-            fixed (aiQuaterniont<float>* __dsl_a = a)
+            fixed (AssimpQuaternion* __dsl_b = b)
+            fixed (AssimpQuaternion* __dsl_a = a)
             {
                 return (int)QuaternionAreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
             }
@@ -6995,7 +6966,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionConjugate(aiQuaterniont<float>* q) =>
+        public static void QuaternionConjugate(AssimpQuaternion* q) =>
             Underlying.Value!.QuaternionConjugate(q);
 
         [NativeName("aiQuaternionConjugate")]
@@ -7003,9 +6974,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionConjugate(Ref<aiQuaterniont<float>> q)
+        public static void QuaternionConjugate(Ref<AssimpQuaternion> q)
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionConjugate(__dsl_q);
             }
@@ -7017,7 +6988,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromAxisAngle(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             System.Numerics.Vector3* axis,
             float angle
         ) => Underlying.Value!.QuaternionFromAxisAngle(q, axis, angle);
@@ -7028,13 +6999,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromAxisAngle(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             Ref<System.Numerics.Vector3> axis,
             float angle
         )
         {
             fixed (System.Numerics.Vector3* __dsl_axis = axis)
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionFromAxisAngle(__dsl_q, __dsl_axis, angle);
             }
@@ -7046,7 +7017,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromEulerAngles(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             float x,
             float y,
             float z
@@ -7058,13 +7029,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromEulerAngles(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             float x,
             float y,
             float z
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionFromEulerAngles(__dsl_q, x, y, z);
             }
@@ -7076,7 +7047,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromNormalizedQuaternion(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             System.Numerics.Vector3* normalized
         ) => Underlying.Value!.QuaternionFromNormalizedQuaternion(q, normalized);
 
@@ -7086,12 +7057,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionFromNormalizedQuaternion(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             Ref<System.Numerics.Vector3> normalized
         )
         {
             fixed (System.Numerics.Vector3* __dsl_normalized = normalized)
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionFromNormalizedQuaternion(__dsl_q, __dsl_normalized);
             }
@@ -7103,9 +7074,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionInterpolate(
-            aiQuaterniont<float>* dst,
-            aiQuaterniont<float>* start,
-            aiQuaterniont<float>* end,
+            AssimpQuaternion* dst,
+            AssimpQuaternion* start,
+            AssimpQuaternion* end,
             float factor
         ) => Underlying.Value!.QuaternionInterpolate(dst, start, end, factor);
 
@@ -7115,15 +7086,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void QuaternionInterpolate(
-            Ref<aiQuaterniont<float>> dst,
-            Ref<aiQuaterniont<float>> start,
-            Ref<aiQuaterniont<float>> end,
+            Ref<AssimpQuaternion> dst,
+            Ref<AssimpQuaternion> start,
+            Ref<AssimpQuaternion> end,
             float factor
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_end = end)
-            fixed (aiQuaterniont<float>* __dsl_start = start)
-            fixed (aiQuaterniont<float>* __dsl_dst = dst)
+            fixed (AssimpQuaternion* __dsl_end = end)
+            fixed (AssimpQuaternion* __dsl_start = start)
+            fixed (AssimpQuaternion* __dsl_dst = dst)
             {
                 QuaternionInterpolate(__dsl_dst, __dsl_start, __dsl_end, factor);
             }
@@ -7134,7 +7105,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionMultiply(aiQuaterniont<float>* dst, aiQuaterniont<float>* q) =>
+        public static void QuaternionMultiply(AssimpQuaternion* dst, AssimpQuaternion* q) =>
             Underlying.Value!.QuaternionMultiply(dst, q);
 
         [NativeName("aiQuaternionMultiply")]
@@ -7142,13 +7113,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionMultiply(
-            Ref<aiQuaterniont<float>> dst,
-            Ref<aiQuaterniont<float>> q
-        )
+        public static void QuaternionMultiply(Ref<AssimpQuaternion> dst, Ref<AssimpQuaternion> q)
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
-            fixed (aiQuaterniont<float>* __dsl_dst = dst)
+            fixed (AssimpQuaternion* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_dst = dst)
             {
                 QuaternionMultiply(__dsl_dst, __dsl_q);
             }
@@ -7159,7 +7127,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionNormalize(aiQuaterniont<float>* q) =>
+        public static void QuaternionNormalize(AssimpQuaternion* q) =>
             Underlying.Value!.QuaternionNormalize(q);
 
         [NativeName("aiQuaternionNormalize")]
@@ -7167,9 +7135,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void QuaternionNormalize(Ref<aiQuaterniont<float>> q)
+        public static void QuaternionNormalize(Ref<AssimpQuaternion> q)
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             {
                 QuaternionNormalize(__dsl_q);
             }
@@ -8101,7 +8069,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void Vector3RotateByQuaternion(
             System.Numerics.Vector3* v,
-            aiQuaterniont<float>* q
+            AssimpQuaternion* q
         ) => Underlying.Value!.Vector3RotateByQuaternion(v, q);
 
         [NativeName("aiVector3RotateByQuaternion")]
@@ -8111,10 +8079,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void Vector3RotateByQuaternion(
             Ref<System.Numerics.Vector3> v,
-            Ref<aiQuaterniont<float>> q
+            Ref<AssimpQuaternion> q
         )
         {
-            fixed (aiQuaterniont<float>* __dsl_q = q)
+            fixed (AssimpQuaternion* __dsl_q = q)
             fixed (System.Numerics.Vector3* __dsl_v = v)
             {
                 Vector3RotateByQuaternion(__dsl_v, __dsl_q);
@@ -8652,9 +8620,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiCreateQuaternionFromMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.CreateQuaternionFromMatrix(aiQuaterniont<float>* quat, aiMatrix3x3t<float>* mat) =>
+    void IAssimp.CreateQuaternionFromMatrix(AssimpQuaternion* quat, aiMatrix3x3t<float>* mat) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, aiMatrix3x3t<float>*, void>)(
+            (delegate* unmanaged<AssimpQuaternion*, aiMatrix3x3t<float>*, void>)(
                 _slots[4] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[4] = nativeContext.LoadFunction(
@@ -8668,7 +8636,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CreateQuaternionFromMatrix(
-        aiQuaterniont<float>* quat,
+        AssimpQuaternion* quat,
         aiMatrix3x3t<float>* mat
     ) => DllImport.CreateQuaternionFromMatrix(quat, mat);
 
@@ -8676,12 +8644,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.CreateQuaternionFromMatrix(
-        Ref<aiQuaterniont<float>> quat,
+        Ref<AssimpQuaternion> quat,
         Ref<aiMatrix3x3t<float>> mat
     )
     {
         fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
-        fixed (aiQuaterniont<float>* __dsl_quat = quat)
+        fixed (AssimpQuaternion* __dsl_quat = quat)
         {
             ((IAssimp)this).CreateQuaternionFromMatrix(__dsl_quat, __dsl_mat);
         }
@@ -8691,7 +8659,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CreateQuaternionFromMatrix(
-        Ref<aiQuaterniont<float>> quat,
+        Ref<AssimpQuaternion> quat,
         Ref<aiMatrix3x3t<float>> mat
     ) => DllImport.CreateQuaternionFromMatrix(quat, mat);
 
@@ -8701,14 +8669,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.DecomposeMatrix(
         aiMatrix4x4t<float>* mat,
         System.Numerics.Vector3* scaling,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) =>
         (
             (delegate* unmanaged<
                 aiMatrix4x4t<float>*,
                 System.Numerics.Vector3*,
-                aiQuaterniont<float>*,
+                AssimpQuaternion*,
                 System.Numerics.Vector3*,
                 void>)(
                 _slots[5] is not null and var loadedFnPtr
@@ -8723,7 +8691,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static void DecomposeMatrix(
         aiMatrix4x4t<float>* mat,
         System.Numerics.Vector3* scaling,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) => DllImport.DecomposeMatrix(mat, scaling, rotation, position);
 
@@ -8733,12 +8701,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.DecomposeMatrix(
         Ref<aiMatrix4x4t<float>> mat,
         Ref<System.Numerics.Vector3> scaling,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     )
     {
         fixed (System.Numerics.Vector3* __dsl_position = position)
-        fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+        fixed (AssimpQuaternion* __dsl_rotation = rotation)
         fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
         fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
         {
@@ -8757,7 +8725,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static void DecomposeMatrix(
         Ref<aiMatrix4x4t<float>> mat,
         Ref<System.Numerics.Vector3> scaling,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     ) => DllImport.DecomposeMatrix(mat, scaling, rotation, position);
 
@@ -10528,9 +10496,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, aiQuaterniont<float>* q) =>
+    void IAssimp.Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, aiQuaterniont<float>*, void>)(
+            (delegate* unmanaged<aiMatrix3x3t<float>*, AssimpQuaternion*, void>)(
                 _slots[49] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[49] = nativeContext.LoadFunction("aiMatrix3FromQuaternion", "assimp")
@@ -10540,15 +10508,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, aiQuaterniont<float>* q) =>
+    public static void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q) =>
         DllImport.Matrix3FromQuaternion(mat, q);
 
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3FromQuaternion(Ref<aiMatrix3x3t<float>> mat, Ref<aiQuaterniont<float>> q)
+    void IAssimp.Matrix3FromQuaternion(Ref<aiMatrix3x3t<float>> mat, Ref<AssimpQuaternion> q)
     {
-        fixed (aiQuaterniont<float>* __dsl_q = q)
+        fixed (AssimpQuaternion* __dsl_q = q)
         fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix3FromQuaternion(__dsl_mat, __dsl_q);
@@ -10560,7 +10528,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3FromQuaternion(
         Ref<aiMatrix3x3t<float>> mat,
-        Ref<aiQuaterniont<float>> q
+        Ref<AssimpQuaternion> q
     ) => DllImport.Matrix3FromQuaternion(mat, q);
 
     [NativeName("aiMatrix3FromRotationAroundAxis")]
@@ -11060,13 +11028,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4DecomposeNoScaling(
         aiMatrix4x4t<float>* mat,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) =>
         (
             (delegate* unmanaged<
                 aiMatrix4x4t<float>*,
-                aiQuaterniont<float>*,
+                AssimpQuaternion*,
                 System.Numerics.Vector3*,
                 void>)(
                 _slots[60] is not null and var loadedFnPtr
@@ -11083,7 +11051,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4DecomposeNoScaling(
         aiMatrix4x4t<float>* mat,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) => DllImport.Matrix4DecomposeNoScaling(mat, rotation, position);
 
@@ -11092,12 +11060,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4DecomposeNoScaling(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     )
     {
         fixed (System.Numerics.Vector3* __dsl_position = position)
-        fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+        fixed (AssimpQuaternion* __dsl_rotation = rotation)
         fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4DecomposeNoScaling(__dsl_mat, __dsl_rotation, __dsl_position);
@@ -11109,7 +11077,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4DecomposeNoScaling(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     ) => DllImport.Matrix4DecomposeNoScaling(mat, rotation, position);
 
@@ -11288,14 +11256,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix4FromScalingQuaternionPosition(
         aiMatrix4x4t<float>* mat,
         System.Numerics.Vector3* scaling,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) =>
         (
             (delegate* unmanaged<
                 aiMatrix4x4t<float>*,
                 System.Numerics.Vector3*,
-                aiQuaterniont<float>*,
+                AssimpQuaternion*,
                 System.Numerics.Vector3*,
                 void>)(
                 _slots[65] is not null and var loadedFnPtr
@@ -11313,7 +11281,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static void Matrix4FromScalingQuaternionPosition(
         aiMatrix4x4t<float>* mat,
         System.Numerics.Vector3* scaling,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) => DllImport.Matrix4FromScalingQuaternionPosition(mat, scaling, rotation, position);
 
@@ -11323,12 +11291,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.Matrix4FromScalingQuaternionPosition(
         Ref<aiMatrix4x4t<float>> mat,
         Ref<System.Numerics.Vector3> scaling,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     )
     {
         fixed (System.Numerics.Vector3* __dsl_position = position)
-        fixed (aiQuaterniont<float>* __dsl_rotation = rotation)
+        fixed (AssimpQuaternion* __dsl_rotation = rotation)
         fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
         fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
         {
@@ -11347,7 +11315,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static void Matrix4FromScalingQuaternionPosition(
         Ref<aiMatrix4x4t<float>> mat,
         Ref<System.Numerics.Vector3> scaling,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     ) => DllImport.Matrix4FromScalingQuaternionPosition(mat, scaling, rotation, position);
 
@@ -11743,9 +11711,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionAreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAssimp.QuaternionAreEqual(aiQuaterniont<float>* a, aiQuaterniont<float>* b) =>
+    int IAssimp.QuaternionAreEqual(AssimpQuaternion* a, AssimpQuaternion* b) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, aiQuaterniont<float>*, int>)(
+            (delegate* unmanaged<AssimpQuaternion*, AssimpQuaternion*, int>)(
                 _slots[76] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[76] = nativeContext.LoadFunction("aiQuaternionAreEqual", "assimp")
@@ -11755,16 +11723,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionAreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int QuaternionAreEqual(aiQuaterniont<float>* a, aiQuaterniont<float>* b) =>
+    public static int QuaternionAreEqual(AssimpQuaternion* a, AssimpQuaternion* b) =>
         DllImport.QuaternionAreEqual(a, b);
 
     [NativeName("aiQuaternionAreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAssimp.QuaternionAreEqual(Ref<aiQuaterniont<float>> a, Ref<aiQuaterniont<float>> b)
+    int IAssimp.QuaternionAreEqual(Ref<AssimpQuaternion> a, Ref<AssimpQuaternion> b)
     {
-        fixed (aiQuaterniont<float>* __dsl_b = b)
-        fixed (aiQuaterniont<float>* __dsl_a = a)
+        fixed (AssimpQuaternion* __dsl_b = b)
+        fixed (AssimpQuaternion* __dsl_a = a)
         {
             return (int)((IAssimp)this).QuaternionAreEqual(__dsl_a, __dsl_b);
         }
@@ -11773,21 +11741,19 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionAreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int QuaternionAreEqual(
-        Ref<aiQuaterniont<float>> a,
-        Ref<aiQuaterniont<float>> b
-    ) => DllImport.QuaternionAreEqual(a, b);
+    public static int QuaternionAreEqual(Ref<AssimpQuaternion> a, Ref<AssimpQuaternion> b) =>
+        DllImport.QuaternionAreEqual(a, b);
 
     [NativeName("aiQuaternionAreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     int IAssimp.QuaternionAreEqualEpsilon(
-        aiQuaterniont<float>* a,
-        aiQuaterniont<float>* b,
+        AssimpQuaternion* a,
+        AssimpQuaternion* b,
         float epsilon
     ) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, aiQuaterniont<float>*, float, int>)(
+            (delegate* unmanaged<AssimpQuaternion*, AssimpQuaternion*, float, int>)(
                 _slots[77] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[77] = nativeContext.LoadFunction(
@@ -11801,8 +11767,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static int QuaternionAreEqualEpsilon(
-        aiQuaterniont<float>* a,
-        aiQuaterniont<float>* b,
+        AssimpQuaternion* a,
+        AssimpQuaternion* b,
         float epsilon
     ) => DllImport.QuaternionAreEqualEpsilon(a, b, epsilon);
 
@@ -11810,13 +11776,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     int IAssimp.QuaternionAreEqualEpsilon(
-        Ref<aiQuaterniont<float>> a,
-        Ref<aiQuaterniont<float>> b,
+        Ref<AssimpQuaternion> a,
+        Ref<AssimpQuaternion> b,
         float epsilon
     )
     {
-        fixed (aiQuaterniont<float>* __dsl_b = b)
-        fixed (aiQuaterniont<float>* __dsl_a = a)
+        fixed (AssimpQuaternion* __dsl_b = b)
+        fixed (AssimpQuaternion* __dsl_a = a)
         {
             return (int)((IAssimp)this).QuaternionAreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
         }
@@ -11826,17 +11792,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static int QuaternionAreEqualEpsilon(
-        Ref<aiQuaterniont<float>> a,
-        Ref<aiQuaterniont<float>> b,
+        Ref<AssimpQuaternion> a,
+        Ref<AssimpQuaternion> b,
         float epsilon
     ) => DllImport.QuaternionAreEqualEpsilon(a, b, epsilon);
 
     [NativeName("aiQuaternionConjugate")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.QuaternionConjugate(aiQuaterniont<float>* q) =>
+    void IAssimp.QuaternionConjugate(AssimpQuaternion* q) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, void>)(
+            (delegate* unmanaged<AssimpQuaternion*, void>)(
                 _slots[78] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[78] = nativeContext.LoadFunction("aiQuaternionConjugate", "assimp")
@@ -11846,15 +11812,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionConjugate")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void QuaternionConjugate(aiQuaterniont<float>* q) =>
-        DllImport.QuaternionConjugate(q);
+    public static void QuaternionConjugate(AssimpQuaternion* q) => DllImport.QuaternionConjugate(q);
 
     [NativeName("aiQuaternionConjugate")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.QuaternionConjugate(Ref<aiQuaterniont<float>> q)
+    void IAssimp.QuaternionConjugate(Ref<AssimpQuaternion> q)
     {
-        fixed (aiQuaterniont<float>* __dsl_q = q)
+        fixed (AssimpQuaternion* __dsl_q = q)
         {
             ((IAssimp)this).QuaternionConjugate(__dsl_q);
         }
@@ -11863,19 +11828,19 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionConjugate")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void QuaternionConjugate(Ref<aiQuaterniont<float>> q) =>
+    public static void QuaternionConjugate(Ref<AssimpQuaternion> q) =>
         DllImport.QuaternionConjugate(q);
 
     [NativeName("aiQuaternionFromAxisAngle")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.QuaternionFromAxisAngle(
-        aiQuaterniont<float>* q,
+        AssimpQuaternion* q,
         System.Numerics.Vector3* axis,
         float angle
     ) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, System.Numerics.Vector3*, float, void>)(
+            (delegate* unmanaged<AssimpQuaternion*, System.Numerics.Vector3*, float, void>)(
                 _slots[79] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[79] = nativeContext.LoadFunction("aiQuaternionFromAxisAngle", "assimp")
@@ -11886,7 +11851,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void QuaternionFromAxisAngle(
-        aiQuaterniont<float>* q,
+        AssimpQuaternion* q,
         System.Numerics.Vector3* axis,
         float angle
     ) => DllImport.QuaternionFromAxisAngle(q, axis, angle);
@@ -11895,13 +11860,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.QuaternionFromAxisAngle(
-        Ref<aiQuaterniont<float>> q,
+        Ref<AssimpQuaternion> q,
         Ref<System.Numerics.Vector3> axis,
         float angle
     )
     {
         fixed (System.Numerics.Vector3* __dsl_axis = axis)
-        fixed (aiQuaterniont<float>* __dsl_q = q)
+        fixed (AssimpQuaternion* __dsl_q = q)
         {
             ((IAssimp)this).QuaternionFromAxisAngle(__dsl_q, __dsl_axis, angle);
         }
@@ -11911,7 +11876,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void QuaternionFromAxisAngle(
-        Ref<aiQuaterniont<float>> q,
+        Ref<AssimpQuaternion> q,
         Ref<System.Numerics.Vector3> axis,
         float angle
     ) => DllImport.QuaternionFromAxisAngle(q, axis, angle);
@@ -11919,9 +11884,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionFromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromEulerAngles")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.QuaternionFromEulerAngles(aiQuaterniont<float>* q, float x, float y, float z) =>
+    void IAssimp.QuaternionFromEulerAngles(AssimpQuaternion* q, float x, float y, float z) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, float, float, float, void>)(
+            (delegate* unmanaged<AssimpQuaternion*, float, float, float, void>)(
                 _slots[80] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[80] = nativeContext.LoadFunction(
@@ -11934,19 +11899,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionFromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromEulerAngles")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void QuaternionFromEulerAngles(
-        aiQuaterniont<float>* q,
-        float x,
-        float y,
-        float z
-    ) => DllImport.QuaternionFromEulerAngles(q, x, y, z);
+    public static void QuaternionFromEulerAngles(AssimpQuaternion* q, float x, float y, float z) =>
+        DllImport.QuaternionFromEulerAngles(q, x, y, z);
 
     [NativeName("aiQuaternionFromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromEulerAngles")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.QuaternionFromEulerAngles(Ref<aiQuaterniont<float>> q, float x, float y, float z)
+    void IAssimp.QuaternionFromEulerAngles(Ref<AssimpQuaternion> q, float x, float y, float z)
     {
-        fixed (aiQuaterniont<float>* __dsl_q = q)
+        fixed (AssimpQuaternion* __dsl_q = q)
         {
             ((IAssimp)this).QuaternionFromEulerAngles(__dsl_q, x, y, z);
         }
@@ -11956,7 +11917,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromEulerAngles")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void QuaternionFromEulerAngles(
-        Ref<aiQuaterniont<float>> q,
+        Ref<AssimpQuaternion> q,
         float x,
         float y,
         float z
@@ -11966,11 +11927,11 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.QuaternionFromNormalizedQuaternion(
-        aiQuaterniont<float>* q,
+        AssimpQuaternion* q,
         System.Numerics.Vector3* normalized
     ) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, System.Numerics.Vector3*, void>)(
+            (delegate* unmanaged<AssimpQuaternion*, System.Numerics.Vector3*, void>)(
                 _slots[81] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[81] = nativeContext.LoadFunction(
@@ -11984,7 +11945,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void QuaternionFromNormalizedQuaternion(
-        aiQuaterniont<float>* q,
+        AssimpQuaternion* q,
         System.Numerics.Vector3* normalized
     ) => DllImport.QuaternionFromNormalizedQuaternion(q, normalized);
 
@@ -11992,12 +11953,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.QuaternionFromNormalizedQuaternion(
-        Ref<aiQuaterniont<float>> q,
+        Ref<AssimpQuaternion> q,
         Ref<System.Numerics.Vector3> normalized
     )
     {
         fixed (System.Numerics.Vector3* __dsl_normalized = normalized)
-        fixed (aiQuaterniont<float>* __dsl_q = q)
+        fixed (AssimpQuaternion* __dsl_q = q)
         {
             ((IAssimp)this).QuaternionFromNormalizedQuaternion(__dsl_q, __dsl_normalized);
         }
@@ -12007,7 +11968,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void QuaternionFromNormalizedQuaternion(
-        Ref<aiQuaterniont<float>> q,
+        Ref<AssimpQuaternion> q,
         Ref<System.Numerics.Vector3> normalized
     ) => DllImport.QuaternionFromNormalizedQuaternion(q, normalized);
 
@@ -12015,16 +11976,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionInterpolate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.QuaternionInterpolate(
-        aiQuaterniont<float>* dst,
-        aiQuaterniont<float>* start,
-        aiQuaterniont<float>* end,
+        AssimpQuaternion* dst,
+        AssimpQuaternion* start,
+        AssimpQuaternion* end,
         float factor
     ) =>
         (
             (delegate* unmanaged<
-                aiQuaterniont<float>*,
-                aiQuaterniont<float>*,
-                aiQuaterniont<float>*,
+                AssimpQuaternion*,
+                AssimpQuaternion*,
+                AssimpQuaternion*,
                 float,
                 void>)(
                 _slots[82] is not null and var loadedFnPtr
@@ -12037,9 +11998,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionInterpolate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void QuaternionInterpolate(
-        aiQuaterniont<float>* dst,
-        aiQuaterniont<float>* start,
-        aiQuaterniont<float>* end,
+        AssimpQuaternion* dst,
+        AssimpQuaternion* start,
+        AssimpQuaternion* end,
         float factor
     ) => DllImport.QuaternionInterpolate(dst, start, end, factor);
 
@@ -12047,15 +12008,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionInterpolate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.QuaternionInterpolate(
-        Ref<aiQuaterniont<float>> dst,
-        Ref<aiQuaterniont<float>> start,
-        Ref<aiQuaterniont<float>> end,
+        Ref<AssimpQuaternion> dst,
+        Ref<AssimpQuaternion> start,
+        Ref<AssimpQuaternion> end,
         float factor
     )
     {
-        fixed (aiQuaterniont<float>* __dsl_end = end)
-        fixed (aiQuaterniont<float>* __dsl_start = start)
-        fixed (aiQuaterniont<float>* __dsl_dst = dst)
+        fixed (AssimpQuaternion* __dsl_end = end)
+        fixed (AssimpQuaternion* __dsl_start = start)
+        fixed (AssimpQuaternion* __dsl_dst = dst)
         {
             ((IAssimp)this).QuaternionInterpolate(__dsl_dst, __dsl_start, __dsl_end, factor);
         }
@@ -12065,18 +12026,18 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiQuaternionInterpolate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void QuaternionInterpolate(
-        Ref<aiQuaterniont<float>> dst,
-        Ref<aiQuaterniont<float>> start,
-        Ref<aiQuaterniont<float>> end,
+        Ref<AssimpQuaternion> dst,
+        Ref<AssimpQuaternion> start,
+        Ref<AssimpQuaternion> end,
         float factor
     ) => DllImport.QuaternionInterpolate(dst, start, end, factor);
 
     [NativeName("aiQuaternionMultiply")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.QuaternionMultiply(aiQuaterniont<float>* dst, aiQuaterniont<float>* q) =>
+    void IAssimp.QuaternionMultiply(AssimpQuaternion* dst, AssimpQuaternion* q) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, aiQuaterniont<float>*, void>)(
+            (delegate* unmanaged<AssimpQuaternion*, AssimpQuaternion*, void>)(
                 _slots[83] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[83] = nativeContext.LoadFunction("aiQuaternionMultiply", "assimp")
@@ -12086,16 +12047,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionMultiply")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void QuaternionMultiply(aiQuaterniont<float>* dst, aiQuaterniont<float>* q) =>
+    public static void QuaternionMultiply(AssimpQuaternion* dst, AssimpQuaternion* q) =>
         DllImport.QuaternionMultiply(dst, q);
 
     [NativeName("aiQuaternionMultiply")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.QuaternionMultiply(Ref<aiQuaterniont<float>> dst, Ref<aiQuaterniont<float>> q)
+    void IAssimp.QuaternionMultiply(Ref<AssimpQuaternion> dst, Ref<AssimpQuaternion> q)
     {
-        fixed (aiQuaterniont<float>* __dsl_q = q)
-        fixed (aiQuaterniont<float>* __dsl_dst = dst)
+        fixed (AssimpQuaternion* __dsl_q = q)
+        fixed (AssimpQuaternion* __dsl_dst = dst)
         {
             ((IAssimp)this).QuaternionMultiply(__dsl_dst, __dsl_q);
         }
@@ -12104,17 +12065,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionMultiply")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void QuaternionMultiply(
-        Ref<aiQuaterniont<float>> dst,
-        Ref<aiQuaterniont<float>> q
-    ) => DllImport.QuaternionMultiply(dst, q);
+    public static void QuaternionMultiply(Ref<AssimpQuaternion> dst, Ref<AssimpQuaternion> q) =>
+        DllImport.QuaternionMultiply(dst, q);
 
     [NativeName("aiQuaternionNormalize")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.QuaternionNormalize(aiQuaterniont<float>* q) =>
+    void IAssimp.QuaternionNormalize(AssimpQuaternion* q) =>
         (
-            (delegate* unmanaged<aiQuaterniont<float>*, void>)(
+            (delegate* unmanaged<AssimpQuaternion*, void>)(
                 _slots[84] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[84] = nativeContext.LoadFunction("aiQuaternionNormalize", "assimp")
@@ -12124,15 +12083,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionNormalize")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void QuaternionNormalize(aiQuaterniont<float>* q) =>
-        DllImport.QuaternionNormalize(q);
+    public static void QuaternionNormalize(AssimpQuaternion* q) => DllImport.QuaternionNormalize(q);
 
     [NativeName("aiQuaternionNormalize")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.QuaternionNormalize(Ref<aiQuaterniont<float>> q)
+    void IAssimp.QuaternionNormalize(Ref<AssimpQuaternion> q)
     {
-        fixed (aiQuaterniont<float>* __dsl_q = q)
+        fixed (AssimpQuaternion* __dsl_q = q)
         {
             ((IAssimp)this).QuaternionNormalize(__dsl_q);
         }
@@ -12141,7 +12099,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiQuaternionNormalize")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void QuaternionNormalize(Ref<aiQuaterniont<float>> q) =>
+    public static void QuaternionNormalize(Ref<AssimpQuaternion> q) =>
         DllImport.QuaternionNormalize(q);
 
     [NativeName("aiReleaseExportBlob")]
@@ -13615,9 +13573,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiVector3RotateByQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Vector3RotateByQuaternion(System.Numerics.Vector3* v, aiQuaterniont<float>* q) =>
+    void IAssimp.Vector3RotateByQuaternion(System.Numerics.Vector3* v, AssimpQuaternion* q) =>
         (
-            (delegate* unmanaged<System.Numerics.Vector3*, aiQuaterniont<float>*, void>)(
+            (delegate* unmanaged<System.Numerics.Vector3*, AssimpQuaternion*, void>)(
                 _slots[123] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[123] = nativeContext.LoadFunction(
@@ -13630,20 +13588,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiVector3RotateByQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Vector3RotateByQuaternion(
-        System.Numerics.Vector3* v,
-        aiQuaterniont<float>* q
-    ) => DllImport.Vector3RotateByQuaternion(v, q);
+    public static void Vector3RotateByQuaternion(System.Numerics.Vector3* v, AssimpQuaternion* q) =>
+        DllImport.Vector3RotateByQuaternion(v, q);
 
     [NativeName("aiVector3RotateByQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Vector3RotateByQuaternion(
-        Ref<System.Numerics.Vector3> v,
-        Ref<aiQuaterniont<float>> q
-    )
+    void IAssimp.Vector3RotateByQuaternion(Ref<System.Numerics.Vector3> v, Ref<AssimpQuaternion> q)
     {
-        fixed (aiQuaterniont<float>* __dsl_q = q)
+        fixed (AssimpQuaternion* __dsl_q = q)
         fixed (System.Numerics.Vector3* __dsl_v = v)
         {
             ((IAssimp)this).Vector3RotateByQuaternion(__dsl_v, __dsl_q);
@@ -13655,7 +13608,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Vector3RotateByQuaternion(
         Ref<System.Numerics.Vector3> v,
-        Ref<aiQuaterniont<float>> q
+        Ref<AssimpQuaternion> q
     ) => DllImport.Vector3RotateByQuaternion(v, q);
 
     [NativeName("aiVector3Scale")]
