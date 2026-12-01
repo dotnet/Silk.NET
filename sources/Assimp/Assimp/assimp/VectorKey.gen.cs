@@ -15,7 +15,7 @@ public partial struct VectorKey
     public double MTime;
 
     [NativeName("mValue")]
-    public aiVector3t<float> MValue;
+    public System.Numerics.Vector3 MValue;
 
     [NativeName("mInterpolation")]
     public AnimInterpolation MInterpolation;

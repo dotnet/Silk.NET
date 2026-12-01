@@ -12,34 +12,34 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct AnimMeshMColors
 {
     [NativeName("e0")]
-    public aiColor4t<float>* E0;
+    public System.Numerics.Vector4* E0;
 
     [NativeName("e1")]
-    public aiColor4t<float>* E1;
+    public System.Numerics.Vector4* E1;
 
     [NativeName("e2")]
-    public aiColor4t<float>* E2;
+    public System.Numerics.Vector4* E2;
 
     [NativeName("e3")]
-    public aiColor4t<float>* E3;
+    public System.Numerics.Vector4* E3;
 
     [NativeName("e4")]
-    public aiColor4t<float>* E4;
+    public System.Numerics.Vector4* E4;
 
     [NativeName("e5")]
-    public aiColor4t<float>* E5;
+    public System.Numerics.Vector4* E5;
 
     [NativeName("e6")]
-    public aiColor4t<float>* E6;
+    public System.Numerics.Vector4* E6;
 
     [NativeName("e7")]
-    public aiColor4t<float>* E7;
-    public ref aiColor4t<float>* this[int index]
+    public System.Numerics.Vector4* E7;
+    public ref System.Numerics.Vector4* this[int index]
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get
         {
-            fixed (aiColor4t<float>** pThis = &E0)
+            fixed (System.Numerics.Vector4** pThis = &E0)
             {
                 return ref pThis[index];
             }

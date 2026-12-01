@@ -12,34 +12,34 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct AnimMeshMTextureCoords
 {
     [NativeName("e0")]
-    public aiVector3t<float>* E0;
+    public System.Numerics.Vector3* E0;
 
     [NativeName("e1")]
-    public aiVector3t<float>* E1;
+    public System.Numerics.Vector3* E1;
 
     [NativeName("e2")]
-    public aiVector3t<float>* E2;
+    public System.Numerics.Vector3* E2;
 
     [NativeName("e3")]
-    public aiVector3t<float>* E3;
+    public System.Numerics.Vector3* E3;
 
     [NativeName("e4")]
-    public aiVector3t<float>* E4;
+    public System.Numerics.Vector3* E4;
 
     [NativeName("e5")]
-    public aiVector3t<float>* E5;
+    public System.Numerics.Vector3* E5;
 
     [NativeName("e6")]
-    public aiVector3t<float>* E6;
+    public System.Numerics.Vector3* E6;
 
     [NativeName("e7")]
-    public aiVector3t<float>* E7;
-    public ref aiVector3t<float>* this[int index]
+    public System.Numerics.Vector3* E7;
+    public ref System.Numerics.Vector3* this[int index]
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         get
         {
-            fixed (aiVector3t<float>** pThis = &E0)
+            fixed (System.Numerics.Vector3** pThis = &E0)
             {
                 return ref pThis[index];
             }

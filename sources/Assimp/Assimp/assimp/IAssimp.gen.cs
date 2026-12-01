@@ -65,18 +65,18 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
         static abstract void DecomposeMatrix(
             aiMatrix4x4t<float>* mat,
-            aiVector3t<float>* scaling,
+            System.Numerics.Vector3* scaling,
             aiQuaterniont<float>* rotation,
-            aiVector3t<float>* position
+            System.Numerics.Vector3* position
         );
 
         [NativeName("aiDecomposeMatrix")]
         [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
         static abstract void DecomposeMatrix(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiVector3t<float>> scaling,
+            Ref<System.Numerics.Vector3> scaling,
             Ref<aiQuaterniont<float>> rotation,
-            Ref<aiVector3t<float>> position
+            Ref<System.Numerics.Vector3> position
         );
 
         [NativeName("aiDetachAllLogStreams")]
@@ -232,7 +232,7 @@ public unsafe partial interface IAssimp
             sbyte* pKey,
             uint type,
             uint index,
-            aiColor4t<float>* pOut
+            System.Numerics.Vector4* pOut
         );
 
         [NativeName("aiGetMaterialColor")]
@@ -242,7 +242,7 @@ public unsafe partial interface IAssimp
             Ref<sbyte> pKey,
             uint type,
             uint index,
-            Ref<aiColor4t<float>> pOut
+            Ref<System.Numerics.Vector4> pOut
         );
 
         [NativeName("aiGetMaterialFloatArray")]
@@ -579,7 +579,7 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
         static abstract void Matrix3FromRotationAroundAxis(
             aiMatrix3x3t<float>* mat,
-            aiVector3t<float>* axis,
+            System.Numerics.Vector3* axis,
             float angle
         );
 
@@ -587,7 +587,7 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
         static abstract void Matrix3FromRotationAroundAxis(
             Ref<aiMatrix3x3t<float>> mat,
-            Ref<aiVector3t<float>> axis,
+            Ref<System.Numerics.Vector3> axis,
             float angle
         );
 
@@ -595,16 +595,16 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
         static abstract void Matrix3FromTo(
             aiMatrix3x3t<float>* mat,
-            aiVector3t<float>* from,
-            aiVector3t<float>* to
+            System.Numerics.Vector3* from,
+            System.Numerics.Vector3* to
         );
 
         [NativeName("aiMatrix3FromTo")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
         static abstract void Matrix3FromTo(
             Ref<aiMatrix3x3t<float>> mat,
-            Ref<aiVector3t<float>> from,
-            Ref<aiVector3t<float>> to
+            Ref<System.Numerics.Vector3> from,
+            Ref<System.Numerics.Vector3> to
         );
 
         [NativeName("aiMatrix3Inverse")]
@@ -627,14 +627,14 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
         static abstract void Matrix3Translation(
             aiMatrix3x3t<float>* mat,
-            aiVector2t<float>* translation
+            System.Numerics.Vector2* translation
         );
 
         [NativeName("aiMatrix3Translation")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
         static abstract void Matrix3Translation(
             Ref<aiMatrix3x3t<float>> mat,
-            Ref<aiVector2t<float>> translation
+            Ref<System.Numerics.Vector2> translation
         );
 
         [NativeName("aiMatrix4Add")]
@@ -673,38 +673,38 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
         static abstract void Matrix4DecomposeIntoScalingAxisAnglePosition(
             aiMatrix4x4t<float>* mat,
-            aiVector3t<float>* scaling,
-            aiVector3t<float>* axis,
+            System.Numerics.Vector3* scaling,
+            System.Numerics.Vector3* axis,
             float* angle,
-            aiVector3t<float>* position
+            System.Numerics.Vector3* position
         );
 
         [NativeName("aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
         static abstract void Matrix4DecomposeIntoScalingAxisAnglePosition(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiVector3t<float>> scaling,
-            Ref<aiVector3t<float>> axis,
+            Ref<System.Numerics.Vector3> scaling,
+            Ref<System.Numerics.Vector3> axis,
             Ref<float> angle,
-            Ref<aiVector3t<float>> position
+            Ref<System.Numerics.Vector3> position
         );
 
         [NativeName("aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
         static abstract void Matrix4DecomposeIntoScalingEulerAnglesPosition(
             aiMatrix4x4t<float>* mat,
-            aiVector3t<float>* scaling,
-            aiVector3t<float>* rotation,
-            aiVector3t<float>* position
+            System.Numerics.Vector3* scaling,
+            System.Numerics.Vector3* rotation,
+            System.Numerics.Vector3* position
         );
 
         [NativeName("aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
         static abstract void Matrix4DecomposeIntoScalingEulerAnglesPosition(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiVector3t<float>> scaling,
-            Ref<aiVector3t<float>> rotation,
-            Ref<aiVector3t<float>> position
+            Ref<System.Numerics.Vector3> scaling,
+            Ref<System.Numerics.Vector3> rotation,
+            Ref<System.Numerics.Vector3> position
         );
 
         [NativeName("aiMatrix4DecomposeNoScaling")]
@@ -712,7 +712,7 @@ public unsafe partial interface IAssimp
         static abstract void Matrix4DecomposeNoScaling(
             aiMatrix4x4t<float>* mat,
             aiQuaterniont<float>* rotation,
-            aiVector3t<float>* position
+            System.Numerics.Vector3* position
         );
 
         [NativeName("aiMatrix4DecomposeNoScaling")]
@@ -720,7 +720,7 @@ public unsafe partial interface IAssimp
         static abstract void Matrix4DecomposeNoScaling(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<aiQuaterniont<float>> rotation,
-            Ref<aiVector3t<float>> position
+            Ref<System.Numerics.Vector3> position
         );
 
         [NativeName("aiMatrix4Determinant")]
@@ -764,7 +764,7 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
         static abstract void Matrix4FromRotationAroundAxis(
             aiMatrix4x4t<float>* mat,
-            aiVector3t<float>* axis,
+            System.Numerics.Vector3* axis,
             float angle
         );
 
@@ -772,7 +772,7 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
         static abstract void Matrix4FromRotationAroundAxis(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiVector3t<float>> axis,
+            Ref<System.Numerics.Vector3> axis,
             float angle
         );
 
@@ -780,34 +780,34 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
         static abstract void Matrix4FromScalingQuaternionPosition(
             aiMatrix4x4t<float>* mat,
-            aiVector3t<float>* scaling,
+            System.Numerics.Vector3* scaling,
             aiQuaterniont<float>* rotation,
-            aiVector3t<float>* position
+            System.Numerics.Vector3* position
         );
 
         [NativeName("aiMatrix4FromScalingQuaternionPosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
         static abstract void Matrix4FromScalingQuaternionPosition(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiVector3t<float>> scaling,
+            Ref<System.Numerics.Vector3> scaling,
             Ref<aiQuaterniont<float>> rotation,
-            Ref<aiVector3t<float>> position
+            Ref<System.Numerics.Vector3> position
         );
 
         [NativeName("aiMatrix4FromTo")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
         static abstract void Matrix4FromTo(
             aiMatrix4x4t<float>* mat,
-            aiVector3t<float>* from,
-            aiVector3t<float>* to
+            System.Numerics.Vector3* from,
+            System.Numerics.Vector3* to
         );
 
         [NativeName("aiMatrix4FromTo")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
         static abstract void Matrix4FromTo(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiVector3t<float>> from,
-            Ref<aiVector3t<float>> to
+            Ref<System.Numerics.Vector3> from,
+            Ref<System.Numerics.Vector3> to
         );
 
         [NativeName("aiMatrix4Inverse")]
@@ -852,27 +852,30 @@ public unsafe partial interface IAssimp
 
         [NativeName("aiMatrix4Scaling")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
-        static abstract void Matrix4Scaling(aiMatrix4x4t<float>* mat, aiVector3t<float>* scaling);
+        static abstract void Matrix4Scaling(
+            aiMatrix4x4t<float>* mat,
+            System.Numerics.Vector3* scaling
+        );
 
         [NativeName("aiMatrix4Scaling")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
         static abstract void Matrix4Scaling(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiVector3t<float>> scaling
+            Ref<System.Numerics.Vector3> scaling
         );
 
         [NativeName("aiMatrix4Translation")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
         static abstract void Matrix4Translation(
             aiMatrix4x4t<float>* mat,
-            aiVector3t<float>* translation
+            System.Numerics.Vector3* translation
         );
 
         [NativeName("aiMatrix4Translation")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
         static abstract void Matrix4Translation(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiVector3t<float>> translation
+            Ref<System.Numerics.Vector3> translation
         );
 
         [NativeName("aiMultiplyMatrix3")]
@@ -936,7 +939,7 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
         static abstract void QuaternionFromAxisAngle(
             aiQuaterniont<float>* q,
-            aiVector3t<float>* axis,
+            System.Numerics.Vector3* axis,
             float angle
         );
 
@@ -944,7 +947,7 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
         static abstract void QuaternionFromAxisAngle(
             Ref<aiQuaterniont<float>> q,
-            Ref<aiVector3t<float>> axis,
+            Ref<System.Numerics.Vector3> axis,
             float angle
         );
 
@@ -970,14 +973,14 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
         static abstract void QuaternionFromNormalizedQuaternion(
             aiQuaterniont<float>* q,
-            aiVector3t<float>* normalized
+            System.Numerics.Vector3* normalized
         );
 
         [NativeName("aiQuaternionFromNormalizedQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
         static abstract void QuaternionFromNormalizedQuaternion(
             Ref<aiQuaterniont<float>> q,
-            Ref<aiVector3t<float>> normalized
+            Ref<System.Numerics.Vector3> normalized
         );
 
         [NativeName("aiQuaternionInterpolate")]
@@ -1124,28 +1127,28 @@ public unsafe partial interface IAssimp
         [NativeName("aiTransformVecByMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
         static abstract void TransformVecByMatrix3(
-            aiVector3t<float>* vec,
+            System.Numerics.Vector3* vec,
             aiMatrix3x3t<float>* mat
         );
 
         [NativeName("aiTransformVecByMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
         static abstract void TransformVecByMatrix3(
-            Ref<aiVector3t<float>> vec,
+            Ref<System.Numerics.Vector3> vec,
             Ref<aiMatrix3x3t<float>> mat
         );
 
         [NativeName("aiTransformVecByMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
         static abstract void TransformVecByMatrix4(
-            aiVector3t<float>* vec,
+            System.Numerics.Vector3* vec,
             aiMatrix4x4t<float>* mat
         );
 
         [NativeName("aiTransformVecByMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
         static abstract void TransformVecByMatrix4(
-            Ref<aiVector3t<float>> vec,
+            Ref<System.Numerics.Vector3> vec,
             Ref<aiMatrix4x4t<float>> mat
         );
 
@@ -1167,290 +1170,335 @@ public unsafe partial interface IAssimp
 
         [NativeName("aiVector2Add")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Add")]
-        static abstract void Vector2Add(aiVector2t<float>* dst, aiVector2t<float>* src);
+        static abstract void Vector2Add(System.Numerics.Vector2* dst, System.Numerics.Vector2* src);
 
         [NativeName("aiVector2Add")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Add")]
-        static abstract void Vector2Add(Ref<aiVector2t<float>> dst, Ref<aiVector2t<float>> src);
+        static abstract void Vector2Add(
+            Ref<System.Numerics.Vector2> dst,
+            Ref<System.Numerics.Vector2> src
+        );
 
         [NativeName("aiVector2AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiVector2AreEqual")]
-        static abstract int Vector2AreEqual(aiVector2t<float>* a, aiVector2t<float>* b);
+        static abstract int Vector2AreEqual(System.Numerics.Vector2* a, System.Numerics.Vector2* b);
 
         [NativeName("aiVector2AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiVector2AreEqual")]
-        static abstract int Vector2AreEqual(Ref<aiVector2t<float>> a, Ref<aiVector2t<float>> b);
+        static abstract int Vector2AreEqual(
+            Ref<System.Numerics.Vector2> a,
+            Ref<System.Numerics.Vector2> b
+        );
 
         [NativeName("aiVector2AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiVector2AreEqualEpsilon")]
         static abstract int Vector2AreEqualEpsilon(
-            aiVector2t<float>* a,
-            aiVector2t<float>* b,
+            System.Numerics.Vector2* a,
+            System.Numerics.Vector2* b,
             float epsilon
         );
 
         [NativeName("aiVector2AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiVector2AreEqualEpsilon")]
         static abstract int Vector2AreEqualEpsilon(
-            Ref<aiVector2t<float>> a,
-            Ref<aiVector2t<float>> b,
+            Ref<System.Numerics.Vector2> a,
+            Ref<System.Numerics.Vector2> b,
             float epsilon
         );
 
         [NativeName("aiVector2DivideByScalar")]
         [NativeFunction("assimp", EntryPoint = "aiVector2DivideByScalar")]
-        static abstract void Vector2DivideByScalar(aiVector2t<float>* dst, float s);
+        static abstract void Vector2DivideByScalar(System.Numerics.Vector2* dst, float s);
 
         [NativeName("aiVector2DivideByScalar")]
         [NativeFunction("assimp", EntryPoint = "aiVector2DivideByScalar")]
-        static abstract void Vector2DivideByScalar(Ref<aiVector2t<float>> dst, float s);
-
-        [NativeName("aiVector2DivideByVector")]
-        [NativeFunction("assimp", EntryPoint = "aiVector2DivideByVector")]
-        static abstract void Vector2DivideByVector(aiVector2t<float>* dst, aiVector2t<float>* v);
+        static abstract void Vector2DivideByScalar(Ref<System.Numerics.Vector2> dst, float s);
 
         [NativeName("aiVector2DivideByVector")]
         [NativeFunction("assimp", EntryPoint = "aiVector2DivideByVector")]
         static abstract void Vector2DivideByVector(
-            Ref<aiVector2t<float>> dst,
-            Ref<aiVector2t<float>> v
+            System.Numerics.Vector2* dst,
+            System.Numerics.Vector2* v
+        );
+
+        [NativeName("aiVector2DivideByVector")]
+        [NativeFunction("assimp", EntryPoint = "aiVector2DivideByVector")]
+        static abstract void Vector2DivideByVector(
+            Ref<System.Numerics.Vector2> dst,
+            Ref<System.Numerics.Vector2> v
         );
 
         [NativeName("aiVector2DotProduct")]
         [NativeFunction("assimp", EntryPoint = "aiVector2DotProduct")]
-        static abstract float Vector2DotProduct(aiVector2t<float>* a, aiVector2t<float>* b);
+        static abstract float Vector2DotProduct(
+            System.Numerics.Vector2* a,
+            System.Numerics.Vector2* b
+        );
 
         [NativeName("aiVector2DotProduct")]
         [NativeFunction("assimp", EntryPoint = "aiVector2DotProduct")]
-        static abstract float Vector2DotProduct(Ref<aiVector2t<float>> a, Ref<aiVector2t<float>> b);
+        static abstract float Vector2DotProduct(
+            Ref<System.Numerics.Vector2> a,
+            Ref<System.Numerics.Vector2> b
+        );
 
         [NativeName("aiVector2Length")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Length")]
-        static abstract float Vector2Length(aiVector2t<float>* v);
+        static abstract float Vector2Length(System.Numerics.Vector2* v);
 
         [NativeName("aiVector2Length")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Length")]
-        static abstract float Vector2Length(Ref<aiVector2t<float>> v);
+        static abstract float Vector2Length(Ref<System.Numerics.Vector2> v);
 
         [NativeName("aiVector2Negate")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Negate")]
-        static abstract void Vector2Negate(aiVector2t<float>* dst);
+        static abstract void Vector2Negate(System.Numerics.Vector2* dst);
 
         [NativeName("aiVector2Negate")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Negate")]
-        static abstract void Vector2Negate(Ref<aiVector2t<float>> dst);
+        static abstract void Vector2Negate(Ref<System.Numerics.Vector2> dst);
 
         [NativeName("aiVector2Normalize")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Normalize")]
-        static abstract void Vector2Normalize(aiVector2t<float>* v);
+        static abstract void Vector2Normalize(System.Numerics.Vector2* v);
 
         [NativeName("aiVector2Normalize")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Normalize")]
-        static abstract void Vector2Normalize(Ref<aiVector2t<float>> v);
+        static abstract void Vector2Normalize(Ref<System.Numerics.Vector2> v);
 
         [NativeName("aiVector2Scale")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Scale")]
-        static abstract void Vector2Scale(aiVector2t<float>* dst, float s);
+        static abstract void Vector2Scale(System.Numerics.Vector2* dst, float s);
 
         [NativeName("aiVector2Scale")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Scale")]
-        static abstract void Vector2Scale(Ref<aiVector2t<float>> dst, float s);
+        static abstract void Vector2Scale(Ref<System.Numerics.Vector2> dst, float s);
 
         [NativeName("aiVector2SquareLength")]
         [NativeFunction("assimp", EntryPoint = "aiVector2SquareLength")]
-        static abstract float Vector2SquareLength(aiVector2t<float>* v);
+        static abstract float Vector2SquareLength(System.Numerics.Vector2* v);
 
         [NativeName("aiVector2SquareLength")]
         [NativeFunction("assimp", EntryPoint = "aiVector2SquareLength")]
-        static abstract float Vector2SquareLength(Ref<aiVector2t<float>> v);
-
-        [NativeName("aiVector2Subtract")]
-        [NativeFunction("assimp", EntryPoint = "aiVector2Subtract")]
-        static abstract void Vector2Subtract(aiVector2t<float>* dst, aiVector2t<float>* src);
+        static abstract float Vector2SquareLength(Ref<System.Numerics.Vector2> v);
 
         [NativeName("aiVector2Subtract")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Subtract")]
         static abstract void Vector2Subtract(
-            Ref<aiVector2t<float>> dst,
-            Ref<aiVector2t<float>> src
+            System.Numerics.Vector2* dst,
+            System.Numerics.Vector2* src
         );
 
-        [NativeName("aiVector2SymMul")]
-        [NativeFunction("assimp", EntryPoint = "aiVector2SymMul")]
-        static abstract void Vector2SymMul(aiVector2t<float>* dst, aiVector2t<float>* other);
+        [NativeName("aiVector2Subtract")]
+        [NativeFunction("assimp", EntryPoint = "aiVector2Subtract")]
+        static abstract void Vector2Subtract(
+            Ref<System.Numerics.Vector2> dst,
+            Ref<System.Numerics.Vector2> src
+        );
 
         [NativeName("aiVector2SymMul")]
         [NativeFunction("assimp", EntryPoint = "aiVector2SymMul")]
         static abstract void Vector2SymMul(
-            Ref<aiVector2t<float>> dst,
-            Ref<aiVector2t<float>> other
+            System.Numerics.Vector2* dst,
+            System.Numerics.Vector2* other
+        );
+
+        [NativeName("aiVector2SymMul")]
+        [NativeFunction("assimp", EntryPoint = "aiVector2SymMul")]
+        static abstract void Vector2SymMul(
+            Ref<System.Numerics.Vector2> dst,
+            Ref<System.Numerics.Vector2> other
         );
 
         [NativeName("aiVector3Add")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Add")]
-        static abstract void Vector3Add(aiVector3t<float>* dst, aiVector3t<float>* src);
+        static abstract void Vector3Add(System.Numerics.Vector3* dst, System.Numerics.Vector3* src);
 
         [NativeName("aiVector3Add")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Add")]
-        static abstract void Vector3Add(Ref<aiVector3t<float>> dst, Ref<aiVector3t<float>> src);
+        static abstract void Vector3Add(
+            Ref<System.Numerics.Vector3> dst,
+            Ref<System.Numerics.Vector3> src
+        );
 
         [NativeName("aiVector3AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiVector3AreEqual")]
-        static abstract int Vector3AreEqual(aiVector3t<float>* a, aiVector3t<float>* b);
+        static abstract int Vector3AreEqual(System.Numerics.Vector3* a, System.Numerics.Vector3* b);
 
         [NativeName("aiVector3AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiVector3AreEqual")]
-        static abstract int Vector3AreEqual(Ref<aiVector3t<float>> a, Ref<aiVector3t<float>> b);
+        static abstract int Vector3AreEqual(
+            Ref<System.Numerics.Vector3> a,
+            Ref<System.Numerics.Vector3> b
+        );
 
         [NativeName("aiVector3AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiVector3AreEqualEpsilon")]
         static abstract int Vector3AreEqualEpsilon(
-            aiVector3t<float>* a,
-            aiVector3t<float>* b,
+            System.Numerics.Vector3* a,
+            System.Numerics.Vector3* b,
             float epsilon
         );
 
         [NativeName("aiVector3AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiVector3AreEqualEpsilon")]
         static abstract int Vector3AreEqualEpsilon(
-            Ref<aiVector3t<float>> a,
-            Ref<aiVector3t<float>> b,
+            Ref<System.Numerics.Vector3> a,
+            Ref<System.Numerics.Vector3> b,
             float epsilon
         );
 
         [NativeName("aiVector3CrossProduct")]
         [NativeFunction("assimp", EntryPoint = "aiVector3CrossProduct")]
         static abstract void Vector3CrossProduct(
-            aiVector3t<float>* dst,
-            aiVector3t<float>* a,
-            aiVector3t<float>* b
+            System.Numerics.Vector3* dst,
+            System.Numerics.Vector3* a,
+            System.Numerics.Vector3* b
         );
 
         [NativeName("aiVector3CrossProduct")]
         [NativeFunction("assimp", EntryPoint = "aiVector3CrossProduct")]
         static abstract void Vector3CrossProduct(
-            Ref<aiVector3t<float>> dst,
-            Ref<aiVector3t<float>> a,
-            Ref<aiVector3t<float>> b
+            Ref<System.Numerics.Vector3> dst,
+            Ref<System.Numerics.Vector3> a,
+            Ref<System.Numerics.Vector3> b
         );
 
         [NativeName("aiVector3DivideByScalar")]
         [NativeFunction("assimp", EntryPoint = "aiVector3DivideByScalar")]
-        static abstract void Vector3DivideByScalar(aiVector3t<float>* dst, float s);
+        static abstract void Vector3DivideByScalar(System.Numerics.Vector3* dst, float s);
 
         [NativeName("aiVector3DivideByScalar")]
         [NativeFunction("assimp", EntryPoint = "aiVector3DivideByScalar")]
-        static abstract void Vector3DivideByScalar(Ref<aiVector3t<float>> dst, float s);
-
-        [NativeName("aiVector3DivideByVector")]
-        [NativeFunction("assimp", EntryPoint = "aiVector3DivideByVector")]
-        static abstract void Vector3DivideByVector(aiVector3t<float>* dst, aiVector3t<float>* v);
+        static abstract void Vector3DivideByScalar(Ref<System.Numerics.Vector3> dst, float s);
 
         [NativeName("aiVector3DivideByVector")]
         [NativeFunction("assimp", EntryPoint = "aiVector3DivideByVector")]
         static abstract void Vector3DivideByVector(
-            Ref<aiVector3t<float>> dst,
-            Ref<aiVector3t<float>> v
+            System.Numerics.Vector3* dst,
+            System.Numerics.Vector3* v
+        );
+
+        [NativeName("aiVector3DivideByVector")]
+        [NativeFunction("assimp", EntryPoint = "aiVector3DivideByVector")]
+        static abstract void Vector3DivideByVector(
+            Ref<System.Numerics.Vector3> dst,
+            Ref<System.Numerics.Vector3> v
         );
 
         [NativeName("aiVector3DotProduct")]
         [NativeFunction("assimp", EntryPoint = "aiVector3DotProduct")]
-        static abstract float Vector3DotProduct(aiVector3t<float>* a, aiVector3t<float>* b);
+        static abstract float Vector3DotProduct(
+            System.Numerics.Vector3* a,
+            System.Numerics.Vector3* b
+        );
 
         [NativeName("aiVector3DotProduct")]
         [NativeFunction("assimp", EntryPoint = "aiVector3DotProduct")]
-        static abstract float Vector3DotProduct(Ref<aiVector3t<float>> a, Ref<aiVector3t<float>> b);
+        static abstract float Vector3DotProduct(
+            Ref<System.Numerics.Vector3> a,
+            Ref<System.Numerics.Vector3> b
+        );
 
         [NativeName("aiVector3Length")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Length")]
-        static abstract float Vector3Length(aiVector3t<float>* v);
+        static abstract float Vector3Length(System.Numerics.Vector3* v);
 
         [NativeName("aiVector3Length")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Length")]
-        static abstract float Vector3Length(Ref<aiVector3t<float>> v);
+        static abstract float Vector3Length(Ref<System.Numerics.Vector3> v);
 
         [NativeName("aiVector3LessThan")]
         [NativeFunction("assimp", EntryPoint = "aiVector3LessThan")]
-        static abstract int Vector3LessThan(aiVector3t<float>* a, aiVector3t<float>* b);
+        static abstract int Vector3LessThan(System.Numerics.Vector3* a, System.Numerics.Vector3* b);
 
         [NativeName("aiVector3LessThan")]
         [NativeFunction("assimp", EntryPoint = "aiVector3LessThan")]
-        static abstract int Vector3LessThan(Ref<aiVector3t<float>> a, Ref<aiVector3t<float>> b);
+        static abstract int Vector3LessThan(
+            Ref<System.Numerics.Vector3> a,
+            Ref<System.Numerics.Vector3> b
+        );
 
         [NativeName("aiVector3Negate")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Negate")]
-        static abstract void Vector3Negate(aiVector3t<float>* dst);
+        static abstract void Vector3Negate(System.Numerics.Vector3* dst);
 
         [NativeName("aiVector3Negate")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Negate")]
-        static abstract void Vector3Negate(Ref<aiVector3t<float>> dst);
+        static abstract void Vector3Negate(Ref<System.Numerics.Vector3> dst);
 
         [NativeName("aiVector3Normalize")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Normalize")]
-        static abstract void Vector3Normalize(aiVector3t<float>* v);
+        static abstract void Vector3Normalize(System.Numerics.Vector3* v);
 
         [NativeName("aiVector3Normalize")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Normalize")]
-        static abstract void Vector3Normalize(Ref<aiVector3t<float>> v);
+        static abstract void Vector3Normalize(Ref<System.Numerics.Vector3> v);
 
         [NativeName("aiVector3NormalizeSafe")]
         [NativeFunction("assimp", EntryPoint = "aiVector3NormalizeSafe")]
-        static abstract void Vector3NormalizeSafe(aiVector3t<float>* v);
+        static abstract void Vector3NormalizeSafe(System.Numerics.Vector3* v);
 
         [NativeName("aiVector3NormalizeSafe")]
         [NativeFunction("assimp", EntryPoint = "aiVector3NormalizeSafe")]
-        static abstract void Vector3NormalizeSafe(Ref<aiVector3t<float>> v);
+        static abstract void Vector3NormalizeSafe(Ref<System.Numerics.Vector3> v);
 
         [NativeName("aiVector3RotateByQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
         static abstract void Vector3RotateByQuaternion(
-            aiVector3t<float>* v,
+            System.Numerics.Vector3* v,
             aiQuaterniont<float>* q
         );
 
         [NativeName("aiVector3RotateByQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
         static abstract void Vector3RotateByQuaternion(
-            Ref<aiVector3t<float>> v,
+            Ref<System.Numerics.Vector3> v,
             Ref<aiQuaterniont<float>> q
         );
 
         [NativeName("aiVector3Scale")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Scale")]
-        static abstract void Vector3Scale(aiVector3t<float>* dst, float s);
+        static abstract void Vector3Scale(System.Numerics.Vector3* dst, float s);
 
         [NativeName("aiVector3Scale")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Scale")]
-        static abstract void Vector3Scale(Ref<aiVector3t<float>> dst, float s);
+        static abstract void Vector3Scale(Ref<System.Numerics.Vector3> dst, float s);
 
         [NativeName("aiVector3SquareLength")]
         [NativeFunction("assimp", EntryPoint = "aiVector3SquareLength")]
-        static abstract float Vector3SquareLength(aiVector3t<float>* v);
+        static abstract float Vector3SquareLength(System.Numerics.Vector3* v);
 
         [NativeName("aiVector3SquareLength")]
         [NativeFunction("assimp", EntryPoint = "aiVector3SquareLength")]
-        static abstract float Vector3SquareLength(Ref<aiVector3t<float>> v);
-
-        [NativeName("aiVector3Subtract")]
-        [NativeFunction("assimp", EntryPoint = "aiVector3Subtract")]
-        static abstract void Vector3Subtract(aiVector3t<float>* dst, aiVector3t<float>* src);
+        static abstract float Vector3SquareLength(Ref<System.Numerics.Vector3> v);
 
         [NativeName("aiVector3Subtract")]
         [NativeFunction("assimp", EntryPoint = "aiVector3Subtract")]
         static abstract void Vector3Subtract(
-            Ref<aiVector3t<float>> dst,
-            Ref<aiVector3t<float>> src
+            System.Numerics.Vector3* dst,
+            System.Numerics.Vector3* src
+        );
+
+        [NativeName("aiVector3Subtract")]
+        [NativeFunction("assimp", EntryPoint = "aiVector3Subtract")]
+        static abstract void Vector3Subtract(
+            Ref<System.Numerics.Vector3> dst,
+            Ref<System.Numerics.Vector3> src
         );
 
         [NativeName("aiVector3SymMul")]
         [NativeFunction("assimp", EntryPoint = "aiVector3SymMul")]
-        static abstract void Vector3SymMul(aiVector3t<float>* dst, aiVector3t<float>* other);
+        static abstract void Vector3SymMul(
+            System.Numerics.Vector3* dst,
+            System.Numerics.Vector3* other
+        );
 
         [NativeName("aiVector3SymMul")]
         [NativeFunction("assimp", EntryPoint = "aiVector3SymMul")]
         static abstract void Vector3SymMul(
-            Ref<aiVector3t<float>> dst,
-            Ref<aiVector3t<float>> other
+            Ref<System.Numerics.Vector3> dst,
+            Ref<System.Numerics.Vector3> other
         );
     }
 
@@ -1498,18 +1546,18 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     void DecomposeMatrix(
         aiMatrix4x4t<float>* mat,
-        aiVector3t<float>* scaling,
+        System.Numerics.Vector3* scaling,
         aiQuaterniont<float>* rotation,
-        aiVector3t<float>* position
+        System.Numerics.Vector3* position
     );
 
     [NativeName("aiDecomposeMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     void DecomposeMatrix(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiVector3t<float>> scaling,
+        Ref<System.Numerics.Vector3> scaling,
         Ref<aiQuaterniont<float>> rotation,
-        Ref<aiVector3t<float>> position
+        Ref<System.Numerics.Vector3> position
     );
 
     [NativeName("aiDetachAllLogStreams")]
@@ -1656,7 +1704,7 @@ public unsafe partial interface IAssimp
         sbyte* pKey,
         uint type,
         uint index,
-        aiColor4t<float>* pOut
+        System.Numerics.Vector4* pOut
     );
 
     [NativeName("aiGetMaterialColor")]
@@ -1666,7 +1714,7 @@ public unsafe partial interface IAssimp
         Ref<sbyte> pKey,
         uint type,
         uint index,
-        Ref<aiColor4t<float>> pOut
+        Ref<System.Numerics.Vector4> pOut
     );
 
     [NativeName("aiGetMaterialFloatArray")]
@@ -1976,7 +2024,7 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
     void Matrix3FromRotationAroundAxis(
         aiMatrix3x3t<float>* mat,
-        aiVector3t<float>* axis,
+        System.Numerics.Vector3* axis,
         float angle
     );
 
@@ -1984,20 +2032,24 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
     void Matrix3FromRotationAroundAxis(
         Ref<aiMatrix3x3t<float>> mat,
-        Ref<aiVector3t<float>> axis,
+        Ref<System.Numerics.Vector3> axis,
         float angle
     );
 
     [NativeName("aiMatrix3FromTo")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
-    void Matrix3FromTo(aiMatrix3x3t<float>* mat, aiVector3t<float>* from, aiVector3t<float>* to);
+    void Matrix3FromTo(
+        aiMatrix3x3t<float>* mat,
+        System.Numerics.Vector3* from,
+        System.Numerics.Vector3* to
+    );
 
     [NativeName("aiMatrix3FromTo")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
     void Matrix3FromTo(
         Ref<aiMatrix3x3t<float>> mat,
-        Ref<aiVector3t<float>> from,
-        Ref<aiVector3t<float>> to
+        Ref<System.Numerics.Vector3> from,
+        Ref<System.Numerics.Vector3> to
     );
 
     [NativeName("aiMatrix3Inverse")]
@@ -2018,11 +2070,11 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiMatrix3Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
-    void Matrix3Translation(aiMatrix3x3t<float>* mat, aiVector2t<float>* translation);
+    void Matrix3Translation(aiMatrix3x3t<float>* mat, System.Numerics.Vector2* translation);
 
     [NativeName("aiMatrix3Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
-    void Matrix3Translation(Ref<aiMatrix3x3t<float>> mat, Ref<aiVector2t<float>> translation);
+    void Matrix3Translation(Ref<aiMatrix3x3t<float>> mat, Ref<System.Numerics.Vector2> translation);
 
     [NativeName("aiMatrix4Add")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
@@ -2056,38 +2108,38 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     void Matrix4DecomposeIntoScalingAxisAnglePosition(
         aiMatrix4x4t<float>* mat,
-        aiVector3t<float>* scaling,
-        aiVector3t<float>* axis,
+        System.Numerics.Vector3* scaling,
+        System.Numerics.Vector3* axis,
         float* angle,
-        aiVector3t<float>* position
+        System.Numerics.Vector3* position
     );
 
     [NativeName("aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     void Matrix4DecomposeIntoScalingAxisAnglePosition(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiVector3t<float>> scaling,
-        Ref<aiVector3t<float>> axis,
+        Ref<System.Numerics.Vector3> scaling,
+        Ref<System.Numerics.Vector3> axis,
         Ref<float> angle,
-        Ref<aiVector3t<float>> position
+        Ref<System.Numerics.Vector3> position
     );
 
     [NativeName("aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     void Matrix4DecomposeIntoScalingEulerAnglesPosition(
         aiMatrix4x4t<float>* mat,
-        aiVector3t<float>* scaling,
-        aiVector3t<float>* rotation,
-        aiVector3t<float>* position
+        System.Numerics.Vector3* scaling,
+        System.Numerics.Vector3* rotation,
+        System.Numerics.Vector3* position
     );
 
     [NativeName("aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     void Matrix4DecomposeIntoScalingEulerAnglesPosition(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiVector3t<float>> scaling,
-        Ref<aiVector3t<float>> rotation,
-        Ref<aiVector3t<float>> position
+        Ref<System.Numerics.Vector3> scaling,
+        Ref<System.Numerics.Vector3> rotation,
+        Ref<System.Numerics.Vector3> position
     );
 
     [NativeName("aiMatrix4DecomposeNoScaling")]
@@ -2095,7 +2147,7 @@ public unsafe partial interface IAssimp
     void Matrix4DecomposeNoScaling(
         aiMatrix4x4t<float>* mat,
         aiQuaterniont<float>* rotation,
-        aiVector3t<float>* position
+        System.Numerics.Vector3* position
     );
 
     [NativeName("aiMatrix4DecomposeNoScaling")]
@@ -2103,7 +2155,7 @@ public unsafe partial interface IAssimp
     void Matrix4DecomposeNoScaling(
         Ref<aiMatrix4x4t<float>> mat,
         Ref<aiQuaterniont<float>> rotation,
-        Ref<aiVector3t<float>> position
+        Ref<System.Numerics.Vector3> position
     );
 
     [NativeName("aiMatrix4Determinant")]
@@ -2134,7 +2186,7 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
     void Matrix4FromRotationAroundAxis(
         aiMatrix4x4t<float>* mat,
-        aiVector3t<float>* axis,
+        System.Numerics.Vector3* axis,
         float angle
     );
 
@@ -2142,7 +2194,7 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
     void Matrix4FromRotationAroundAxis(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiVector3t<float>> axis,
+        Ref<System.Numerics.Vector3> axis,
         float angle
     );
 
@@ -2150,30 +2202,34 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
     void Matrix4FromScalingQuaternionPosition(
         aiMatrix4x4t<float>* mat,
-        aiVector3t<float>* scaling,
+        System.Numerics.Vector3* scaling,
         aiQuaterniont<float>* rotation,
-        aiVector3t<float>* position
+        System.Numerics.Vector3* position
     );
 
     [NativeName("aiMatrix4FromScalingQuaternionPosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
     void Matrix4FromScalingQuaternionPosition(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiVector3t<float>> scaling,
+        Ref<System.Numerics.Vector3> scaling,
         Ref<aiQuaterniont<float>> rotation,
-        Ref<aiVector3t<float>> position
+        Ref<System.Numerics.Vector3> position
     );
 
     [NativeName("aiMatrix4FromTo")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
-    void Matrix4FromTo(aiMatrix4x4t<float>* mat, aiVector3t<float>* from, aiVector3t<float>* to);
+    void Matrix4FromTo(
+        aiMatrix4x4t<float>* mat,
+        System.Numerics.Vector3* from,
+        System.Numerics.Vector3* to
+    );
 
     [NativeName("aiMatrix4FromTo")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
     void Matrix4FromTo(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiVector3t<float>> from,
-        Ref<aiVector3t<float>> to
+        Ref<System.Numerics.Vector3> from,
+        Ref<System.Numerics.Vector3> to
     );
 
     [NativeName("aiMatrix4Inverse")]
@@ -2218,19 +2274,19 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiMatrix4Scaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
-    void Matrix4Scaling(aiMatrix4x4t<float>* mat, aiVector3t<float>* scaling);
+    void Matrix4Scaling(aiMatrix4x4t<float>* mat, System.Numerics.Vector3* scaling);
 
     [NativeName("aiMatrix4Scaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
-    void Matrix4Scaling(Ref<aiMatrix4x4t<float>> mat, Ref<aiVector3t<float>> scaling);
+    void Matrix4Scaling(Ref<aiMatrix4x4t<float>> mat, Ref<System.Numerics.Vector3> scaling);
 
     [NativeName("aiMatrix4Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
-    void Matrix4Translation(aiMatrix4x4t<float>* mat, aiVector3t<float>* translation);
+    void Matrix4Translation(aiMatrix4x4t<float>* mat, System.Numerics.Vector3* translation);
 
     [NativeName("aiMatrix4Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
-    void Matrix4Translation(Ref<aiMatrix4x4t<float>> mat, Ref<aiVector3t<float>> translation);
+    void Matrix4Translation(Ref<aiMatrix4x4t<float>> mat, Ref<System.Numerics.Vector3> translation);
 
     [NativeName("aiMultiplyMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
@@ -2278,13 +2334,17 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiQuaternionFromAxisAngle")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
-    void QuaternionFromAxisAngle(aiQuaterniont<float>* q, aiVector3t<float>* axis, float angle);
+    void QuaternionFromAxisAngle(
+        aiQuaterniont<float>* q,
+        System.Numerics.Vector3* axis,
+        float angle
+    );
 
     [NativeName("aiQuaternionFromAxisAngle")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
     void QuaternionFromAxisAngle(
         Ref<aiQuaterniont<float>> q,
-        Ref<aiVector3t<float>> axis,
+        Ref<System.Numerics.Vector3> axis,
         float angle
     );
 
@@ -2298,13 +2358,16 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiQuaternionFromNormalizedQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
-    void QuaternionFromNormalizedQuaternion(aiQuaterniont<float>* q, aiVector3t<float>* normalized);
+    void QuaternionFromNormalizedQuaternion(
+        aiQuaterniont<float>* q,
+        System.Numerics.Vector3* normalized
+    );
 
     [NativeName("aiQuaternionFromNormalizedQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
     void QuaternionFromNormalizedQuaternion(
         Ref<aiQuaterniont<float>> q,
-        Ref<aiVector3t<float>> normalized
+        Ref<System.Numerics.Vector3> normalized
     );
 
     [NativeName("aiQuaternionInterpolate")]
@@ -2419,19 +2482,19 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiTransformVecByMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
-    void TransformVecByMatrix3(aiVector3t<float>* vec, aiMatrix3x3t<float>* mat);
+    void TransformVecByMatrix3(System.Numerics.Vector3* vec, aiMatrix3x3t<float>* mat);
 
     [NativeName("aiTransformVecByMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
-    void TransformVecByMatrix3(Ref<aiVector3t<float>> vec, Ref<aiMatrix3x3t<float>> mat);
+    void TransformVecByMatrix3(Ref<System.Numerics.Vector3> vec, Ref<aiMatrix3x3t<float>> mat);
 
     [NativeName("aiTransformVecByMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
-    void TransformVecByMatrix4(aiVector3t<float>* vec, aiMatrix4x4t<float>* mat);
+    void TransformVecByMatrix4(System.Numerics.Vector3* vec, aiMatrix4x4t<float>* mat);
 
     [NativeName("aiTransformVecByMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
-    void TransformVecByMatrix4(Ref<aiVector3t<float>> vec, Ref<aiMatrix4x4t<float>> mat);
+    void TransformVecByMatrix4(Ref<System.Numerics.Vector3> vec, Ref<aiMatrix4x4t<float>> mat);
 
     [NativeName("aiTransposeMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
@@ -2451,245 +2514,265 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiVector2Add")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Add")]
-    void Vector2Add(aiVector2t<float>* dst, aiVector2t<float>* src);
+    void Vector2Add(System.Numerics.Vector2* dst, System.Numerics.Vector2* src);
 
     [NativeName("aiVector2Add")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Add")]
-    void Vector2Add(Ref<aiVector2t<float>> dst, Ref<aiVector2t<float>> src);
+    void Vector2Add(Ref<System.Numerics.Vector2> dst, Ref<System.Numerics.Vector2> src);
 
     [NativeName("aiVector2AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiVector2AreEqual")]
-    int Vector2AreEqual(aiVector2t<float>* a, aiVector2t<float>* b);
+    int Vector2AreEqual(System.Numerics.Vector2* a, System.Numerics.Vector2* b);
 
     [NativeName("aiVector2AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiVector2AreEqual")]
-    int Vector2AreEqual(Ref<aiVector2t<float>> a, Ref<aiVector2t<float>> b);
+    int Vector2AreEqual(Ref<System.Numerics.Vector2> a, Ref<System.Numerics.Vector2> b);
 
     [NativeName("aiVector2AreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiVector2AreEqualEpsilon")]
-    int Vector2AreEqualEpsilon(aiVector2t<float>* a, aiVector2t<float>* b, float epsilon);
+    int Vector2AreEqualEpsilon(
+        System.Numerics.Vector2* a,
+        System.Numerics.Vector2* b,
+        float epsilon
+    );
 
     [NativeName("aiVector2AreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiVector2AreEqualEpsilon")]
-    int Vector2AreEqualEpsilon(Ref<aiVector2t<float>> a, Ref<aiVector2t<float>> b, float epsilon);
+    int Vector2AreEqualEpsilon(
+        Ref<System.Numerics.Vector2> a,
+        Ref<System.Numerics.Vector2> b,
+        float epsilon
+    );
 
     [NativeName("aiVector2DivideByScalar")]
     [NativeFunction("assimp", EntryPoint = "aiVector2DivideByScalar")]
-    void Vector2DivideByScalar(aiVector2t<float>* dst, float s);
+    void Vector2DivideByScalar(System.Numerics.Vector2* dst, float s);
 
     [NativeName("aiVector2DivideByScalar")]
     [NativeFunction("assimp", EntryPoint = "aiVector2DivideByScalar")]
-    void Vector2DivideByScalar(Ref<aiVector2t<float>> dst, float s);
+    void Vector2DivideByScalar(Ref<System.Numerics.Vector2> dst, float s);
 
     [NativeName("aiVector2DivideByVector")]
     [NativeFunction("assimp", EntryPoint = "aiVector2DivideByVector")]
-    void Vector2DivideByVector(aiVector2t<float>* dst, aiVector2t<float>* v);
+    void Vector2DivideByVector(System.Numerics.Vector2* dst, System.Numerics.Vector2* v);
 
     [NativeName("aiVector2DivideByVector")]
     [NativeFunction("assimp", EntryPoint = "aiVector2DivideByVector")]
-    void Vector2DivideByVector(Ref<aiVector2t<float>> dst, Ref<aiVector2t<float>> v);
+    void Vector2DivideByVector(Ref<System.Numerics.Vector2> dst, Ref<System.Numerics.Vector2> v);
 
     [NativeName("aiVector2DotProduct")]
     [NativeFunction("assimp", EntryPoint = "aiVector2DotProduct")]
-    float Vector2DotProduct(aiVector2t<float>* a, aiVector2t<float>* b);
+    float Vector2DotProduct(System.Numerics.Vector2* a, System.Numerics.Vector2* b);
 
     [NativeName("aiVector2DotProduct")]
     [NativeFunction("assimp", EntryPoint = "aiVector2DotProduct")]
-    float Vector2DotProduct(Ref<aiVector2t<float>> a, Ref<aiVector2t<float>> b);
+    float Vector2DotProduct(Ref<System.Numerics.Vector2> a, Ref<System.Numerics.Vector2> b);
 
     [NativeName("aiVector2Length")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Length")]
-    float Vector2Length(aiVector2t<float>* v);
+    float Vector2Length(System.Numerics.Vector2* v);
 
     [NativeName("aiVector2Length")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Length")]
-    float Vector2Length(Ref<aiVector2t<float>> v);
+    float Vector2Length(Ref<System.Numerics.Vector2> v);
 
     [NativeName("aiVector2Negate")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Negate")]
-    void Vector2Negate(aiVector2t<float>* dst);
+    void Vector2Negate(System.Numerics.Vector2* dst);
 
     [NativeName("aiVector2Negate")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Negate")]
-    void Vector2Negate(Ref<aiVector2t<float>> dst);
+    void Vector2Negate(Ref<System.Numerics.Vector2> dst);
 
     [NativeName("aiVector2Normalize")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Normalize")]
-    void Vector2Normalize(aiVector2t<float>* v);
+    void Vector2Normalize(System.Numerics.Vector2* v);
 
     [NativeName("aiVector2Normalize")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Normalize")]
-    void Vector2Normalize(Ref<aiVector2t<float>> v);
+    void Vector2Normalize(Ref<System.Numerics.Vector2> v);
 
     [NativeName("aiVector2Scale")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Scale")]
-    void Vector2Scale(aiVector2t<float>* dst, float s);
+    void Vector2Scale(System.Numerics.Vector2* dst, float s);
 
     [NativeName("aiVector2Scale")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Scale")]
-    void Vector2Scale(Ref<aiVector2t<float>> dst, float s);
+    void Vector2Scale(Ref<System.Numerics.Vector2> dst, float s);
 
     [NativeName("aiVector2SquareLength")]
     [NativeFunction("assimp", EntryPoint = "aiVector2SquareLength")]
-    float Vector2SquareLength(aiVector2t<float>* v);
+    float Vector2SquareLength(System.Numerics.Vector2* v);
 
     [NativeName("aiVector2SquareLength")]
     [NativeFunction("assimp", EntryPoint = "aiVector2SquareLength")]
-    float Vector2SquareLength(Ref<aiVector2t<float>> v);
+    float Vector2SquareLength(Ref<System.Numerics.Vector2> v);
 
     [NativeName("aiVector2Subtract")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Subtract")]
-    void Vector2Subtract(aiVector2t<float>* dst, aiVector2t<float>* src);
+    void Vector2Subtract(System.Numerics.Vector2* dst, System.Numerics.Vector2* src);
 
     [NativeName("aiVector2Subtract")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Subtract")]
-    void Vector2Subtract(Ref<aiVector2t<float>> dst, Ref<aiVector2t<float>> src);
+    void Vector2Subtract(Ref<System.Numerics.Vector2> dst, Ref<System.Numerics.Vector2> src);
 
     [NativeName("aiVector2SymMul")]
     [NativeFunction("assimp", EntryPoint = "aiVector2SymMul")]
-    void Vector2SymMul(aiVector2t<float>* dst, aiVector2t<float>* other);
+    void Vector2SymMul(System.Numerics.Vector2* dst, System.Numerics.Vector2* other);
 
     [NativeName("aiVector2SymMul")]
     [NativeFunction("assimp", EntryPoint = "aiVector2SymMul")]
-    void Vector2SymMul(Ref<aiVector2t<float>> dst, Ref<aiVector2t<float>> other);
+    void Vector2SymMul(Ref<System.Numerics.Vector2> dst, Ref<System.Numerics.Vector2> other);
 
     [NativeName("aiVector3Add")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Add")]
-    void Vector3Add(aiVector3t<float>* dst, aiVector3t<float>* src);
+    void Vector3Add(System.Numerics.Vector3* dst, System.Numerics.Vector3* src);
 
     [NativeName("aiVector3Add")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Add")]
-    void Vector3Add(Ref<aiVector3t<float>> dst, Ref<aiVector3t<float>> src);
+    void Vector3Add(Ref<System.Numerics.Vector3> dst, Ref<System.Numerics.Vector3> src);
 
     [NativeName("aiVector3AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiVector3AreEqual")]
-    int Vector3AreEqual(aiVector3t<float>* a, aiVector3t<float>* b);
+    int Vector3AreEqual(System.Numerics.Vector3* a, System.Numerics.Vector3* b);
 
     [NativeName("aiVector3AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiVector3AreEqual")]
-    int Vector3AreEqual(Ref<aiVector3t<float>> a, Ref<aiVector3t<float>> b);
+    int Vector3AreEqual(Ref<System.Numerics.Vector3> a, Ref<System.Numerics.Vector3> b);
 
     [NativeName("aiVector3AreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiVector3AreEqualEpsilon")]
-    int Vector3AreEqualEpsilon(aiVector3t<float>* a, aiVector3t<float>* b, float epsilon);
+    int Vector3AreEqualEpsilon(
+        System.Numerics.Vector3* a,
+        System.Numerics.Vector3* b,
+        float epsilon
+    );
 
     [NativeName("aiVector3AreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiVector3AreEqualEpsilon")]
-    int Vector3AreEqualEpsilon(Ref<aiVector3t<float>> a, Ref<aiVector3t<float>> b, float epsilon);
-
-    [NativeName("aiVector3CrossProduct")]
-    [NativeFunction("assimp", EntryPoint = "aiVector3CrossProduct")]
-    void Vector3CrossProduct(aiVector3t<float>* dst, aiVector3t<float>* a, aiVector3t<float>* b);
+    int Vector3AreEqualEpsilon(
+        Ref<System.Numerics.Vector3> a,
+        Ref<System.Numerics.Vector3> b,
+        float epsilon
+    );
 
     [NativeName("aiVector3CrossProduct")]
     [NativeFunction("assimp", EntryPoint = "aiVector3CrossProduct")]
     void Vector3CrossProduct(
-        Ref<aiVector3t<float>> dst,
-        Ref<aiVector3t<float>> a,
-        Ref<aiVector3t<float>> b
+        System.Numerics.Vector3* dst,
+        System.Numerics.Vector3* a,
+        System.Numerics.Vector3* b
+    );
+
+    [NativeName("aiVector3CrossProduct")]
+    [NativeFunction("assimp", EntryPoint = "aiVector3CrossProduct")]
+    void Vector3CrossProduct(
+        Ref<System.Numerics.Vector3> dst,
+        Ref<System.Numerics.Vector3> a,
+        Ref<System.Numerics.Vector3> b
     );
 
     [NativeName("aiVector3DivideByScalar")]
     [NativeFunction("assimp", EntryPoint = "aiVector3DivideByScalar")]
-    void Vector3DivideByScalar(aiVector3t<float>* dst, float s);
+    void Vector3DivideByScalar(System.Numerics.Vector3* dst, float s);
 
     [NativeName("aiVector3DivideByScalar")]
     [NativeFunction("assimp", EntryPoint = "aiVector3DivideByScalar")]
-    void Vector3DivideByScalar(Ref<aiVector3t<float>> dst, float s);
+    void Vector3DivideByScalar(Ref<System.Numerics.Vector3> dst, float s);
 
     [NativeName("aiVector3DivideByVector")]
     [NativeFunction("assimp", EntryPoint = "aiVector3DivideByVector")]
-    void Vector3DivideByVector(aiVector3t<float>* dst, aiVector3t<float>* v);
+    void Vector3DivideByVector(System.Numerics.Vector3* dst, System.Numerics.Vector3* v);
 
     [NativeName("aiVector3DivideByVector")]
     [NativeFunction("assimp", EntryPoint = "aiVector3DivideByVector")]
-    void Vector3DivideByVector(Ref<aiVector3t<float>> dst, Ref<aiVector3t<float>> v);
+    void Vector3DivideByVector(Ref<System.Numerics.Vector3> dst, Ref<System.Numerics.Vector3> v);
 
     [NativeName("aiVector3DotProduct")]
     [NativeFunction("assimp", EntryPoint = "aiVector3DotProduct")]
-    float Vector3DotProduct(aiVector3t<float>* a, aiVector3t<float>* b);
+    float Vector3DotProduct(System.Numerics.Vector3* a, System.Numerics.Vector3* b);
 
     [NativeName("aiVector3DotProduct")]
     [NativeFunction("assimp", EntryPoint = "aiVector3DotProduct")]
-    float Vector3DotProduct(Ref<aiVector3t<float>> a, Ref<aiVector3t<float>> b);
+    float Vector3DotProduct(Ref<System.Numerics.Vector3> a, Ref<System.Numerics.Vector3> b);
 
     [NativeName("aiVector3Length")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Length")]
-    float Vector3Length(aiVector3t<float>* v);
+    float Vector3Length(System.Numerics.Vector3* v);
 
     [NativeName("aiVector3Length")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Length")]
-    float Vector3Length(Ref<aiVector3t<float>> v);
+    float Vector3Length(Ref<System.Numerics.Vector3> v);
 
     [NativeName("aiVector3LessThan")]
     [NativeFunction("assimp", EntryPoint = "aiVector3LessThan")]
-    int Vector3LessThan(aiVector3t<float>* a, aiVector3t<float>* b);
+    int Vector3LessThan(System.Numerics.Vector3* a, System.Numerics.Vector3* b);
 
     [NativeName("aiVector3LessThan")]
     [NativeFunction("assimp", EntryPoint = "aiVector3LessThan")]
-    int Vector3LessThan(Ref<aiVector3t<float>> a, Ref<aiVector3t<float>> b);
+    int Vector3LessThan(Ref<System.Numerics.Vector3> a, Ref<System.Numerics.Vector3> b);
 
     [NativeName("aiVector3Negate")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Negate")]
-    void Vector3Negate(aiVector3t<float>* dst);
+    void Vector3Negate(System.Numerics.Vector3* dst);
 
     [NativeName("aiVector3Negate")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Negate")]
-    void Vector3Negate(Ref<aiVector3t<float>> dst);
+    void Vector3Negate(Ref<System.Numerics.Vector3> dst);
 
     [NativeName("aiVector3Normalize")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Normalize")]
-    void Vector3Normalize(aiVector3t<float>* v);
+    void Vector3Normalize(System.Numerics.Vector3* v);
 
     [NativeName("aiVector3Normalize")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Normalize")]
-    void Vector3Normalize(Ref<aiVector3t<float>> v);
+    void Vector3Normalize(Ref<System.Numerics.Vector3> v);
 
     [NativeName("aiVector3NormalizeSafe")]
     [NativeFunction("assimp", EntryPoint = "aiVector3NormalizeSafe")]
-    void Vector3NormalizeSafe(aiVector3t<float>* v);
+    void Vector3NormalizeSafe(System.Numerics.Vector3* v);
 
     [NativeName("aiVector3NormalizeSafe")]
     [NativeFunction("assimp", EntryPoint = "aiVector3NormalizeSafe")]
-    void Vector3NormalizeSafe(Ref<aiVector3t<float>> v);
+    void Vector3NormalizeSafe(Ref<System.Numerics.Vector3> v);
 
     [NativeName("aiVector3RotateByQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
-    void Vector3RotateByQuaternion(aiVector3t<float>* v, aiQuaterniont<float>* q);
+    void Vector3RotateByQuaternion(System.Numerics.Vector3* v, aiQuaterniont<float>* q);
 
     [NativeName("aiVector3RotateByQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
-    void Vector3RotateByQuaternion(Ref<aiVector3t<float>> v, Ref<aiQuaterniont<float>> q);
+    void Vector3RotateByQuaternion(Ref<System.Numerics.Vector3> v, Ref<aiQuaterniont<float>> q);
 
     [NativeName("aiVector3Scale")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Scale")]
-    void Vector3Scale(aiVector3t<float>* dst, float s);
+    void Vector3Scale(System.Numerics.Vector3* dst, float s);
 
     [NativeName("aiVector3Scale")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Scale")]
-    void Vector3Scale(Ref<aiVector3t<float>> dst, float s);
+    void Vector3Scale(Ref<System.Numerics.Vector3> dst, float s);
 
     [NativeName("aiVector3SquareLength")]
     [NativeFunction("assimp", EntryPoint = "aiVector3SquareLength")]
-    float Vector3SquareLength(aiVector3t<float>* v);
+    float Vector3SquareLength(System.Numerics.Vector3* v);
 
     [NativeName("aiVector3SquareLength")]
     [NativeFunction("assimp", EntryPoint = "aiVector3SquareLength")]
-    float Vector3SquareLength(Ref<aiVector3t<float>> v);
+    float Vector3SquareLength(Ref<System.Numerics.Vector3> v);
 
     [NativeName("aiVector3Subtract")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Subtract")]
-    void Vector3Subtract(aiVector3t<float>* dst, aiVector3t<float>* src);
+    void Vector3Subtract(System.Numerics.Vector3* dst, System.Numerics.Vector3* src);
 
     [NativeName("aiVector3Subtract")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Subtract")]
-    void Vector3Subtract(Ref<aiVector3t<float>> dst, Ref<aiVector3t<float>> src);
+    void Vector3Subtract(Ref<System.Numerics.Vector3> dst, Ref<System.Numerics.Vector3> src);
 
     [NativeName("aiVector3SymMul")]
     [NativeFunction("assimp", EntryPoint = "aiVector3SymMul")]
-    void Vector3SymMul(aiVector3t<float>* dst, aiVector3t<float>* other);
+    void Vector3SymMul(System.Numerics.Vector3* dst, System.Numerics.Vector3* other);
 
     [NativeName("aiVector3SymMul")]
     [NativeFunction("assimp", EntryPoint = "aiVector3SymMul")]
-    void Vector3SymMul(Ref<aiVector3t<float>> dst, Ref<aiVector3t<float>> other);
+    void Vector3SymMul(Ref<System.Numerics.Vector3> dst, Ref<System.Numerics.Vector3> other);
 }

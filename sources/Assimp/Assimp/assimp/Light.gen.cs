@@ -18,13 +18,13 @@ public partial struct Light
     public LightSourceType MType;
 
     [NativeName("mPosition")]
-    public aiVector3t<float> MPosition;
+    public System.Numerics.Vector3 MPosition;
 
     [NativeName("mDirection")]
-    public aiVector3t<float> MDirection;
+    public System.Numerics.Vector3 MDirection;
 
     [NativeName("mUp")]
-    public aiVector3t<float> MUp;
+    public System.Numerics.Vector3 MUp;
 
     [NativeName("mAttenuationConstant")]
     public float MAttenuationConstant;
@@ -51,5 +51,5 @@ public partial struct Light
     public float MAngleOuterCone;
 
     [NativeName("mSize")]
-    public aiVector2t<float> MSize;
+    public System.Numerics.Vector2 MSize;
 }

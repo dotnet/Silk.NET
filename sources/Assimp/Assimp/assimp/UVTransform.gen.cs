@@ -12,10 +12,10 @@ namespace Silk.NET.Assimp;
 public partial struct UVTransform
 {
     [NativeName("mTranslation")]
-    public aiVector2t<float> MTranslation;
+    public System.Numerics.Vector2 MTranslation;
 
     [NativeName("mScaling")]
-    public aiVector2t<float> MScaling;
+    public System.Numerics.Vector2 MScaling;
 
     [NativeName("mRotation")]
     public float MRotation;

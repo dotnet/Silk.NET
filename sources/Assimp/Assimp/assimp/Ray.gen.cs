@@ -12,8 +12,8 @@ namespace Silk.NET.Assimp;
 public partial struct Ray
 {
     [NativeName("pos")]
-    public aiVector3t<float> Pos;
+    public System.Numerics.Vector3 Pos;
 
     [NativeName("dir")]
-    public aiVector3t<float> Dir;
+    public System.Numerics.Vector3 Dir;
 }
