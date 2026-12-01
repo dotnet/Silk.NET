@@ -26,7 +26,7 @@ partial class Assimp(INativeContext nativeContext) : IDisposable
         public static void MakeCurrent(IAssimp ctx) => Underlying.Value = ctx;
     }
 
-    private readonly unsafe void*[] _slots = new void*[128];
+    private readonly unsafe void*[] _slots = new void*[129];
     public static IAssimp Instance { get; } = new StaticWrapper<DllImport>();
 
     public static IAssimp Create() => Instance;

@@ -22,8 +22,8 @@ Silk.NET.Assimp
 ../../../submodules/assimp/include/assimp/cexport.h
 ../../../submodules/assimp/include/assimp/cfileio.h
 ../../../submodules/assimp/include/assimp/cimport.h
+../../../submodules/assimp/include/assimp/importerdesc.h
 ../../../submodules/assimp/include/assimp/light.h
-../../../submodules/assimp/include/assimp/material.h
 ../../../submodules/assimp/include/assimp/material.h
 ../../../submodules/assimp/include/assimp/mesh.h
 ../../../submodules/assimp/include/assimp/metadata.h

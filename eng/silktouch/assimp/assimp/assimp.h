@@ -3,8 +3,8 @@
 #include <assimp/cexport.h>
 #include <assimp/cfileio.h>
 #include <assimp/cimport.h>
+#include <assimp/importerdesc.h>
 #include <assimp/light.h>
-#include <assimp/material.h>
 #include <assimp/material.h>
 #include <assimp/mesh.h>
 #include <assimp/metadata.h>

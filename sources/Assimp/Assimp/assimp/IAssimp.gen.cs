@@ -205,17 +205,25 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
         static abstract void GetExtensionList(Ref<String> szOut);
 
+        [NativeName("aiGetImporterDesc")]
+        [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+        static abstract ImporterDesc* GetImporterDesc(sbyte* extension);
+
+        [NativeName("aiGetImporterDesc")]
+        [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+        static abstract Ptr<ImporterDesc> GetImporterDesc(Ref<sbyte> extension);
+
         [NativeName("aiGetImportFormatCount")]
         [NativeFunction("assimp", EntryPoint = "aiGetImportFormatCount")]
         static abstract nuint GetImportFormatCount();
 
         [NativeName("aiGetImportFormatDescription")]
         [NativeFunction("assimp", EntryPoint = "aiGetImportFormatDescription")]
-        static abstract Ptr<aiImporterDesc> GetImportFormatDescription(nuint pIndex);
+        static abstract Ptr<ImporterDesc> GetImportFormatDescription(nuint pIndex);
 
         [NativeName("aiGetImportFormatDescription")]
         [NativeFunction("assimp", EntryPoint = "aiGetImportFormatDescription")]
-        static abstract aiImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex);
+        static abstract ImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex);
 
         [NativeName("aiGetLegalString")]
         [NativeFunction("assimp", EntryPoint = "aiGetLegalString")]
@@ -1707,17 +1715,25 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
     void GetExtensionList(Ref<String> szOut);
 
+    [NativeName("aiGetImporterDesc")]
+    [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+    ImporterDesc* GetImporterDesc(sbyte* extension);
+
+    [NativeName("aiGetImporterDesc")]
+    [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
+    Ptr<ImporterDesc> GetImporterDesc(Ref<sbyte> extension);
+
     [NativeName("aiGetImportFormatCount")]
     [NativeFunction("assimp", EntryPoint = "aiGetImportFormatCount")]
     nuint GetImportFormatCount();
 
     [NativeName("aiGetImportFormatDescription")]
     [NativeFunction("assimp", EntryPoint = "aiGetImportFormatDescription")]
-    Ptr<aiImporterDesc> GetImportFormatDescription(nuint pIndex);
+    Ptr<ImporterDesc> GetImportFormatDescription(nuint pIndex);
 
     [NativeName("aiGetImportFormatDescription")]
     [NativeFunction("assimp", EntryPoint = "aiGetImportFormatDescription")]
-    aiImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex);
+    ImporterDesc* GetImportFormatDescriptionRaw(nuint pIndex);
 
     [NativeName("aiGetLegalString")]
     [NativeFunction("assimp", EntryPoint = "aiGetLegalString")]
