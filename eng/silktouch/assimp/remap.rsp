@@ -10,8 +10,12 @@ aiVector2t<float>=System.Numerics.Vector2
 aiVector3t<float>=System.Numerics.Vector3
 aiVector4t<float>=System.Numerics.Vector4
 
-aiColor3t<float>=System.Numerics.Vector3
-aiColor4t<float>=System.Numerics.Vector4
+aiColor3D=System.Numerics.Vector3
+aiColor4D=System.Numerics.Vector4
 
 aiQuaternion=AssimpQuaternion
 aiQuaterniont<float>=AssimpQuaternion
+
+--exclude
+aiColor3D
+aiColor4D
