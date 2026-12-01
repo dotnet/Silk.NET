@@ -36,13 +36,13 @@ public partial struct Light
     public float MAttenuationQuadratic;
 
     [NativeName("mColorDiffuse")]
-    public Color3D MColorDiffuse;
+    public System.Numerics.Vector3 MColorDiffuse;
 
     [NativeName("mColorSpecular")]
-    public Color3D MColorSpecular;
+    public System.Numerics.Vector3 MColorSpecular;
 
     [NativeName("mColorAmbient")]
-    public Color3D MColorAmbient;
+    public System.Numerics.Vector3 MColorAmbient;
 
     [NativeName("mAngleInnerCone")]
     public float MAngleInnerCone;
