@@ -50,14 +50,14 @@ public unsafe partial interface IAssimp
         [NativeName("aiCreateQuaternionFromMatrix")]
         [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
         static abstract void CreateQuaternionFromMatrix(
-            aiQuaterniont<float>* quat,
+            AssimpQuaternion* quat,
             aiMatrix3x3t<float>* mat
         );
 
         [NativeName("aiCreateQuaternionFromMatrix")]
         [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
         static abstract void CreateQuaternionFromMatrix(
-            Ref<aiQuaterniont<float>> quat,
+            Ref<AssimpQuaternion> quat,
             Ref<aiMatrix3x3t<float>> mat
         );
 
@@ -66,7 +66,7 @@ public unsafe partial interface IAssimp
         static abstract void DecomposeMatrix(
             aiMatrix4x4t<float>* mat,
             System.Numerics.Vector3* scaling,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         );
 
@@ -75,7 +75,7 @@ public unsafe partial interface IAssimp
         static abstract void DecomposeMatrix(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<System.Numerics.Vector3> scaling,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         );
 
@@ -563,16 +563,13 @@ public unsafe partial interface IAssimp
 
         [NativeName("aiMatrix3FromQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
-        static abstract void Matrix3FromQuaternion(
-            aiMatrix3x3t<float>* mat,
-            aiQuaterniont<float>* q
-        );
+        static abstract void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q);
 
         [NativeName("aiMatrix3FromQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
         static abstract void Matrix3FromQuaternion(
             Ref<aiMatrix3x3t<float>> mat,
-            Ref<aiQuaterniont<float>> q
+            Ref<AssimpQuaternion> q
         );
 
         [NativeName("aiMatrix3FromRotationAroundAxis")]
@@ -711,7 +708,7 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
         static abstract void Matrix4DecomposeNoScaling(
             aiMatrix4x4t<float>* mat,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         );
 
@@ -719,7 +716,7 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
         static abstract void Matrix4DecomposeNoScaling(
             Ref<aiMatrix4x4t<float>> mat,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         );
 
@@ -781,7 +778,7 @@ public unsafe partial interface IAssimp
         static abstract void Matrix4FromScalingQuaternionPosition(
             aiMatrix4x4t<float>* mat,
             System.Numerics.Vector3* scaling,
-            aiQuaterniont<float>* rotation,
+            AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         );
 
@@ -790,7 +787,7 @@ public unsafe partial interface IAssimp
         static abstract void Matrix4FromScalingQuaternionPosition(
             Ref<aiMatrix4x4t<float>> mat,
             Ref<System.Numerics.Vector3> scaling,
-            Ref<aiQuaterniont<float>> rotation,
+            Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         );
 
@@ -902,43 +899,40 @@ public unsafe partial interface IAssimp
 
         [NativeName("aiQuaternionAreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
-        static abstract int QuaternionAreEqual(aiQuaterniont<float>* a, aiQuaterniont<float>* b);
+        static abstract int QuaternionAreEqual(AssimpQuaternion* a, AssimpQuaternion* b);
 
         [NativeName("aiQuaternionAreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
-        static abstract int QuaternionAreEqual(
-            Ref<aiQuaterniont<float>> a,
-            Ref<aiQuaterniont<float>> b
-        );
+        static abstract int QuaternionAreEqual(Ref<AssimpQuaternion> a, Ref<AssimpQuaternion> b);
 
         [NativeName("aiQuaternionAreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqualEpsilon")]
         static abstract int QuaternionAreEqualEpsilon(
-            aiQuaterniont<float>* a,
-            aiQuaterniont<float>* b,
+            AssimpQuaternion* a,
+            AssimpQuaternion* b,
             float epsilon
         );
 
         [NativeName("aiQuaternionAreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqualEpsilon")]
         static abstract int QuaternionAreEqualEpsilon(
-            Ref<aiQuaterniont<float>> a,
-            Ref<aiQuaterniont<float>> b,
+            Ref<AssimpQuaternion> a,
+            Ref<AssimpQuaternion> b,
             float epsilon
         );
 
         [NativeName("aiQuaternionConjugate")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
-        static abstract void QuaternionConjugate(aiQuaterniont<float>* q);
+        static abstract void QuaternionConjugate(AssimpQuaternion* q);
 
         [NativeName("aiQuaternionConjugate")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
-        static abstract void QuaternionConjugate(Ref<aiQuaterniont<float>> q);
+        static abstract void QuaternionConjugate(Ref<AssimpQuaternion> q);
 
         [NativeName("aiQuaternionFromAxisAngle")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
         static abstract void QuaternionFromAxisAngle(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             System.Numerics.Vector3* axis,
             float angle
         );
@@ -946,7 +940,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiQuaternionFromAxisAngle")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
         static abstract void QuaternionFromAxisAngle(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             Ref<System.Numerics.Vector3> axis,
             float angle
         );
@@ -954,7 +948,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiQuaternionFromEulerAngles")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromEulerAngles")]
         static abstract void QuaternionFromEulerAngles(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             float x,
             float y,
             float z
@@ -963,7 +957,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiQuaternionFromEulerAngles")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromEulerAngles")]
         static abstract void QuaternionFromEulerAngles(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             float x,
             float y,
             float z
@@ -972,53 +966,50 @@ public unsafe partial interface IAssimp
         [NativeName("aiQuaternionFromNormalizedQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
         static abstract void QuaternionFromNormalizedQuaternion(
-            aiQuaterniont<float>* q,
+            AssimpQuaternion* q,
             System.Numerics.Vector3* normalized
         );
 
         [NativeName("aiQuaternionFromNormalizedQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
         static abstract void QuaternionFromNormalizedQuaternion(
-            Ref<aiQuaterniont<float>> q,
+            Ref<AssimpQuaternion> q,
             Ref<System.Numerics.Vector3> normalized
         );
 
         [NativeName("aiQuaternionInterpolate")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionInterpolate")]
         static abstract void QuaternionInterpolate(
-            aiQuaterniont<float>* dst,
-            aiQuaterniont<float>* start,
-            aiQuaterniont<float>* end,
+            AssimpQuaternion* dst,
+            AssimpQuaternion* start,
+            AssimpQuaternion* end,
             float factor
         );
 
         [NativeName("aiQuaternionInterpolate")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionInterpolate")]
         static abstract void QuaternionInterpolate(
-            Ref<aiQuaterniont<float>> dst,
-            Ref<aiQuaterniont<float>> start,
-            Ref<aiQuaterniont<float>> end,
+            Ref<AssimpQuaternion> dst,
+            Ref<AssimpQuaternion> start,
+            Ref<AssimpQuaternion> end,
             float factor
         );
 
         [NativeName("aiQuaternionMultiply")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
-        static abstract void QuaternionMultiply(aiQuaterniont<float>* dst, aiQuaterniont<float>* q);
+        static abstract void QuaternionMultiply(AssimpQuaternion* dst, AssimpQuaternion* q);
 
         [NativeName("aiQuaternionMultiply")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
-        static abstract void QuaternionMultiply(
-            Ref<aiQuaterniont<float>> dst,
-            Ref<aiQuaterniont<float>> q
-        );
+        static abstract void QuaternionMultiply(Ref<AssimpQuaternion> dst, Ref<AssimpQuaternion> q);
 
         [NativeName("aiQuaternionNormalize")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
-        static abstract void QuaternionNormalize(aiQuaterniont<float>* q);
+        static abstract void QuaternionNormalize(AssimpQuaternion* q);
 
         [NativeName("aiQuaternionNormalize")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
-        static abstract void QuaternionNormalize(Ref<aiQuaterniont<float>> q);
+        static abstract void QuaternionNormalize(Ref<AssimpQuaternion> q);
 
         [NativeName("aiReleaseExportBlob")]
         [NativeFunction("assimp", EntryPoint = "aiReleaseExportBlob")]
@@ -1447,14 +1438,14 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
         static abstract void Vector3RotateByQuaternion(
             System.Numerics.Vector3* v,
-            aiQuaterniont<float>* q
+            AssimpQuaternion* q
         );
 
         [NativeName("aiVector3RotateByQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
         static abstract void Vector3RotateByQuaternion(
             Ref<System.Numerics.Vector3> v,
-            Ref<aiQuaterniont<float>> q
+            Ref<AssimpQuaternion> q
         );
 
         [NativeName("aiVector3Scale")]
@@ -1536,18 +1527,18 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiCreateQuaternionFromMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
-    void CreateQuaternionFromMatrix(aiQuaterniont<float>* quat, aiMatrix3x3t<float>* mat);
+    void CreateQuaternionFromMatrix(AssimpQuaternion* quat, aiMatrix3x3t<float>* mat);
 
     [NativeName("aiCreateQuaternionFromMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
-    void CreateQuaternionFromMatrix(Ref<aiQuaterniont<float>> quat, Ref<aiMatrix3x3t<float>> mat);
+    void CreateQuaternionFromMatrix(Ref<AssimpQuaternion> quat, Ref<aiMatrix3x3t<float>> mat);
 
     [NativeName("aiDecomposeMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     void DecomposeMatrix(
         aiMatrix4x4t<float>* mat,
         System.Numerics.Vector3* scaling,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     );
 
@@ -1556,7 +1547,7 @@ public unsafe partial interface IAssimp
     void DecomposeMatrix(
         Ref<aiMatrix4x4t<float>> mat,
         Ref<System.Numerics.Vector3> scaling,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     );
 
@@ -2014,11 +2005,11 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
-    void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, aiQuaterniont<float>* q);
+    void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q);
 
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
-    void Matrix3FromQuaternion(Ref<aiMatrix3x3t<float>> mat, Ref<aiQuaterniont<float>> q);
+    void Matrix3FromQuaternion(Ref<aiMatrix3x3t<float>> mat, Ref<AssimpQuaternion> q);
 
     [NativeName("aiMatrix3FromRotationAroundAxis")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
@@ -2146,7 +2137,7 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
     void Matrix4DecomposeNoScaling(
         aiMatrix4x4t<float>* mat,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     );
 
@@ -2154,7 +2145,7 @@ public unsafe partial interface IAssimp
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
     void Matrix4DecomposeNoScaling(
         Ref<aiMatrix4x4t<float>> mat,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     );
 
@@ -2203,7 +2194,7 @@ public unsafe partial interface IAssimp
     void Matrix4FromScalingQuaternionPosition(
         aiMatrix4x4t<float>* mat,
         System.Numerics.Vector3* scaling,
-        aiQuaterniont<float>* rotation,
+        AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     );
 
@@ -2212,7 +2203,7 @@ public unsafe partial interface IAssimp
     void Matrix4FromScalingQuaternionPosition(
         Ref<aiMatrix4x4t<float>> mat,
         Ref<System.Numerics.Vector3> scaling,
-        Ref<aiQuaterniont<float>> rotation,
+        Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     );
 
@@ -2306,103 +2297,95 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiQuaternionAreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
-    int QuaternionAreEqual(aiQuaterniont<float>* a, aiQuaterniont<float>* b);
+    int QuaternionAreEqual(AssimpQuaternion* a, AssimpQuaternion* b);
 
     [NativeName("aiQuaternionAreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
-    int QuaternionAreEqual(Ref<aiQuaterniont<float>> a, Ref<aiQuaterniont<float>> b);
+    int QuaternionAreEqual(Ref<AssimpQuaternion> a, Ref<AssimpQuaternion> b);
 
     [NativeName("aiQuaternionAreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqualEpsilon")]
-    int QuaternionAreEqualEpsilon(aiQuaterniont<float>* a, aiQuaterniont<float>* b, float epsilon);
+    int QuaternionAreEqualEpsilon(AssimpQuaternion* a, AssimpQuaternion* b, float epsilon);
 
     [NativeName("aiQuaternionAreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqualEpsilon")]
-    int QuaternionAreEqualEpsilon(
-        Ref<aiQuaterniont<float>> a,
-        Ref<aiQuaterniont<float>> b,
-        float epsilon
-    );
+    int QuaternionAreEqualEpsilon(Ref<AssimpQuaternion> a, Ref<AssimpQuaternion> b, float epsilon);
 
     [NativeName("aiQuaternionConjugate")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
-    void QuaternionConjugate(aiQuaterniont<float>* q);
+    void QuaternionConjugate(AssimpQuaternion* q);
 
     [NativeName("aiQuaternionConjugate")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionConjugate")]
-    void QuaternionConjugate(Ref<aiQuaterniont<float>> q);
+    void QuaternionConjugate(Ref<AssimpQuaternion> q);
+
+    [NativeName("aiQuaternionFromAxisAngle")]
+    [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
+    void QuaternionFromAxisAngle(AssimpQuaternion* q, System.Numerics.Vector3* axis, float angle);
 
     [NativeName("aiQuaternionFromAxisAngle")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
     void QuaternionFromAxisAngle(
-        aiQuaterniont<float>* q,
-        System.Numerics.Vector3* axis,
-        float angle
-    );
-
-    [NativeName("aiQuaternionFromAxisAngle")]
-    [NativeFunction("assimp", EntryPoint = "aiQuaternionFromAxisAngle")]
-    void QuaternionFromAxisAngle(
-        Ref<aiQuaterniont<float>> q,
+        Ref<AssimpQuaternion> q,
         Ref<System.Numerics.Vector3> axis,
         float angle
     );
 
     [NativeName("aiQuaternionFromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromEulerAngles")]
-    void QuaternionFromEulerAngles(aiQuaterniont<float>* q, float x, float y, float z);
+    void QuaternionFromEulerAngles(AssimpQuaternion* q, float x, float y, float z);
 
     [NativeName("aiQuaternionFromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromEulerAngles")]
-    void QuaternionFromEulerAngles(Ref<aiQuaterniont<float>> q, float x, float y, float z);
+    void QuaternionFromEulerAngles(Ref<AssimpQuaternion> q, float x, float y, float z);
 
     [NativeName("aiQuaternionFromNormalizedQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
     void QuaternionFromNormalizedQuaternion(
-        aiQuaterniont<float>* q,
+        AssimpQuaternion* q,
         System.Numerics.Vector3* normalized
     );
 
     [NativeName("aiQuaternionFromNormalizedQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionFromNormalizedQuaternion")]
     void QuaternionFromNormalizedQuaternion(
-        Ref<aiQuaterniont<float>> q,
+        Ref<AssimpQuaternion> q,
         Ref<System.Numerics.Vector3> normalized
     );
 
     [NativeName("aiQuaternionInterpolate")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionInterpolate")]
     void QuaternionInterpolate(
-        aiQuaterniont<float>* dst,
-        aiQuaterniont<float>* start,
-        aiQuaterniont<float>* end,
+        AssimpQuaternion* dst,
+        AssimpQuaternion* start,
+        AssimpQuaternion* end,
         float factor
     );
 
     [NativeName("aiQuaternionInterpolate")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionInterpolate")]
     void QuaternionInterpolate(
-        Ref<aiQuaterniont<float>> dst,
-        Ref<aiQuaterniont<float>> start,
-        Ref<aiQuaterniont<float>> end,
+        Ref<AssimpQuaternion> dst,
+        Ref<AssimpQuaternion> start,
+        Ref<AssimpQuaternion> end,
         float factor
     );
 
     [NativeName("aiQuaternionMultiply")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
-    void QuaternionMultiply(aiQuaterniont<float>* dst, aiQuaterniont<float>* q);
+    void QuaternionMultiply(AssimpQuaternion* dst, AssimpQuaternion* q);
 
     [NativeName("aiQuaternionMultiply")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionMultiply")]
-    void QuaternionMultiply(Ref<aiQuaterniont<float>> dst, Ref<aiQuaterniont<float>> q);
+    void QuaternionMultiply(Ref<AssimpQuaternion> dst, Ref<AssimpQuaternion> q);
 
     [NativeName("aiQuaternionNormalize")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
-    void QuaternionNormalize(aiQuaterniont<float>* q);
+    void QuaternionNormalize(AssimpQuaternion* q);
 
     [NativeName("aiQuaternionNormalize")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionNormalize")]
-    void QuaternionNormalize(Ref<aiQuaterniont<float>> q);
+    void QuaternionNormalize(Ref<AssimpQuaternion> q);
 
     [NativeName("aiReleaseExportBlob")]
     [NativeFunction("assimp", EntryPoint = "aiReleaseExportBlob")]
@@ -2738,11 +2721,11 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiVector3RotateByQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
-    void Vector3RotateByQuaternion(System.Numerics.Vector3* v, aiQuaterniont<float>* q);
+    void Vector3RotateByQuaternion(System.Numerics.Vector3* v, AssimpQuaternion* q);
 
     [NativeName("aiVector3RotateByQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiVector3RotateByQuaternion")]
-    void Vector3RotateByQuaternion(Ref<System.Numerics.Vector3> v, Ref<aiQuaterniont<float>> q);
+    void Vector3RotateByQuaternion(Ref<System.Numerics.Vector3> v, Ref<AssimpQuaternion> q);
 
     [NativeName("aiVector3Scale")]
     [NativeFunction("assimp", EntryPoint = "aiVector3Scale")]

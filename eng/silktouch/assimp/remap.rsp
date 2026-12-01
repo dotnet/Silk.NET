@@ -12,3 +12,6 @@ aiVector4t<float>=System.Numerics.Vector4
 
 aiColor3t<float>=System.Numerics.Vector3
 aiColor4t<float>=System.Numerics.Vector4
+
+aiQuaternion=AssimpQuaternion
+aiQuaterniont<float>=AssimpQuaternion
