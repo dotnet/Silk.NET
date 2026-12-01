@@ -15,7 +15,7 @@ public unsafe partial struct Node
     public String MName;
 
     [NativeName("mTransformation")]
-    public aiMatrix4x4t<float> MTransformation;
+    public System.Numerics.Matrix4x4 MTransformation;
 
     [NativeName("mParent")]
     public Node* MParent;

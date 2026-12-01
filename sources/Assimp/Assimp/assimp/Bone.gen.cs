@@ -27,5 +27,5 @@ public unsafe partial struct Bone
     public VertexWeight* MWeights;
 
     [NativeName("mOffsetMatrix")]
-    public aiMatrix4x4t<float> MOffsetMatrix;
+    public System.Numerics.Matrix4x4 MOffsetMatrix;
 }

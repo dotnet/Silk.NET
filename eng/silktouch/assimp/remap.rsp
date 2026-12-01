@@ -1,6 +1,8 @@
 @../../shared/remap-stdint.rsp
 
 --remap
+aiQuaternion=AssimpQuaternion
+aiQuaterniont<float>=AssimpQuaternion
 
 aiVector2D=System.Numerics.Vector2
 aiVector3D=System.Numerics.Vector3
@@ -13,9 +15,13 @@ aiVector4t<float>=System.Numerics.Vector4
 aiColor3D=System.Numerics.Vector3
 aiColor4D=System.Numerics.Vector4
 
-aiQuaternion=AssimpQuaternion
-aiQuaterniont<float>=AssimpQuaternion
+aiMatrix3x3=Silk.NET.Maths.Matrix3X3<float>
+aiMatrix4x4=System.Numerics.Matrix4x4
+aiAABB=Silk.NET.Maths.Box3D<float>
 
 --exclude
 aiColor3D
 aiColor4D
+
+aiMatrix3x3
+aiMatrix4x4
