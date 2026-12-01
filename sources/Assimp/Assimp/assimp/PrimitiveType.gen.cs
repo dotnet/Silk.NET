@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiPrimitiveType")]
-public enum PrimitiveType
+public enum PrimitiveType : uint
 {
     [NativeName("aiPrimitiveType_POINT")]
     Point = 1,

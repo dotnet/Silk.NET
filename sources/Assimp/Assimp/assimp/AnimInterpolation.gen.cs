@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiAnimInterpolation")]
-public enum AnimInterpolation
+public enum AnimInterpolation : uint
 {
     [NativeName("aiAnimInterpolation_Step")]
     Step = 0,

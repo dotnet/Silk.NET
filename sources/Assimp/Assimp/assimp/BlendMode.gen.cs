@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiBlendMode")]
-public enum BlendMode
+public enum BlendMode : uint
 {
     [NativeName("aiBlendMode_Default")]
     Default = 0,

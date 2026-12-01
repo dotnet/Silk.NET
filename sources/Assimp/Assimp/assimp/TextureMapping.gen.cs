@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiTextureMapping")]
-public enum TextureMapping
+public enum TextureMapping : uint
 {
     [NativeName("aiTextureMapping_UV")]
     Uv = 0,
