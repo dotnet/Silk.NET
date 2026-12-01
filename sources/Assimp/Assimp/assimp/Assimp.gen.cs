@@ -83,7 +83,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiCreateQuaternionFromMatrix")]
         public static extern void CreateQuaternionFromMatrix(
             AssimpQuaternion* quat,
-            aiMatrix3x3t<float>* mat
+            Silk.NET.Maths.Matrix3X3<float>* mat
         );
 
         [NativeName("aiCreateQuaternionFromMatrix")]
@@ -93,10 +93,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void CreateQuaternionFromMatrix(
             Ref<AssimpQuaternion> quat,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             fixed (AssimpQuaternion* __dsl_quat = quat)
             {
                 CreateQuaternionFromMatrix(__dsl_quat, __dsl_mat);
@@ -106,7 +106,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiDecomposeMatrix")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiDecomposeMatrix")]
         public static extern void DecomposeMatrix(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
@@ -118,7 +118,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void DecomposeMatrix(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
@@ -127,7 +127,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (System.Numerics.Vector3* __dsl_position = position)
             fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 DecomposeMatrix(__dsl_mat, __dsl_scaling, __dsl_rotation, __dsl_position);
             }
@@ -729,16 +729,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiIdentityMatrix3")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiIdentityMatrix3")]
-        public static extern void IdentityMatrix3(aiMatrix3x3t<float>* mat);
+        public static extern void IdentityMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat);
 
         [NativeName("aiIdentityMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void IdentityMatrix3(Ref<aiMatrix3x3t<float>> mat)
+        public static void IdentityMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 IdentityMatrix3(__dsl_mat);
             }
@@ -746,16 +746,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiIdentityMatrix4")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiIdentityMatrix4")]
-        public static extern void IdentityMatrix4(aiMatrix4x4t<float>* mat);
+        public static extern void IdentityMatrix4(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiIdentityMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void IdentityMatrix4(Ref<aiMatrix4x4t<float>> mat)
+        public static void IdentityMatrix4(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 IdentityMatrix4(__dsl_mat);
             }
@@ -918,17 +918,23 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix3AreEqual")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3AreEqual")]
-        public static extern int Matrix3AreEqual(aiMatrix3x3t<float>* a, aiMatrix3x3t<float>* b);
+        public static extern int Matrix3AreEqual(
+            Silk.NET.Maths.Matrix3X3<float>* a,
+            Silk.NET.Maths.Matrix3X3<float>* b
+        );
 
         [NativeName("aiMatrix3AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix3AreEqual(Ref<aiMatrix3x3t<float>> a, Ref<aiMatrix3x3t<float>> b)
+        public static int Matrix3AreEqual(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> b
+        )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_b = b)
-            fixed (aiMatrix3x3t<float>* __dsl_a = a)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_b = b)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_a = a)
             {
                 return (int)Matrix3AreEqual(__dsl_a, __dsl_b);
             }
@@ -937,8 +943,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix3AreEqualEpsilon")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3AreEqualEpsilon")]
         public static extern int Matrix3AreEqualEpsilon(
-            aiMatrix3x3t<float>* a,
-            aiMatrix3x3t<float>* b,
+            Silk.NET.Maths.Matrix3X3<float>* a,
+            Silk.NET.Maths.Matrix3X3<float>* b,
             float epsilon
         );
 
@@ -948,13 +954,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int Matrix3AreEqualEpsilon(
-            Ref<aiMatrix3x3t<float>> a,
-            Ref<aiMatrix3x3t<float>> b,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> b,
             float epsilon
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_b = b)
-            fixed (aiMatrix3x3t<float>* __dsl_a = a)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_b = b)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_a = a)
             {
                 return (int)Matrix3AreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
             }
@@ -962,16 +968,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix3Determinant")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3Determinant")]
-        public static extern float Matrix3Determinant(aiMatrix3x3t<float>* mat);
+        public static extern float Matrix3Determinant(Silk.NET.Maths.Matrix3X3<float>* mat);
 
         [NativeName("aiMatrix3Determinant")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static float Matrix3Determinant(Ref<aiMatrix3x3t<float>> mat)
+        public static float Matrix3Determinant(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 return (float)Matrix3Determinant(__dsl_mat);
             }
@@ -980,8 +986,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix3FromMatrix4")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3FromMatrix4")]
         public static extern void Matrix3FromMatrix4(
-            aiMatrix3x3t<float>* dst,
-            aiMatrix4x4t<float>* mat
+            Silk.NET.Maths.Matrix3X3<float>* dst,
+            System.Numerics.Matrix4x4* mat
         );
 
         [NativeName("aiMatrix3FromMatrix4")]
@@ -990,12 +996,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromMatrix4(
-            Ref<aiMatrix3x3t<float>> dst,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+            Ref<System.Numerics.Matrix4x4> mat
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
-            fixed (aiMatrix3x3t<float>* __dsl_dst = dst)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_dst = dst)
             {
                 Matrix3FromMatrix4(__dsl_dst, __dsl_mat);
             }
@@ -1004,7 +1010,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix3FromQuaternion")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3FromQuaternion")]
         public static extern void Matrix3FromQuaternion(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             AssimpQuaternion* q
         );
 
@@ -1014,12 +1020,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromQuaternion(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<AssimpQuaternion> q
         )
         {
             fixed (AssimpQuaternion* __dsl_q = q)
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3FromQuaternion(__dsl_mat, __dsl_q);
             }
@@ -1028,7 +1034,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix3FromRotationAroundAxis")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3FromRotationAroundAxis")]
         public static extern void Matrix3FromRotationAroundAxis(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector3* axis,
             float angle
         );
@@ -1039,13 +1045,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromRotationAroundAxis(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector3> axis,
             float angle
         )
         {
             fixed (System.Numerics.Vector3* __dsl_axis = axis)
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3FromRotationAroundAxis(__dsl_mat, __dsl_axis, angle);
             }
@@ -1054,7 +1060,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix3FromTo")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3FromTo")]
         public static extern void Matrix3FromTo(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector3* from,
             System.Numerics.Vector3* to
         );
@@ -1065,14 +1071,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromTo(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector3> from,
             Ref<System.Numerics.Vector3> to
         )
         {
             fixed (System.Numerics.Vector3* __dsl_to = to)
             fixed (System.Numerics.Vector3* __dsl_from = from)
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3FromTo(__dsl_mat, __dsl_from, __dsl_to);
             }
@@ -1080,16 +1086,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix3Inverse")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3Inverse")]
-        public static extern void Matrix3Inverse(aiMatrix3x3t<float>* mat);
+        public static extern void Matrix3Inverse(Silk.NET.Maths.Matrix3X3<float>* mat);
 
         [NativeName("aiMatrix3Inverse")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3Inverse(Ref<aiMatrix3x3t<float>> mat)
+        public static void Matrix3Inverse(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3Inverse(__dsl_mat);
             }
@@ -1097,16 +1103,19 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix3RotationZ")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3RotationZ")]
-        public static extern void Matrix3RotationZ(aiMatrix3x3t<float>* mat, float angle);
+        public static extern void Matrix3RotationZ(
+            Silk.NET.Maths.Matrix3X3<float>* mat,
+            float angle
+        );
 
         [NativeName("aiMatrix3RotationZ")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3RotationZ(Ref<aiMatrix3x3t<float>> mat, float angle)
+        public static void Matrix3RotationZ(Ref<Silk.NET.Maths.Matrix3X3<float>> mat, float angle)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3RotationZ(__dsl_mat, angle);
             }
@@ -1115,7 +1124,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix3Translation")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix3Translation")]
         public static extern void Matrix3Translation(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector2* translation
         );
 
@@ -1125,12 +1134,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3Translation(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector2> translation
         )
         {
             fixed (System.Numerics.Vector2* __dsl_translation = translation)
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3Translation(__dsl_mat, __dsl_translation);
             }
@@ -1138,17 +1147,23 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix4Add")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4Add")]
-        public static extern void Matrix4Add(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src);
+        public static extern void Matrix4Add(
+            System.Numerics.Matrix4x4* dst,
+            System.Numerics.Matrix4x4* src
+        );
 
         [NativeName("aiMatrix4Add")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4Add(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src)
+        public static void Matrix4Add(
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<System.Numerics.Matrix4x4> src
+        )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_src = src)
-            fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+            fixed (System.Numerics.Matrix4x4* __dsl_src = src)
+            fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
             {
                 Matrix4Add(__dsl_dst, __dsl_src);
             }
@@ -1156,17 +1171,23 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix4AreEqual")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4AreEqual")]
-        public static extern int Matrix4AreEqual(aiMatrix4x4t<float>* a, aiMatrix4x4t<float>* b);
+        public static extern int Matrix4AreEqual(
+            System.Numerics.Matrix4x4* a,
+            System.Numerics.Matrix4x4* b
+        );
 
         [NativeName("aiMatrix4AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix4AreEqual(Ref<aiMatrix4x4t<float>> a, Ref<aiMatrix4x4t<float>> b)
+        public static int Matrix4AreEqual(
+            Ref<System.Numerics.Matrix4x4> a,
+            Ref<System.Numerics.Matrix4x4> b
+        )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_b = b)
-            fixed (aiMatrix4x4t<float>* __dsl_a = a)
+            fixed (System.Numerics.Matrix4x4* __dsl_b = b)
+            fixed (System.Numerics.Matrix4x4* __dsl_a = a)
             {
                 return (int)Matrix4AreEqual(__dsl_a, __dsl_b);
             }
@@ -1175,8 +1196,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix4AreEqualEpsilon")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4AreEqualEpsilon")]
         public static extern int Matrix4AreEqualEpsilon(
-            aiMatrix4x4t<float>* a,
-            aiMatrix4x4t<float>* b,
+            System.Numerics.Matrix4x4* a,
+            System.Numerics.Matrix4x4* b,
             float epsilon
         );
 
@@ -1186,13 +1207,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int Matrix4AreEqualEpsilon(
-            Ref<aiMatrix4x4t<float>> a,
-            Ref<aiMatrix4x4t<float>> b,
+            Ref<System.Numerics.Matrix4x4> a,
+            Ref<System.Numerics.Matrix4x4> b,
             float epsilon
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_b = b)
-            fixed (aiMatrix4x4t<float>* __dsl_a = a)
+            fixed (System.Numerics.Matrix4x4* __dsl_b = b)
+            fixed (System.Numerics.Matrix4x4* __dsl_a = a)
             {
                 return (int)Matrix4AreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
             }
@@ -1205,7 +1226,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition"
         )]
         public static extern void Matrix4DecomposeIntoScalingAxisAnglePosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             System.Numerics.Vector3* axis,
             float* angle,
@@ -1218,7 +1239,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeIntoScalingAxisAnglePosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<System.Numerics.Vector3> axis,
             Ref<float> angle,
@@ -1229,7 +1250,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (float* __dsl_angle = angle)
             fixed (System.Numerics.Vector3* __dsl_axis = axis)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4DecomposeIntoScalingAxisAnglePosition(
                     __dsl_mat,
@@ -1248,7 +1269,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition"
         )]
         public static extern void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             System.Numerics.Vector3* rotation,
             System.Numerics.Vector3* position
@@ -1260,7 +1281,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<System.Numerics.Vector3> rotation,
             Ref<System.Numerics.Vector3> position
@@ -1269,7 +1290,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (System.Numerics.Vector3* __dsl_position = position)
             fixed (System.Numerics.Vector3* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4DecomposeIntoScalingEulerAnglesPosition(
                     __dsl_mat,
@@ -1283,7 +1304,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix4DecomposeNoScaling")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4DecomposeNoScaling")]
         public static extern void Matrix4DecomposeNoScaling(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         );
@@ -1294,14 +1315,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeNoScaling(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         )
         {
             fixed (System.Numerics.Vector3* __dsl_position = position)
             fixed (AssimpQuaternion* __dsl_rotation = rotation)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4DecomposeNoScaling(__dsl_mat, __dsl_rotation, __dsl_position);
             }
@@ -1309,16 +1330,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix4Determinant")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4Determinant")]
-        public static extern float Matrix4Determinant(aiMatrix4x4t<float>* mat);
+        public static extern float Matrix4Determinant(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiMatrix4Determinant")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static float Matrix4Determinant(Ref<aiMatrix4x4t<float>> mat)
+        public static float Matrix4Determinant(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 return (float)Matrix4Determinant(__dsl_mat);
             }
@@ -1327,7 +1348,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix4FromEulerAngles")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4FromEulerAngles")]
         public static extern void Matrix4FromEulerAngles(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             float x,
             float y,
             float z
@@ -1339,13 +1360,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromEulerAngles(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             float x,
             float y,
             float z
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4FromEulerAngles(__dsl_mat, x, y, z);
             }
@@ -1354,8 +1375,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix4FromMatrix3")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4FromMatrix3")]
         public static extern void Matrix4FromMatrix3(
-            aiMatrix4x4t<float>* dst,
-            aiMatrix3x3t<float>* mat
+            System.Numerics.Matrix4x4* dst,
+            Silk.NET.Maths.Matrix3X3<float>* mat
         );
 
         [NativeName("aiMatrix4FromMatrix3")]
@@ -1364,12 +1385,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromMatrix3(
-            Ref<aiMatrix4x4t<float>> dst,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
-            fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
             {
                 Matrix4FromMatrix3(__dsl_dst, __dsl_mat);
             }
@@ -1378,7 +1399,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix4FromRotationAroundAxis")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4FromRotationAroundAxis")]
         public static extern void Matrix4FromRotationAroundAxis(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* axis,
             float angle
         );
@@ -1389,13 +1410,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromRotationAroundAxis(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> axis,
             float angle
         )
         {
             fixed (System.Numerics.Vector3* __dsl_axis = axis)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4FromRotationAroundAxis(__dsl_mat, __dsl_axis, angle);
             }
@@ -1408,7 +1429,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             EntryPoint = "aiMatrix4FromScalingQuaternionPosition"
         )]
         public static extern void Matrix4FromScalingQuaternionPosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
@@ -1420,7 +1441,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromScalingQuaternionPosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
@@ -1429,7 +1450,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (System.Numerics.Vector3* __dsl_position = position)
             fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4FromScalingQuaternionPosition(
                     __dsl_mat,
@@ -1443,7 +1464,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix4FromTo")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4FromTo")]
         public static extern void Matrix4FromTo(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* from,
             System.Numerics.Vector3* to
         );
@@ -1454,14 +1475,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromTo(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> from,
             Ref<System.Numerics.Vector3> to
         )
         {
             fixed (System.Numerics.Vector3* __dsl_to = to)
             fixed (System.Numerics.Vector3* __dsl_from = from)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4FromTo(__dsl_mat, __dsl_from, __dsl_to);
             }
@@ -1469,16 +1490,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix4Inverse")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4Inverse")]
-        public static extern void Matrix4Inverse(aiMatrix4x4t<float>* mat);
+        public static extern void Matrix4Inverse(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiMatrix4Inverse")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4Inverse(Ref<aiMatrix4x4t<float>> mat)
+        public static void Matrix4Inverse(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4Inverse(__dsl_mat);
             }
@@ -1486,16 +1507,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix4IsIdentity")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4IsIdentity")]
-        public static extern int Matrix4IsIdentity(aiMatrix4x4t<float>* mat);
+        public static extern int Matrix4IsIdentity(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiMatrix4IsIdentity")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix4IsIdentity(Ref<aiMatrix4x4t<float>> mat)
+        public static int Matrix4IsIdentity(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 return (int)Matrix4IsIdentity(__dsl_mat);
             }
@@ -1503,16 +1524,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix4RotationX")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4RotationX")]
-        public static extern void Matrix4RotationX(aiMatrix4x4t<float>* mat, float angle);
+        public static extern void Matrix4RotationX(System.Numerics.Matrix4x4* mat, float angle);
 
         [NativeName("aiMatrix4RotationX")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationX(Ref<aiMatrix4x4t<float>> mat, float angle)
+        public static void Matrix4RotationX(Ref<System.Numerics.Matrix4x4> mat, float angle)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4RotationX(__dsl_mat, angle);
             }
@@ -1520,16 +1541,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix4RotationY")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4RotationY")]
-        public static extern void Matrix4RotationY(aiMatrix4x4t<float>* mat, float angle);
+        public static extern void Matrix4RotationY(System.Numerics.Matrix4x4* mat, float angle);
 
         [NativeName("aiMatrix4RotationY")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationY(Ref<aiMatrix4x4t<float>> mat, float angle)
+        public static void Matrix4RotationY(Ref<System.Numerics.Matrix4x4> mat, float angle)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4RotationY(__dsl_mat, angle);
             }
@@ -1537,16 +1558,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiMatrix4RotationZ")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4RotationZ")]
-        public static extern void Matrix4RotationZ(aiMatrix4x4t<float>* mat, float angle);
+        public static extern void Matrix4RotationZ(System.Numerics.Matrix4x4* mat, float angle);
 
         [NativeName("aiMatrix4RotationZ")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationZ(Ref<aiMatrix4x4t<float>> mat, float angle)
+        public static void Matrix4RotationZ(Ref<System.Numerics.Matrix4x4> mat, float angle)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4RotationZ(__dsl_mat, angle);
             }
@@ -1555,7 +1576,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix4Scaling")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4Scaling")]
         public static extern void Matrix4Scaling(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling
         );
 
@@ -1565,12 +1586,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4Scaling(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling
         )
         {
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4Scaling(__dsl_mat, __dsl_scaling);
             }
@@ -1579,7 +1600,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMatrix4Translation")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMatrix4Translation")]
         public static extern void Matrix4Translation(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* translation
         );
 
@@ -1589,12 +1610,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4Translation(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> translation
         )
         {
             fixed (System.Numerics.Vector3* __dsl_translation = translation)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4Translation(__dsl_mat, __dsl_translation);
             }
@@ -1603,8 +1624,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMultiplyMatrix3")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMultiplyMatrix3")]
         public static extern void MultiplyMatrix3(
-            aiMatrix3x3t<float>* dst,
-            aiMatrix3x3t<float>* src
+            Silk.NET.Maths.Matrix3X3<float>* dst,
+            Silk.NET.Maths.Matrix3X3<float>* src
         );
 
         [NativeName("aiMultiplyMatrix3")]
@@ -1613,12 +1634,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void MultiplyMatrix3(
-            Ref<aiMatrix3x3t<float>> dst,
-            Ref<aiMatrix3x3t<float>> src
+            Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> src
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_src = src)
-            fixed (aiMatrix3x3t<float>* __dsl_dst = dst)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_src = src)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_dst = dst)
             {
                 MultiplyMatrix3(__dsl_dst, __dsl_src);
             }
@@ -1627,8 +1648,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [NativeName("aiMultiplyMatrix4")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiMultiplyMatrix4")]
         public static extern void MultiplyMatrix4(
-            aiMatrix4x4t<float>* dst,
-            aiMatrix4x4t<float>* src
+            System.Numerics.Matrix4x4* dst,
+            System.Numerics.Matrix4x4* src
         );
 
         [NativeName("aiMultiplyMatrix4")]
@@ -1637,12 +1658,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void MultiplyMatrix4(
-            Ref<aiMatrix4x4t<float>> dst,
-            Ref<aiMatrix4x4t<float>> src
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<System.Numerics.Matrix4x4> src
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_src = src)
-            fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+            fixed (System.Numerics.Matrix4x4* __dsl_src = src)
+            fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
             {
                 MultiplyMatrix4(__dsl_dst, __dsl_src);
             }
@@ -1979,7 +2000,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static extern void SetImportPropertyMatrix(
             PropertyStore* store,
             sbyte* szName,
-            aiMatrix4x4t<float>* mat
+            System.Numerics.Matrix4x4* mat
         );
 
         [NativeName("aiSetImportPropertyMatrix")]
@@ -1990,10 +2011,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void SetImportPropertyMatrix(
             Ref<PropertyStore> store,
             Ref<sbyte> szName,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<System.Numerics.Matrix4x4> mat
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             fixed (sbyte* __dsl_szName = szName)
             fixed (PropertyStore* __dsl_store = store)
             {
@@ -2044,7 +2065,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiTransformVecByMatrix3")]
         public static extern void TransformVecByMatrix3(
             System.Numerics.Vector3* vec,
-            aiMatrix3x3t<float>* mat
+            Silk.NET.Maths.Matrix3X3<float>* mat
         );
 
         [NativeName("aiTransformVecByMatrix3")]
@@ -2054,10 +2075,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void TransformVecByMatrix3(
             Ref<System.Numerics.Vector3> vec,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             fixed (System.Numerics.Vector3* __dsl_vec = vec)
             {
                 TransformVecByMatrix3(__dsl_vec, __dsl_mat);
@@ -2068,7 +2089,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiTransformVecByMatrix4")]
         public static extern void TransformVecByMatrix4(
             System.Numerics.Vector3* vec,
-            aiMatrix4x4t<float>* mat
+            System.Numerics.Matrix4x4* mat
         );
 
         [NativeName("aiTransformVecByMatrix4")]
@@ -2078,10 +2099,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void TransformVecByMatrix4(
             Ref<System.Numerics.Vector3> vec,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<System.Numerics.Matrix4x4> mat
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             fixed (System.Numerics.Vector3* __dsl_vec = vec)
             {
                 TransformVecByMatrix4(__dsl_vec, __dsl_mat);
@@ -2090,16 +2111,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiTransposeMatrix3")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiTransposeMatrix3")]
-        public static extern void TransposeMatrix3(aiMatrix3x3t<float>* mat);
+        public static extern void TransposeMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat);
 
         [NativeName("aiTransposeMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TransposeMatrix3(Ref<aiMatrix3x3t<float>> mat)
+        public static void TransposeMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 TransposeMatrix3(__dsl_mat);
             }
@@ -2107,16 +2128,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiTransposeMatrix4")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiTransposeMatrix4")]
-        public static extern void TransposeMatrix4(aiMatrix4x4t<float>* mat);
+        public static extern void TransposeMatrix4(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiTransposeMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TransposeMatrix4(Ref<aiMatrix4x4t<float>> mat)
+        public static void TransposeMatrix4(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 TransposeMatrix4(__dsl_mat);
             }
@@ -2825,8 +2846,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void CreateQuaternionFromMatrix(AssimpQuaternion* quat, aiMatrix3x3t<float>* mat) =>
-            T.CreateQuaternionFromMatrix(quat, mat);
+        public void CreateQuaternionFromMatrix(
+            AssimpQuaternion* quat,
+            Silk.NET.Maths.Matrix3X3<float>* mat
+        ) => T.CreateQuaternionFromMatrix(quat, mat);
 
         [NativeName("aiCreateQuaternionFromMatrix")]
         [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
@@ -2835,7 +2858,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public void CreateQuaternionFromMatrix(
             Ref<AssimpQuaternion> quat,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         ) => T.CreateQuaternionFromMatrix(quat, mat);
 
         [NativeName("aiDecomposeMatrix")]
@@ -2844,7 +2867,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void DecomposeMatrix(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
@@ -2856,7 +2879,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void DecomposeMatrix(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
@@ -3402,28 +3425,29 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void IdentityMatrix3(aiMatrix3x3t<float>* mat) => T.IdentityMatrix3(mat);
+        public void IdentityMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) => T.IdentityMatrix3(mat);
 
         [NativeName("aiIdentityMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void IdentityMatrix3(Ref<aiMatrix3x3t<float>> mat) => T.IdentityMatrix3(mat);
+        public void IdentityMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat) =>
+            T.IdentityMatrix3(mat);
 
         [NativeName("aiIdentityMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void IdentityMatrix4(aiMatrix4x4t<float>* mat) => T.IdentityMatrix4(mat);
+        public void IdentityMatrix4(System.Numerics.Matrix4x4* mat) => T.IdentityMatrix4(mat);
 
         [NativeName("aiIdentityMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void IdentityMatrix4(Ref<aiMatrix4x4t<float>> mat) => T.IdentityMatrix4(mat);
+        public void IdentityMatrix4(Ref<System.Numerics.Matrix4x4> mat) => T.IdentityMatrix4(mat);
 
         [NativeName("aiImportFile")]
         [NativeFunction("assimp", EntryPoint = "aiImportFile")]
@@ -3549,16 +3573,20 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int Matrix3AreEqual(aiMatrix3x3t<float>* a, aiMatrix3x3t<float>* b) =>
-            T.Matrix3AreEqual(a, b);
+        public int Matrix3AreEqual(
+            Silk.NET.Maths.Matrix3X3<float>* a,
+            Silk.NET.Maths.Matrix3X3<float>* b
+        ) => T.Matrix3AreEqual(a, b);
 
         [NativeName("aiMatrix3AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int Matrix3AreEqual(Ref<aiMatrix3x3t<float>> a, Ref<aiMatrix3x3t<float>> b) =>
-            T.Matrix3AreEqual(a, b);
+        public int Matrix3AreEqual(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> b
+        ) => T.Matrix3AreEqual(a, b);
 
         [NativeName("aiMatrix3AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
@@ -3566,8 +3594,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public int Matrix3AreEqualEpsilon(
-            aiMatrix3x3t<float>* a,
-            aiMatrix3x3t<float>* b,
+            Silk.NET.Maths.Matrix3X3<float>* a,
+            Silk.NET.Maths.Matrix3X3<float>* b,
             float epsilon
         ) => T.Matrix3AreEqualEpsilon(a, b, epsilon);
 
@@ -3577,8 +3605,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public int Matrix3AreEqualEpsilon(
-            Ref<aiMatrix3x3t<float>> a,
-            Ref<aiMatrix3x3t<float>> b,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> b,
             float epsilon
         ) => T.Matrix3AreEqualEpsilon(a, b, epsilon);
 
@@ -3587,22 +3615,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public float Matrix3Determinant(aiMatrix3x3t<float>* mat) => T.Matrix3Determinant(mat);
+        public float Matrix3Determinant(Silk.NET.Maths.Matrix3X3<float>* mat) =>
+            T.Matrix3Determinant(mat);
 
         [NativeName("aiMatrix3Determinant")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public float Matrix3Determinant(Ref<aiMatrix3x3t<float>> mat) => T.Matrix3Determinant(mat);
-
-        [NativeName("aiMatrix3FromMatrix4")]
-        [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public void Matrix3FromMatrix4(aiMatrix3x3t<float>* dst, aiMatrix4x4t<float>* mat) =>
-            T.Matrix3FromMatrix4(dst, mat);
+        public float Matrix3Determinant(Ref<Silk.NET.Maths.Matrix3X3<float>> mat) =>
+            T.Matrix3Determinant(mat);
 
         [NativeName("aiMatrix3FromMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
@@ -3610,8 +3632,18 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix3FromMatrix4(
-            Ref<aiMatrix3x3t<float>> dst,
-            Ref<aiMatrix4x4t<float>> mat
+            Silk.NET.Maths.Matrix3X3<float>* dst,
+            System.Numerics.Matrix4x4* mat
+        ) => T.Matrix3FromMatrix4(dst, mat);
+
+        [NativeName("aiMatrix3FromMatrix4")]
+        [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void Matrix3FromMatrix4(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+            Ref<System.Numerics.Matrix4x4> mat
         ) => T.Matrix3FromMatrix4(dst, mat);
 
         [NativeName("aiMatrix3FromQuaternion")]
@@ -3619,16 +3651,20 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q) =>
-            T.Matrix3FromQuaternion(mat, q);
+        public void Matrix3FromQuaternion(
+            Silk.NET.Maths.Matrix3X3<float>* mat,
+            AssimpQuaternion* q
+        ) => T.Matrix3FromQuaternion(mat, q);
 
         [NativeName("aiMatrix3FromQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix3FromQuaternion(Ref<aiMatrix3x3t<float>> mat, Ref<AssimpQuaternion> q) =>
-            T.Matrix3FromQuaternion(mat, q);
+        public void Matrix3FromQuaternion(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
+            Ref<AssimpQuaternion> q
+        ) => T.Matrix3FromQuaternion(mat, q);
 
         [NativeName("aiMatrix3FromRotationAroundAxis")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
@@ -3636,7 +3672,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix3FromRotationAroundAxis(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector3* axis,
             float angle
         ) => T.Matrix3FromRotationAroundAxis(mat, axis, angle);
@@ -3647,7 +3683,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix3FromRotationAroundAxis(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector3> axis,
             float angle
         ) => T.Matrix3FromRotationAroundAxis(mat, axis, angle);
@@ -3658,7 +3694,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix3FromTo(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector3* from,
             System.Numerics.Vector3* to
         ) => T.Matrix3FromTo(mat, from, to);
@@ -3669,7 +3705,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix3FromTo(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector3> from,
             Ref<System.Numerics.Vector3> to
         ) => T.Matrix3FromTo(mat, from, to);
@@ -3679,21 +3715,22 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix3Inverse(aiMatrix3x3t<float>* mat) => T.Matrix3Inverse(mat);
+        public void Matrix3Inverse(Silk.NET.Maths.Matrix3X3<float>* mat) => T.Matrix3Inverse(mat);
 
         [NativeName("aiMatrix3Inverse")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix3Inverse(Ref<aiMatrix3x3t<float>> mat) => T.Matrix3Inverse(mat);
+        public void Matrix3Inverse(Ref<Silk.NET.Maths.Matrix3X3<float>> mat) =>
+            T.Matrix3Inverse(mat);
 
         [NativeName("aiMatrix3RotationZ")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix3RotationZ(aiMatrix3x3t<float>* mat, float angle) =>
+        public void Matrix3RotationZ(Silk.NET.Maths.Matrix3X3<float>* mat, float angle) =>
             T.Matrix3RotationZ(mat, angle);
 
         [NativeName("aiMatrix3RotationZ")]
@@ -3701,7 +3738,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix3RotationZ(Ref<aiMatrix3x3t<float>> mat, float angle) =>
+        public void Matrix3RotationZ(Ref<Silk.NET.Maths.Matrix3X3<float>> mat, float angle) =>
             T.Matrix3RotationZ(mat, angle);
 
         [NativeName("aiMatrix3Translation")]
@@ -3710,7 +3747,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix3Translation(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector2* translation
         ) => T.Matrix3Translation(mat, translation);
 
@@ -3720,7 +3757,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix3Translation(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector2> translation
         ) => T.Matrix3Translation(mat, translation);
 
@@ -3729,7 +3766,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4Add(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src) =>
+        public void Matrix4Add(System.Numerics.Matrix4x4* dst, System.Numerics.Matrix4x4* src) =>
             T.Matrix4Add(dst, src);
 
         [NativeName("aiMatrix4Add")]
@@ -3737,15 +3774,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4Add(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src) =>
-            T.Matrix4Add(dst, src);
+        public void Matrix4Add(
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<System.Numerics.Matrix4x4> src
+        ) => T.Matrix4Add(dst, src);
 
         [NativeName("aiMatrix4AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int Matrix4AreEqual(aiMatrix4x4t<float>* a, aiMatrix4x4t<float>* b) =>
+        public int Matrix4AreEqual(System.Numerics.Matrix4x4* a, System.Numerics.Matrix4x4* b) =>
             T.Matrix4AreEqual(a, b);
 
         [NativeName("aiMatrix4AreEqual")]
@@ -3753,8 +3792,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int Matrix4AreEqual(Ref<aiMatrix4x4t<float>> a, Ref<aiMatrix4x4t<float>> b) =>
-            T.Matrix4AreEqual(a, b);
+        public int Matrix4AreEqual(
+            Ref<System.Numerics.Matrix4x4> a,
+            Ref<System.Numerics.Matrix4x4> b
+        ) => T.Matrix4AreEqual(a, b);
 
         [NativeName("aiMatrix4AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
@@ -3762,8 +3803,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public int Matrix4AreEqualEpsilon(
-            aiMatrix4x4t<float>* a,
-            aiMatrix4x4t<float>* b,
+            System.Numerics.Matrix4x4* a,
+            System.Numerics.Matrix4x4* b,
             float epsilon
         ) => T.Matrix4AreEqualEpsilon(a, b, epsilon);
 
@@ -3773,8 +3814,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public int Matrix4AreEqualEpsilon(
-            Ref<aiMatrix4x4t<float>> a,
-            Ref<aiMatrix4x4t<float>> b,
+            Ref<System.Numerics.Matrix4x4> a,
+            Ref<System.Numerics.Matrix4x4> b,
             float epsilon
         ) => T.Matrix4AreEqualEpsilon(a, b, epsilon);
 
@@ -3784,7 +3825,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4DecomposeIntoScalingAxisAnglePosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             System.Numerics.Vector3* axis,
             float* angle,
@@ -3797,7 +3838,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4DecomposeIntoScalingAxisAnglePosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<System.Numerics.Vector3> axis,
             Ref<float> angle,
@@ -3810,7 +3851,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             System.Numerics.Vector3* rotation,
             System.Numerics.Vector3* position
@@ -3822,7 +3863,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<System.Numerics.Vector3> rotation,
             Ref<System.Numerics.Vector3> position
@@ -3834,7 +3875,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4DecomposeNoScaling(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         ) => T.Matrix4DecomposeNoScaling(mat, rotation, position);
@@ -3845,7 +3886,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4DecomposeNoScaling(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         ) => T.Matrix4DecomposeNoScaling(mat, rotation, position);
@@ -3855,22 +3896,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public float Matrix4Determinant(aiMatrix4x4t<float>* mat) => T.Matrix4Determinant(mat);
+        public float Matrix4Determinant(System.Numerics.Matrix4x4* mat) =>
+            T.Matrix4Determinant(mat);
 
         [NativeName("aiMatrix4Determinant")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public float Matrix4Determinant(Ref<aiMatrix4x4t<float>> mat) => T.Matrix4Determinant(mat);
-
-        [NativeName("aiMatrix4FromEulerAngles")]
-        [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public void Matrix4FromEulerAngles(aiMatrix4x4t<float>* mat, float x, float y, float z) =>
-            T.Matrix4FromEulerAngles(mat, x, y, z);
+        public float Matrix4Determinant(Ref<System.Numerics.Matrix4x4> mat) =>
+            T.Matrix4Determinant(mat);
 
         [NativeName("aiMatrix4FromEulerAngles")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
@@ -3878,7 +3913,19 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4FromEulerAngles(
-            Ref<aiMatrix4x4t<float>> mat,
+            System.Numerics.Matrix4x4* mat,
+            float x,
+            float y,
+            float z
+        ) => T.Matrix4FromEulerAngles(mat, x, y, z);
+
+        [NativeName("aiMatrix4FromEulerAngles")]
+        [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void Matrix4FromEulerAngles(
+            Ref<System.Numerics.Matrix4x4> mat,
             float x,
             float y,
             float z
@@ -3889,8 +3936,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4FromMatrix3(aiMatrix4x4t<float>* dst, aiMatrix3x3t<float>* mat) =>
-            T.Matrix4FromMatrix3(dst, mat);
+        public void Matrix4FromMatrix3(
+            System.Numerics.Matrix4x4* dst,
+            Silk.NET.Maths.Matrix3X3<float>* mat
+        ) => T.Matrix4FromMatrix3(dst, mat);
 
         [NativeName("aiMatrix4FromMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
@@ -3898,8 +3947,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4FromMatrix3(
-            Ref<aiMatrix4x4t<float>> dst,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         ) => T.Matrix4FromMatrix3(dst, mat);
 
         [NativeName("aiMatrix4FromRotationAroundAxis")]
@@ -3908,7 +3957,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4FromRotationAroundAxis(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* axis,
             float angle
         ) => T.Matrix4FromRotationAroundAxis(mat, axis, angle);
@@ -3919,7 +3968,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4FromRotationAroundAxis(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> axis,
             float angle
         ) => T.Matrix4FromRotationAroundAxis(mat, axis, angle);
@@ -3930,7 +3979,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4FromScalingQuaternionPosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
@@ -3942,7 +3991,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4FromScalingQuaternionPosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
@@ -3954,7 +4003,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4FromTo(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* from,
             System.Numerics.Vector3* to
         ) => T.Matrix4FromTo(mat, from, to);
@@ -3965,7 +4014,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4FromTo(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> from,
             Ref<System.Numerics.Vector3> to
         ) => T.Matrix4FromTo(mat, from, to);
@@ -3975,35 +4024,36 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4Inverse(aiMatrix4x4t<float>* mat) => T.Matrix4Inverse(mat);
+        public void Matrix4Inverse(System.Numerics.Matrix4x4* mat) => T.Matrix4Inverse(mat);
 
         [NativeName("aiMatrix4Inverse")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4Inverse(Ref<aiMatrix4x4t<float>> mat) => T.Matrix4Inverse(mat);
+        public void Matrix4Inverse(Ref<System.Numerics.Matrix4x4> mat) => T.Matrix4Inverse(mat);
 
         [NativeName("aiMatrix4IsIdentity")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int Matrix4IsIdentity(aiMatrix4x4t<float>* mat) => T.Matrix4IsIdentity(mat);
+        public int Matrix4IsIdentity(System.Numerics.Matrix4x4* mat) => T.Matrix4IsIdentity(mat);
 
         [NativeName("aiMatrix4IsIdentity")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int Matrix4IsIdentity(Ref<aiMatrix4x4t<float>> mat) => T.Matrix4IsIdentity(mat);
+        public int Matrix4IsIdentity(Ref<System.Numerics.Matrix4x4> mat) =>
+            T.Matrix4IsIdentity(mat);
 
         [NativeName("aiMatrix4RotationX")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4RotationX(aiMatrix4x4t<float>* mat, float angle) =>
+        public void Matrix4RotationX(System.Numerics.Matrix4x4* mat, float angle) =>
             T.Matrix4RotationX(mat, angle);
 
         [NativeName("aiMatrix4RotationX")]
@@ -4011,7 +4061,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4RotationX(Ref<aiMatrix4x4t<float>> mat, float angle) =>
+        public void Matrix4RotationX(Ref<System.Numerics.Matrix4x4> mat, float angle) =>
             T.Matrix4RotationX(mat, angle);
 
         [NativeName("aiMatrix4RotationY")]
@@ -4019,7 +4069,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4RotationY(aiMatrix4x4t<float>* mat, float angle) =>
+        public void Matrix4RotationY(System.Numerics.Matrix4x4* mat, float angle) =>
             T.Matrix4RotationY(mat, angle);
 
         [NativeName("aiMatrix4RotationY")]
@@ -4027,7 +4077,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4RotationY(Ref<aiMatrix4x4t<float>> mat, float angle) =>
+        public void Matrix4RotationY(Ref<System.Numerics.Matrix4x4> mat, float angle) =>
             T.Matrix4RotationY(mat, angle);
 
         [NativeName("aiMatrix4RotationZ")]
@@ -4035,7 +4085,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4RotationZ(aiMatrix4x4t<float>* mat, float angle) =>
+        public void Matrix4RotationZ(System.Numerics.Matrix4x4* mat, float angle) =>
             T.Matrix4RotationZ(mat, angle);
 
         [NativeName("aiMatrix4RotationZ")]
@@ -4043,16 +4093,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void Matrix4RotationZ(Ref<aiMatrix4x4t<float>> mat, float angle) =>
+        public void Matrix4RotationZ(Ref<System.Numerics.Matrix4x4> mat, float angle) =>
             T.Matrix4RotationZ(mat, angle);
-
-        [NativeName("aiMatrix4Scaling")]
-        [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public void Matrix4Scaling(aiMatrix4x4t<float>* mat, System.Numerics.Vector3* scaling) =>
-            T.Matrix4Scaling(mat, scaling);
 
         [NativeName("aiMatrix4Scaling")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
@@ -4060,7 +4102,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4Scaling(
-            Ref<aiMatrix4x4t<float>> mat,
+            System.Numerics.Matrix4x4* mat,
+            System.Numerics.Vector3* scaling
+        ) => T.Matrix4Scaling(mat, scaling);
+
+        [NativeName("aiMatrix4Scaling")]
+        [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void Matrix4Scaling(
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling
         ) => T.Matrix4Scaling(mat, scaling);
 
@@ -4070,7 +4122,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4Translation(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* translation
         ) => T.Matrix4Translation(mat, translation);
 
@@ -4080,7 +4132,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void Matrix4Translation(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> translation
         ) => T.Matrix4Translation(mat, translation);
 
@@ -4089,32 +4141,40 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void MultiplyMatrix3(aiMatrix3x3t<float>* dst, aiMatrix3x3t<float>* src) =>
-            T.MultiplyMatrix3(dst, src);
+        public void MultiplyMatrix3(
+            Silk.NET.Maths.Matrix3X3<float>* dst,
+            Silk.NET.Maths.Matrix3X3<float>* src
+        ) => T.MultiplyMatrix3(dst, src);
 
         [NativeName("aiMultiplyMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void MultiplyMatrix3(Ref<aiMatrix3x3t<float>> dst, Ref<aiMatrix3x3t<float>> src) =>
-            T.MultiplyMatrix3(dst, src);
+        public void MultiplyMatrix3(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> src
+        ) => T.MultiplyMatrix3(dst, src);
 
         [NativeName("aiMultiplyMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void MultiplyMatrix4(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src) =>
-            T.MultiplyMatrix4(dst, src);
+        public void MultiplyMatrix4(
+            System.Numerics.Matrix4x4* dst,
+            System.Numerics.Matrix4x4* src
+        ) => T.MultiplyMatrix4(dst, src);
 
         [NativeName("aiMultiplyMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void MultiplyMatrix4(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src) =>
-            T.MultiplyMatrix4(dst, src);
+        public void MultiplyMatrix4(
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<System.Numerics.Matrix4x4> src
+        ) => T.MultiplyMatrix4(dst, src);
 
         [NativeName("aiQuaternionAreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
@@ -4384,7 +4444,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public void SetImportPropertyMatrix(
             PropertyStore* store,
             sbyte* szName,
-            aiMatrix4x4t<float>* mat
+            System.Numerics.Matrix4x4* mat
         ) => T.SetImportPropertyMatrix(store, szName, mat);
 
         [NativeName("aiSetImportPropertyMatrix")]
@@ -4395,7 +4455,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public void SetImportPropertyMatrix(
             Ref<PropertyStore> store,
             Ref<sbyte> szName,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<System.Numerics.Matrix4x4> mat
         ) => T.SetImportPropertyMatrix(store, szName, mat);
 
         [NativeName("aiSetImportPropertyString")]
@@ -4436,8 +4496,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void TransformVecByMatrix3(System.Numerics.Vector3* vec, aiMatrix3x3t<float>* mat) =>
-            T.TransformVecByMatrix3(vec, mat);
+        public void TransformVecByMatrix3(
+            System.Numerics.Vector3* vec,
+            Silk.NET.Maths.Matrix3X3<float>* mat
+        ) => T.TransformVecByMatrix3(vec, mat);
 
         [NativeName("aiTransformVecByMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
@@ -4446,7 +4508,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public void TransformVecByMatrix3(
             Ref<System.Numerics.Vector3> vec,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         ) => T.TransformVecByMatrix3(vec, mat);
 
         [NativeName("aiTransformVecByMatrix4")]
@@ -4454,8 +4516,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void TransformVecByMatrix4(System.Numerics.Vector3* vec, aiMatrix4x4t<float>* mat) =>
-            T.TransformVecByMatrix4(vec, mat);
+        public void TransformVecByMatrix4(
+            System.Numerics.Vector3* vec,
+            System.Numerics.Matrix4x4* mat
+        ) => T.TransformVecByMatrix4(vec, mat);
 
         [NativeName("aiTransformVecByMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
@@ -4464,7 +4528,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public void TransformVecByMatrix4(
             Ref<System.Numerics.Vector3> vec,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<System.Numerics.Matrix4x4> mat
         ) => T.TransformVecByMatrix4(vec, mat);
 
         [NativeName("aiTransposeMatrix3")]
@@ -4472,28 +4536,30 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void TransposeMatrix3(aiMatrix3x3t<float>* mat) => T.TransposeMatrix3(mat);
+        public void TransposeMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
+            T.TransposeMatrix3(mat);
 
         [NativeName("aiTransposeMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void TransposeMatrix3(Ref<aiMatrix3x3t<float>> mat) => T.TransposeMatrix3(mat);
+        public void TransposeMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat) =>
+            T.TransposeMatrix3(mat);
 
         [NativeName("aiTransposeMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void TransposeMatrix4(aiMatrix4x4t<float>* mat) => T.TransposeMatrix4(mat);
+        public void TransposeMatrix4(System.Numerics.Matrix4x4* mat) => T.TransposeMatrix4(mat);
 
         [NativeName("aiTransposeMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void TransposeMatrix4(Ref<aiMatrix4x4t<float>> mat) => T.TransposeMatrix4(mat);
+        public void TransposeMatrix4(Ref<System.Numerics.Matrix4x4> mat) => T.TransposeMatrix4(mat);
 
         [NativeName("aiVector2Add")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Add")]
@@ -5098,7 +5164,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void CreateQuaternionFromMatrix(
             AssimpQuaternion* quat,
-            aiMatrix3x3t<float>* mat
+            Silk.NET.Maths.Matrix3X3<float>* mat
         ) => Underlying.Value!.CreateQuaternionFromMatrix(quat, mat);
 
         [NativeName("aiCreateQuaternionFromMatrix")]
@@ -5108,10 +5174,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void CreateQuaternionFromMatrix(
             Ref<AssimpQuaternion> quat,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             fixed (AssimpQuaternion* __dsl_quat = quat)
             {
                 CreateQuaternionFromMatrix(__dsl_quat, __dsl_mat);
@@ -5124,7 +5190,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void DecomposeMatrix(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
@@ -5136,7 +5202,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void DecomposeMatrix(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
@@ -5145,7 +5211,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (System.Numerics.Vector3* __dsl_position = position)
             fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 DecomposeMatrix(__dsl_mat, __dsl_scaling, __dsl_rotation, __dsl_position);
             }
@@ -5860,7 +5926,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void IdentityMatrix3(aiMatrix3x3t<float>* mat) =>
+        public static void IdentityMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
             Underlying.Value!.IdentityMatrix3(mat);
 
         [NativeName("aiIdentityMatrix3")]
@@ -5868,9 +5934,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void IdentityMatrix3(Ref<aiMatrix3x3t<float>> mat)
+        public static void IdentityMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 IdentityMatrix3(__dsl_mat);
             }
@@ -5881,7 +5947,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void IdentityMatrix4(aiMatrix4x4t<float>* mat) =>
+        public static void IdentityMatrix4(System.Numerics.Matrix4x4* mat) =>
             Underlying.Value!.IdentityMatrix4(mat);
 
         [NativeName("aiIdentityMatrix4")]
@@ -5889,9 +5955,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void IdentityMatrix4(Ref<aiMatrix4x4t<float>> mat)
+        public static void IdentityMatrix4(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 IdentityMatrix4(__dsl_mat);
             }
@@ -6081,18 +6147,23 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix3AreEqual(aiMatrix3x3t<float>* a, aiMatrix3x3t<float>* b) =>
-            Underlying.Value!.Matrix3AreEqual(a, b);
+        public static int Matrix3AreEqual(
+            Silk.NET.Maths.Matrix3X3<float>* a,
+            Silk.NET.Maths.Matrix3X3<float>* b
+        ) => Underlying.Value!.Matrix3AreEqual(a, b);
 
         [NativeName("aiMatrix3AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix3AreEqual(Ref<aiMatrix3x3t<float>> a, Ref<aiMatrix3x3t<float>> b)
+        public static int Matrix3AreEqual(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> b
+        )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_b = b)
-            fixed (aiMatrix3x3t<float>* __dsl_a = a)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_b = b)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_a = a)
             {
                 return (int)Matrix3AreEqual(__dsl_a, __dsl_b);
             }
@@ -6104,8 +6175,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int Matrix3AreEqualEpsilon(
-            aiMatrix3x3t<float>* a,
-            aiMatrix3x3t<float>* b,
+            Silk.NET.Maths.Matrix3X3<float>* a,
+            Silk.NET.Maths.Matrix3X3<float>* b,
             float epsilon
         ) => Underlying.Value!.Matrix3AreEqualEpsilon(a, b, epsilon);
 
@@ -6115,13 +6186,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int Matrix3AreEqualEpsilon(
-            Ref<aiMatrix3x3t<float>> a,
-            Ref<aiMatrix3x3t<float>> b,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> b,
             float epsilon
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_b = b)
-            fixed (aiMatrix3x3t<float>* __dsl_a = a)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_b = b)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_a = a)
             {
                 return (int)Matrix3AreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
             }
@@ -6132,7 +6203,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static float Matrix3Determinant(aiMatrix3x3t<float>* mat) =>
+        public static float Matrix3Determinant(Silk.NET.Maths.Matrix3X3<float>* mat) =>
             Underlying.Value!.Matrix3Determinant(mat);
 
         [NativeName("aiMatrix3Determinant")]
@@ -6140,9 +6211,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static float Matrix3Determinant(Ref<aiMatrix3x3t<float>> mat)
+        public static float Matrix3Determinant(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 return (float)Matrix3Determinant(__dsl_mat);
             }
@@ -6153,8 +6224,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3FromMatrix4(aiMatrix3x3t<float>* dst, aiMatrix4x4t<float>* mat) =>
-            Underlying.Value!.Matrix3FromMatrix4(dst, mat);
+        public static void Matrix3FromMatrix4(
+            Silk.NET.Maths.Matrix3X3<float>* dst,
+            System.Numerics.Matrix4x4* mat
+        ) => Underlying.Value!.Matrix3FromMatrix4(dst, mat);
 
         [NativeName("aiMatrix3FromMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
@@ -6162,12 +6235,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromMatrix4(
-            Ref<aiMatrix3x3t<float>> dst,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+            Ref<System.Numerics.Matrix4x4> mat
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
-            fixed (aiMatrix3x3t<float>* __dsl_dst = dst)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_dst = dst)
             {
                 Matrix3FromMatrix4(__dsl_dst, __dsl_mat);
             }
@@ -6178,8 +6251,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q) =>
-            Underlying.Value!.Matrix3FromQuaternion(mat, q);
+        public static void Matrix3FromQuaternion(
+            Silk.NET.Maths.Matrix3X3<float>* mat,
+            AssimpQuaternion* q
+        ) => Underlying.Value!.Matrix3FromQuaternion(mat, q);
 
         [NativeName("aiMatrix3FromQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
@@ -6187,12 +6262,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromQuaternion(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<AssimpQuaternion> q
         )
         {
             fixed (AssimpQuaternion* __dsl_q = q)
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3FromQuaternion(__dsl_mat, __dsl_q);
             }
@@ -6204,7 +6279,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromRotationAroundAxis(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector3* axis,
             float angle
         ) => Underlying.Value!.Matrix3FromRotationAroundAxis(mat, axis, angle);
@@ -6215,13 +6290,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromRotationAroundAxis(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector3> axis,
             float angle
         )
         {
             fixed (System.Numerics.Vector3* __dsl_axis = axis)
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3FromRotationAroundAxis(__dsl_mat, __dsl_axis, angle);
             }
@@ -6233,7 +6308,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromTo(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector3* from,
             System.Numerics.Vector3* to
         ) => Underlying.Value!.Matrix3FromTo(mat, from, to);
@@ -6244,14 +6319,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3FromTo(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector3> from,
             Ref<System.Numerics.Vector3> to
         )
         {
             fixed (System.Numerics.Vector3* __dsl_to = to)
             fixed (System.Numerics.Vector3* __dsl_from = from)
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3FromTo(__dsl_mat, __dsl_from, __dsl_to);
             }
@@ -6262,7 +6337,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3Inverse(aiMatrix3x3t<float>* mat) =>
+        public static void Matrix3Inverse(Silk.NET.Maths.Matrix3X3<float>* mat) =>
             Underlying.Value!.Matrix3Inverse(mat);
 
         [NativeName("aiMatrix3Inverse")]
@@ -6270,9 +6345,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3Inverse(Ref<aiMatrix3x3t<float>> mat)
+        public static void Matrix3Inverse(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3Inverse(__dsl_mat);
             }
@@ -6283,7 +6358,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3RotationZ(aiMatrix3x3t<float>* mat, float angle) =>
+        public static void Matrix3RotationZ(Silk.NET.Maths.Matrix3X3<float>* mat, float angle) =>
             Underlying.Value!.Matrix3RotationZ(mat, angle);
 
         [NativeName("aiMatrix3RotationZ")]
@@ -6291,9 +6366,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix3RotationZ(Ref<aiMatrix3x3t<float>> mat, float angle)
+        public static void Matrix3RotationZ(Ref<Silk.NET.Maths.Matrix3X3<float>> mat, float angle)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3RotationZ(__dsl_mat, angle);
             }
@@ -6305,7 +6380,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3Translation(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector2* translation
         ) => Underlying.Value!.Matrix3Translation(mat, translation);
 
@@ -6315,12 +6390,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix3Translation(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector2> translation
         )
         {
             fixed (System.Numerics.Vector2* __dsl_translation = translation)
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 Matrix3Translation(__dsl_mat, __dsl_translation);
             }
@@ -6331,18 +6406,23 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4Add(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src) =>
-            Underlying.Value!.Matrix4Add(dst, src);
+        public static void Matrix4Add(
+            System.Numerics.Matrix4x4* dst,
+            System.Numerics.Matrix4x4* src
+        ) => Underlying.Value!.Matrix4Add(dst, src);
 
         [NativeName("aiMatrix4Add")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4Add(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src)
+        public static void Matrix4Add(
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<System.Numerics.Matrix4x4> src
+        )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_src = src)
-            fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+            fixed (System.Numerics.Matrix4x4* __dsl_src = src)
+            fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
             {
                 Matrix4Add(__dsl_dst, __dsl_src);
             }
@@ -6353,18 +6433,23 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix4AreEqual(aiMatrix4x4t<float>* a, aiMatrix4x4t<float>* b) =>
-            Underlying.Value!.Matrix4AreEqual(a, b);
+        public static int Matrix4AreEqual(
+            System.Numerics.Matrix4x4* a,
+            System.Numerics.Matrix4x4* b
+        ) => Underlying.Value!.Matrix4AreEqual(a, b);
 
         [NativeName("aiMatrix4AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix4AreEqual(Ref<aiMatrix4x4t<float>> a, Ref<aiMatrix4x4t<float>> b)
+        public static int Matrix4AreEqual(
+            Ref<System.Numerics.Matrix4x4> a,
+            Ref<System.Numerics.Matrix4x4> b
+        )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_b = b)
-            fixed (aiMatrix4x4t<float>* __dsl_a = a)
+            fixed (System.Numerics.Matrix4x4* __dsl_b = b)
+            fixed (System.Numerics.Matrix4x4* __dsl_a = a)
             {
                 return (int)Matrix4AreEqual(__dsl_a, __dsl_b);
             }
@@ -6376,8 +6461,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int Matrix4AreEqualEpsilon(
-            aiMatrix4x4t<float>* a,
-            aiMatrix4x4t<float>* b,
+            System.Numerics.Matrix4x4* a,
+            System.Numerics.Matrix4x4* b,
             float epsilon
         ) => Underlying.Value!.Matrix4AreEqualEpsilon(a, b, epsilon);
 
@@ -6387,13 +6472,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static int Matrix4AreEqualEpsilon(
-            Ref<aiMatrix4x4t<float>> a,
-            Ref<aiMatrix4x4t<float>> b,
+            Ref<System.Numerics.Matrix4x4> a,
+            Ref<System.Numerics.Matrix4x4> b,
             float epsilon
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_b = b)
-            fixed (aiMatrix4x4t<float>* __dsl_a = a)
+            fixed (System.Numerics.Matrix4x4* __dsl_b = b)
+            fixed (System.Numerics.Matrix4x4* __dsl_a = a)
             {
                 return (int)Matrix4AreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
             }
@@ -6405,7 +6490,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeIntoScalingAxisAnglePosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             System.Numerics.Vector3* axis,
             float* angle,
@@ -6425,7 +6510,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeIntoScalingAxisAnglePosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<System.Numerics.Vector3> axis,
             Ref<float> angle,
@@ -6436,7 +6521,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (float* __dsl_angle = angle)
             fixed (System.Numerics.Vector3* __dsl_axis = axis)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4DecomposeIntoScalingAxisAnglePosition(
                     __dsl_mat,
@@ -6454,7 +6539,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             System.Numerics.Vector3* rotation,
             System.Numerics.Vector3* position
@@ -6472,7 +6557,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<System.Numerics.Vector3> rotation,
             Ref<System.Numerics.Vector3> position
@@ -6481,7 +6566,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (System.Numerics.Vector3* __dsl_position = position)
             fixed (System.Numerics.Vector3* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4DecomposeIntoScalingEulerAnglesPosition(
                     __dsl_mat,
@@ -6498,7 +6583,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeNoScaling(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         ) => Underlying.Value!.Matrix4DecomposeNoScaling(mat, rotation, position);
@@ -6509,14 +6594,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4DecomposeNoScaling(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         )
         {
             fixed (System.Numerics.Vector3* __dsl_position = position)
             fixed (AssimpQuaternion* __dsl_rotation = rotation)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4DecomposeNoScaling(__dsl_mat, __dsl_rotation, __dsl_position);
             }
@@ -6527,7 +6612,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static float Matrix4Determinant(aiMatrix4x4t<float>* mat) =>
+        public static float Matrix4Determinant(System.Numerics.Matrix4x4* mat) =>
             Underlying.Value!.Matrix4Determinant(mat);
 
         [NativeName("aiMatrix4Determinant")]
@@ -6535,9 +6620,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static float Matrix4Determinant(Ref<aiMatrix4x4t<float>> mat)
+        public static float Matrix4Determinant(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 return (float)Matrix4Determinant(__dsl_mat);
             }
@@ -6549,7 +6634,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromEulerAngles(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             float x,
             float y,
             float z
@@ -6561,13 +6646,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromEulerAngles(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             float x,
             float y,
             float z
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4FromEulerAngles(__dsl_mat, x, y, z);
             }
@@ -6578,8 +6663,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4FromMatrix3(aiMatrix4x4t<float>* dst, aiMatrix3x3t<float>* mat) =>
-            Underlying.Value!.Matrix4FromMatrix3(dst, mat);
+        public static void Matrix4FromMatrix3(
+            System.Numerics.Matrix4x4* dst,
+            Silk.NET.Maths.Matrix3X3<float>* mat
+        ) => Underlying.Value!.Matrix4FromMatrix3(dst, mat);
 
         [NativeName("aiMatrix4FromMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
@@ -6587,12 +6674,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromMatrix3(
-            Ref<aiMatrix4x4t<float>> dst,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
-            fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
             {
                 Matrix4FromMatrix3(__dsl_dst, __dsl_mat);
             }
@@ -6604,7 +6691,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromRotationAroundAxis(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* axis,
             float angle
         ) => Underlying.Value!.Matrix4FromRotationAroundAxis(mat, axis, angle);
@@ -6615,13 +6702,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromRotationAroundAxis(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> axis,
             float angle
         )
         {
             fixed (System.Numerics.Vector3* __dsl_axis = axis)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4FromRotationAroundAxis(__dsl_mat, __dsl_axis, angle);
             }
@@ -6633,7 +6720,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromScalingQuaternionPosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
@@ -6651,7 +6738,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromScalingQuaternionPosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
@@ -6660,7 +6747,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (System.Numerics.Vector3* __dsl_position = position)
             fixed (AssimpQuaternion* __dsl_rotation = rotation)
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4FromScalingQuaternionPosition(
                     __dsl_mat,
@@ -6677,7 +6764,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromTo(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* from,
             System.Numerics.Vector3* to
         ) => Underlying.Value!.Matrix4FromTo(mat, from, to);
@@ -6688,14 +6775,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4FromTo(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> from,
             Ref<System.Numerics.Vector3> to
         )
         {
             fixed (System.Numerics.Vector3* __dsl_to = to)
             fixed (System.Numerics.Vector3* __dsl_from = from)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4FromTo(__dsl_mat, __dsl_from, __dsl_to);
             }
@@ -6706,7 +6793,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4Inverse(aiMatrix4x4t<float>* mat) =>
+        public static void Matrix4Inverse(System.Numerics.Matrix4x4* mat) =>
             Underlying.Value!.Matrix4Inverse(mat);
 
         [NativeName("aiMatrix4Inverse")]
@@ -6714,9 +6801,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4Inverse(Ref<aiMatrix4x4t<float>> mat)
+        public static void Matrix4Inverse(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4Inverse(__dsl_mat);
             }
@@ -6727,7 +6814,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix4IsIdentity(aiMatrix4x4t<float>* mat) =>
+        public static int Matrix4IsIdentity(System.Numerics.Matrix4x4* mat) =>
             Underlying.Value!.Matrix4IsIdentity(mat);
 
         [NativeName("aiMatrix4IsIdentity")]
@@ -6735,9 +6822,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int Matrix4IsIdentity(Ref<aiMatrix4x4t<float>> mat)
+        public static int Matrix4IsIdentity(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 return (int)Matrix4IsIdentity(__dsl_mat);
             }
@@ -6748,7 +6835,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationX(aiMatrix4x4t<float>* mat, float angle) =>
+        public static void Matrix4RotationX(System.Numerics.Matrix4x4* mat, float angle) =>
             Underlying.Value!.Matrix4RotationX(mat, angle);
 
         [NativeName("aiMatrix4RotationX")]
@@ -6756,9 +6843,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationX(Ref<aiMatrix4x4t<float>> mat, float angle)
+        public static void Matrix4RotationX(Ref<System.Numerics.Matrix4x4> mat, float angle)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4RotationX(__dsl_mat, angle);
             }
@@ -6769,7 +6856,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationY(aiMatrix4x4t<float>* mat, float angle) =>
+        public static void Matrix4RotationY(System.Numerics.Matrix4x4* mat, float angle) =>
             Underlying.Value!.Matrix4RotationY(mat, angle);
 
         [NativeName("aiMatrix4RotationY")]
@@ -6777,9 +6864,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationY(Ref<aiMatrix4x4t<float>> mat, float angle)
+        public static void Matrix4RotationY(Ref<System.Numerics.Matrix4x4> mat, float angle)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4RotationY(__dsl_mat, angle);
             }
@@ -6790,7 +6877,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationZ(aiMatrix4x4t<float>* mat, float angle) =>
+        public static void Matrix4RotationZ(System.Numerics.Matrix4x4* mat, float angle) =>
             Underlying.Value!.Matrix4RotationZ(mat, angle);
 
         [NativeName("aiMatrix4RotationZ")]
@@ -6798,9 +6885,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void Matrix4RotationZ(Ref<aiMatrix4x4t<float>> mat, float angle)
+        public static void Matrix4RotationZ(Ref<System.Numerics.Matrix4x4> mat, float angle)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4RotationZ(__dsl_mat, angle);
             }
@@ -6812,7 +6899,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4Scaling(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling
         ) => Underlying.Value!.Matrix4Scaling(mat, scaling);
 
@@ -6822,12 +6909,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4Scaling(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling
         )
         {
             fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4Scaling(__dsl_mat, __dsl_scaling);
             }
@@ -6839,7 +6926,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4Translation(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* translation
         ) => Underlying.Value!.Matrix4Translation(mat, translation);
 
@@ -6849,12 +6936,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void Matrix4Translation(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> translation
         )
         {
             fixed (System.Numerics.Vector3* __dsl_translation = translation)
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 Matrix4Translation(__dsl_mat, __dsl_translation);
             }
@@ -6865,8 +6952,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void MultiplyMatrix3(aiMatrix3x3t<float>* dst, aiMatrix3x3t<float>* src) =>
-            Underlying.Value!.MultiplyMatrix3(dst, src);
+        public static void MultiplyMatrix3(
+            Silk.NET.Maths.Matrix3X3<float>* dst,
+            Silk.NET.Maths.Matrix3X3<float>* src
+        ) => Underlying.Value!.MultiplyMatrix3(dst, src);
 
         [NativeName("aiMultiplyMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
@@ -6874,12 +6963,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void MultiplyMatrix3(
-            Ref<aiMatrix3x3t<float>> dst,
-            Ref<aiMatrix3x3t<float>> src
+            Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> src
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_src = src)
-            fixed (aiMatrix3x3t<float>* __dsl_dst = dst)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_src = src)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_dst = dst)
             {
                 MultiplyMatrix3(__dsl_dst, __dsl_src);
             }
@@ -6890,8 +6979,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void MultiplyMatrix4(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src) =>
-            Underlying.Value!.MultiplyMatrix4(dst, src);
+        public static void MultiplyMatrix4(
+            System.Numerics.Matrix4x4* dst,
+            System.Numerics.Matrix4x4* src
+        ) => Underlying.Value!.MultiplyMatrix4(dst, src);
 
         [NativeName("aiMultiplyMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
@@ -6899,12 +6990,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void MultiplyMatrix4(
-            Ref<aiMatrix4x4t<float>> dst,
-            Ref<aiMatrix4x4t<float>> src
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<System.Numerics.Matrix4x4> src
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_src = src)
-            fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+            fixed (System.Numerics.Matrix4x4* __dsl_src = src)
+            fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
             {
                 MultiplyMatrix4(__dsl_dst, __dsl_src);
             }
@@ -7292,7 +7383,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void SetImportPropertyMatrix(
             PropertyStore* store,
             sbyte* szName,
-            aiMatrix4x4t<float>* mat
+            System.Numerics.Matrix4x4* mat
         ) => Underlying.Value!.SetImportPropertyMatrix(store, szName, mat);
 
         [NativeName("aiSetImportPropertyMatrix")]
@@ -7303,10 +7394,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void SetImportPropertyMatrix(
             Ref<PropertyStore> store,
             Ref<sbyte> szName,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<System.Numerics.Matrix4x4> mat
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             fixed (sbyte* __dsl_szName = szName)
             fixed (PropertyStore* __dsl_store = store)
             {
@@ -7367,7 +7458,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void TransformVecByMatrix3(
             System.Numerics.Vector3* vec,
-            aiMatrix3x3t<float>* mat
+            Silk.NET.Maths.Matrix3X3<float>* mat
         ) => Underlying.Value!.TransformVecByMatrix3(vec, mat);
 
         [NativeName("aiTransformVecByMatrix3")]
@@ -7377,10 +7468,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void TransformVecByMatrix3(
             Ref<System.Numerics.Vector3> vec,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         )
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             fixed (System.Numerics.Vector3* __dsl_vec = vec)
             {
                 TransformVecByMatrix3(__dsl_vec, __dsl_mat);
@@ -7394,7 +7485,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void TransformVecByMatrix4(
             System.Numerics.Vector3* vec,
-            aiMatrix4x4t<float>* mat
+            System.Numerics.Matrix4x4* mat
         ) => Underlying.Value!.TransformVecByMatrix4(vec, mat);
 
         [NativeName("aiTransformVecByMatrix4")]
@@ -7404,10 +7495,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         )]
         public static void TransformVecByMatrix4(
             Ref<System.Numerics.Vector3> vec,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<System.Numerics.Matrix4x4> mat
         )
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             fixed (System.Numerics.Vector3* __dsl_vec = vec)
             {
                 TransformVecByMatrix4(__dsl_vec, __dsl_mat);
@@ -7419,7 +7510,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TransposeMatrix3(aiMatrix3x3t<float>* mat) =>
+        public static void TransposeMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
             Underlying.Value!.TransposeMatrix3(mat);
 
         [NativeName("aiTransposeMatrix3")]
@@ -7427,9 +7518,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TransposeMatrix3(Ref<aiMatrix3x3t<float>> mat)
+        public static void TransposeMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
         {
-            fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+            fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
             {
                 TransposeMatrix3(__dsl_mat);
             }
@@ -7440,7 +7531,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TransposeMatrix4(aiMatrix4x4t<float>* mat) =>
+        public static void TransposeMatrix4(System.Numerics.Matrix4x4* mat) =>
             Underlying.Value!.TransposeMatrix4(mat);
 
         [NativeName("aiTransposeMatrix4")]
@@ -7448,9 +7539,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TransposeMatrix4(Ref<aiMatrix4x4t<float>> mat)
+        public static void TransposeMatrix4(Ref<System.Numerics.Matrix4x4> mat)
         {
-            fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+            fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
             {
                 TransposeMatrix4(__dsl_mat);
             }
@@ -8620,9 +8711,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiCreateQuaternionFromMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.CreateQuaternionFromMatrix(AssimpQuaternion* quat, aiMatrix3x3t<float>* mat) =>
+    void IAssimp.CreateQuaternionFromMatrix(
+        AssimpQuaternion* quat,
+        Silk.NET.Maths.Matrix3X3<float>* mat
+    ) =>
         (
-            (delegate* unmanaged<AssimpQuaternion*, aiMatrix3x3t<float>*, void>)(
+            (delegate* unmanaged<AssimpQuaternion*, Silk.NET.Maths.Matrix3X3<float>*, void>)(
                 _slots[4] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[4] = nativeContext.LoadFunction(
@@ -8637,7 +8731,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CreateQuaternionFromMatrix(
         AssimpQuaternion* quat,
-        aiMatrix3x3t<float>* mat
+        Silk.NET.Maths.Matrix3X3<float>* mat
     ) => DllImport.CreateQuaternionFromMatrix(quat, mat);
 
     [NativeName("aiCreateQuaternionFromMatrix")]
@@ -8645,10 +8739,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.CreateQuaternionFromMatrix(
         Ref<AssimpQuaternion> quat,
-        Ref<aiMatrix3x3t<float>> mat
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
     )
     {
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         fixed (AssimpQuaternion* __dsl_quat = quat)
         {
             ((IAssimp)this).CreateQuaternionFromMatrix(__dsl_quat, __dsl_mat);
@@ -8660,21 +8754,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CreateQuaternionFromMatrix(
         Ref<AssimpQuaternion> quat,
-        Ref<aiMatrix3x3t<float>> mat
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
     ) => DllImport.CreateQuaternionFromMatrix(quat, mat);
 
     [NativeName("aiDecomposeMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.DecomposeMatrix(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) =>
         (
             (delegate* unmanaged<
-                aiMatrix4x4t<float>*,
+                System.Numerics.Matrix4x4*,
                 System.Numerics.Vector3*,
                 AssimpQuaternion*,
                 System.Numerics.Vector3*,
@@ -8689,7 +8783,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void DecomposeMatrix(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
@@ -8699,7 +8793,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.DecomposeMatrix(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
@@ -8708,7 +8802,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         fixed (System.Numerics.Vector3* __dsl_position = position)
         fixed (AssimpQuaternion* __dsl_rotation = rotation)
         fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).DecomposeMatrix(
                 __dsl_mat,
@@ -8723,7 +8817,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void DecomposeMatrix(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
@@ -9980,9 +10074,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiIdentityMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.IdentityMatrix3(aiMatrix3x3t<float>* mat) =>
+    void IAssimp.IdentityMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, void>)(
+            (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, void>)(
                 _slots[37] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[37] = nativeContext.LoadFunction("aiIdentityMatrix3", "assimp")
@@ -9992,14 +10086,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiIdentityMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void IdentityMatrix3(aiMatrix3x3t<float>* mat) => DllImport.IdentityMatrix3(mat);
+    public static void IdentityMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
+        DllImport.IdentityMatrix3(mat);
 
     [NativeName("aiIdentityMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.IdentityMatrix3(Ref<aiMatrix3x3t<float>> mat)
+    void IAssimp.IdentityMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
     {
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).IdentityMatrix3(__dsl_mat);
         }
@@ -10008,15 +10103,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiIdentityMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void IdentityMatrix3(Ref<aiMatrix3x3t<float>> mat) =>
+    public static void IdentityMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat) =>
         DllImport.IdentityMatrix3(mat);
 
     [NativeName("aiIdentityMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.IdentityMatrix4(aiMatrix4x4t<float>* mat) =>
+    void IAssimp.IdentityMatrix4(System.Numerics.Matrix4x4* mat) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, void>)(
                 _slots[38] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[38] = nativeContext.LoadFunction("aiIdentityMatrix4", "assimp")
@@ -10026,14 +10121,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiIdentityMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void IdentityMatrix4(aiMatrix4x4t<float>* mat) => DllImport.IdentityMatrix4(mat);
+    public static void IdentityMatrix4(System.Numerics.Matrix4x4* mat) =>
+        DllImport.IdentityMatrix4(mat);
 
     [NativeName("aiIdentityMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.IdentityMatrix4(Ref<aiMatrix4x4t<float>> mat)
+    void IAssimp.IdentityMatrix4(Ref<System.Numerics.Matrix4x4> mat)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).IdentityMatrix4(__dsl_mat);
         }
@@ -10042,7 +10138,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiIdentityMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void IdentityMatrix4(Ref<aiMatrix4x4t<float>> mat) =>
+    public static void IdentityMatrix4(Ref<System.Numerics.Matrix4x4> mat) =>
         DllImport.IdentityMatrix4(mat);
 
     [NativeName("aiImportFile")]
@@ -10337,9 +10433,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAssimp.Matrix3AreEqual(aiMatrix3x3t<float>* a, aiMatrix3x3t<float>* b) =>
+    int IAssimp.Matrix3AreEqual(
+        Silk.NET.Maths.Matrix3X3<float>* a,
+        Silk.NET.Maths.Matrix3X3<float>* b
+    ) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, aiMatrix3x3t<float>*, int>)(
+            (delegate* unmanaged<
+                Silk.NET.Maths.Matrix3X3<float>*,
+                Silk.NET.Maths.Matrix3X3<float>*,
+                int>)(
                 _slots[45] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[45] = nativeContext.LoadFunction("aiMatrix3AreEqual", "assimp")
@@ -10349,16 +10451,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int Matrix3AreEqual(aiMatrix3x3t<float>* a, aiMatrix3x3t<float>* b) =>
-        DllImport.Matrix3AreEqual(a, b);
+    public static int Matrix3AreEqual(
+        Silk.NET.Maths.Matrix3X3<float>* a,
+        Silk.NET.Maths.Matrix3X3<float>* b
+    ) => DllImport.Matrix3AreEqual(a, b);
 
     [NativeName("aiMatrix3AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAssimp.Matrix3AreEqual(Ref<aiMatrix3x3t<float>> a, Ref<aiMatrix3x3t<float>> b)
+    int IAssimp.Matrix3AreEqual(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> b
+    )
     {
-        fixed (aiMatrix3x3t<float>* __dsl_b = b)
-        fixed (aiMatrix3x3t<float>* __dsl_a = a)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_b = b)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_a = a)
         {
             return (int)((IAssimp)this).Matrix3AreEqual(__dsl_a, __dsl_b);
         }
@@ -10367,19 +10474,25 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int Matrix3AreEqual(Ref<aiMatrix3x3t<float>> a, Ref<aiMatrix3x3t<float>> b) =>
-        DllImport.Matrix3AreEqual(a, b);
+    public static int Matrix3AreEqual(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> b
+    ) => DllImport.Matrix3AreEqual(a, b);
 
     [NativeName("aiMatrix3AreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     int IAssimp.Matrix3AreEqualEpsilon(
-        aiMatrix3x3t<float>* a,
-        aiMatrix3x3t<float>* b,
+        Silk.NET.Maths.Matrix3X3<float>* a,
+        Silk.NET.Maths.Matrix3X3<float>* b,
         float epsilon
     ) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, aiMatrix3x3t<float>*, float, int>)(
+            (delegate* unmanaged<
+                Silk.NET.Maths.Matrix3X3<float>*,
+                Silk.NET.Maths.Matrix3X3<float>*,
+                float,
+                int>)(
                 _slots[46] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[46] = nativeContext.LoadFunction("aiMatrix3AreEqualEpsilon", "assimp")
@@ -10390,8 +10503,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static int Matrix3AreEqualEpsilon(
-        aiMatrix3x3t<float>* a,
-        aiMatrix3x3t<float>* b,
+        Silk.NET.Maths.Matrix3X3<float>* a,
+        Silk.NET.Maths.Matrix3X3<float>* b,
         float epsilon
     ) => DllImport.Matrix3AreEqualEpsilon(a, b, epsilon);
 
@@ -10399,13 +10512,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     int IAssimp.Matrix3AreEqualEpsilon(
-        Ref<aiMatrix3x3t<float>> a,
-        Ref<aiMatrix3x3t<float>> b,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> b,
         float epsilon
     )
     {
-        fixed (aiMatrix3x3t<float>* __dsl_b = b)
-        fixed (aiMatrix3x3t<float>* __dsl_a = a)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_b = b)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_a = a)
         {
             return (int)((IAssimp)this).Matrix3AreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
         }
@@ -10415,17 +10528,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static int Matrix3AreEqualEpsilon(
-        Ref<aiMatrix3x3t<float>> a,
-        Ref<aiMatrix3x3t<float>> b,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> b,
         float epsilon
     ) => DllImport.Matrix3AreEqualEpsilon(a, b, epsilon);
 
     [NativeName("aiMatrix3Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    float IAssimp.Matrix3Determinant(aiMatrix3x3t<float>* mat) =>
+    float IAssimp.Matrix3Determinant(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, float>)(
+            (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, float>)(
                 _slots[47] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[47] = nativeContext.LoadFunction("aiMatrix3Determinant", "assimp")
@@ -10435,15 +10548,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static float Matrix3Determinant(aiMatrix3x3t<float>* mat) =>
+    public static float Matrix3Determinant(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         DllImport.Matrix3Determinant(mat);
 
     [NativeName("aiMatrix3Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    float IAssimp.Matrix3Determinant(Ref<aiMatrix3x3t<float>> mat)
+    float IAssimp.Matrix3Determinant(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
     {
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             return (float)((IAssimp)this).Matrix3Determinant(__dsl_mat);
         }
@@ -10452,15 +10565,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static float Matrix3Determinant(Ref<aiMatrix3x3t<float>> mat) =>
+    public static float Matrix3Determinant(Ref<Silk.NET.Maths.Matrix3X3<float>> mat) =>
         DllImport.Matrix3Determinant(mat);
 
     [NativeName("aiMatrix3FromMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3FromMatrix4(aiMatrix3x3t<float>* dst, aiMatrix4x4t<float>* mat) =>
+    void IAssimp.Matrix3FromMatrix4(
+        Silk.NET.Maths.Matrix3X3<float>* dst,
+        System.Numerics.Matrix4x4* mat
+    ) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, aiMatrix4x4t<float>*, void>)(
+            (delegate* unmanaged<
+                Silk.NET.Maths.Matrix3X3<float>*,
+                System.Numerics.Matrix4x4*,
+                void>)(
                 _slots[48] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[48] = nativeContext.LoadFunction("aiMatrix3FromMatrix4", "assimp")
@@ -10470,16 +10589,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3FromMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix3FromMatrix4(aiMatrix3x3t<float>* dst, aiMatrix4x4t<float>* mat) =>
-        DllImport.Matrix3FromMatrix4(dst, mat);
+    public static void Matrix3FromMatrix4(
+        Silk.NET.Maths.Matrix3X3<float>* dst,
+        System.Numerics.Matrix4x4* mat
+    ) => DllImport.Matrix3FromMatrix4(dst, mat);
 
     [NativeName("aiMatrix3FromMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3FromMatrix4(Ref<aiMatrix3x3t<float>> dst, Ref<aiMatrix4x4t<float>> mat)
+    void IAssimp.Matrix3FromMatrix4(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+        Ref<System.Numerics.Matrix4x4> mat
+    )
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
-        fixed (aiMatrix3x3t<float>* __dsl_dst = dst)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_dst = dst)
         {
             ((IAssimp)this).Matrix3FromMatrix4(__dsl_dst, __dsl_mat);
         }
@@ -10489,16 +10613,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3FromMatrix4(
-        Ref<aiMatrix3x3t<float>> dst,
-        Ref<aiMatrix4x4t<float>> mat
+        Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+        Ref<System.Numerics.Matrix4x4> mat
     ) => DllImport.Matrix3FromMatrix4(dst, mat);
 
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q) =>
+    void IAssimp.Matrix3FromQuaternion(Silk.NET.Maths.Matrix3X3<float>* mat, AssimpQuaternion* q) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, AssimpQuaternion*, void>)(
+            (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, AssimpQuaternion*, void>)(
                 _slots[49] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[49] = nativeContext.LoadFunction("aiMatrix3FromQuaternion", "assimp")
@@ -10508,16 +10632,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q) =>
-        DllImport.Matrix3FromQuaternion(mat, q);
+    public static void Matrix3FromQuaternion(
+        Silk.NET.Maths.Matrix3X3<float>* mat,
+        AssimpQuaternion* q
+    ) => DllImport.Matrix3FromQuaternion(mat, q);
 
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3FromQuaternion(Ref<aiMatrix3x3t<float>> mat, Ref<AssimpQuaternion> q)
+    void IAssimp.Matrix3FromQuaternion(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
+        Ref<AssimpQuaternion> q
+    )
     {
         fixed (AssimpQuaternion* __dsl_q = q)
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix3FromQuaternion(__dsl_mat, __dsl_q);
         }
@@ -10527,7 +10656,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3FromQuaternion(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<AssimpQuaternion> q
     ) => DllImport.Matrix3FromQuaternion(mat, q);
 
@@ -10535,12 +10664,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix3FromRotationAroundAxis(
-        aiMatrix3x3t<float>* mat,
+        Silk.NET.Maths.Matrix3X3<float>* mat,
         System.Numerics.Vector3* axis,
         float angle
     ) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, System.Numerics.Vector3*, float, void>)(
+            (delegate* unmanaged<
+                Silk.NET.Maths.Matrix3X3<float>*,
+                System.Numerics.Vector3*,
+                float,
+                void>)(
                 _slots[50] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[50] = nativeContext.LoadFunction(
@@ -10554,7 +10687,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3FromRotationAroundAxis(
-        aiMatrix3x3t<float>* mat,
+        Silk.NET.Maths.Matrix3X3<float>* mat,
         System.Numerics.Vector3* axis,
         float angle
     ) => DllImport.Matrix3FromRotationAroundAxis(mat, axis, angle);
@@ -10563,13 +10696,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix3FromRotationAroundAxis(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<System.Numerics.Vector3> axis,
         float angle
     )
     {
         fixed (System.Numerics.Vector3* __dsl_axis = axis)
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix3FromRotationAroundAxis(__dsl_mat, __dsl_axis, angle);
         }
@@ -10579,7 +10712,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3FromRotationAroundAxis(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<System.Numerics.Vector3> axis,
         float angle
     ) => DllImport.Matrix3FromRotationAroundAxis(mat, axis, angle);
@@ -10588,13 +10721,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix3FromTo(
-        aiMatrix3x3t<float>* mat,
+        Silk.NET.Maths.Matrix3X3<float>* mat,
         System.Numerics.Vector3* from,
         System.Numerics.Vector3* to
     ) =>
         (
             (delegate* unmanaged<
-                aiMatrix3x3t<float>*,
+                Silk.NET.Maths.Matrix3X3<float>*,
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
                 void>)(
@@ -10608,7 +10741,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3FromTo(
-        aiMatrix3x3t<float>* mat,
+        Silk.NET.Maths.Matrix3X3<float>* mat,
         System.Numerics.Vector3* from,
         System.Numerics.Vector3* to
     ) => DllImport.Matrix3FromTo(mat, from, to);
@@ -10617,14 +10750,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix3FromTo(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<System.Numerics.Vector3> from,
         Ref<System.Numerics.Vector3> to
     )
     {
         fixed (System.Numerics.Vector3* __dsl_to = to)
         fixed (System.Numerics.Vector3* __dsl_from = from)
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix3FromTo(__dsl_mat, __dsl_from, __dsl_to);
         }
@@ -10634,7 +10767,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3FromTo(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<System.Numerics.Vector3> from,
         Ref<System.Numerics.Vector3> to
     ) => DllImport.Matrix3FromTo(mat, from, to);
@@ -10642,9 +10775,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3Inverse(aiMatrix3x3t<float>* mat) =>
+    void IAssimp.Matrix3Inverse(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, void>)(
+            (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, void>)(
                 _slots[52] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[52] = nativeContext.LoadFunction("aiMatrix3Inverse", "assimp")
@@ -10654,14 +10787,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix3Inverse(aiMatrix3x3t<float>* mat) => DllImport.Matrix3Inverse(mat);
+    public static void Matrix3Inverse(Silk.NET.Maths.Matrix3X3<float>* mat) =>
+        DllImport.Matrix3Inverse(mat);
 
     [NativeName("aiMatrix3Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3Inverse(Ref<aiMatrix3x3t<float>> mat)
+    void IAssimp.Matrix3Inverse(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
     {
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix3Inverse(__dsl_mat);
         }
@@ -10670,15 +10804,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix3Inverse(Ref<aiMatrix3x3t<float>> mat) =>
+    public static void Matrix3Inverse(Ref<Silk.NET.Maths.Matrix3X3<float>> mat) =>
         DllImport.Matrix3Inverse(mat);
 
     [NativeName("aiMatrix3RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3RotationZ(aiMatrix3x3t<float>* mat, float angle) =>
+    void IAssimp.Matrix3RotationZ(Silk.NET.Maths.Matrix3X3<float>* mat, float angle) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, float, void>)(
+            (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, float, void>)(
                 _slots[53] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[53] = nativeContext.LoadFunction("aiMatrix3RotationZ", "assimp")
@@ -10688,15 +10822,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix3RotationZ(aiMatrix3x3t<float>* mat, float angle) =>
+    public static void Matrix3RotationZ(Silk.NET.Maths.Matrix3X3<float>* mat, float angle) =>
         DllImport.Matrix3RotationZ(mat, angle);
 
     [NativeName("aiMatrix3RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix3RotationZ(Ref<aiMatrix3x3t<float>> mat, float angle)
+    void IAssimp.Matrix3RotationZ(Ref<Silk.NET.Maths.Matrix3X3<float>> mat, float angle)
     {
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix3RotationZ(__dsl_mat, angle);
         }
@@ -10705,18 +10839,18 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix3RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix3RotationZ(Ref<aiMatrix3x3t<float>> mat, float angle) =>
+    public static void Matrix3RotationZ(Ref<Silk.NET.Maths.Matrix3X3<float>> mat, float angle) =>
         DllImport.Matrix3RotationZ(mat, angle);
 
     [NativeName("aiMatrix3Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix3Translation(
-        aiMatrix3x3t<float>* mat,
+        Silk.NET.Maths.Matrix3X3<float>* mat,
         System.Numerics.Vector2* translation
     ) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, System.Numerics.Vector2*, void>)(
+            (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, System.Numerics.Vector2*, void>)(
                 _slots[54] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[54] = nativeContext.LoadFunction("aiMatrix3Translation", "assimp")
@@ -10727,7 +10861,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3Translation(
-        aiMatrix3x3t<float>* mat,
+        Silk.NET.Maths.Matrix3X3<float>* mat,
         System.Numerics.Vector2* translation
     ) => DllImport.Matrix3Translation(mat, translation);
 
@@ -10735,12 +10869,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix3Translation(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<System.Numerics.Vector2> translation
     )
     {
         fixed (System.Numerics.Vector2* __dsl_translation = translation)
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix3Translation(__dsl_mat, __dsl_translation);
         }
@@ -10750,16 +10884,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix3Translation(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<System.Numerics.Vector2> translation
     ) => DllImport.Matrix3Translation(mat, translation);
 
     [NativeName("aiMatrix4Add")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4Add(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src) =>
+    void IAssimp.Matrix4Add(System.Numerics.Matrix4x4* dst, System.Numerics.Matrix4x4* src) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, aiMatrix4x4t<float>*, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Matrix4x4*, void>)(
                 _slots[55] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[55] = nativeContext.LoadFunction("aiMatrix4Add", "assimp")
@@ -10769,16 +10903,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Add")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4Add(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src) =>
+    public static void Matrix4Add(System.Numerics.Matrix4x4* dst, System.Numerics.Matrix4x4* src) =>
         DllImport.Matrix4Add(dst, src);
 
     [NativeName("aiMatrix4Add")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4Add(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src)
+    void IAssimp.Matrix4Add(Ref<System.Numerics.Matrix4x4> dst, Ref<System.Numerics.Matrix4x4> src)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_src = src)
-        fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+        fixed (System.Numerics.Matrix4x4* __dsl_src = src)
+        fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
         {
             ((IAssimp)this).Matrix4Add(__dsl_dst, __dsl_src);
         }
@@ -10787,15 +10921,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Add")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4Add(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src) =>
-        DllImport.Matrix4Add(dst, src);
+    public static void Matrix4Add(
+        Ref<System.Numerics.Matrix4x4> dst,
+        Ref<System.Numerics.Matrix4x4> src
+    ) => DllImport.Matrix4Add(dst, src);
 
     [NativeName("aiMatrix4AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAssimp.Matrix4AreEqual(aiMatrix4x4t<float>* a, aiMatrix4x4t<float>* b) =>
+    int IAssimp.Matrix4AreEqual(System.Numerics.Matrix4x4* a, System.Numerics.Matrix4x4* b) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, aiMatrix4x4t<float>*, int>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Matrix4x4*, int>)(
                 _slots[56] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[56] = nativeContext.LoadFunction("aiMatrix4AreEqual", "assimp")
@@ -10805,16 +10941,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int Matrix4AreEqual(aiMatrix4x4t<float>* a, aiMatrix4x4t<float>* b) =>
+    public static int Matrix4AreEqual(System.Numerics.Matrix4x4* a, System.Numerics.Matrix4x4* b) =>
         DllImport.Matrix4AreEqual(a, b);
 
     [NativeName("aiMatrix4AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAssimp.Matrix4AreEqual(Ref<aiMatrix4x4t<float>> a, Ref<aiMatrix4x4t<float>> b)
+    int IAssimp.Matrix4AreEqual(Ref<System.Numerics.Matrix4x4> a, Ref<System.Numerics.Matrix4x4> b)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_b = b)
-        fixed (aiMatrix4x4t<float>* __dsl_a = a)
+        fixed (System.Numerics.Matrix4x4* __dsl_b = b)
+        fixed (System.Numerics.Matrix4x4* __dsl_a = a)
         {
             return (int)((IAssimp)this).Matrix4AreEqual(__dsl_a, __dsl_b);
         }
@@ -10823,19 +10959,25 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int Matrix4AreEqual(Ref<aiMatrix4x4t<float>> a, Ref<aiMatrix4x4t<float>> b) =>
-        DllImport.Matrix4AreEqual(a, b);
+    public static int Matrix4AreEqual(
+        Ref<System.Numerics.Matrix4x4> a,
+        Ref<System.Numerics.Matrix4x4> b
+    ) => DllImport.Matrix4AreEqual(a, b);
 
     [NativeName("aiMatrix4AreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     int IAssimp.Matrix4AreEqualEpsilon(
-        aiMatrix4x4t<float>* a,
-        aiMatrix4x4t<float>* b,
+        System.Numerics.Matrix4x4* a,
+        System.Numerics.Matrix4x4* b,
         float epsilon
     ) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, aiMatrix4x4t<float>*, float, int>)(
+            (delegate* unmanaged<
+                System.Numerics.Matrix4x4*,
+                System.Numerics.Matrix4x4*,
+                float,
+                int>)(
                 _slots[57] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[57] = nativeContext.LoadFunction("aiMatrix4AreEqualEpsilon", "assimp")
@@ -10846,8 +10988,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static int Matrix4AreEqualEpsilon(
-        aiMatrix4x4t<float>* a,
-        aiMatrix4x4t<float>* b,
+        System.Numerics.Matrix4x4* a,
+        System.Numerics.Matrix4x4* b,
         float epsilon
     ) => DllImport.Matrix4AreEqualEpsilon(a, b, epsilon);
 
@@ -10855,13 +10997,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     int IAssimp.Matrix4AreEqualEpsilon(
-        Ref<aiMatrix4x4t<float>> a,
-        Ref<aiMatrix4x4t<float>> b,
+        Ref<System.Numerics.Matrix4x4> a,
+        Ref<System.Numerics.Matrix4x4> b,
         float epsilon
     )
     {
-        fixed (aiMatrix4x4t<float>* __dsl_b = b)
-        fixed (aiMatrix4x4t<float>* __dsl_a = a)
+        fixed (System.Numerics.Matrix4x4* __dsl_b = b)
+        fixed (System.Numerics.Matrix4x4* __dsl_a = a)
         {
             return (int)((IAssimp)this).Matrix4AreEqualEpsilon(__dsl_a, __dsl_b, epsilon);
         }
@@ -10871,8 +11013,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static int Matrix4AreEqualEpsilon(
-        Ref<aiMatrix4x4t<float>> a,
-        Ref<aiMatrix4x4t<float>> b,
+        Ref<System.Numerics.Matrix4x4> a,
+        Ref<System.Numerics.Matrix4x4> b,
         float epsilon
     ) => DllImport.Matrix4AreEqualEpsilon(a, b, epsilon);
 
@@ -10880,7 +11022,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4DecomposeIntoScalingAxisAnglePosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         System.Numerics.Vector3* axis,
         float* angle,
@@ -10888,7 +11030,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     ) =>
         (
             (delegate* unmanaged<
-                aiMatrix4x4t<float>*,
+                System.Numerics.Matrix4x4*,
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
                 float*,
@@ -10907,7 +11049,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4DecomposeIntoScalingAxisAnglePosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         System.Numerics.Vector3* axis,
         float* angle,
@@ -10919,7 +11061,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4DecomposeIntoScalingAxisAnglePosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<System.Numerics.Vector3> axis,
         Ref<float> angle,
@@ -10930,7 +11072,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         fixed (float* __dsl_angle = angle)
         fixed (System.Numerics.Vector3* __dsl_axis = axis)
         fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4DecomposeIntoScalingAxisAnglePosition(
                 __dsl_mat,
@@ -10946,7 +11088,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4DecomposeIntoScalingAxisAnglePosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<System.Numerics.Vector3> axis,
         Ref<float> angle,
@@ -10958,14 +11100,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4DecomposeIntoScalingEulerAnglesPosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         System.Numerics.Vector3* rotation,
         System.Numerics.Vector3* position
     ) =>
         (
             (delegate* unmanaged<
-                aiMatrix4x4t<float>*,
+                System.Numerics.Matrix4x4*,
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
@@ -10983,7 +11125,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         System.Numerics.Vector3* rotation,
         System.Numerics.Vector3* position
@@ -10993,7 +11135,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4DecomposeIntoScalingEulerAnglesPosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<System.Numerics.Vector3> rotation,
         Ref<System.Numerics.Vector3> position
@@ -11002,7 +11144,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         fixed (System.Numerics.Vector3* __dsl_position = position)
         fixed (System.Numerics.Vector3* __dsl_rotation = rotation)
         fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4DecomposeIntoScalingEulerAnglesPosition(
                 __dsl_mat,
@@ -11017,7 +11159,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<System.Numerics.Vector3> rotation,
         Ref<System.Numerics.Vector3> position
@@ -11027,13 +11169,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4DecomposeNoScaling(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) =>
         (
             (delegate* unmanaged<
-                aiMatrix4x4t<float>*,
+                System.Numerics.Matrix4x4*,
                 AssimpQuaternion*,
                 System.Numerics.Vector3*,
                 void>)(
@@ -11050,7 +11192,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4DecomposeNoScaling(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) => DllImport.Matrix4DecomposeNoScaling(mat, rotation, position);
@@ -11059,14 +11201,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4DecomposeNoScaling(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     )
     {
         fixed (System.Numerics.Vector3* __dsl_position = position)
         fixed (AssimpQuaternion* __dsl_rotation = rotation)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4DecomposeNoScaling(__dsl_mat, __dsl_rotation, __dsl_position);
         }
@@ -11076,7 +11218,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4DecomposeNoScaling(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     ) => DllImport.Matrix4DecomposeNoScaling(mat, rotation, position);
@@ -11084,9 +11226,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    float IAssimp.Matrix4Determinant(aiMatrix4x4t<float>* mat) =>
+    float IAssimp.Matrix4Determinant(System.Numerics.Matrix4x4* mat) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, float>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, float>)(
                 _slots[61] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[61] = nativeContext.LoadFunction("aiMatrix4Determinant", "assimp")
@@ -11096,15 +11238,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static float Matrix4Determinant(aiMatrix4x4t<float>* mat) =>
+    public static float Matrix4Determinant(System.Numerics.Matrix4x4* mat) =>
         DllImport.Matrix4Determinant(mat);
 
     [NativeName("aiMatrix4Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    float IAssimp.Matrix4Determinant(Ref<aiMatrix4x4t<float>> mat)
+    float IAssimp.Matrix4Determinant(Ref<System.Numerics.Matrix4x4> mat)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             return (float)((IAssimp)this).Matrix4Determinant(__dsl_mat);
         }
@@ -11113,15 +11255,20 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static float Matrix4Determinant(Ref<aiMatrix4x4t<float>> mat) =>
+    public static float Matrix4Determinant(Ref<System.Numerics.Matrix4x4> mat) =>
         DllImport.Matrix4Determinant(mat);
 
     [NativeName("aiMatrix4FromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4FromEulerAngles(aiMatrix4x4t<float>* mat, float x, float y, float z) =>
+    void IAssimp.Matrix4FromEulerAngles(
+        System.Numerics.Matrix4x4* mat,
+        float x,
+        float y,
+        float z
+    ) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, float, float, float, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, float, float, float, void>)(
                 _slots[62] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[62] = nativeContext.LoadFunction("aiMatrix4FromEulerAngles", "assimp")
@@ -11132,7 +11279,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromEulerAngles(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         float x,
         float y,
         float z
@@ -11141,9 +11288,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4FromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4FromEulerAngles(Ref<aiMatrix4x4t<float>> mat, float x, float y, float z)
+    void IAssimp.Matrix4FromEulerAngles(
+        Ref<System.Numerics.Matrix4x4> mat,
+        float x,
+        float y,
+        float z
+    )
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4FromEulerAngles(__dsl_mat, x, y, z);
         }
@@ -11153,7 +11305,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromEulerAngles(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         float x,
         float y,
         float z
@@ -11162,9 +11314,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4FromMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4FromMatrix3(aiMatrix4x4t<float>* dst, aiMatrix3x3t<float>* mat) =>
+    void IAssimp.Matrix4FromMatrix3(
+        System.Numerics.Matrix4x4* dst,
+        Silk.NET.Maths.Matrix3X3<float>* mat
+    ) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, aiMatrix3x3t<float>*, void>)(
+            (delegate* unmanaged<
+                System.Numerics.Matrix4x4*,
+                Silk.NET.Maths.Matrix3X3<float>*,
+                void>)(
                 _slots[63] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[63] = nativeContext.LoadFunction("aiMatrix4FromMatrix3", "assimp")
@@ -11174,16 +11332,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4FromMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4FromMatrix3(aiMatrix4x4t<float>* dst, aiMatrix3x3t<float>* mat) =>
-        DllImport.Matrix4FromMatrix3(dst, mat);
+    public static void Matrix4FromMatrix3(
+        System.Numerics.Matrix4x4* dst,
+        Silk.NET.Maths.Matrix3X3<float>* mat
+    ) => DllImport.Matrix4FromMatrix3(dst, mat);
 
     [NativeName("aiMatrix4FromMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4FromMatrix3(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix3x3t<float>> mat)
+    void IAssimp.Matrix4FromMatrix3(
+        Ref<System.Numerics.Matrix4x4> dst,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
+    )
     {
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
-        fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
         {
             ((IAssimp)this).Matrix4FromMatrix3(__dsl_dst, __dsl_mat);
         }
@@ -11193,20 +11356,24 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromMatrix3(
-        Ref<aiMatrix4x4t<float>> dst,
-        Ref<aiMatrix3x3t<float>> mat
+        Ref<System.Numerics.Matrix4x4> dst,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
     ) => DllImport.Matrix4FromMatrix3(dst, mat);
 
     [NativeName("aiMatrix4FromRotationAroundAxis")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4FromRotationAroundAxis(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* axis,
         float angle
     ) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, System.Numerics.Vector3*, float, void>)(
+            (delegate* unmanaged<
+                System.Numerics.Matrix4x4*,
+                System.Numerics.Vector3*,
+                float,
+                void>)(
                 _slots[64] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[64] = nativeContext.LoadFunction(
@@ -11220,7 +11387,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromRotationAroundAxis(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* axis,
         float angle
     ) => DllImport.Matrix4FromRotationAroundAxis(mat, axis, angle);
@@ -11229,13 +11396,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4FromRotationAroundAxis(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> axis,
         float angle
     )
     {
         fixed (System.Numerics.Vector3* __dsl_axis = axis)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4FromRotationAroundAxis(__dsl_mat, __dsl_axis, angle);
         }
@@ -11245,7 +11412,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromRotationAroundAxis(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> axis,
         float angle
     ) => DllImport.Matrix4FromRotationAroundAxis(mat, axis, angle);
@@ -11254,14 +11421,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4FromScalingQuaternionPosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     ) =>
         (
             (delegate* unmanaged<
-                aiMatrix4x4t<float>*,
+                System.Numerics.Matrix4x4*,
                 System.Numerics.Vector3*,
                 AssimpQuaternion*,
                 System.Numerics.Vector3*,
@@ -11279,7 +11446,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromScalingQuaternionPosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
@@ -11289,7 +11456,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4FromScalingQuaternionPosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
@@ -11298,7 +11465,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         fixed (System.Numerics.Vector3* __dsl_position = position)
         fixed (AssimpQuaternion* __dsl_rotation = rotation)
         fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4FromScalingQuaternionPosition(
                 __dsl_mat,
@@ -11313,7 +11480,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromScalingQuaternionPosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
@@ -11323,13 +11490,13 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4FromTo(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* from,
         System.Numerics.Vector3* to
     ) =>
         (
             (delegate* unmanaged<
-                aiMatrix4x4t<float>*,
+                System.Numerics.Matrix4x4*,
                 System.Numerics.Vector3*,
                 System.Numerics.Vector3*,
                 void>)(
@@ -11343,7 +11510,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromTo(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* from,
         System.Numerics.Vector3* to
     ) => DllImport.Matrix4FromTo(mat, from, to);
@@ -11352,14 +11519,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4FromTo(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> from,
         Ref<System.Numerics.Vector3> to
     )
     {
         fixed (System.Numerics.Vector3* __dsl_to = to)
         fixed (System.Numerics.Vector3* __dsl_from = from)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4FromTo(__dsl_mat, __dsl_from, __dsl_to);
         }
@@ -11369,7 +11536,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4FromTo(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> from,
         Ref<System.Numerics.Vector3> to
     ) => DllImport.Matrix4FromTo(mat, from, to);
@@ -11377,9 +11544,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4Inverse(aiMatrix4x4t<float>* mat) =>
+    void IAssimp.Matrix4Inverse(System.Numerics.Matrix4x4* mat) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, void>)(
                 _slots[67] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[67] = nativeContext.LoadFunction("aiMatrix4Inverse", "assimp")
@@ -11389,14 +11556,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4Inverse(aiMatrix4x4t<float>* mat) => DllImport.Matrix4Inverse(mat);
+    public static void Matrix4Inverse(System.Numerics.Matrix4x4* mat) =>
+        DllImport.Matrix4Inverse(mat);
 
     [NativeName("aiMatrix4Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4Inverse(Ref<aiMatrix4x4t<float>> mat)
+    void IAssimp.Matrix4Inverse(Ref<System.Numerics.Matrix4x4> mat)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4Inverse(__dsl_mat);
         }
@@ -11405,15 +11573,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4Inverse(Ref<aiMatrix4x4t<float>> mat) =>
+    public static void Matrix4Inverse(Ref<System.Numerics.Matrix4x4> mat) =>
         DllImport.Matrix4Inverse(mat);
 
     [NativeName("aiMatrix4IsIdentity")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAssimp.Matrix4IsIdentity(aiMatrix4x4t<float>* mat) =>
+    int IAssimp.Matrix4IsIdentity(System.Numerics.Matrix4x4* mat) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, int>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, int>)(
                 _slots[68] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[68] = nativeContext.LoadFunction("aiMatrix4IsIdentity", "assimp")
@@ -11423,15 +11591,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4IsIdentity")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int Matrix4IsIdentity(aiMatrix4x4t<float>* mat) =>
+    public static int Matrix4IsIdentity(System.Numerics.Matrix4x4* mat) =>
         DllImport.Matrix4IsIdentity(mat);
 
     [NativeName("aiMatrix4IsIdentity")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAssimp.Matrix4IsIdentity(Ref<aiMatrix4x4t<float>> mat)
+    int IAssimp.Matrix4IsIdentity(Ref<System.Numerics.Matrix4x4> mat)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             return (int)((IAssimp)this).Matrix4IsIdentity(__dsl_mat);
         }
@@ -11440,15 +11608,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4IsIdentity")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int Matrix4IsIdentity(Ref<aiMatrix4x4t<float>> mat) =>
+    public static int Matrix4IsIdentity(Ref<System.Numerics.Matrix4x4> mat) =>
         DllImport.Matrix4IsIdentity(mat);
 
     [NativeName("aiMatrix4RotationX")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4RotationX(aiMatrix4x4t<float>* mat, float angle) =>
+    void IAssimp.Matrix4RotationX(System.Numerics.Matrix4x4* mat, float angle) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, float, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, float, void>)(
                 _slots[69] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[69] = nativeContext.LoadFunction("aiMatrix4RotationX", "assimp")
@@ -11458,15 +11626,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4RotationX")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4RotationX(aiMatrix4x4t<float>* mat, float angle) =>
+    public static void Matrix4RotationX(System.Numerics.Matrix4x4* mat, float angle) =>
         DllImport.Matrix4RotationX(mat, angle);
 
     [NativeName("aiMatrix4RotationX")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4RotationX(Ref<aiMatrix4x4t<float>> mat, float angle)
+    void IAssimp.Matrix4RotationX(Ref<System.Numerics.Matrix4x4> mat, float angle)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4RotationX(__dsl_mat, angle);
         }
@@ -11475,15 +11643,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4RotationX")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4RotationX(Ref<aiMatrix4x4t<float>> mat, float angle) =>
+    public static void Matrix4RotationX(Ref<System.Numerics.Matrix4x4> mat, float angle) =>
         DllImport.Matrix4RotationX(mat, angle);
 
     [NativeName("aiMatrix4RotationY")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4RotationY(aiMatrix4x4t<float>* mat, float angle) =>
+    void IAssimp.Matrix4RotationY(System.Numerics.Matrix4x4* mat, float angle) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, float, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, float, void>)(
                 _slots[70] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[70] = nativeContext.LoadFunction("aiMatrix4RotationY", "assimp")
@@ -11493,15 +11661,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4RotationY")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4RotationY(aiMatrix4x4t<float>* mat, float angle) =>
+    public static void Matrix4RotationY(System.Numerics.Matrix4x4* mat, float angle) =>
         DllImport.Matrix4RotationY(mat, angle);
 
     [NativeName("aiMatrix4RotationY")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4RotationY(Ref<aiMatrix4x4t<float>> mat, float angle)
+    void IAssimp.Matrix4RotationY(Ref<System.Numerics.Matrix4x4> mat, float angle)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4RotationY(__dsl_mat, angle);
         }
@@ -11510,15 +11678,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4RotationY")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4RotationY(Ref<aiMatrix4x4t<float>> mat, float angle) =>
+    public static void Matrix4RotationY(Ref<System.Numerics.Matrix4x4> mat, float angle) =>
         DllImport.Matrix4RotationY(mat, angle);
 
     [NativeName("aiMatrix4RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4RotationZ(aiMatrix4x4t<float>* mat, float angle) =>
+    void IAssimp.Matrix4RotationZ(System.Numerics.Matrix4x4* mat, float angle) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, float, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, float, void>)(
                 _slots[71] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[71] = nativeContext.LoadFunction("aiMatrix4RotationZ", "assimp")
@@ -11528,15 +11696,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4RotationZ(aiMatrix4x4t<float>* mat, float angle) =>
+    public static void Matrix4RotationZ(System.Numerics.Matrix4x4* mat, float angle) =>
         DllImport.Matrix4RotationZ(mat, angle);
 
     [NativeName("aiMatrix4RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4RotationZ(Ref<aiMatrix4x4t<float>> mat, float angle)
+    void IAssimp.Matrix4RotationZ(Ref<System.Numerics.Matrix4x4> mat, float angle)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4RotationZ(__dsl_mat, angle);
         }
@@ -11545,15 +11713,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4RotationZ(Ref<aiMatrix4x4t<float>> mat, float angle) =>
+    public static void Matrix4RotationZ(Ref<System.Numerics.Matrix4x4> mat, float angle) =>
         DllImport.Matrix4RotationZ(mat, angle);
 
     [NativeName("aiMatrix4Scaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4Scaling(aiMatrix4x4t<float>* mat, System.Numerics.Vector3* scaling) =>
+    void IAssimp.Matrix4Scaling(System.Numerics.Matrix4x4* mat, System.Numerics.Vector3* scaling) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, System.Numerics.Vector3*, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Vector3*, void>)(
                 _slots[72] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[72] = nativeContext.LoadFunction("aiMatrix4Scaling", "assimp")
@@ -11563,16 +11731,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMatrix4Scaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void Matrix4Scaling(aiMatrix4x4t<float>* mat, System.Numerics.Vector3* scaling) =>
-        DllImport.Matrix4Scaling(mat, scaling);
+    public static void Matrix4Scaling(
+        System.Numerics.Matrix4x4* mat,
+        System.Numerics.Vector3* scaling
+    ) => DllImport.Matrix4Scaling(mat, scaling);
 
     [NativeName("aiMatrix4Scaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.Matrix4Scaling(Ref<aiMatrix4x4t<float>> mat, Ref<System.Numerics.Vector3> scaling)
+    void IAssimp.Matrix4Scaling(
+        Ref<System.Numerics.Matrix4x4> mat,
+        Ref<System.Numerics.Vector3> scaling
+    )
     {
         fixed (System.Numerics.Vector3* __dsl_scaling = scaling)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4Scaling(__dsl_mat, __dsl_scaling);
         }
@@ -11582,7 +11755,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4Scaling(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling
     ) => DllImport.Matrix4Scaling(mat, scaling);
 
@@ -11590,11 +11763,11 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4Translation(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* translation
     ) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, System.Numerics.Vector3*, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Vector3*, void>)(
                 _slots[73] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[73] = nativeContext.LoadFunction("aiMatrix4Translation", "assimp")
@@ -11605,7 +11778,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4Translation(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* translation
     ) => DllImport.Matrix4Translation(mat, translation);
 
@@ -11613,12 +11786,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.Matrix4Translation(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> translation
     )
     {
         fixed (System.Numerics.Vector3* __dsl_translation = translation)
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).Matrix4Translation(__dsl_mat, __dsl_translation);
         }
@@ -11628,16 +11801,22 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void Matrix4Translation(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> translation
     ) => DllImport.Matrix4Translation(mat, translation);
 
     [NativeName("aiMultiplyMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.MultiplyMatrix3(aiMatrix3x3t<float>* dst, aiMatrix3x3t<float>* src) =>
+    void IAssimp.MultiplyMatrix3(
+        Silk.NET.Maths.Matrix3X3<float>* dst,
+        Silk.NET.Maths.Matrix3X3<float>* src
+    ) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, aiMatrix3x3t<float>*, void>)(
+            (delegate* unmanaged<
+                Silk.NET.Maths.Matrix3X3<float>*,
+                Silk.NET.Maths.Matrix3X3<float>*,
+                void>)(
                 _slots[74] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[74] = nativeContext.LoadFunction("aiMultiplyMatrix3", "assimp")
@@ -11647,16 +11826,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMultiplyMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void MultiplyMatrix3(aiMatrix3x3t<float>* dst, aiMatrix3x3t<float>* src) =>
-        DllImport.MultiplyMatrix3(dst, src);
+    public static void MultiplyMatrix3(
+        Silk.NET.Maths.Matrix3X3<float>* dst,
+        Silk.NET.Maths.Matrix3X3<float>* src
+    ) => DllImport.MultiplyMatrix3(dst, src);
 
     [NativeName("aiMultiplyMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.MultiplyMatrix3(Ref<aiMatrix3x3t<float>> dst, Ref<aiMatrix3x3t<float>> src)
+    void IAssimp.MultiplyMatrix3(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> src
+    )
     {
-        fixed (aiMatrix3x3t<float>* __dsl_src = src)
-        fixed (aiMatrix3x3t<float>* __dsl_dst = dst)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_src = src)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_dst = dst)
         {
             ((IAssimp)this).MultiplyMatrix3(__dsl_dst, __dsl_src);
         }
@@ -11666,16 +11850,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void MultiplyMatrix3(
-        Ref<aiMatrix3x3t<float>> dst,
-        Ref<aiMatrix3x3t<float>> src
+        Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> src
     ) => DllImport.MultiplyMatrix3(dst, src);
 
     [NativeName("aiMultiplyMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.MultiplyMatrix4(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src) =>
+    void IAssimp.MultiplyMatrix4(System.Numerics.Matrix4x4* dst, System.Numerics.Matrix4x4* src) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, aiMatrix4x4t<float>*, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, System.Numerics.Matrix4x4*, void>)(
                 _slots[75] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[75] = nativeContext.LoadFunction("aiMultiplyMatrix4", "assimp")
@@ -11685,16 +11869,21 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiMultiplyMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void MultiplyMatrix4(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src) =>
-        DllImport.MultiplyMatrix4(dst, src);
+    public static void MultiplyMatrix4(
+        System.Numerics.Matrix4x4* dst,
+        System.Numerics.Matrix4x4* src
+    ) => DllImport.MultiplyMatrix4(dst, src);
 
     [NativeName("aiMultiplyMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.MultiplyMatrix4(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src)
+    void IAssimp.MultiplyMatrix4(
+        Ref<System.Numerics.Matrix4x4> dst,
+        Ref<System.Numerics.Matrix4x4> src
+    )
     {
-        fixed (aiMatrix4x4t<float>* __dsl_src = src)
-        fixed (aiMatrix4x4t<float>* __dsl_dst = dst)
+        fixed (System.Numerics.Matrix4x4* __dsl_src = src)
+        fixed (System.Numerics.Matrix4x4* __dsl_dst = dst)
         {
             ((IAssimp)this).MultiplyMatrix4(__dsl_dst, __dsl_src);
         }
@@ -11704,8 +11893,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void MultiplyMatrix4(
-        Ref<aiMatrix4x4t<float>> dst,
-        Ref<aiMatrix4x4t<float>> src
+        Ref<System.Numerics.Matrix4x4> dst,
+        Ref<System.Numerics.Matrix4x4> src
     ) => DllImport.MultiplyMatrix4(dst, src);
 
     [NativeName("aiQuaternionAreEqual")]
@@ -12329,10 +12518,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.SetImportPropertyMatrix(
         PropertyStore* store,
         sbyte* szName,
-        aiMatrix4x4t<float>* mat
+        System.Numerics.Matrix4x4* mat
     ) =>
         (
-            (delegate* unmanaged<PropertyStore*, sbyte*, aiMatrix4x4t<float>*, void>)(
+            (delegate* unmanaged<PropertyStore*, sbyte*, System.Numerics.Matrix4x4*, void>)(
                 _slots[91] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[91] = nativeContext.LoadFunction("aiSetImportPropertyMatrix", "assimp")
@@ -12345,7 +12534,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static void SetImportPropertyMatrix(
         PropertyStore* store,
         sbyte* szName,
-        aiMatrix4x4t<float>* mat
+        System.Numerics.Matrix4x4* mat
     ) => DllImport.SetImportPropertyMatrix(store, szName, mat);
 
     [NativeName("aiSetImportPropertyMatrix")]
@@ -12354,10 +12543,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.SetImportPropertyMatrix(
         Ref<PropertyStore> store,
         Ref<sbyte> szName,
-        Ref<aiMatrix4x4t<float>> mat
+        Ref<System.Numerics.Matrix4x4> mat
     )
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         fixed (sbyte* __dsl_szName = szName)
         fixed (PropertyStore* __dsl_store = store)
         {
@@ -12371,7 +12560,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static void SetImportPropertyMatrix(
         Ref<PropertyStore> store,
         Ref<sbyte> szName,
-        Ref<aiMatrix4x4t<float>> mat
+        Ref<System.Numerics.Matrix4x4> mat
     ) => DllImport.SetImportPropertyMatrix(store, szName, mat);
 
     [NativeName("aiSetImportPropertyString")]
@@ -12451,9 +12640,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiTransformVecByMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.TransformVecByMatrix3(System.Numerics.Vector3* vec, aiMatrix3x3t<float>* mat) =>
+    void IAssimp.TransformVecByMatrix3(
+        System.Numerics.Vector3* vec,
+        Silk.NET.Maths.Matrix3X3<float>* mat
+    ) =>
         (
-            (delegate* unmanaged<System.Numerics.Vector3*, aiMatrix3x3t<float>*, void>)(
+            (delegate* unmanaged<System.Numerics.Vector3*, Silk.NET.Maths.Matrix3X3<float>*, void>)(
                 _slots[94] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[94] = nativeContext.LoadFunction("aiTransformVecByMatrix3", "assimp")
@@ -12465,7 +12657,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void TransformVecByMatrix3(
         System.Numerics.Vector3* vec,
-        aiMatrix3x3t<float>* mat
+        Silk.NET.Maths.Matrix3X3<float>* mat
     ) => DllImport.TransformVecByMatrix3(vec, mat);
 
     [NativeName("aiTransformVecByMatrix3")]
@@ -12473,10 +12665,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.TransformVecByMatrix3(
         Ref<System.Numerics.Vector3> vec,
-        Ref<aiMatrix3x3t<float>> mat
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
     )
     {
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         fixed (System.Numerics.Vector3* __dsl_vec = vec)
         {
             ((IAssimp)this).TransformVecByMatrix3(__dsl_vec, __dsl_mat);
@@ -12488,15 +12680,18 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void TransformVecByMatrix3(
         Ref<System.Numerics.Vector3> vec,
-        Ref<aiMatrix3x3t<float>> mat
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
     ) => DllImport.TransformVecByMatrix3(vec, mat);
 
     [NativeName("aiTransformVecByMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.TransformVecByMatrix4(System.Numerics.Vector3* vec, aiMatrix4x4t<float>* mat) =>
+    void IAssimp.TransformVecByMatrix4(
+        System.Numerics.Vector3* vec,
+        System.Numerics.Matrix4x4* mat
+    ) =>
         (
-            (delegate* unmanaged<System.Numerics.Vector3*, aiMatrix4x4t<float>*, void>)(
+            (delegate* unmanaged<System.Numerics.Vector3*, System.Numerics.Matrix4x4*, void>)(
                 _slots[95] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[95] = nativeContext.LoadFunction("aiTransformVecByMatrix4", "assimp")
@@ -12508,7 +12703,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void TransformVecByMatrix4(
         System.Numerics.Vector3* vec,
-        aiMatrix4x4t<float>* mat
+        System.Numerics.Matrix4x4* mat
     ) => DllImport.TransformVecByMatrix4(vec, mat);
 
     [NativeName("aiTransformVecByMatrix4")]
@@ -12516,10 +12711,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IAssimp.TransformVecByMatrix4(
         Ref<System.Numerics.Vector3> vec,
-        Ref<aiMatrix4x4t<float>> mat
+        Ref<System.Numerics.Matrix4x4> mat
     )
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         fixed (System.Numerics.Vector3* __dsl_vec = vec)
         {
             ((IAssimp)this).TransformVecByMatrix4(__dsl_vec, __dsl_mat);
@@ -12531,15 +12726,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void TransformVecByMatrix4(
         Ref<System.Numerics.Vector3> vec,
-        Ref<aiMatrix4x4t<float>> mat
+        Ref<System.Numerics.Matrix4x4> mat
     ) => DllImport.TransformVecByMatrix4(vec, mat);
 
     [NativeName("aiTransposeMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.TransposeMatrix3(aiMatrix3x3t<float>* mat) =>
+    void IAssimp.TransposeMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         (
-            (delegate* unmanaged<aiMatrix3x3t<float>*, void>)(
+            (delegate* unmanaged<Silk.NET.Maths.Matrix3X3<float>*, void>)(
                 _slots[96] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[96] = nativeContext.LoadFunction("aiTransposeMatrix3", "assimp")
@@ -12549,15 +12744,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiTransposeMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void TransposeMatrix3(aiMatrix3x3t<float>* mat) =>
+    public static void TransposeMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat) =>
         DllImport.TransposeMatrix3(mat);
 
     [NativeName("aiTransposeMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.TransposeMatrix3(Ref<aiMatrix3x3t<float>> mat)
+    void IAssimp.TransposeMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat)
     {
-        fixed (aiMatrix3x3t<float>* __dsl_mat = mat)
+        fixed (Silk.NET.Maths.Matrix3X3<float>* __dsl_mat = mat)
         {
             ((IAssimp)this).TransposeMatrix3(__dsl_mat);
         }
@@ -12566,15 +12761,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiTransposeMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void TransposeMatrix3(Ref<aiMatrix3x3t<float>> mat) =>
+    public static void TransposeMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat) =>
         DllImport.TransposeMatrix3(mat);
 
     [NativeName("aiTransposeMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.TransposeMatrix4(aiMatrix4x4t<float>* mat) =>
+    void IAssimp.TransposeMatrix4(System.Numerics.Matrix4x4* mat) =>
         (
-            (delegate* unmanaged<aiMatrix4x4t<float>*, void>)(
+            (delegate* unmanaged<System.Numerics.Matrix4x4*, void>)(
                 _slots[97] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[97] = nativeContext.LoadFunction("aiTransposeMatrix4", "assimp")
@@ -12584,15 +12779,15 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiTransposeMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void TransposeMatrix4(aiMatrix4x4t<float>* mat) =>
+    public static void TransposeMatrix4(System.Numerics.Matrix4x4* mat) =>
         DllImport.TransposeMatrix4(mat);
 
     [NativeName("aiTransposeMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.TransposeMatrix4(Ref<aiMatrix4x4t<float>> mat)
+    void IAssimp.TransposeMatrix4(Ref<System.Numerics.Matrix4x4> mat)
     {
-        fixed (aiMatrix4x4t<float>* __dsl_mat = mat)
+        fixed (System.Numerics.Matrix4x4* __dsl_mat = mat)
         {
             ((IAssimp)this).TransposeMatrix4(__dsl_mat);
         }
@@ -12601,7 +12796,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiTransposeMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void TransposeMatrix4(Ref<aiMatrix4x4t<float>> mat) =>
+    public static void TransposeMatrix4(Ref<System.Numerics.Matrix4x4> mat) =>
         DllImport.TransposeMatrix4(mat);
 
     [NativeName("aiVector2Add")]

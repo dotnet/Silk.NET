@@ -51,20 +51,20 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
         static abstract void CreateQuaternionFromMatrix(
             AssimpQuaternion* quat,
-            aiMatrix3x3t<float>* mat
+            Silk.NET.Maths.Matrix3X3<float>* mat
         );
 
         [NativeName("aiCreateQuaternionFromMatrix")]
         [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
         static abstract void CreateQuaternionFromMatrix(
             Ref<AssimpQuaternion> quat,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         );
 
         [NativeName("aiDecomposeMatrix")]
         [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
         static abstract void DecomposeMatrix(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
@@ -73,7 +73,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiDecomposeMatrix")]
         [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
         static abstract void DecomposeMatrix(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
@@ -424,19 +424,19 @@ public unsafe partial interface IAssimp
 
         [NativeName("aiIdentityMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
-        static abstract void IdentityMatrix3(aiMatrix3x3t<float>* mat);
+        static abstract void IdentityMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat);
 
         [NativeName("aiIdentityMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
-        static abstract void IdentityMatrix3(Ref<aiMatrix3x3t<float>> mat);
+        static abstract void IdentityMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat);
 
         [NativeName("aiIdentityMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
-        static abstract void IdentityMatrix4(aiMatrix4x4t<float>* mat);
+        static abstract void IdentityMatrix4(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiIdentityMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
-        static abstract void IdentityMatrix4(Ref<aiMatrix4x4t<float>> mat);
+        static abstract void IdentityMatrix4(Ref<System.Numerics.Matrix4x4> mat);
 
         [NativeName("aiImportFile")]
         [NativeFunction("assimp", EntryPoint = "aiImportFile")]
@@ -520,62 +520,74 @@ public unsafe partial interface IAssimp
 
         [NativeName("aiMatrix3AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
-        static abstract int Matrix3AreEqual(aiMatrix3x3t<float>* a, aiMatrix3x3t<float>* b);
+        static abstract int Matrix3AreEqual(
+            Silk.NET.Maths.Matrix3X3<float>* a,
+            Silk.NET.Maths.Matrix3X3<float>* b
+        );
 
         [NativeName("aiMatrix3AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
-        static abstract int Matrix3AreEqual(Ref<aiMatrix3x3t<float>> a, Ref<aiMatrix3x3t<float>> b);
+        static abstract int Matrix3AreEqual(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> b
+        );
 
         [NativeName("aiMatrix3AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
         static abstract int Matrix3AreEqualEpsilon(
-            aiMatrix3x3t<float>* a,
-            aiMatrix3x3t<float>* b,
+            Silk.NET.Maths.Matrix3X3<float>* a,
+            Silk.NET.Maths.Matrix3X3<float>* b,
             float epsilon
         );
 
         [NativeName("aiMatrix3AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
         static abstract int Matrix3AreEqualEpsilon(
-            Ref<aiMatrix3x3t<float>> a,
-            Ref<aiMatrix3x3t<float>> b,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> b,
             float epsilon
         );
 
         [NativeName("aiMatrix3Determinant")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
-        static abstract float Matrix3Determinant(aiMatrix3x3t<float>* mat);
+        static abstract float Matrix3Determinant(Silk.NET.Maths.Matrix3X3<float>* mat);
 
         [NativeName("aiMatrix3Determinant")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
-        static abstract float Matrix3Determinant(Ref<aiMatrix3x3t<float>> mat);
-
-        [NativeName("aiMatrix3FromMatrix4")]
-        [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
-        static abstract void Matrix3FromMatrix4(aiMatrix3x3t<float>* dst, aiMatrix4x4t<float>* mat);
+        static abstract float Matrix3Determinant(Ref<Silk.NET.Maths.Matrix3X3<float>> mat);
 
         [NativeName("aiMatrix3FromMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
         static abstract void Matrix3FromMatrix4(
-            Ref<aiMatrix3x3t<float>> dst,
-            Ref<aiMatrix4x4t<float>> mat
+            Silk.NET.Maths.Matrix3X3<float>* dst,
+            System.Numerics.Matrix4x4* mat
+        );
+
+        [NativeName("aiMatrix3FromMatrix4")]
+        [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
+        static abstract void Matrix3FromMatrix4(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+            Ref<System.Numerics.Matrix4x4> mat
         );
 
         [NativeName("aiMatrix3FromQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
-        static abstract void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q);
+        static abstract void Matrix3FromQuaternion(
+            Silk.NET.Maths.Matrix3X3<float>* mat,
+            AssimpQuaternion* q
+        );
 
         [NativeName("aiMatrix3FromQuaternion")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
         static abstract void Matrix3FromQuaternion(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<AssimpQuaternion> q
         );
 
         [NativeName("aiMatrix3FromRotationAroundAxis")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
         static abstract void Matrix3FromRotationAroundAxis(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector3* axis,
             float angle
         );
@@ -583,7 +595,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix3FromRotationAroundAxis")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
         static abstract void Matrix3FromRotationAroundAxis(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector3> axis,
             float angle
         );
@@ -591,7 +603,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix3FromTo")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
         static abstract void Matrix3FromTo(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector3* from,
             System.Numerics.Vector3* to
         );
@@ -599,77 +611,92 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix3FromTo")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
         static abstract void Matrix3FromTo(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector3> from,
             Ref<System.Numerics.Vector3> to
         );
 
         [NativeName("aiMatrix3Inverse")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
-        static abstract void Matrix3Inverse(aiMatrix3x3t<float>* mat);
+        static abstract void Matrix3Inverse(Silk.NET.Maths.Matrix3X3<float>* mat);
 
         [NativeName("aiMatrix3Inverse")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
-        static abstract void Matrix3Inverse(Ref<aiMatrix3x3t<float>> mat);
+        static abstract void Matrix3Inverse(Ref<Silk.NET.Maths.Matrix3X3<float>> mat);
 
         [NativeName("aiMatrix3RotationZ")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
-        static abstract void Matrix3RotationZ(aiMatrix3x3t<float>* mat, float angle);
+        static abstract void Matrix3RotationZ(Silk.NET.Maths.Matrix3X3<float>* mat, float angle);
 
         [NativeName("aiMatrix3RotationZ")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
-        static abstract void Matrix3RotationZ(Ref<aiMatrix3x3t<float>> mat, float angle);
+        static abstract void Matrix3RotationZ(
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
+            float angle
+        );
 
         [NativeName("aiMatrix3Translation")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
         static abstract void Matrix3Translation(
-            aiMatrix3x3t<float>* mat,
+            Silk.NET.Maths.Matrix3X3<float>* mat,
             System.Numerics.Vector2* translation
         );
 
         [NativeName("aiMatrix3Translation")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
         static abstract void Matrix3Translation(
-            Ref<aiMatrix3x3t<float>> mat,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
             Ref<System.Numerics.Vector2> translation
         );
 
         [NativeName("aiMatrix4Add")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
-        static abstract void Matrix4Add(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src);
+        static abstract void Matrix4Add(
+            System.Numerics.Matrix4x4* dst,
+            System.Numerics.Matrix4x4* src
+        );
 
         [NativeName("aiMatrix4Add")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
-        static abstract void Matrix4Add(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src);
+        static abstract void Matrix4Add(
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<System.Numerics.Matrix4x4> src
+        );
 
         [NativeName("aiMatrix4AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
-        static abstract int Matrix4AreEqual(aiMatrix4x4t<float>* a, aiMatrix4x4t<float>* b);
+        static abstract int Matrix4AreEqual(
+            System.Numerics.Matrix4x4* a,
+            System.Numerics.Matrix4x4* b
+        );
 
         [NativeName("aiMatrix4AreEqual")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
-        static abstract int Matrix4AreEqual(Ref<aiMatrix4x4t<float>> a, Ref<aiMatrix4x4t<float>> b);
+        static abstract int Matrix4AreEqual(
+            Ref<System.Numerics.Matrix4x4> a,
+            Ref<System.Numerics.Matrix4x4> b
+        );
 
         [NativeName("aiMatrix4AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
         static abstract int Matrix4AreEqualEpsilon(
-            aiMatrix4x4t<float>* a,
-            aiMatrix4x4t<float>* b,
+            System.Numerics.Matrix4x4* a,
+            System.Numerics.Matrix4x4* b,
             float epsilon
         );
 
         [NativeName("aiMatrix4AreEqualEpsilon")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
         static abstract int Matrix4AreEqualEpsilon(
-            Ref<aiMatrix4x4t<float>> a,
-            Ref<aiMatrix4x4t<float>> b,
+            Ref<System.Numerics.Matrix4x4> a,
+            Ref<System.Numerics.Matrix4x4> b,
             float epsilon
         );
 
         [NativeName("aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
         static abstract void Matrix4DecomposeIntoScalingAxisAnglePosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             System.Numerics.Vector3* axis,
             float* angle,
@@ -679,7 +706,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
         static abstract void Matrix4DecomposeIntoScalingAxisAnglePosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<System.Numerics.Vector3> axis,
             Ref<float> angle,
@@ -689,7 +716,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
         static abstract void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             System.Numerics.Vector3* rotation,
             System.Numerics.Vector3* position
@@ -698,7 +725,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
         static abstract void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<System.Numerics.Vector3> rotation,
             Ref<System.Numerics.Vector3> position
@@ -707,7 +734,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4DecomposeNoScaling")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
         static abstract void Matrix4DecomposeNoScaling(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
         );
@@ -715,23 +742,23 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4DecomposeNoScaling")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
         static abstract void Matrix4DecomposeNoScaling(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
         );
 
         [NativeName("aiMatrix4Determinant")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
-        static abstract float Matrix4Determinant(aiMatrix4x4t<float>* mat);
+        static abstract float Matrix4Determinant(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiMatrix4Determinant")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
-        static abstract float Matrix4Determinant(Ref<aiMatrix4x4t<float>> mat);
+        static abstract float Matrix4Determinant(Ref<System.Numerics.Matrix4x4> mat);
 
         [NativeName("aiMatrix4FromEulerAngles")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
         static abstract void Matrix4FromEulerAngles(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             float x,
             float y,
             float z
@@ -740,27 +767,30 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4FromEulerAngles")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
         static abstract void Matrix4FromEulerAngles(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             float x,
             float y,
             float z
         );
-
-        [NativeName("aiMatrix4FromMatrix3")]
-        [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
-        static abstract void Matrix4FromMatrix3(aiMatrix4x4t<float>* dst, aiMatrix3x3t<float>* mat);
 
         [NativeName("aiMatrix4FromMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
         static abstract void Matrix4FromMatrix3(
-            Ref<aiMatrix4x4t<float>> dst,
-            Ref<aiMatrix3x3t<float>> mat
+            System.Numerics.Matrix4x4* dst,
+            Silk.NET.Maths.Matrix3X3<float>* mat
+        );
+
+        [NativeName("aiMatrix4FromMatrix3")]
+        [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
+        static abstract void Matrix4FromMatrix3(
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         );
 
         [NativeName("aiMatrix4FromRotationAroundAxis")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
         static abstract void Matrix4FromRotationAroundAxis(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* axis,
             float angle
         );
@@ -768,7 +798,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4FromRotationAroundAxis")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
         static abstract void Matrix4FromRotationAroundAxis(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> axis,
             float angle
         );
@@ -776,7 +806,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4FromScalingQuaternionPosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
         static abstract void Matrix4FromScalingQuaternionPosition(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling,
             AssimpQuaternion* rotation,
             System.Numerics.Vector3* position
@@ -785,7 +815,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4FromScalingQuaternionPosition")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
         static abstract void Matrix4FromScalingQuaternionPosition(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling,
             Ref<AssimpQuaternion> rotation,
             Ref<System.Numerics.Vector3> position
@@ -794,7 +824,7 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4FromTo")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
         static abstract void Matrix4FromTo(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* from,
             System.Numerics.Vector3* to
         );
@@ -802,99 +832,105 @@ public unsafe partial interface IAssimp
         [NativeName("aiMatrix4FromTo")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
         static abstract void Matrix4FromTo(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> from,
             Ref<System.Numerics.Vector3> to
         );
 
         [NativeName("aiMatrix4Inverse")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
-        static abstract void Matrix4Inverse(aiMatrix4x4t<float>* mat);
+        static abstract void Matrix4Inverse(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiMatrix4Inverse")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
-        static abstract void Matrix4Inverse(Ref<aiMatrix4x4t<float>> mat);
+        static abstract void Matrix4Inverse(Ref<System.Numerics.Matrix4x4> mat);
 
         [NativeName("aiMatrix4IsIdentity")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
-        static abstract int Matrix4IsIdentity(aiMatrix4x4t<float>* mat);
+        static abstract int Matrix4IsIdentity(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiMatrix4IsIdentity")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
-        static abstract int Matrix4IsIdentity(Ref<aiMatrix4x4t<float>> mat);
+        static abstract int Matrix4IsIdentity(Ref<System.Numerics.Matrix4x4> mat);
 
         [NativeName("aiMatrix4RotationX")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
-        static abstract void Matrix4RotationX(aiMatrix4x4t<float>* mat, float angle);
+        static abstract void Matrix4RotationX(System.Numerics.Matrix4x4* mat, float angle);
 
         [NativeName("aiMatrix4RotationX")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
-        static abstract void Matrix4RotationX(Ref<aiMatrix4x4t<float>> mat, float angle);
+        static abstract void Matrix4RotationX(Ref<System.Numerics.Matrix4x4> mat, float angle);
 
         [NativeName("aiMatrix4RotationY")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
-        static abstract void Matrix4RotationY(aiMatrix4x4t<float>* mat, float angle);
+        static abstract void Matrix4RotationY(System.Numerics.Matrix4x4* mat, float angle);
 
         [NativeName("aiMatrix4RotationY")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
-        static abstract void Matrix4RotationY(Ref<aiMatrix4x4t<float>> mat, float angle);
+        static abstract void Matrix4RotationY(Ref<System.Numerics.Matrix4x4> mat, float angle);
 
         [NativeName("aiMatrix4RotationZ")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
-        static abstract void Matrix4RotationZ(aiMatrix4x4t<float>* mat, float angle);
+        static abstract void Matrix4RotationZ(System.Numerics.Matrix4x4* mat, float angle);
 
         [NativeName("aiMatrix4RotationZ")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
-        static abstract void Matrix4RotationZ(Ref<aiMatrix4x4t<float>> mat, float angle);
+        static abstract void Matrix4RotationZ(Ref<System.Numerics.Matrix4x4> mat, float angle);
 
         [NativeName("aiMatrix4Scaling")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
         static abstract void Matrix4Scaling(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* scaling
         );
 
         [NativeName("aiMatrix4Scaling")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
         static abstract void Matrix4Scaling(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> scaling
         );
 
         [NativeName("aiMatrix4Translation")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
         static abstract void Matrix4Translation(
-            aiMatrix4x4t<float>* mat,
+            System.Numerics.Matrix4x4* mat,
             System.Numerics.Vector3* translation
         );
 
         [NativeName("aiMatrix4Translation")]
         [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
         static abstract void Matrix4Translation(
-            Ref<aiMatrix4x4t<float>> mat,
+            Ref<System.Numerics.Matrix4x4> mat,
             Ref<System.Numerics.Vector3> translation
         );
 
         [NativeName("aiMultiplyMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
-        static abstract void MultiplyMatrix3(aiMatrix3x3t<float>* dst, aiMatrix3x3t<float>* src);
+        static abstract void MultiplyMatrix3(
+            Silk.NET.Maths.Matrix3X3<float>* dst,
+            Silk.NET.Maths.Matrix3X3<float>* src
+        );
 
         [NativeName("aiMultiplyMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
         static abstract void MultiplyMatrix3(
-            Ref<aiMatrix3x3t<float>> dst,
-            Ref<aiMatrix3x3t<float>> src
+            Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+            Ref<Silk.NET.Maths.Matrix3X3<float>> src
         );
 
         [NativeName("aiMultiplyMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
-        static abstract void MultiplyMatrix4(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src);
+        static abstract void MultiplyMatrix4(
+            System.Numerics.Matrix4x4* dst,
+            System.Numerics.Matrix4x4* src
+        );
 
         [NativeName("aiMultiplyMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
         static abstract void MultiplyMatrix4(
-            Ref<aiMatrix4x4t<float>> dst,
-            Ref<aiMatrix4x4t<float>> src
+            Ref<System.Numerics.Matrix4x4> dst,
+            Ref<System.Numerics.Matrix4x4> src
         );
 
         [NativeName("aiQuaternionAreEqual")]
@@ -1080,7 +1116,7 @@ public unsafe partial interface IAssimp
         static abstract void SetImportPropertyMatrix(
             PropertyStore* store,
             sbyte* szName,
-            aiMatrix4x4t<float>* mat
+            System.Numerics.Matrix4x4* mat
         );
 
         [NativeName("aiSetImportPropertyMatrix")]
@@ -1088,7 +1124,7 @@ public unsafe partial interface IAssimp
         static abstract void SetImportPropertyMatrix(
             Ref<PropertyStore> store,
             Ref<sbyte> szName,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<System.Numerics.Matrix4x4> mat
         );
 
         [NativeName("aiSetImportPropertyString")]
@@ -1119,45 +1155,45 @@ public unsafe partial interface IAssimp
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
         static abstract void TransformVecByMatrix3(
             System.Numerics.Vector3* vec,
-            aiMatrix3x3t<float>* mat
+            Silk.NET.Maths.Matrix3X3<float>* mat
         );
 
         [NativeName("aiTransformVecByMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
         static abstract void TransformVecByMatrix3(
             Ref<System.Numerics.Vector3> vec,
-            Ref<aiMatrix3x3t<float>> mat
+            Ref<Silk.NET.Maths.Matrix3X3<float>> mat
         );
 
         [NativeName("aiTransformVecByMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
         static abstract void TransformVecByMatrix4(
             System.Numerics.Vector3* vec,
-            aiMatrix4x4t<float>* mat
+            System.Numerics.Matrix4x4* mat
         );
 
         [NativeName("aiTransformVecByMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
         static abstract void TransformVecByMatrix4(
             Ref<System.Numerics.Vector3> vec,
-            Ref<aiMatrix4x4t<float>> mat
+            Ref<System.Numerics.Matrix4x4> mat
         );
 
         [NativeName("aiTransposeMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
-        static abstract void TransposeMatrix3(aiMatrix3x3t<float>* mat);
+        static abstract void TransposeMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat);
 
         [NativeName("aiTransposeMatrix3")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
-        static abstract void TransposeMatrix3(Ref<aiMatrix3x3t<float>> mat);
+        static abstract void TransposeMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat);
 
         [NativeName("aiTransposeMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
-        static abstract void TransposeMatrix4(aiMatrix4x4t<float>* mat);
+        static abstract void TransposeMatrix4(System.Numerics.Matrix4x4* mat);
 
         [NativeName("aiTransposeMatrix4")]
         [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
-        static abstract void TransposeMatrix4(Ref<aiMatrix4x4t<float>> mat);
+        static abstract void TransposeMatrix4(Ref<System.Numerics.Matrix4x4> mat);
 
         [NativeName("aiVector2Add")]
         [NativeFunction("assimp", EntryPoint = "aiVector2Add")]
@@ -1527,16 +1563,19 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiCreateQuaternionFromMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
-    void CreateQuaternionFromMatrix(AssimpQuaternion* quat, aiMatrix3x3t<float>* mat);
+    void CreateQuaternionFromMatrix(AssimpQuaternion* quat, Silk.NET.Maths.Matrix3X3<float>* mat);
 
     [NativeName("aiCreateQuaternionFromMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiCreateQuaternionFromMatrix")]
-    void CreateQuaternionFromMatrix(Ref<AssimpQuaternion> quat, Ref<aiMatrix3x3t<float>> mat);
+    void CreateQuaternionFromMatrix(
+        Ref<AssimpQuaternion> quat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
+    );
 
     [NativeName("aiDecomposeMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     void DecomposeMatrix(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
@@ -1545,7 +1584,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiDecomposeMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiDecomposeMatrix")]
     void DecomposeMatrix(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
@@ -1878,19 +1917,19 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiIdentityMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
-    void IdentityMatrix3(aiMatrix3x3t<float>* mat);
+    void IdentityMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat);
 
     [NativeName("aiIdentityMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix3")]
-    void IdentityMatrix3(Ref<aiMatrix3x3t<float>> mat);
+    void IdentityMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat);
 
     [NativeName("aiIdentityMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
-    void IdentityMatrix4(aiMatrix4x4t<float>* mat);
+    void IdentityMatrix4(System.Numerics.Matrix4x4* mat);
 
     [NativeName("aiIdentityMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiIdentityMatrix4")]
-    void IdentityMatrix4(Ref<aiMatrix4x4t<float>> mat);
+    void IdentityMatrix4(Ref<System.Numerics.Matrix4x4> mat);
 
     [NativeName("aiImportFile")]
     [NativeFunction("assimp", EntryPoint = "aiImportFile")]
@@ -1969,52 +2008,62 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiMatrix3AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
-    int Matrix3AreEqual(aiMatrix3x3t<float>* a, aiMatrix3x3t<float>* b);
+    int Matrix3AreEqual(Silk.NET.Maths.Matrix3X3<float>* a, Silk.NET.Maths.Matrix3X3<float>* b);
 
     [NativeName("aiMatrix3AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqual")]
-    int Matrix3AreEqual(Ref<aiMatrix3x3t<float>> a, Ref<aiMatrix3x3t<float>> b);
-
-    [NativeName("aiMatrix3AreEqualEpsilon")]
-    [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
-    int Matrix3AreEqualEpsilon(aiMatrix3x3t<float>* a, aiMatrix3x3t<float>* b, float epsilon);
+    int Matrix3AreEqual(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> b
+    );
 
     [NativeName("aiMatrix3AreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
     int Matrix3AreEqualEpsilon(
-        Ref<aiMatrix3x3t<float>> a,
-        Ref<aiMatrix3x3t<float>> b,
+        Silk.NET.Maths.Matrix3X3<float>* a,
+        Silk.NET.Maths.Matrix3X3<float>* b,
+        float epsilon
+    );
+
+    [NativeName("aiMatrix3AreEqualEpsilon")]
+    [NativeFunction("assimp", EntryPoint = "aiMatrix3AreEqualEpsilon")]
+    int Matrix3AreEqualEpsilon(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> a,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> b,
         float epsilon
     );
 
     [NativeName("aiMatrix3Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
-    float Matrix3Determinant(aiMatrix3x3t<float>* mat);
+    float Matrix3Determinant(Silk.NET.Maths.Matrix3X3<float>* mat);
 
     [NativeName("aiMatrix3Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Determinant")]
-    float Matrix3Determinant(Ref<aiMatrix3x3t<float>> mat);
+    float Matrix3Determinant(Ref<Silk.NET.Maths.Matrix3X3<float>> mat);
 
     [NativeName("aiMatrix3FromMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
-    void Matrix3FromMatrix4(aiMatrix3x3t<float>* dst, aiMatrix4x4t<float>* mat);
+    void Matrix3FromMatrix4(Silk.NET.Maths.Matrix3X3<float>* dst, System.Numerics.Matrix4x4* mat);
 
     [NativeName("aiMatrix3FromMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromMatrix4")]
-    void Matrix3FromMatrix4(Ref<aiMatrix3x3t<float>> dst, Ref<aiMatrix4x4t<float>> mat);
+    void Matrix3FromMatrix4(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+        Ref<System.Numerics.Matrix4x4> mat
+    );
 
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
-    void Matrix3FromQuaternion(aiMatrix3x3t<float>* mat, AssimpQuaternion* q);
+    void Matrix3FromQuaternion(Silk.NET.Maths.Matrix3X3<float>* mat, AssimpQuaternion* q);
 
     [NativeName("aiMatrix3FromQuaternion")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromQuaternion")]
-    void Matrix3FromQuaternion(Ref<aiMatrix3x3t<float>> mat, Ref<AssimpQuaternion> q);
+    void Matrix3FromQuaternion(Ref<Silk.NET.Maths.Matrix3X3<float>> mat, Ref<AssimpQuaternion> q);
 
     [NativeName("aiMatrix3FromRotationAroundAxis")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
     void Matrix3FromRotationAroundAxis(
-        aiMatrix3x3t<float>* mat,
+        Silk.NET.Maths.Matrix3X3<float>* mat,
         System.Numerics.Vector3* axis,
         float angle
     );
@@ -2022,7 +2071,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix3FromRotationAroundAxis")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromRotationAroundAxis")]
     void Matrix3FromRotationAroundAxis(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<System.Numerics.Vector3> axis,
         float angle
     );
@@ -2030,7 +2079,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix3FromTo")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
     void Matrix3FromTo(
-        aiMatrix3x3t<float>* mat,
+        Silk.NET.Maths.Matrix3X3<float>* mat,
         System.Numerics.Vector3* from,
         System.Numerics.Vector3* to
     );
@@ -2038,67 +2087,77 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix3FromTo")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3FromTo")]
     void Matrix3FromTo(
-        Ref<aiMatrix3x3t<float>> mat,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
         Ref<System.Numerics.Vector3> from,
         Ref<System.Numerics.Vector3> to
     );
 
     [NativeName("aiMatrix3Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
-    void Matrix3Inverse(aiMatrix3x3t<float>* mat);
+    void Matrix3Inverse(Silk.NET.Maths.Matrix3X3<float>* mat);
 
     [NativeName("aiMatrix3Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Inverse")]
-    void Matrix3Inverse(Ref<aiMatrix3x3t<float>> mat);
+    void Matrix3Inverse(Ref<Silk.NET.Maths.Matrix3X3<float>> mat);
 
     [NativeName("aiMatrix3RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
-    void Matrix3RotationZ(aiMatrix3x3t<float>* mat, float angle);
+    void Matrix3RotationZ(Silk.NET.Maths.Matrix3X3<float>* mat, float angle);
 
     [NativeName("aiMatrix3RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3RotationZ")]
-    void Matrix3RotationZ(Ref<aiMatrix3x3t<float>> mat, float angle);
+    void Matrix3RotationZ(Ref<Silk.NET.Maths.Matrix3X3<float>> mat, float angle);
 
     [NativeName("aiMatrix3Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
-    void Matrix3Translation(aiMatrix3x3t<float>* mat, System.Numerics.Vector2* translation);
+    void Matrix3Translation(
+        Silk.NET.Maths.Matrix3X3<float>* mat,
+        System.Numerics.Vector2* translation
+    );
 
     [NativeName("aiMatrix3Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix3Translation")]
-    void Matrix3Translation(Ref<aiMatrix3x3t<float>> mat, Ref<System.Numerics.Vector2> translation);
+    void Matrix3Translation(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat,
+        Ref<System.Numerics.Vector2> translation
+    );
 
     [NativeName("aiMatrix4Add")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
-    void Matrix4Add(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src);
+    void Matrix4Add(System.Numerics.Matrix4x4* dst, System.Numerics.Matrix4x4* src);
 
     [NativeName("aiMatrix4Add")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Add")]
-    void Matrix4Add(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src);
+    void Matrix4Add(Ref<System.Numerics.Matrix4x4> dst, Ref<System.Numerics.Matrix4x4> src);
 
     [NativeName("aiMatrix4AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
-    int Matrix4AreEqual(aiMatrix4x4t<float>* a, aiMatrix4x4t<float>* b);
+    int Matrix4AreEqual(System.Numerics.Matrix4x4* a, System.Numerics.Matrix4x4* b);
 
     [NativeName("aiMatrix4AreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqual")]
-    int Matrix4AreEqual(Ref<aiMatrix4x4t<float>> a, Ref<aiMatrix4x4t<float>> b);
-
-    [NativeName("aiMatrix4AreEqualEpsilon")]
-    [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
-    int Matrix4AreEqualEpsilon(aiMatrix4x4t<float>* a, aiMatrix4x4t<float>* b, float epsilon);
+    int Matrix4AreEqual(Ref<System.Numerics.Matrix4x4> a, Ref<System.Numerics.Matrix4x4> b);
 
     [NativeName("aiMatrix4AreEqualEpsilon")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
     int Matrix4AreEqualEpsilon(
-        Ref<aiMatrix4x4t<float>> a,
-        Ref<aiMatrix4x4t<float>> b,
+        System.Numerics.Matrix4x4* a,
+        System.Numerics.Matrix4x4* b,
+        float epsilon
+    );
+
+    [NativeName("aiMatrix4AreEqualEpsilon")]
+    [NativeFunction("assimp", EntryPoint = "aiMatrix4AreEqualEpsilon")]
+    int Matrix4AreEqualEpsilon(
+        Ref<System.Numerics.Matrix4x4> a,
+        Ref<System.Numerics.Matrix4x4> b,
         float epsilon
     );
 
     [NativeName("aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     void Matrix4DecomposeIntoScalingAxisAnglePosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         System.Numerics.Vector3* axis,
         float* angle,
@@ -2108,7 +2167,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingAxisAnglePosition")]
     void Matrix4DecomposeIntoScalingAxisAnglePosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<System.Numerics.Vector3> axis,
         Ref<float> angle,
@@ -2118,7 +2177,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         System.Numerics.Vector3* rotation,
         System.Numerics.Vector3* position
@@ -2127,7 +2186,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeIntoScalingEulerAnglesPosition")]
     void Matrix4DecomposeIntoScalingEulerAnglesPosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<System.Numerics.Vector3> rotation,
         Ref<System.Numerics.Vector3> position
@@ -2136,7 +2195,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4DecomposeNoScaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
     void Matrix4DecomposeNoScaling(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
     );
@@ -2144,39 +2203,42 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4DecomposeNoScaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4DecomposeNoScaling")]
     void Matrix4DecomposeNoScaling(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
     );
 
     [NativeName("aiMatrix4Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
-    float Matrix4Determinant(aiMatrix4x4t<float>* mat);
+    float Matrix4Determinant(System.Numerics.Matrix4x4* mat);
 
     [NativeName("aiMatrix4Determinant")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Determinant")]
-    float Matrix4Determinant(Ref<aiMatrix4x4t<float>> mat);
+    float Matrix4Determinant(Ref<System.Numerics.Matrix4x4> mat);
 
     [NativeName("aiMatrix4FromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
-    void Matrix4FromEulerAngles(aiMatrix4x4t<float>* mat, float x, float y, float z);
+    void Matrix4FromEulerAngles(System.Numerics.Matrix4x4* mat, float x, float y, float z);
 
     [NativeName("aiMatrix4FromEulerAngles")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromEulerAngles")]
-    void Matrix4FromEulerAngles(Ref<aiMatrix4x4t<float>> mat, float x, float y, float z);
+    void Matrix4FromEulerAngles(Ref<System.Numerics.Matrix4x4> mat, float x, float y, float z);
 
     [NativeName("aiMatrix4FromMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
-    void Matrix4FromMatrix3(aiMatrix4x4t<float>* dst, aiMatrix3x3t<float>* mat);
+    void Matrix4FromMatrix3(System.Numerics.Matrix4x4* dst, Silk.NET.Maths.Matrix3X3<float>* mat);
 
     [NativeName("aiMatrix4FromMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromMatrix3")]
-    void Matrix4FromMatrix3(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix3x3t<float>> mat);
+    void Matrix4FromMatrix3(
+        Ref<System.Numerics.Matrix4x4> dst,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
+    );
 
     [NativeName("aiMatrix4FromRotationAroundAxis")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
     void Matrix4FromRotationAroundAxis(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* axis,
         float angle
     );
@@ -2184,7 +2246,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4FromRotationAroundAxis")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromRotationAroundAxis")]
     void Matrix4FromRotationAroundAxis(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> axis,
         float angle
     );
@@ -2192,7 +2254,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4FromScalingQuaternionPosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
     void Matrix4FromScalingQuaternionPosition(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* scaling,
         AssimpQuaternion* rotation,
         System.Numerics.Vector3* position
@@ -2201,7 +2263,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4FromScalingQuaternionPosition")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromScalingQuaternionPosition")]
     void Matrix4FromScalingQuaternionPosition(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> scaling,
         Ref<AssimpQuaternion> rotation,
         Ref<System.Numerics.Vector3> position
@@ -2210,7 +2272,7 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4FromTo")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
     void Matrix4FromTo(
-        aiMatrix4x4t<float>* mat,
+        System.Numerics.Matrix4x4* mat,
         System.Numerics.Vector3* from,
         System.Numerics.Vector3* to
     );
@@ -2218,82 +2280,91 @@ public unsafe partial interface IAssimp
     [NativeName("aiMatrix4FromTo")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4FromTo")]
     void Matrix4FromTo(
-        Ref<aiMatrix4x4t<float>> mat,
+        Ref<System.Numerics.Matrix4x4> mat,
         Ref<System.Numerics.Vector3> from,
         Ref<System.Numerics.Vector3> to
     );
 
     [NativeName("aiMatrix4Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
-    void Matrix4Inverse(aiMatrix4x4t<float>* mat);
+    void Matrix4Inverse(System.Numerics.Matrix4x4* mat);
 
     [NativeName("aiMatrix4Inverse")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Inverse")]
-    void Matrix4Inverse(Ref<aiMatrix4x4t<float>> mat);
+    void Matrix4Inverse(Ref<System.Numerics.Matrix4x4> mat);
 
     [NativeName("aiMatrix4IsIdentity")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
-    int Matrix4IsIdentity(aiMatrix4x4t<float>* mat);
+    int Matrix4IsIdentity(System.Numerics.Matrix4x4* mat);
 
     [NativeName("aiMatrix4IsIdentity")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4IsIdentity")]
-    int Matrix4IsIdentity(Ref<aiMatrix4x4t<float>> mat);
+    int Matrix4IsIdentity(Ref<System.Numerics.Matrix4x4> mat);
 
     [NativeName("aiMatrix4RotationX")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
-    void Matrix4RotationX(aiMatrix4x4t<float>* mat, float angle);
+    void Matrix4RotationX(System.Numerics.Matrix4x4* mat, float angle);
 
     [NativeName("aiMatrix4RotationX")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationX")]
-    void Matrix4RotationX(Ref<aiMatrix4x4t<float>> mat, float angle);
+    void Matrix4RotationX(Ref<System.Numerics.Matrix4x4> mat, float angle);
 
     [NativeName("aiMatrix4RotationY")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
-    void Matrix4RotationY(aiMatrix4x4t<float>* mat, float angle);
+    void Matrix4RotationY(System.Numerics.Matrix4x4* mat, float angle);
 
     [NativeName("aiMatrix4RotationY")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationY")]
-    void Matrix4RotationY(Ref<aiMatrix4x4t<float>> mat, float angle);
+    void Matrix4RotationY(Ref<System.Numerics.Matrix4x4> mat, float angle);
 
     [NativeName("aiMatrix4RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
-    void Matrix4RotationZ(aiMatrix4x4t<float>* mat, float angle);
+    void Matrix4RotationZ(System.Numerics.Matrix4x4* mat, float angle);
 
     [NativeName("aiMatrix4RotationZ")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4RotationZ")]
-    void Matrix4RotationZ(Ref<aiMatrix4x4t<float>> mat, float angle);
+    void Matrix4RotationZ(Ref<System.Numerics.Matrix4x4> mat, float angle);
 
     [NativeName("aiMatrix4Scaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
-    void Matrix4Scaling(aiMatrix4x4t<float>* mat, System.Numerics.Vector3* scaling);
+    void Matrix4Scaling(System.Numerics.Matrix4x4* mat, System.Numerics.Vector3* scaling);
 
     [NativeName("aiMatrix4Scaling")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Scaling")]
-    void Matrix4Scaling(Ref<aiMatrix4x4t<float>> mat, Ref<System.Numerics.Vector3> scaling);
+    void Matrix4Scaling(Ref<System.Numerics.Matrix4x4> mat, Ref<System.Numerics.Vector3> scaling);
 
     [NativeName("aiMatrix4Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
-    void Matrix4Translation(aiMatrix4x4t<float>* mat, System.Numerics.Vector3* translation);
+    void Matrix4Translation(System.Numerics.Matrix4x4* mat, System.Numerics.Vector3* translation);
 
     [NativeName("aiMatrix4Translation")]
     [NativeFunction("assimp", EntryPoint = "aiMatrix4Translation")]
-    void Matrix4Translation(Ref<aiMatrix4x4t<float>> mat, Ref<System.Numerics.Vector3> translation);
+    void Matrix4Translation(
+        Ref<System.Numerics.Matrix4x4> mat,
+        Ref<System.Numerics.Vector3> translation
+    );
 
     [NativeName("aiMultiplyMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
-    void MultiplyMatrix3(aiMatrix3x3t<float>* dst, aiMatrix3x3t<float>* src);
+    void MultiplyMatrix3(
+        Silk.NET.Maths.Matrix3X3<float>* dst,
+        Silk.NET.Maths.Matrix3X3<float>* src
+    );
 
     [NativeName("aiMultiplyMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix3")]
-    void MultiplyMatrix3(Ref<aiMatrix3x3t<float>> dst, Ref<aiMatrix3x3t<float>> src);
+    void MultiplyMatrix3(
+        Ref<Silk.NET.Maths.Matrix3X3<float>> dst,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> src
+    );
 
     [NativeName("aiMultiplyMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
-    void MultiplyMatrix4(aiMatrix4x4t<float>* dst, aiMatrix4x4t<float>* src);
+    void MultiplyMatrix4(System.Numerics.Matrix4x4* dst, System.Numerics.Matrix4x4* src);
 
     [NativeName("aiMultiplyMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiMultiplyMatrix4")]
-    void MultiplyMatrix4(Ref<aiMatrix4x4t<float>> dst, Ref<aiMatrix4x4t<float>> src);
+    void MultiplyMatrix4(Ref<System.Numerics.Matrix4x4> dst, Ref<System.Numerics.Matrix4x4> src);
 
     [NativeName("aiQuaternionAreEqual")]
     [NativeFunction("assimp", EntryPoint = "aiQuaternionAreEqual")]
@@ -2437,14 +2508,18 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiSetImportPropertyMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiSetImportPropertyMatrix")]
-    void SetImportPropertyMatrix(PropertyStore* store, sbyte* szName, aiMatrix4x4t<float>* mat);
+    void SetImportPropertyMatrix(
+        PropertyStore* store,
+        sbyte* szName,
+        System.Numerics.Matrix4x4* mat
+    );
 
     [NativeName("aiSetImportPropertyMatrix")]
     [NativeFunction("assimp", EntryPoint = "aiSetImportPropertyMatrix")]
     void SetImportPropertyMatrix(
         Ref<PropertyStore> store,
         Ref<sbyte> szName,
-        Ref<aiMatrix4x4t<float>> mat
+        Ref<System.Numerics.Matrix4x4> mat
     );
 
     [NativeName("aiSetImportPropertyString")]
@@ -2465,35 +2540,41 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiTransformVecByMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
-    void TransformVecByMatrix3(System.Numerics.Vector3* vec, aiMatrix3x3t<float>* mat);
+    void TransformVecByMatrix3(System.Numerics.Vector3* vec, Silk.NET.Maths.Matrix3X3<float>* mat);
 
     [NativeName("aiTransformVecByMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix3")]
-    void TransformVecByMatrix3(Ref<System.Numerics.Vector3> vec, Ref<aiMatrix3x3t<float>> mat);
+    void TransformVecByMatrix3(
+        Ref<System.Numerics.Vector3> vec,
+        Ref<Silk.NET.Maths.Matrix3X3<float>> mat
+    );
 
     [NativeName("aiTransformVecByMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
-    void TransformVecByMatrix4(System.Numerics.Vector3* vec, aiMatrix4x4t<float>* mat);
+    void TransformVecByMatrix4(System.Numerics.Vector3* vec, System.Numerics.Matrix4x4* mat);
 
     [NativeName("aiTransformVecByMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransformVecByMatrix4")]
-    void TransformVecByMatrix4(Ref<System.Numerics.Vector3> vec, Ref<aiMatrix4x4t<float>> mat);
+    void TransformVecByMatrix4(
+        Ref<System.Numerics.Vector3> vec,
+        Ref<System.Numerics.Matrix4x4> mat
+    );
 
     [NativeName("aiTransposeMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
-    void TransposeMatrix3(aiMatrix3x3t<float>* mat);
+    void TransposeMatrix3(Silk.NET.Maths.Matrix3X3<float>* mat);
 
     [NativeName("aiTransposeMatrix3")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix3")]
-    void TransposeMatrix3(Ref<aiMatrix3x3t<float>> mat);
+    void TransposeMatrix3(Ref<Silk.NET.Maths.Matrix3X3<float>> mat);
 
     [NativeName("aiTransposeMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
-    void TransposeMatrix4(aiMatrix4x4t<float>* mat);
+    void TransposeMatrix4(System.Numerics.Matrix4x4* mat);
 
     [NativeName("aiTransposeMatrix4")]
     [NativeFunction("assimp", EntryPoint = "aiTransposeMatrix4")]
-    void TransposeMatrix4(Ref<aiMatrix4x4t<float>> mat);
+    void TransposeMatrix4(Ref<System.Numerics.Matrix4x4> mat);
 
     [NativeName("aiVector2Add")]
     [NativeFunction("assimp", EntryPoint = "aiVector2Add")]

@@ -66,7 +66,7 @@ public unsafe partial struct Mesh
     public MorphingMethod MMethod;
 
     [NativeName("mAABB")]
-    public aiAABB MAabb;
+    public Silk.NET.Maths.Box3D<float> MAabb;
 
     [NativeName("mTextureCoordsNames")]
     public String** MTextureCoordsNames;

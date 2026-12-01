@@ -30,8 +30,8 @@ public unsafe partial struct SkeletonBone
     public VertexWeight* MWeights;
 
     [NativeName("mOffsetMatrix")]
-    public aiMatrix4x4t<float> MOffsetMatrix;
+    public System.Numerics.Matrix4x4 MOffsetMatrix;
 
     [NativeName("mLocalMatrix")]
-    public aiMatrix4x4t<float> MLocalMatrix;
+    public System.Numerics.Matrix4x4 MLocalMatrix;
 }
