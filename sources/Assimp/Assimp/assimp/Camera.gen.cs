@@ -15,13 +15,13 @@ public partial struct Camera
     public String MName;
 
     [NativeName("mPosition")]
-    public aiVector3t<float> MPosition;
+    public System.Numerics.Vector3 MPosition;
 
     [NativeName("mUp")]
-    public aiVector3t<float> MUp;
+    public System.Numerics.Vector3 MUp;
 
     [NativeName("mLookAt")]
-    public aiVector3t<float> MLookAt;
+    public System.Numerics.Vector3 MLookAt;
 
     [NativeName("mHorizontalFOV")]
     public float MHorizontalFov;

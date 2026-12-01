@@ -21,16 +21,16 @@ public unsafe partial struct Mesh
     public uint MNumFaces;
 
     [NativeName("mVertices")]
-    public aiVector3t<float>* MVertices;
+    public System.Numerics.Vector3* MVertices;
 
     [NativeName("mNormals")]
-    public aiVector3t<float>* MNormals;
+    public System.Numerics.Vector3* MNormals;
 
     [NativeName("mTangents")]
-    public aiVector3t<float>* MTangents;
+    public System.Numerics.Vector3* MTangents;
 
     [NativeName("mBitangents")]
-    public aiVector3t<float>* MBitangents;
+    public System.Numerics.Vector3* MBitangents;
 
     [NativeName("mColors")]
     public MeshMColors MColors;

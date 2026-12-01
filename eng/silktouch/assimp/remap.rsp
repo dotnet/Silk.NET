@@ -1,1 +1,14 @@
 @../../shared/remap-stdint.rsp
+
+--remap
+
+aiVector2D=System.Numerics.Vector2
+aiVector3D=System.Numerics.Vector3
+aiVector4D=System.Numerics.Vector4
+
+aiVector2t<float>=System.Numerics.Vector2
+aiVector3t<float>=System.Numerics.Vector3
+aiVector4t<float>=System.Numerics.Vector4
+
+aiColor3t<float>=System.Numerics.Vector3
+aiColor4t<float>=System.Numerics.Vector4
