@@ -6,10 +6,12 @@ VkComponentSwizzle=uint
 
 VkAllocationCallbacks*=void*
 VkDeviceCreateInfo*=void*
-VkDevice_T*=void*
 VkFormat*=void*
-VkImage_T*=void*
 VkInstanceCreateInfo*=void*
+
+VkDevice_T*=void*
 VkInstance_T*=void*
 VkPhysicalDevice_T*=void*
-VkSurfaceKHR_T*=void*
+
+VkImage_T*=ulong
+VkSurfaceKHR_T*=ulong
