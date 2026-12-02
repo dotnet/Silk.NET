@@ -10204,7 +10204,7 @@ public unsafe partial interface ISdl
             WindowHandle window,
             void* instance,
             void* allocator,
-            void** surface
+            ulong* surface
         );
 
         [NativeName("SDL_Vulkan_CreateSurface")]
@@ -10213,16 +10213,16 @@ public unsafe partial interface ISdl
             WindowHandle window,
             Ref instance,
             Ref allocator,
-            Ref2D surface
+            Ref<ulong> surface
         );
 
         [NativeName("SDL_Vulkan_DestroySurface")]
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
-        static abstract void VulkanDestroySurface(void* instance, void* surface, void* allocator);
+        static abstract void VulkanDestroySurface(void* instance, ulong surface, void* allocator);
 
         [NativeName("SDL_Vulkan_DestroySurface")]
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
-        static abstract void VulkanDestroySurface(Ref instance, Ref surface, Ref allocator);
+        static abstract void VulkanDestroySurface(Ref instance, ulong surface, Ref allocator);
 
         [NativeName("SDL_Vulkan_GetInstanceExtensions")]
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetInstanceExtensions")]
@@ -19890,7 +19890,7 @@ public unsafe partial interface ISdl
 
     [NativeName("SDL_Vulkan_CreateSurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_CreateSurface")]
-    byte VulkanCreateSurface(WindowHandle window, void* instance, void* allocator, void** surface);
+    byte VulkanCreateSurface(WindowHandle window, void* instance, void* allocator, ulong* surface);
 
     [NativeName("SDL_Vulkan_CreateSurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_CreateSurface")]
@@ -19898,16 +19898,16 @@ public unsafe partial interface ISdl
         WindowHandle window,
         Ref instance,
         Ref allocator,
-        Ref2D surface
+        Ref<ulong> surface
     );
 
     [NativeName("SDL_Vulkan_DestroySurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
-    void VulkanDestroySurface(void* instance, void* surface, void* allocator);
+    void VulkanDestroySurface(void* instance, ulong surface, void* allocator);
 
     [NativeName("SDL_Vulkan_DestroySurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
-    void VulkanDestroySurface(Ref instance, Ref surface, Ref allocator);
+    void VulkanDestroySurface(Ref instance, ulong surface, Ref allocator);
 
     [NativeName("SDL_Vulkan_GetInstanceExtensions")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetInstanceExtensions")]
