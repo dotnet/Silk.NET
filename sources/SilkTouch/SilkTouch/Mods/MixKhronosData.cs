@@ -13,7 +13,6 @@ using Silk.NET.SilkTouch.Mods.Metadata;
 using Silk.NET.SilkTouch.Mods.Transformation;
 using Silk.NET.SilkTouch.Naming;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
-using static Silk.NET.SilkTouch.SilkTouchConstants;
 
 namespace Silk.NET.SilkTouch.Mods;
 
@@ -198,14 +197,14 @@ public partial class MixKhronosData(
         /// when determining a data type suffix to trim when <see cref="IdentifyFunctionDataTypes"/> is on. For example,
         /// <c>Direct</c> for OpenAL.
         /// <para/>
-        /// Identified suffixes will be categorized as a <see cref="NameAffixes.KhronosNonVendor"/> affix.
+        /// Identified suffixes will be categorized as a <see cref="SilkTouchNameAffixes.KhronosNonVendor"/> affix.
         /// </summary>
         public List<string> NonVendorSuffixes { get; init; } = [];
 
         /// <summary>
         /// Whether OpenGL-style data type suffixes should be identified.
         /// <para/>
-        /// Identified suffixes will be categorized as a <see cref="NameAffixes.KhronosFunctionDataType"/>" affix.
+        /// Identified suffixes will be categorized as a <see cref="SilkTouchNameAffixes.KhronosFunctionDataType"/>" affix.
         /// </summary>
         public bool IdentifyFunctionDataTypes { get; init; }
 
@@ -213,7 +212,7 @@ public partial class MixKhronosData(
         /// Whether enum type vendor suffixes should be identified
         /// if the enum type contains members that don't match the exclusive vendor.
         /// <para/>
-        /// Identified suffixes will be categorized as a <see cref="NameAffixes.KhronosNonExclusiveVendor"/>" affix.
+        /// Identified suffixes will be categorized as a <see cref="SilkTouchNameAffixes.KhronosNonExclusiveVendor"/>" affix.
         /// </summary>
         /// <remarks>
         /// For context, OpenGL has a problem where an enum group starts out as ARB but never gets promoted,
@@ -233,7 +232,7 @@ public partial class MixKhronosData(
         /// Whether enum members should have their vendor suffixes identified
         /// if they share a vendor suffix with the containing type.
         /// <para/>
-        /// Identified suffixes will be categorized as a <see cref="NameAffixes.KhronosImpliedVendor"/> affix.
+        /// Identified suffixes will be categorized as a <see cref="SilkTouchNameAffixes.KhronosImpliedVendor"/> affix.
         /// </summary>
         /// <example>
         /// <c>VkPresentModeKHR</c> in Vulkan is a KHR suffixed enum that contains <c>VK_PRESENT_MODE_IMMEDIATE_KHR</c>.
@@ -2029,7 +2028,7 @@ public partial class MixKhronosData(
                     attributeLists = attributeLists
                         .AddNameAffix(
                             NameAffixType.Suffix,
-                            NameAffixes.KhronosHandleType,
+                            SilkTouchNameAffixes.KhronosHandleType,
                             handleSuffix,
                             true
                         )
@@ -2050,7 +2049,7 @@ public partial class MixKhronosData(
                         var identifiedSuffix = trimmedName[^vendor.Length..];
                         attributeLists = attributeLists.AddNameAffix(
                             NameAffixType.Suffix,
-                            NameAffixes.KhronosVendor,
+                            SilkTouchNameAffixes.KhronosVendor,
                             identifiedSuffix
                         );
                         trimmedName = trimmedName[..^identifiedSuffix.Length];
@@ -2076,7 +2075,7 @@ public partial class MixKhronosData(
                         var identifiedSuffix = trimmedName[^suffix.Length..];
                         attributeLists = attributeLists.AddNameAffix(
                             NameAffixType.Suffix,
-                            NameAffixes.KhronosNonVendor,
+                            SilkTouchNameAffixes.KhronosNonVendor,
                             identifiedSuffix,
                             true
                         );
@@ -2096,7 +2095,7 @@ public partial class MixKhronosData(
                     var identifiedSuffix = trimmedName[match.Index..];
                     attributeLists = attributeLists.AddNameAffix(
                         NameAffixType.Suffix,
-                        NameAffixes.KhronosFunctionDataType,
+                        SilkTouchNameAffixes.KhronosFunctionDataType,
                         identifiedSuffix,
                         true
                     );
@@ -2147,7 +2146,7 @@ public partial class MixKhronosData(
                 managedTypeName.EndsWith(s, vendorSuffixComparison)
             );
             var hasTypeSuffix = typeVendor != null;
-            var vendorAffixType = NameAffixes.KhronosVendor;
+            var vendorAffixType = SilkTouchNameAffixes.KhronosVendor;
 
             // Identify the namespace enum
             // Eg: GLEnum, ALEnum
@@ -2156,7 +2155,7 @@ public partial class MixKhronosData(
                 node = node.WithAttributeLists(
                     node.AttributeLists.AddNameAffix(
                         NameAffixType.Prefix,
-                        NameAffixes.KhronosNamespaceEnum,
+                        SilkTouchNameAffixes.KhronosNamespaceEnum,
                         groupInfo.Namespace
                     )
                 );
@@ -2195,7 +2194,7 @@ public partial class MixKhronosData(
                 if (isVendorMismatch && isSafeToTrimType)
                 {
                     // Identify the affix as a non exclusive vendor since it isn't actually exclusive
-                    vendorAffixType = NameAffixes.KhronosNonExclusiveVendor;
+                    vendorAffixType = SilkTouchNameAffixes.KhronosNonExclusiveVendor;
 
                     // Assume that non exclusive vendor suffixes are trimmed
                     hasTypeSuffix = false;
@@ -2258,7 +2257,7 @@ public partial class MixKhronosData(
                             return member.WithAttributeLists(
                                 member.AttributeLists.AddNameAffix(
                                     NameAffixType.Suffix,
-                                    NameAffixes.KhronosImpliedVendor,
+                                    SilkTouchNameAffixes.KhronosImpliedVendor,
                                     member.Identifier.Text[^typeVendor.Length..],
                                     true
                                 )

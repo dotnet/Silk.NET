@@ -1,8 +1,6 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using static Silk.NET.SilkTouch.SilkTouchConstants;
-
 namespace Silk.NET.SilkTouch.Jobs;
 
 internal static partial class Jobs
@@ -49,7 +47,7 @@ internal static partial class Jobs
                         {
                             Affixes = new()
                             {
-                                [NameAffixes.SharedPrefix] = new() { Remove = true },
+                                [SilkTouchNameAffixes.SharedPrefix] = new() { Remove = true },
                             },
                         }
                     )

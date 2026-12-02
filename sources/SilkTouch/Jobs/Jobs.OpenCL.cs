@@ -2,7 +2,6 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using Silk.NET.SilkTouch.Mods;
-using static Silk.NET.SilkTouch.SilkTouchConstants;
 
 namespace Silk.NET.SilkTouch.Jobs;
 
@@ -150,20 +149,29 @@ internal static partial class Jobs
                             },
                             Affixes = new()
                             {
-                                [NameAffixes.HandleType] = new() { Order = 1 },
-                                [NameAffixes.FunctionPointerDelegateType] = new() { Order = 1 },
-                                [NameAffixes.KhronosVendor] = new()
+                                [SilkTouchNameAffixes.HandleType] = new() { Order = 1 },
+                                [SilkTouchNameAffixes.FunctionPointerDelegateType] = new()
+                                {
+                                    Order = 1,
+                                },
+                                [SilkTouchNameAffixes.KhronosVendor] = new()
                                 {
                                     Order = -1,
                                     Capitalize = true,
                                 },
-                                [NameAffixes.KhronosFunctionDataType] = new()
+                                [SilkTouchNameAffixes.KhronosFunctionDataType] = new()
                                 {
                                     IsDiscriminator = true,
                                 },
-                                [NameAffixes.KhronosImpliedVendor] = new() { Remove = true },
-                                [NameAffixes.KhronosNonExclusiveVendor] = new() { Remove = true },
-                                [NameAffixes.SharedPrefix] = new() { Remove = true },
+                                [SilkTouchNameAffixes.KhronosImpliedVendor] = new()
+                                {
+                                    Remove = true,
+                                },
+                                [SilkTouchNameAffixes.KhronosNonExclusiveVendor] = new()
+                                {
+                                    Remove = true,
+                                },
+                                [SilkTouchNameAffixes.SharedPrefix] = new() { Remove = true },
                             },
                         }
                     )

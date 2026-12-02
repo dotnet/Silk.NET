@@ -5,7 +5,6 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Silk.NET.SilkTouch.Naming;
-using static Silk.NET.SilkTouch.SilkTouchConstants;
 
 namespace Silk.NET.SilkTouch.Mods;
 
@@ -644,7 +643,7 @@ public class IdentifySharedPrefixes(IdentifySharedPrefixes.Configuration config)
 
             return memberAttributeLists.AddNameAffix(
                 NameAffixType.Prefix,
-                NameAffixes.SharedPrefix,
+                SilkTouchNameAffixes.SharedPrefix,
                 prefix,
                 true
             );

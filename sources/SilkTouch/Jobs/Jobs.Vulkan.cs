@@ -2,7 +2,6 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using Silk.NET.SilkTouch.Mods;
-using static Silk.NET.SilkTouch.SilkTouchConstants;
 
 namespace Silk.NET.SilkTouch.Jobs;
 
@@ -87,12 +86,18 @@ internal static partial class Jobs
                             NameOverrides = new() { ["numAABBs"] = "NumAabbs" },
                             Affixes = new()
                             {
-                                [NameAffixes.HandleType] = new() { Order = 1 },
-                                [NameAffixes.FunctionPointerDelegateType] = new() { Order = 1 },
-                                [NameAffixes.KhronosVendor] = new() { Order = -1 },
-                                [NameAffixes.KhronosImpliedVendor] = new() { Remove = true },
-                                [NameAffixes.KhronosHandleType] = new() { Remove = true },
-                                [NameAffixes.SharedPrefix] = new() { Remove = true },
+                                [SilkTouchNameAffixes.HandleType] = new() { Order = 1 },
+                                [SilkTouchNameAffixes.FunctionPointerDelegateType] = new()
+                                {
+                                    Order = 1,
+                                },
+                                [SilkTouchNameAffixes.KhronosVendor] = new() { Order = -1 },
+                                [SilkTouchNameAffixes.KhronosImpliedVendor] = new()
+                                {
+                                    Remove = true,
+                                },
+                                [SilkTouchNameAffixes.KhronosHandleType] = new() { Remove = true },
+                                [SilkTouchNameAffixes.SharedPrefix] = new() { Remove = true },
                             },
                         }
                     )

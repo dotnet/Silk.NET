@@ -3,7 +3,6 @@
 
 using Microsoft.Extensions.Logging.Abstractions;
 using Silk.NET.SilkTouch.Mods;
-using static Silk.NET.SilkTouch.SilkTouchConstants;
 
 namespace Silk.NET.SilkTouch.UnitTests.Naming;
 
@@ -49,7 +48,7 @@ public class PrettifyNamesTests
                 Affixes =
                 {
                     {
-                        NameAffixes.SharedPrefix,
+                        SilkTouchNameAffixes.SharedPrefix,
                         new PrettifyNames.NameAffixConfiguration() { Remove = true }
                     },
                 },
@@ -110,7 +109,7 @@ public class PrettifyNamesTests
                 Affixes =
                 {
                     {
-                        NameAffixes.SharedPrefix,
+                        SilkTouchNameAffixes.SharedPrefix,
                         new PrettifyNames.NameAffixConfiguration() { Remove = true }
                     },
                 },
@@ -162,7 +161,7 @@ public class PrettifyNamesTests
                 Affixes =
                 {
                     {
-                        NameAffixes.SharedPrefix,
+                        SilkTouchNameAffixes.SharedPrefix,
                         new PrettifyNames.NameAffixConfiguration()
                         {
                             DiscriminatorPriority = 0,
@@ -170,7 +169,7 @@ public class PrettifyNamesTests
                         }
                     },
                     {
-                        NameAffixes.KhronosFunctionDataType,
+                        SilkTouchNameAffixes.KhronosFunctionDataType,
                         new PrettifyNames.NameAffixConfiguration()
                         {
                             DiscriminatorPriority = 1,
@@ -228,7 +227,7 @@ public class PrettifyNamesTests
                 Affixes =
                 {
                     {
-                        NameAffixes.SharedPrefix,
+                        SilkTouchNameAffixes.SharedPrefix,
                         new PrettifyNames.NameAffixConfiguration()
                         {
                             DiscriminatorPriority = 1,
@@ -236,7 +235,7 @@ public class PrettifyNamesTests
                         }
                     },
                     {
-                        NameAffixes.KhronosFunctionDataType,
+                        SilkTouchNameAffixes.KhronosFunctionDataType,
                         new PrettifyNames.NameAffixConfiguration()
                         {
                             DiscriminatorPriority = 0,
@@ -476,7 +475,7 @@ public class PrettifyNamesTests
                 Affixes =
                 {
                     {
-                        NameAffixes.SharedPrefix,
+                        SilkTouchNameAffixes.SharedPrefix,
                         new PrettifyNames.NameAffixConfiguration()
                         {
                             DiscriminatorPriority = 0,
