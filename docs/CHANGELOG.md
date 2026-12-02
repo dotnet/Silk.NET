@@ -11,6 +11,7 @@ Please read [the Contributions Guide](CONTRIBUTING.md) before writing release no
 Silk.NET 3.0 Preview 1
 
 - Added combined OpenGL bindings using the 3.0 bindings style.
+- Added Assimp bindings using the 3.0 bindings style.
 - Added OpenAL bindings using the 3.0 bindings style.
 - Added OpenCL bindings using the 3.0 bindings style.
 - Added OpenXR bindings using the 3.0 bindings style.
