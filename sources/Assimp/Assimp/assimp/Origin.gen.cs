@@ -19,7 +19,4 @@ public enum Origin
 
     [NativeName("aiOrigin_END")]
     End = 2,
-
-    [NativeName("_AI_ORIGIN_ENFORCE_ENUM_SIZE")]
-    AiOriginEnforceEnumSize = 2147483647,
 }

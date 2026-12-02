@@ -43,7 +43,4 @@ public enum MetadataType
 
     [NativeName("AI_META_MAX")]
     MetaMax = 10,
-
-    [NativeName("FORCE_32BIT")]
-    Force32Bit = 2147483647,
 }

@@ -12,17 +12,14 @@ namespace Silk.NET.Assimp;
 public enum DefaultLogStream
 {
     [NativeName("aiDefaultLogStream_FILE")]
-    DefaultLogStreamFile = 1,
+    File = 1,
 
     [NativeName("aiDefaultLogStream_STDOUT")]
-    DefaultLogStreamStdout = 2,
+    Stdout = 2,
 
     [NativeName("aiDefaultLogStream_STDERR")]
-    DefaultLogStreamStderr = 4,
+    Stderr = 4,
 
     [NativeName("aiDefaultLogStream_DEBUGGER")]
-    DefaultLogStreamDebugger = 8,
-
-    [NativeName("_AI_DLS_ENFORCE_ENUM_SIZE")]
-    AiDlsEnforceEnumSize = 2147483647,
+    Debugger = 8,
 }
