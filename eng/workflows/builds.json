@@ -118,7 +118,6 @@
         "dependencies": [
           "sources/SilkTouch/Jobs/Jobs.OpenGL.cs",
           "eng/silktouch/opengl/**",
-          "eng/include/**"
         ]
       },
       "OpenXR": {

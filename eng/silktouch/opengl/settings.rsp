@@ -9,7 +9,7 @@ TODO_DEFINE_MACROS=HERE
 --include-directory
 ../../../submodules/opengl-registry/api
 ../../../submodules/egl-registry/api
-../../../include
+../include
 
 --with-callconv
 *=Winapi
