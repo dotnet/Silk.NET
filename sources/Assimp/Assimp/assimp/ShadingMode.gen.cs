@@ -46,7 +46,4 @@ public enum ShadingMode
 
     [NativeName("aiShadingMode_PBR_BRDF")]
     PbrBrdf = 11,
-
-    [NativeName("_aiShadingMode_Force32Bit")]
-    HadingModeForce32Bit = 2147483647,
 }

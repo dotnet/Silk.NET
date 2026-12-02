@@ -22,7 +22,4 @@ public enum AnimInterpolation
 
     [NativeName("aiAnimInterpolation_Cubic_Spline")]
     CubicSpline = 3,
-
-    [NativeName("_aiAnimInterpolation_Force32Bit")]
-    MInterpolationForce32Bit = 2147483647,
 }

@@ -22,7 +22,4 @@ public enum TextureMapMode
 
     [NativeName("aiTextureMapMode_Decal")]
     Decal = 3,
-
-    [NativeName("_aiTextureMapMode_Force32Bit")]
-    TextureMapModeForce32Bit = 2147483647,
 }

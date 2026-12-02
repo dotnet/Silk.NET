@@ -22,7 +22,4 @@ public enum MorphingMethod
 
     [NativeName("aiMorphingMethod_MORPH_RELATIVE")]
     MorphRelative = 3,
-
-    [NativeName("_aiMorphingMethod_Force32Bit")]
-    IMorphingMethodForce32Bit = 2147483647,
 }

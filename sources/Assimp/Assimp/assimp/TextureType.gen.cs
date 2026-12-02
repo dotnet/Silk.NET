@@ -94,7 +94,4 @@ public enum TextureType
 
     [NativeName("aiTextureType_GLTF_METALLIC_ROUGHNESS")]
     GltfMetallicRoughness = 27,
-
-    [NativeName("_aiTextureType_Force32Bit")]
-    ITextureTypeForce32Bit = 2147483647,
 }

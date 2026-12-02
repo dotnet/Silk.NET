@@ -22,7 +22,4 @@ public enum AnimBehaviour
 
     [NativeName("aiAnimBehaviour_REPEAT")]
     Repeat = 3,
-
-    [NativeName("_aiAnimBehaviour_Force32Bit")]
-    NimBehaviourForce32Bit = 2147483647,
 }

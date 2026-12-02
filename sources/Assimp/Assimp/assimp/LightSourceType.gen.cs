@@ -28,7 +28,4 @@ public enum LightSourceType
 
     [NativeName("aiLightSource_AREA")]
     Area = 5,
-
-    [NativeName("_aiLightSource_Force32Bit")]
-    ILightSourceForce32Bit = 2147483647,
 }

@@ -28,7 +28,4 @@ public enum TextureOp
 
     [NativeName("aiTextureOp_SignedAdd")]
     SignedAdd = 5,
-
-    [NativeName("_aiTextureOp_Force32Bit")]
-    ITextureOpForce32Bit = 2147483647,
 }

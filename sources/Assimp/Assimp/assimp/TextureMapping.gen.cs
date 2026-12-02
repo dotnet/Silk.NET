@@ -28,7 +28,4 @@ public enum TextureMapping
 
     [NativeName("aiTextureMapping_OTHER")]
     Other = 5,
-
-    [NativeName("_aiTextureMapping_Force32Bit")]
-    TextureMappingForce32Bit = 2147483647,
 }
