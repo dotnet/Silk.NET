@@ -130,7 +130,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                             .WithAttributeLists(
                                 structNode.AttributeLists.AddReferencedNameAffix(
                                     NameAffixType.Prefix,
-                                    "NestedStructParent",
+                                    SilkTouchNameAffixes.NestedStructParent,
                                     node.Identifier.ToString()
                                 )
                             )

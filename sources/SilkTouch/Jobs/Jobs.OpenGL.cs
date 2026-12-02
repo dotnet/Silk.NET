@@ -115,13 +115,25 @@ internal static partial class Jobs
                         {
                             Affixes = new()
                             {
-                                ["HandleType"] = new() { Order = 1 },
-                                ["FunctionPointerDelegateType"] = new() { Order = 1 },
-                                ["KhronosVendor"] = new() { Order = -1 },
-                                ["KhronosFunctionDataType"] = new() { IsDiscriminator = true },
-                                ["KhronosImpliedVendor"] = new() { Remove = true },
-                                ["KhronosNonExclusiveVendor"] = new() { Remove = true },
-                                ["SharedPrefix"] = new() { Remove = true },
+                                [SilkTouchNameAffixes.HandleType] = new() { Order = 1 },
+                                [SilkTouchNameAffixes.FunctionPointerDelegateType] = new()
+                                {
+                                    Order = 1,
+                                },
+                                [SilkTouchNameAffixes.KhronosVendor] = new() { Order = -1 },
+                                [SilkTouchNameAffixes.KhronosFunctionDataType] = new()
+                                {
+                                    IsDiscriminator = true,
+                                },
+                                [SilkTouchNameAffixes.KhronosImpliedVendor] = new()
+                                {
+                                    Remove = true,
+                                },
+                                [SilkTouchNameAffixes.KhronosNonExclusiveVendor] = new()
+                                {
+                                    Remove = true,
+                                },
+                                [SilkTouchNameAffixes.SharedPrefix] = new() { Remove = true },
                             },
                         }
                     )

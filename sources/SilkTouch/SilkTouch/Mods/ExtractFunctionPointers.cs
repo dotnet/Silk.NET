@@ -147,7 +147,8 @@ public partial class ExtractFunctionPointers(
             }
 
             // As above, get the native type name if we can and also get a fallback name based on context.
-            const string functionPointerNameFallbackParent = "FunctionPointerNameFallbackParent";
+            const string functionPointerNameFallbackParent =
+                SilkTouchNameAffixes.FunctionPointerNameFallbackParent;
             string? currentNativeTypeName = null;
             string? fallback = null;
             SyntaxList<AttributeListSyntax> fallbackPfnAttrLists = default;
@@ -350,12 +351,12 @@ public partial class ExtractFunctionPointers(
                         .WithNativeName(currentNativeTypeName)
                         .AddReferencedNameAffix(
                             NameAffixType.Prefix,
-                            "FunctionPointerParent",
+                            SilkTouchNameAffixes.FunctionPointerParent,
                             currentNativeTypeName
                         )
                         .AddNameAffix(
                             NameAffixType.Suffix,
-                            "FunctionPointerDelegateType",
+                            SilkTouchNameAffixes.FunctionPointerDelegateType,
                             "Delegate"
                         ),
                     rawPfn: node
