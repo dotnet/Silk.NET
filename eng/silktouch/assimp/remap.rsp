@@ -25,3 +25,5 @@ aiColor4D
 
 aiMatrix3x3
 aiMatrix4x4
+
+_AI_ENFORCE_ENUM_SIZE
