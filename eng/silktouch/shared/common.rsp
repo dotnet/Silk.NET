@@ -17,6 +17,7 @@ exclude-empty-records
 exclude-enum-operators
 exclude-funcs-with-body
 exclude-using-statics-for-enums
+exclude-using-statics-for-guid-members
 generate-aggressive-inlining
 generate-cpp-attributes
 generate-file-scoped-namespaces
