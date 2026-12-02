@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiImporterFlags")]
-public enum ImporterFlags : uint
+public enum ImporterFlags
 {
     [NativeName("aiImporterFlags_SupportTextFlavour")]
     SupportTextFlavour = 1,

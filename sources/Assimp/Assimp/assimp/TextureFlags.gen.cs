@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiTextureFlags")]
-public enum TextureFlags : uint
+public enum TextureFlags
 {
     [NativeName("aiTextureFlags_Invert")]
     Invert = 1,

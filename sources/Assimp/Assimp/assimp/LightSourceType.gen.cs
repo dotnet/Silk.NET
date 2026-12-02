@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiLightSourceType")]
-public enum LightSourceType : uint
+public enum LightSourceType
 {
     [NativeName("aiLightSource_UNDEFINED")]
     Undefined = 0,
