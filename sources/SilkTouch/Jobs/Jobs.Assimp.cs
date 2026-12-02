@@ -45,6 +45,10 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
+                            NameOverrides = new Dictionary<string, string>()
+                            {
+                                ["aiReturn_OUTOFMEMORY"] = "OutOfMemory",
+                            },
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
