@@ -25,7 +25,4 @@ public enum PrimitiveType
 
     [NativeName("aiPrimitiveType_NGONEncodingFlag")]
     NgonEncodingFlag = 16,
-
-    [NativeName("_aiPrimitiveType_Force32Bit")]
-    IPrimitiveTypeForce32Bit = 2147483647,
 }

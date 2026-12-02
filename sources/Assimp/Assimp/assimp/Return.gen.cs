@@ -12,14 +12,11 @@ namespace Silk.NET.Assimp;
 public enum Return
 {
     [NativeName("aiReturn_OUTOFMEMORY")]
-    ReturnOutofmemory = -3,
+    OutOfMemory = -3,
 
     [NativeName("aiReturn_FAILURE")]
-    ReturnFailure = -1,
+    Failure = -1,
 
     [NativeName("aiReturn_SUCCESS")]
-    ReturnSuccess = 0,
-
-    [NativeName("_AI_ENFORCE_ENUM_SIZE")]
-    AiEnforceEnumSize = 2147483647,
+    Success = 0,
 }

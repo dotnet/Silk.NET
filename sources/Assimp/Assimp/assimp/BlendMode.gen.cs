@@ -16,7 +16,4 @@ public enum BlendMode
 
     [NativeName("aiBlendMode_Additive")]
     Additive = 1,
-
-    [NativeName("_aiBlendMode_Force32Bit")]
-    IBlendModeForce32Bit = 2147483647,
 }

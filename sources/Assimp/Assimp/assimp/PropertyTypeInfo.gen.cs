@@ -25,7 +25,4 @@ public enum PropertyTypeInfo
 
     [NativeName("aiPTI_Buffer")]
     Buffer = 5,
-
-    [NativeName("_aiPTI_Force32Bit")]
-    AiPtiForce32Bit = 2147483647,
 }

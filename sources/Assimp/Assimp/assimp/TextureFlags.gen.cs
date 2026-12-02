@@ -19,7 +19,4 @@ public enum TextureFlags
 
     [NativeName("aiTextureFlags_IgnoreAlpha")]
     IgnoreAlpha = 4,
-
-    [NativeName("_aiTextureFlags_Force32Bit")]
-    ITextureFlagsForce32Bit = 2147483647,
 }
