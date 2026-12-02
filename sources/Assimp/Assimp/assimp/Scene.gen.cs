@@ -66,12 +66,5 @@ public unsafe partial struct Scene
     public Skeleton** MSkeletons;
 
     [NativeName("mPrivate")]
-    public void* MPrivate;
-
-    [DllImport("assimp", EntryPoint = "_ZN7aiSceneC1Ev", ExactSpelling = true)]
-    public static extern aiScene(Scene* pThis);
-
-    [NativeName("Dispose")]
-    [DllImport("assimp", EntryPoint = "_ZN7aiSceneD1Ev", ExactSpelling = true)]
-    public static extern void Dispose(Scene* pThis);
+    public sbyte* MPrivate;
 }
