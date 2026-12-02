@@ -8333,27 +8333,6 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("AI_MAXLEN")]
     public const int Maxlen = 1024;
 
-    [NativeName("AI_SUCCESS")]
-    public const int Success = Return.ReturnSuccess;
-
-    [NativeName("AI_FAILURE")]
-    public const int Failure = Return.ReturnFailure;
-
-    [NativeName("AI_OUTOFMEMORY")]
-    public const int Outofmemory = Return.ReturnOutofmemory;
-
-    [NativeName("DLS_FILE")]
-    public const int DlsFile = DefaultLogStream.DefaultLogStreamFile;
-
-    [NativeName("DLS_STDOUT")]
-    public const int DlsStdout = DefaultLogStream.DefaultLogStreamStdout;
-
-    [NativeName("DLS_STDERR")]
-    public const int DlsStderr = DefaultLogStream.DefaultLogStreamStderr;
-
-    [NativeName("DLS_DEBUGGER")]
-    public const int DlsDebugger = DefaultLogStream.DefaultLogStreamDebugger;
-
     [NativeName("AI_FALSE")]
     public const int False = 0;
 
@@ -8362,9 +8341,6 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
     [NativeName("AI_DEFAULT_MATERIAL_NAME")]
     public static Utf8String DefaultMaterialName => "DefaultMaterial"u8;
-
-    [NativeName("AI_TEXTURE_TYPE_MAX")]
-    public const int TextureTypeMax = TextureType.GltfMetallicRoughness;
 
     [NativeName("AI_MATKEY_NAME")]
     public static Utf8String MatkeyName => "?mat.name"u8;
@@ -8450,26 +8426,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("AI_MATKEY_BASE_COLOR")]
     public static Utf8String MatkeyBaseColor => "$clr.base"u8;
 
-    [NativeName("AI_MATKEY_BASE_COLOR_TEXTURE")]
-    public const int MatkeyBaseColorTexture = TextureType.BaseColor;
-
     [NativeName("AI_MATKEY_USE_METALLIC_MAP")]
     public static Utf8String MatkeyUseMetallicMap => "$mat.useMetallicMap"u8;
 
     [NativeName("AI_MATKEY_METALLIC_FACTOR")]
     public static Utf8String MatkeyMetallicFactor => "$mat.metallicFactor"u8;
 
-    [NativeName("AI_MATKEY_METALLIC_TEXTURE")]
-    public const int MatkeyMetallicTexture = TextureType.Metalness;
-
     [NativeName("AI_MATKEY_USE_ROUGHNESS_MAP")]
     public static Utf8String MatkeyUseRoughnessMap => "$mat.useRoughnessMap"u8;
 
     [NativeName("AI_MATKEY_ROUGHNESS_FACTOR")]
     public static Utf8String MatkeyRoughnessFactor => "$mat.roughnessFactor"u8;
-
-    [NativeName("AI_MATKEY_ROUGHNESS_TEXTURE")]
-    public const int MatkeyRoughnessTexture = TextureType.DiffuseRoughness;
 
     [NativeName("AI_MATKEY_ANISOTROPY_FACTOR")]
     public static Utf8String MatkeyAnisotropyFactor => "$mat.anisotropyFactor"u8;
@@ -8486,38 +8453,17 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("AI_MATKEY_SHEEN_ROUGHNESS_FACTOR")]
     public static Utf8String MatkeySheenRoughnessFactor => "$mat.sheen.roughnessFactor"u8;
 
-    [NativeName("AI_MATKEY_SHEEN_COLOR_TEXTURE")]
-    public const int MatkeySheenColorTexture = TextureType.Sheen;
-
-    [NativeName("AI_MATKEY_SHEEN_ROUGHNESS_TEXTURE")]
-    public const int MatkeySheenRoughnessTexture = TextureType.Sheen;
-
     [NativeName("AI_MATKEY_CLEARCOAT_FACTOR")]
     public static Utf8String MatkeyClearcoatFactor => "$mat.clearcoat.factor"u8;
 
     [NativeName("AI_MATKEY_CLEARCOAT_ROUGHNESS_FACTOR")]
     public static Utf8String MatkeyClearcoatRoughnessFactor => "$mat.clearcoat.roughnessFactor"u8;
 
-    [NativeName("AI_MATKEY_CLEARCOAT_TEXTURE")]
-    public const int MatkeyClearcoatTexture = TextureType.Clearcoat;
-
-    [NativeName("AI_MATKEY_CLEARCOAT_ROUGHNESS_TEXTURE")]
-    public const int MatkeyClearcoatRoughnessTexture = TextureType.Clearcoat;
-
-    [NativeName("AI_MATKEY_CLEARCOAT_NORMAL_TEXTURE")]
-    public const int MatkeyClearcoatNormalTexture = TextureType.Clearcoat;
-
     [NativeName("AI_MATKEY_TRANSMISSION_FACTOR")]
     public static Utf8String MatkeyTransmissionFactor => "$mat.transmission.factor"u8;
 
-    [NativeName("AI_MATKEY_TRANSMISSION_TEXTURE")]
-    public const int MatkeyTransmissionTexture = TextureType.Transmission;
-
     [NativeName("AI_MATKEY_VOLUME_THICKNESS_FACTOR")]
     public static Utf8String MatkeyVolumeThicknessFactor => "$mat.volume.thicknessFactor"u8;
-
-    [NativeName("AI_MATKEY_VOLUME_THICKNESS_TEXTURE")]
-    public const int MatkeyVolumeThicknessTexture = TextureType.Transmission;
 
     [NativeName("AI_MATKEY_VOLUME_ATTENUATION_DISTANCE")]
     public static Utf8String MatkeyVolumeAttenuationDistance => "$mat.volume.attenuationDistance"u8;
@@ -8536,9 +8482,6 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
     [NativeName("AI_MATKEY_ANISOTROPY_ROTATION")]
     public static Utf8String MatkeyAnisotropyRotation => "$mat.anisotropyRotation"u8;
-
-    [NativeName("AI_MATKEY_ANISOTROPY_TEXTURE")]
-    public const int MatkeyAnisotropyTexture = TextureType.Anisotropy;
 
     [NativeName("_AI_MATKEY_TEXTURE_BASE")]
     public static Utf8String AiMatkeyTextureBase => "$tex.file"u8;
