@@ -16366,7 +16366,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
             WindowHandle window,
             void* instance,
             void* allocator,
-            void** surface
+            ulong* surface
         );
 
         [NativeName("SDL_Vulkan_CreateSurface")]
@@ -16378,10 +16378,10 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
             WindowHandle window,
             Ref instance,
             Ref allocator,
-            Ref2D surface
+            Ref<ulong> surface
         )
         {
-            fixed (void** __dsl_surface = surface)
+            fixed (ulong* __dsl_surface = surface)
             fixed (void* __dsl_allocator = allocator)
             fixed (void* __dsl_instance = instance)
             {
@@ -16399,7 +16399,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         [DllImport("SDL3", ExactSpelling = true, EntryPoint = "SDL_Vulkan_DestroySurface")]
         public static extern void VulkanDestroySurface(
             void* instance,
-            void* surface,
+            ulong surface,
             void* allocator
         );
 
@@ -16408,13 +16408,12 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void VulkanDestroySurface(Ref instance, Ref surface, Ref allocator)
+        public static void VulkanDestroySurface(Ref instance, ulong surface, Ref allocator)
         {
             fixed (void* __dsl_allocator = allocator)
-            fixed (void* __dsl_surface = surface)
             fixed (void* __dsl_instance = instance)
             {
-                VulkanDestroySurface(__dsl_instance, __dsl_surface, __dsl_allocator);
+                VulkanDestroySurface(__dsl_instance, surface, __dsl_allocator);
             }
         }
 
@@ -33851,7 +33850,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
             WindowHandle window,
             void* instance,
             void* allocator,
-            void** surface
+            ulong* surface
         ) => T.VulkanCreateSurface(window, instance, allocator, surface);
 
         [NativeName("SDL_Vulkan_CreateSurface")]
@@ -33863,7 +33862,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
             WindowHandle window,
             Ref instance,
             Ref allocator,
-            Ref2D surface
+            Ref<ulong> surface
         ) => T.VulkanCreateSurface(window, instance, allocator, surface);
 
         [NativeName("SDL_Vulkan_DestroySurface")]
@@ -33871,7 +33870,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void VulkanDestroySurface(void* instance, void* surface, void* allocator) =>
+        public void VulkanDestroySurface(void* instance, ulong surface, void* allocator) =>
             T.VulkanDestroySurface(instance, surface, allocator);
 
         [NativeName("SDL_Vulkan_DestroySurface")]
@@ -33879,7 +33878,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void VulkanDestroySurface(Ref instance, Ref surface, Ref allocator) =>
+        public void VulkanDestroySurface(Ref instance, ulong surface, Ref allocator) =>
             T.VulkanDestroySurface(instance, surface, allocator);
 
         [NativeName("SDL_Vulkan_GetInstanceExtensions")]
@@ -55897,7 +55896,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
             WindowHandle window,
             void* instance,
             void* allocator,
-            void** surface
+            ulong* surface
         ) => Underlying.Value!.VulkanCreateSurface(window, instance, allocator, surface);
 
         [NativeName("SDL_Vulkan_CreateSurface")]
@@ -55909,10 +55908,10 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
             WindowHandle window,
             Ref instance,
             Ref allocator,
-            Ref2D surface
+            Ref<ulong> surface
         )
         {
-            fixed (void** __dsl_surface = surface)
+            fixed (ulong* __dsl_surface = surface)
             fixed (void* __dsl_allocator = allocator)
             fixed (void* __dsl_instance = instance)
             {
@@ -55931,7 +55930,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void VulkanDestroySurface(void* instance, void* surface, void* allocator) =>
+        public static void VulkanDestroySurface(void* instance, ulong surface, void* allocator) =>
             Underlying.Value!.VulkanDestroySurface(instance, surface, allocator);
 
         [NativeName("SDL_Vulkan_DestroySurface")]
@@ -55939,13 +55938,12 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void VulkanDestroySurface(Ref instance, Ref surface, Ref allocator)
+        public static void VulkanDestroySurface(Ref instance, ulong surface, Ref allocator)
         {
             fixed (void* __dsl_allocator = allocator)
-            fixed (void* __dsl_surface = surface)
             fixed (void* __dsl_instance = instance)
             {
-                VulkanDestroySurface(__dsl_instance, __dsl_surface, __dsl_allocator);
+                VulkanDestroySurface(__dsl_instance, surface, __dsl_allocator);
             }
         }
 
@@ -98126,10 +98124,10 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         WindowHandle window,
         void* instance,
         void* allocator,
-        void** surface
+        ulong* surface
     ) =>
         (
-            (delegate* unmanaged<WindowHandle, void*, void*, void**, byte>)(
+            (delegate* unmanaged<WindowHandle, void*, void*, ulong*, byte>)(
                 _slots[1137] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[1137] = nativeContext.LoadFunction("SDL_Vulkan_CreateSurface", "SDL3")
@@ -98143,7 +98141,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         WindowHandle window,
         void* instance,
         void* allocator,
-        void** surface
+        ulong* surface
     ) => DllImport.VulkanCreateSurface(window, instance, allocator, surface);
 
     [NativeName("SDL_Vulkan_CreateSurface")]
@@ -98153,10 +98151,10 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         WindowHandle window,
         Ref instance,
         Ref allocator,
-        Ref2D surface
+        Ref<ulong> surface
     )
     {
-        fixed (void** __dsl_surface = surface)
+        fixed (ulong* __dsl_surface = surface)
         fixed (void* __dsl_allocator = allocator)
         fixed (void* __dsl_instance = instance)
         {
@@ -98178,15 +98176,15 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         WindowHandle window,
         Ref instance,
         Ref allocator,
-        Ref2D surface
+        Ref<ulong> surface
     ) => DllImport.VulkanCreateSurface(window, instance, allocator, surface);
 
     [NativeName("SDL_Vulkan_DestroySurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ISdl.VulkanDestroySurface(void* instance, void* surface, void* allocator) =>
+    void ISdl.VulkanDestroySurface(void* instance, ulong surface, void* allocator) =>
         (
-            (delegate* unmanaged<void*, void*, void*, void>)(
+            (delegate* unmanaged<void*, ulong, void*, void>)(
                 _slots[1138] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[1138] = nativeContext.LoadFunction("SDL_Vulkan_DestroySurface", "SDL3")
@@ -98196,26 +98194,25 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     [NativeName("SDL_Vulkan_DestroySurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void VulkanDestroySurface(void* instance, void* surface, void* allocator) =>
+    public static void VulkanDestroySurface(void* instance, ulong surface, void* allocator) =>
         DllImport.VulkanDestroySurface(instance, surface, allocator);
 
     [NativeName("SDL_Vulkan_DestroySurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ISdl.VulkanDestroySurface(Ref instance, Ref surface, Ref allocator)
+    void ISdl.VulkanDestroySurface(Ref instance, ulong surface, Ref allocator)
     {
         fixed (void* __dsl_allocator = allocator)
-        fixed (void* __dsl_surface = surface)
         fixed (void* __dsl_instance = instance)
         {
-            ((ISdl)this).VulkanDestroySurface(__dsl_instance, __dsl_surface, __dsl_allocator);
+            ((ISdl)this).VulkanDestroySurface(__dsl_instance, surface, __dsl_allocator);
         }
     }
 
     [NativeName("SDL_Vulkan_DestroySurface")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_DestroySurface")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void VulkanDestroySurface(Ref instance, Ref surface, Ref allocator) =>
+    public static void VulkanDestroySurface(Ref instance, ulong surface, Ref allocator) =>
         DllImport.VulkanDestroySurface(instance, surface, allocator);
 
     [NativeName("SDL_Vulkan_GetInstanceExtensions")]
