@@ -344,12 +344,12 @@ public unsafe partial interface IAssimp
             TextureType type,
             uint index,
             String* path,
-            TextureMapping* mapping = null,
-            uint* uvindex = null,
-            float* blend = null,
-            TextureOp* op = null,
-            TextureMapMode* mapmode = null,
-            uint* flags = null
+            TextureMapping* mapping,
+            uint* uvindex,
+            float* blend,
+            TextureOp* op,
+            TextureMapMode* mapmode,
+            uint* flags
         );
 
         [NativeName("aiGetMaterialTexture")]
@@ -359,12 +359,12 @@ public unsafe partial interface IAssimp
             TextureType type,
             uint index,
             Ref<String> path,
-            Ref<TextureMapping> mapping = null,
-            Ref<uint> uvindex = null,
-            Ref<float> blend = null,
-            Ref<TextureOp> op = null,
-            Ref<TextureMapMode> mapmode = null,
-            Ref<uint> flags = null
+            Ref<TextureMapping> mapping,
+            Ref<uint> uvindex,
+            Ref<float> blend,
+            Ref<TextureOp> op,
+            Ref<TextureMapMode> mapmode,
+            Ref<uint> flags
         );
 
         [NativeName("aiGetMaterialTextureCount")]
@@ -1848,12 +1848,12 @@ public unsafe partial interface IAssimp
         TextureType type,
         uint index,
         String* path,
-        TextureMapping* mapping = null,
-        uint* uvindex = null,
-        float* blend = null,
-        TextureOp* op = null,
-        TextureMapMode* mapmode = null,
-        uint* flags = null
+        TextureMapping* mapping,
+        uint* uvindex,
+        float* blend,
+        TextureOp* op,
+        TextureMapMode* mapmode,
+        uint* flags
     );
 
     [NativeName("aiGetMaterialTexture")]
@@ -1863,12 +1863,12 @@ public unsafe partial interface IAssimp
         TextureType type,
         uint index,
         Ref<String> path,
-        Ref<TextureMapping> mapping = null,
-        Ref<uint> uvindex = null,
-        Ref<float> blend = null,
-        Ref<TextureOp> op = null,
-        Ref<TextureMapMode> mapmode = null,
-        Ref<uint> flags = null
+        Ref<TextureMapping> mapping,
+        Ref<uint> uvindex,
+        Ref<float> blend,
+        Ref<TextureOp> op,
+        Ref<TextureMapMode> mapmode,
+        Ref<uint> flags
     );
 
     [NativeName("aiGetMaterialTextureCount")]

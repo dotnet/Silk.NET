@@ -586,12 +586,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             TextureType type,
             uint index,
             String* path,
-            TextureMapping* mapping = null,
-            uint* uvindex = null,
-            float* blend = null,
-            TextureOp* op = null,
-            TextureMapMode* mapmode = null,
-            uint* flags = null
+            TextureMapping* mapping,
+            uint* uvindex,
+            float* blend,
+            TextureOp* op,
+            TextureMapMode* mapmode,
+            uint* flags
         );
 
         [NativeName("aiGetMaterialTexture")]
@@ -604,12 +604,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             TextureType type,
             uint index,
             Ref<String> path,
-            Ref<TextureMapping> mapping = null,
-            Ref<uint> uvindex = null,
-            Ref<float> blend = null,
-            Ref<TextureOp> op = null,
-            Ref<TextureMapMode> mapmode = null,
-            Ref<uint> flags = null
+            Ref<TextureMapping> mapping,
+            Ref<uint> uvindex,
+            Ref<float> blend,
+            Ref<TextureOp> op,
+            Ref<TextureMapMode> mapmode,
+            Ref<uint> flags
         )
         {
             fixed (uint* __dsl_flags = flags)
@@ -3300,12 +3300,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             TextureType type,
             uint index,
             String* path,
-            TextureMapping* mapping = null,
-            uint* uvindex = null,
-            float* blend = null,
-            TextureOp* op = null,
-            TextureMapMode* mapmode = null,
-            uint* flags = null
+            TextureMapping* mapping,
+            uint* uvindex,
+            float* blend,
+            TextureOp* op,
+            TextureMapMode* mapmode,
+            uint* flags
         ) =>
             T.GetMaterialTexture(
                 mat,
@@ -3330,12 +3330,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             TextureType type,
             uint index,
             Ref<String> path,
-            Ref<TextureMapping> mapping = null,
-            Ref<uint> uvindex = null,
-            Ref<float> blend = null,
-            Ref<TextureOp> op = null,
-            Ref<TextureMapMode> mapmode = null,
-            Ref<uint> flags = null
+            Ref<TextureMapping> mapping,
+            Ref<uint> uvindex,
+            Ref<float> blend,
+            Ref<TextureOp> op,
+            Ref<TextureMapMode> mapmode,
+            Ref<uint> flags
         ) =>
             T.GetMaterialTexture(
                 mat,
@@ -5780,12 +5780,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             TextureType type,
             uint index,
             String* path,
-            TextureMapping* mapping = null,
-            uint* uvindex = null,
-            float* blend = null,
-            TextureOp* op = null,
-            TextureMapMode* mapmode = null,
-            uint* flags = null
+            TextureMapping* mapping,
+            uint* uvindex,
+            float* blend,
+            TextureOp* op,
+            TextureMapMode* mapmode,
+            uint* flags
         ) =>
             Underlying.Value!.GetMaterialTexture(
                 mat,
@@ -5810,12 +5810,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             TextureType type,
             uint index,
             Ref<String> path,
-            Ref<TextureMapping> mapping = null,
-            Ref<uint> uvindex = null,
-            Ref<float> blend = null,
-            Ref<TextureOp> op = null,
-            Ref<TextureMapMode> mapmode = null,
-            Ref<uint> flags = null
+            Ref<TextureMapping> mapping,
+            Ref<uint> uvindex,
+            Ref<float> blend,
+            Ref<TextureOp> op,
+            Ref<TextureMapMode> mapmode,
+            Ref<uint> flags
         )
         {
             fixed (uint* __dsl_flags = flags)
@@ -8331,28 +8331,28 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     }
 
     [NativeName("AI_MAXLEN")]
-    public const nuint Maxlen = 1024;
+    public const int Maxlen = 1024;
 
     [NativeName("AI_SUCCESS")]
-    public const Return Success = Return.ReturnSuccess;
+    public const int Success = Return.ReturnSuccess;
 
     [NativeName("AI_FAILURE")]
-    public const Return Failure = Return.ReturnFailure;
+    public const int Failure = Return.ReturnFailure;
 
     [NativeName("AI_OUTOFMEMORY")]
-    public const Return Outofmemory = Return.ReturnOutofmemory;
+    public const int Outofmemory = Return.ReturnOutofmemory;
 
     [NativeName("DLS_FILE")]
-    public const DefaultLogStream DlsFile = DefaultLogStream.DefaultLogStreamFile;
+    public const int DlsFile = DefaultLogStream.DefaultLogStreamFile;
 
     [NativeName("DLS_STDOUT")]
-    public const DefaultLogStream DlsStdout = DefaultLogStream.DefaultLogStreamStdout;
+    public const int DlsStdout = DefaultLogStream.DefaultLogStreamStdout;
 
     [NativeName("DLS_STDERR")]
-    public const DefaultLogStream DlsStderr = DefaultLogStream.DefaultLogStreamStderr;
+    public const int DlsStderr = DefaultLogStream.DefaultLogStreamStderr;
 
     [NativeName("DLS_DEBUGGER")]
-    public const DefaultLogStream DlsDebugger = DefaultLogStream.DefaultLogStreamDebugger;
+    public const int DlsDebugger = DefaultLogStream.DefaultLogStreamDebugger;
 
     [NativeName("AI_FALSE")]
     public const int False = 0;
@@ -8364,7 +8364,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static Utf8String DefaultMaterialName => "DefaultMaterial"u8;
 
     [NativeName("AI_TEXTURE_TYPE_MAX")]
-    public const TextureType TextureTypeMax = TextureType.GltfMetallicRoughness;
+    public const int TextureTypeMax = TextureType.GltfMetallicRoughness;
 
     [NativeName("AI_MATKEY_NAME")]
     public static Utf8String MatkeyName => "?mat.name"u8;
@@ -8451,7 +8451,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static Utf8String MatkeyBaseColor => "$clr.base"u8;
 
     [NativeName("AI_MATKEY_BASE_COLOR_TEXTURE")]
-    public const TextureType MatkeyBaseColorTexture = TextureType.BaseColor;
+    public const int MatkeyBaseColorTexture = TextureType.BaseColor;
 
     [NativeName("AI_MATKEY_USE_METALLIC_MAP")]
     public static Utf8String MatkeyUseMetallicMap => "$mat.useMetallicMap"u8;
@@ -8460,7 +8460,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static Utf8String MatkeyMetallicFactor => "$mat.metallicFactor"u8;
 
     [NativeName("AI_MATKEY_METALLIC_TEXTURE")]
-    public const TextureType MatkeyMetallicTexture = TextureType.Metalness;
+    public const int MatkeyMetallicTexture = TextureType.Metalness;
 
     [NativeName("AI_MATKEY_USE_ROUGHNESS_MAP")]
     public static Utf8String MatkeyUseRoughnessMap => "$mat.useRoughnessMap"u8;
@@ -8469,7 +8469,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static Utf8String MatkeyRoughnessFactor => "$mat.roughnessFactor"u8;
 
     [NativeName("AI_MATKEY_ROUGHNESS_TEXTURE")]
-    public const TextureType MatkeyRoughnessTexture = TextureType.DiffuseRoughness;
+    public const int MatkeyRoughnessTexture = TextureType.DiffuseRoughness;
 
     [NativeName("AI_MATKEY_ANISOTROPY_FACTOR")]
     public static Utf8String MatkeyAnisotropyFactor => "$mat.anisotropyFactor"u8;
@@ -8487,10 +8487,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static Utf8String MatkeySheenRoughnessFactor => "$mat.sheen.roughnessFactor"u8;
 
     [NativeName("AI_MATKEY_SHEEN_COLOR_TEXTURE")]
-    public const TextureType MatkeySheenColorTexture = TextureType.Sheen;
+    public const int MatkeySheenColorTexture = TextureType.Sheen;
 
     [NativeName("AI_MATKEY_SHEEN_ROUGHNESS_TEXTURE")]
-    public const TextureType MatkeySheenRoughnessTexture = TextureType.Sheen;
+    public const int MatkeySheenRoughnessTexture = TextureType.Sheen;
 
     [NativeName("AI_MATKEY_CLEARCOAT_FACTOR")]
     public static Utf8String MatkeyClearcoatFactor => "$mat.clearcoat.factor"u8;
@@ -8499,25 +8499,25 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static Utf8String MatkeyClearcoatRoughnessFactor => "$mat.clearcoat.roughnessFactor"u8;
 
     [NativeName("AI_MATKEY_CLEARCOAT_TEXTURE")]
-    public const TextureType MatkeyClearcoatTexture = TextureType.Clearcoat;
+    public const int MatkeyClearcoatTexture = TextureType.Clearcoat;
 
     [NativeName("AI_MATKEY_CLEARCOAT_ROUGHNESS_TEXTURE")]
-    public const TextureType MatkeyClearcoatRoughnessTexture = TextureType.Clearcoat;
+    public const int MatkeyClearcoatRoughnessTexture = TextureType.Clearcoat;
 
     [NativeName("AI_MATKEY_CLEARCOAT_NORMAL_TEXTURE")]
-    public const TextureType MatkeyClearcoatNormalTexture = TextureType.Clearcoat;
+    public const int MatkeyClearcoatNormalTexture = TextureType.Clearcoat;
 
     [NativeName("AI_MATKEY_TRANSMISSION_FACTOR")]
     public static Utf8String MatkeyTransmissionFactor => "$mat.transmission.factor"u8;
 
     [NativeName("AI_MATKEY_TRANSMISSION_TEXTURE")]
-    public const TextureType MatkeyTransmissionTexture = TextureType.Transmission;
+    public const int MatkeyTransmissionTexture = TextureType.Transmission;
 
     [NativeName("AI_MATKEY_VOLUME_THICKNESS_FACTOR")]
     public static Utf8String MatkeyVolumeThicknessFactor => "$mat.volume.thicknessFactor"u8;
 
     [NativeName("AI_MATKEY_VOLUME_THICKNESS_TEXTURE")]
-    public const TextureType MatkeyVolumeThicknessTexture = TextureType.Transmission;
+    public const int MatkeyVolumeThicknessTexture = TextureType.Transmission;
 
     [NativeName("AI_MATKEY_VOLUME_ATTENUATION_DISTANCE")]
     public static Utf8String MatkeyVolumeAttenuationDistance => "$mat.volume.attenuationDistance"u8;
@@ -8538,7 +8538,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static Utf8String MatkeyAnisotropyRotation => "$mat.anisotropyRotation"u8;
 
     [NativeName("AI_MATKEY_ANISOTROPY_TEXTURE")]
-    public const TextureType MatkeyAnisotropyTexture = TextureType.Anisotropy;
+    public const int MatkeyAnisotropyTexture = TextureType.Anisotropy;
 
     [NativeName("_AI_MATKEY_TEXTURE_BASE")]
     public static Utf8String AiMatkeyTextureBase => "$tex.file"u8;
@@ -9796,12 +9796,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         TextureType type,
         uint index,
         String* path,
-        TextureMapping* mapping = null,
-        uint* uvindex = null,
-        float* blend = null,
-        TextureOp* op = null,
-        TextureMapMode* mapmode = null,
-        uint* flags = null
+        TextureMapping* mapping,
+        uint* uvindex,
+        float* blend,
+        TextureOp* op,
+        TextureMapMode* mapmode,
+        uint* flags
     ) =>
         (
             (delegate* unmanaged<
@@ -9830,12 +9830,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         TextureType type,
         uint index,
         String* path,
-        TextureMapping* mapping = null,
-        uint* uvindex = null,
-        float* blend = null,
-        TextureOp* op = null,
-        TextureMapMode* mapmode = null,
-        uint* flags = null
+        TextureMapping* mapping,
+        uint* uvindex,
+        float* blend,
+        TextureOp* op,
+        TextureMapMode* mapmode,
+        uint* flags
     ) =>
         DllImport.GetMaterialTexture(
             mat,
@@ -9858,12 +9858,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         TextureType type,
         uint index,
         Ref<String> path,
-        Ref<TextureMapping> mapping = null,
-        Ref<uint> uvindex = null,
-        Ref<float> blend = null,
-        Ref<TextureOp> op = null,
-        Ref<TextureMapMode> mapmode = null,
-        Ref<uint> flags = null
+        Ref<TextureMapping> mapping,
+        Ref<uint> uvindex,
+        Ref<float> blend,
+        Ref<TextureOp> op,
+        Ref<TextureMapMode> mapmode,
+        Ref<uint> flags
     )
     {
         fixed (uint* __dsl_flags = flags)
@@ -9899,12 +9899,12 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         TextureType type,
         uint index,
         Ref<String> path,
-        Ref<TextureMapping> mapping = null,
-        Ref<uint> uvindex = null,
-        Ref<float> blend = null,
-        Ref<TextureOp> op = null,
-        Ref<TextureMapMode> mapmode = null,
-        Ref<uint> flags = null
+        Ref<TextureMapping> mapping,
+        Ref<uint> uvindex,
+        Ref<float> blend,
+        Ref<TextureOp> op,
+        Ref<TextureMapMode> mapmode,
+        Ref<uint> flags
     ) =>
         DllImport.GetMaterialTexture(
             mat,

@@ -34,26 +34,4 @@ public unsafe partial struct Node
 
     [NativeName("mMetaData")]
     public Metadata* MMetaData;
-
-    [DllImport("assimp", EntryPoint = "_ZN6aiNodeC1Ev", ExactSpelling = true)]
-    public static extern aiNode(Node* pThis);
-
-    [DllImport(
-        "assimp",
-        EntryPoint = "_ZN6aiNodeC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
-        ExactSpelling = true
-    )]
-    public static extern aiNode(Node* pThis, basic_string<sbyte>* name);
-
-    [NativeName("Dispose")]
-    [DllImport("assimp", EntryPoint = "_ZN6aiNodeD1Ev", ExactSpelling = true)]
-    public static extern void Dispose(Node* pThis);
-
-    [NativeName("FindNode")]
-    [DllImport("assimp", EntryPoint = "_ZNK6aiNode8FindNodeEPKc", ExactSpelling = true)]
-    public static extern readonly Node* FindNode(Node* pThis, sbyte* name);
-
-    [NativeName("addChildren")]
-    [DllImport("assimp", EntryPoint = "_ZN6aiNode11addChildrenEjPPS_", ExactSpelling = true)]
-    public static extern void AddChildren(Node* pThis, uint numChildren, Node** children);
 }
