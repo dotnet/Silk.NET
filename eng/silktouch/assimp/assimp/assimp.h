@@ -1,3 +1,4 @@
+#include <assimp/aabb.h>
 #include <assimp/anim.h>
 #include <assimp/camera.h>
 #include <assimp/cexport.h>

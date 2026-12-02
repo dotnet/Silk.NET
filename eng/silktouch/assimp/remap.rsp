@@ -26,5 +26,7 @@ aiColor4D
 aiMatrix3x3
 aiMatrix4x4
 
+aiAABB
+
 _AI_ENFORCE_ENUM_SIZE
 *_Force32Bit

@@ -17,6 +17,7 @@ Silk.NET.Assimp
 ../../../../tests/Assimp/assimp
 
 --traverse
+../../../submodules/assimp/include/assimp/aabb.h
 ../../../submodules/assimp/include/assimp/anim.h
 ../../../submodules/assimp/include/assimp/camera.h
 ../../../submodules/assimp/include/assimp/cexport.h
