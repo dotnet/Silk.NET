@@ -21,4 +21,4 @@ Silk.NET.OpenGL
 ../../../../tests/OpenGL/gles1
 
 --traverse
-../../../include/gles1/gl.h
+../include/gles1/gl.h
