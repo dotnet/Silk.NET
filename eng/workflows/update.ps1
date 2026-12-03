@@ -47,6 +47,7 @@ try {
     try {
       git fetch --tags
 
+      # Handles tagged releases and untagged commits
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/v[0-9]*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
         git fetch origin master
