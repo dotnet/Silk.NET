@@ -2,6 +2,28 @@
   "native": {
     "sharedDependencies": [],
     "jobs": {
+      "Assimp": {
+        "path": "sources/Assimp/Native",
+        "submodules": [
+          "eng/submodules/assimp"
+        ],
+        "builds": {
+          "android-arm64": { "runner": "ubuntu-latest" },
+          "android-arm": { "runner": "ubuntu-latest" },
+          "android-x64": { "runner": "ubuntu-latest" },
+          "android-x86": { "runner": "ubuntu-latest" },
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+          "osx": { "runner": "macos-latest" },
+          "tvos": { "runner": "macos-latest" },
+          "tvossimulator": { "runner": "macos-latest" },
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" }
+        }
+      },
       "OpenAL-Soft": {
         "path": "sources/OpenAL/Soft.Native",
         "submodules": [
