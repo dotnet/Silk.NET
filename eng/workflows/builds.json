@@ -8,20 +8,22 @@
           "eng/submodules/assimp"
         ],
         "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
           "android-arm64": { "runner": "ubuntu-latest" },
           "android-arm": { "runner": "ubuntu-latest" },
           "android-x64": { "runner": "ubuntu-latest" },
           "android-x86": { "runner": "ubuntu-latest" },
-          "ios": { "runner": "macos-latest" },
-          "iossimulator": { "runner": "macos-latest" },
           "linux-arm64": { "runner": "ubuntu-latest" },
           "linux-arm": { "runner": "ubuntu-latest" },
           "linux-x64": { "runner": "ubuntu-latest" },
+
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
           "osx": { "runner": "macos-latest" },
           "tvos": { "runner": "macos-latest" },
-          "tvossimulator": { "runner": "macos-latest" },
-          "win-arm64": { "runner": "windows-latest" },
-          "win-x64": { "runner": "windows-latest" }
+          "tvossimulator": { "runner": "macos-latest" }
         }
       },
       "OpenAL-Soft": {
@@ -30,20 +32,22 @@
           "eng/submodules/openal-soft"
         ],
         "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
           "android-arm64": { "runner": "ubuntu-latest" },
           "android-arm": { "runner": "ubuntu-latest" },
           "android-x64": { "runner": "ubuntu-latest" },
           "android-x86": { "runner": "ubuntu-latest" },
-          "ios": { "runner": "macos-latest" },
-          "iossimulator": { "runner": "macos-latest" },
           "linux-arm64": { "runner": "ubuntu-latest" },
           "linux-arm": { "runner": "ubuntu-latest" },
           "linux-x64": { "runner": "ubuntu-latest" },
+
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
           "osx": { "runner": "macos-latest" },
           "tvos": { "runner": "macos-latest" },
-          "tvossimulator": { "runner": "macos-latest" },
-          "win-arm64": { "runner": "windows-latest" },
-          "win-x64": { "runner": "windows-latest" }
+          "tvossimulator": { "runner": "macos-latest" }
         }
       },
       "SDL": {
@@ -52,6 +56,9 @@
           "eng/submodules/sdl"
         ],
         "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
           "android-arm64": { "runner": "ubuntu-latest" },
           "android-arm": { "runner": "ubuntu-latest" },
           "android-x64": {
@@ -61,16 +68,15 @@
             ]
           },
           "android-x86": { "runner": "ubuntu-latest" },
-          "ios": { "runner": "macos-latest" },
-          "iossimulator": { "runner": "macos-latest" },
           "linux-arm64": { "runner": "ubuntu-latest" },
           "linux-arm": { "runner": "ubuntu-latest" },
           "linux-x64": { "runner": "ubuntu-latest" },
+
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
           "osx": { "runner": "macos-latest" },
           "tvos": { "runner": "macos-latest" },
-          "tvossimulator": { "runner": "macos-latest" },
-          "win-arm64": { "runner": "windows-latest" },
-          "win-x64": { "runner": "windows-latest" }
+          "tvossimulator": { "runner": "macos-latest" }
         }
       }
     }

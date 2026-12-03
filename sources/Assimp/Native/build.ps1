@@ -9,20 +9,22 @@ try {
   $repoRoot = Join-Path $PSScriptRoot "../../.."
   $submodulePath = Join-Path $repoRoot "eng/submodules/assimp"
   $supportedRuntimes = @(
-#     "android-arm64",
-#     "android-arm",
-#     "android-x64",
-#     "android-x86",
-#     "ios",
-#     "iossimulator",
+    "win-arm64",
+    "win-x64"
+
+    "android-arm64",
+    "android-arm",
+    "android-x64",
+    "android-x86",
     "linux-arm64",
     "linux-arm",
-    "linux-x64"
-#     "osx",
-#     "tvos",
-#     "tvossimulator",
-#     "win-arm64",
-#     "win-x64"
+    "linux-x64",
+
+    "ios",
+    "iossimulator",
+    "osx",
+    "tvos",
+    "tvossimulator"
   )
 
   # Imports
@@ -63,41 +65,41 @@ try {
       Enter-SilkDebianContainer $runtime "sources/Assimp/Native/build.ps1"
 
       switch ($runtime) {
-#         "android-arm64" {
-#           # Build
-#           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-arm64-v8a.cmake"
-#           cmake --install build
-#           New-Item -ItemType Directory -Force runtimes/android-arm64/native
-#           Copy-Item build/install/lib/bin/libassimp.so runtimes/android-arm64/native
-#         }
-#
-#         "android-arm" {
-#           # Build
-#           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-armeabi-v7a.cmake"
-#           cmake --install build
-#           New-Item -ItemType Directory -Force runtimes/android-arm/native
-#           Copy-Item build/install/lib/bin/libassimp.so runtimes/android-arm/native
-#         }
-#
-#         "android-x64" {
-#           # Build
-#           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86_64.cmake"
-#           cmake --install build
-#           New-Item -ItemType Directory -Force runtimes/android-x64/native, android
-#           Copy-Item build/install/lib/bin/libassimp.so runtimes/android-x64/native
-#
-#           # The jar and proguard files are the same for all 4 Android jobs
-#           Copy-Item (Get-ChildItem build/install/share/java/SDL3/SDL3-*.jar -Exclude "*-sources.jar") android/SDL3.jar
-#           Copy-Item build/install/share/java/SDL3/proguard.txt android/proguard.txt
-#         }
-#
-#         "android-x86" {
-#           # Build
-#           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
-#           cmake --install build
-#           New-Item -ItemType Directory -Force runtimes/android-x86/native
-#           Copy-Item build/install/lib/bin/libassimp.so runtimes/android-x86/native
-#         }
+        "android-arm64" {
+          # Build
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-arm64-v8a.cmake"
+          cmake --install build
+          New-Item -ItemType Directory -Force runtimes/android-arm64/native
+          Copy-Item build/install/lib/bin/libassimp.so runtimes/android-arm64/native
+        }
+
+        "android-arm" {
+          # Build
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-armeabi-v7a.cmake"
+          cmake --install build
+          New-Item -ItemType Directory -Force runtimes/android-arm/native
+          Copy-Item build/install/lib/bin/libassimp.so runtimes/android-arm/native
+        }
+
+        "android-x64" {
+          # Build
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86_64.cmake"
+          cmake --install build
+          New-Item -ItemType Directory -Force runtimes/android-x64/native, android
+          Copy-Item build/install/lib/bin/libassimp.so runtimes/android-x64/native
+
+          # The jar and proguard files are the same for all 4 Android jobs
+          Copy-Item (Get-ChildItem build/install/share/java/SDL3/SDL3-*.jar -Exclude "*-sources.jar") android/SDL3.jar
+          Copy-Item build/install/share/java/SDL3/proguard.txt android/proguard.txt
+        }
+
+        "android-x86" {
+          # Build
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
+          cmake --install build
+          New-Item -ItemType Directory -Force runtimes/android-x86/native
+          Copy-Item build/install/lib/bin/libassimp.so runtimes/android-x86/native
+        }
 
         "linux-arm64" {
           # Build
