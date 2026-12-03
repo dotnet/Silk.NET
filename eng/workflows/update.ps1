@@ -60,7 +60,7 @@ try {
 
       if ($latest.Count -gt 0 -and $latest[0]) {
         git checkout $latest[0]
-        (git describe --tags --match "[0-9]*") -replace "-[0-9]+\-", "-" > $versionFile
+        (git describe --tags --match "[0-9]*") -replace "-[0-9]+-", "-" > $versionFile
       }
     } finally {
       Pop-Location
