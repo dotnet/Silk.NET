@@ -91,11 +91,11 @@ try {
 
       if ($latest.Count -gt 0 -and $latest[0]) {
         git checkout $latest[0]
-        $ver = git describe --tags --exact-match
-        if ($ver -like "preview-*") {
-          "$($ver.Substring(8))-preview" > $versionFile
+        $tag = git describe --tags --exact-match
+        if ($tag -like "preview-*") {
+          "$($tag.Substring(8))-preview" > $versionFile
         } else {
-          $ver.Substring(8) > $versionFile
+          $tag.Substring(8) > $versionFile
         }
       }
     } finally {
