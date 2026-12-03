@@ -61,32 +61,6 @@ try {
 
     $IsLinux {
       Enter-SilkDebianContainer $runtime "sources/Assimp/Native/build.ps1"
-#
-#       if ($runtime -like "linux*") {
-#         $arch = switch ($runtime) {
-#           "linux-arm64" { "arm64" }
-#           "linux-arm" { "armhf" }
-#           "linux-x64" { "amd64" }
-#           default {
-#             Write-Host "Unsupported runtime: $runtime"
-#             exit 1
-#           }
-#         }
-#
-#         # Dependencies
-#         # From https://github.com/libsdl-org/SDL/blob/main/docs/README-linux.md#build-dependencies
-#         dpkg --add-architecture $arch
-#         apt-get update
-#         apt-get install -y `
-#           gnome-desktop-testing `
-#           libglib2.0-dev-bin `
-#           libasound2-dev:$arch libpulse-dev:$arch `
-#           libaudio-dev:$arch libfribidi-dev:$arch libjack-dev:$arch libsndio-dev:$arch libx11-dev:$arch libxext-dev:$arch `
-#           libxrandr-dev:$arch libxcursor-dev:$arch libxfixes-dev:$arch libxi-dev:$arch libxss-dev:$arch libxtst-dev:$arch `
-#           libxkbcommon-dev:$arch libdrm-dev:$arch libgbm-dev:$arch libgl1-mesa-dev:$arch libgles2-mesa-dev:$arch `
-#           libegl1-mesa-dev:$arch libdbus-1-dev:$arch libibus-1.0-dev:$arch libudev-dev:$arch libthai-dev:$arch `
-#           libpipewire-0.3-dev:$arch libwayland-dev:$arch libdecor-0-dev:$arch liburing-dev:$arch
-#       }
 
       switch ($runtime) {
 #         "android-arm64" {
