@@ -32,8 +32,35 @@ try {
   }
 
   # Assimp
-  if (($dependency -eq "all") -or ($dependency -eq "openal-soft")) {
-    Write-Host TODO
+  if (($dependency -eq "all") -or ($dependency -eq "assimp")) {
+    # Config
+    $submodulePath = "$repoRoot/eng/submodules/assimp"
+    $versionFile = "$repoRoot/sources/Assimp/Native/version.txt"
+
+    # Submodule
+    if (-not (Test-Path "$submodulePath/CMakeLists.txt")) {
+      git submodule update --init --recursive --depth 1 $submodulePath
+    }
+
+    # Update
+    Push-Location $submodulePath
+    try {
+      git fetch --tags
+
+      $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/v[0-9]*"))
+      if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
+        git fetch origin master
+        $latest = @(-split "FETCH_HEAD")
+      }
+
+      if ($latest.Count -gt 0 -and $latest[0]) {
+        git checkout $latest[0]
+        (git describe --tags --match "v[0-9]*").substring(1) -replace "-[0-9]+\-", "-" > $versionFile
+      }
+    } finally {
+      Pop-Location
+    }
+    git add $submodulePath $versionFile
   }
 
   # OpenAL-Soft
@@ -52,6 +79,7 @@ try {
     try {
       git fetch --tags
 
+      # Handles tagged releases and untagged commits
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/[0-9]*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
         git fetch origin master
@@ -84,6 +112,7 @@ try {
     try {
       git fetch --tags
 
+      # Handles release and preview tags
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/release-3*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (git describe --tags --exact-match) -like "preview-*") {
         $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/preview-3*"))
