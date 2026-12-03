@@ -1,0 +1,108 @@
+#!/usr/bin/env pwsh
+$ErrorActionPreference = "Stop"
+$PSNativeCommandUseErrorActionPreference = $true
+Set-StrictMode -Version Latest
+
+# Config
+$repoRoot = "$PSScriptRoot../../.."
+$supportedDependencies = @(
+  "all",
+
+  "assimp",
+  "openal-soft",
+  "sdl"
+)
+
+Push-Location $repoRoot
+try {
+  # Inputs
+  $dependency = ($args.Count -gt 0 -and $args[0]) ? ${args}?[0] : $null
+
+  Write-Host "Supported dependencies: $supportedDependencies"
+
+  if (-not $dependency) {
+    Write-Host "Please choose a dependency to update by providing it as the first argument"
+    exit 1
+  }
+
+  Write-Host "Chosen dependency: $dependency"
+  if (-not ($dependency -in $supportedDependencies)) {
+    Write-Host "Unknown dependency: $dependency"
+    exit 1
+  }
+
+  # Assimp
+  if (($dependency -eq "all") -or ($dependency -eq "openal-soft")) {
+    Write-Host TODO
+  }
+
+  # OpenAL-Soft
+  if (($dependency -eq "all") -or ($dependency -eq "openal-soft")) {
+    # Config
+    $submodulePath = "$repoRoot/eng/submodules/openal-soft"
+    $versionFile = "$repoRoot/sources/OpenAL/Soft.Native/version.txt"
+
+    # Submodule
+    if (-not (Test-Path "$submodulePath/CMakeLists.txt")) {
+      git submodule update --init --recursive --depth 1 $submodulePath
+    }
+
+    # Update
+    Push-Location $submodulePath
+    try {
+      git fetch --tags
+
+      $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/[0-9]*"))
+      if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
+        git fetch origin master
+        $latest = @(-split "FETCH_HEAD")
+      }
+
+      if ($latest.Count -gt 0 -and $latest[0]) {
+        git checkout $latest[0]
+        (git describe --tags --match "[0-9]*") -replace "-[0-9]+\-", "-" > $versionFile
+      }
+    } finally {
+      Pop-Location
+    }
+    git add $submodulePath $versionFile
+  }
+
+  # SDL
+  if (($dependency -eq "all") -or ($dependency -eq "sdl")) {
+    # Config
+    $submodulePath = "$repoRoot/eng/submodules/sdl"
+    $versionFile = "$repoRoot/sources/SDL/Native/version.txt"
+
+    # Submodule
+    if (-not (Test-Path "$submodulePath/CMakeLists.txt")) {
+      git submodule update --init --recursive --depth 1 $submodulePath
+    }
+
+    # Update
+    Push-Location $submodulePath
+    try {
+      git fetch --tags
+
+      $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/release-3*"))
+      if (($latest.Count -eq 0 -or -not $latest[0]) -and (git describe --tags --exact-match) -like "preview-*") {
+        $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/preview-3*"))
+      }
+
+      if ($latest.Count -gt 0 -and $latest[0]) {
+        git checkout $latest[0]
+        $ver = git describe --tags --exact-match
+        if ($ver -like "preview-*") {
+          "$($ver.Substring(8))-preview" > $versionFile
+        } else {
+          $ver.Substring(8) > $versionFile
+        }
+      }
+    } finally {
+      Pop-Location
+    }
+    git add $submodulePath $versionFile
+  }
+} finally {
+  Pop-Location
+}
