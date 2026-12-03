@@ -39,27 +39,27 @@ try {
   function Get-CMakeAndroidArgs { @("-DANDROID_PLATFORM=24") }
 
   switch ($true) {
-#     $IsWindows {
-#       $vsPath = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -products "*" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-#
-#       switch ($runtime) {
-#         "win-arm64" {
-#           # Build
-#           & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch arm64 -SkipAutomaticLocation
-#           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
-#           New-Item -ItemType Directory -Force runtimes/win-arm64/native
-#           Copy-Item build/SDL3.dll runtimes/win-arm64/native
-#         }
-#
-#         "win-x64" {
-#           # Build
-#           & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch amd64 -SkipAutomaticLocation
-#           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
-#           New-Item -ItemType Directory -Force runtimes/win-x64/native
-#           Copy-Item build/SDL3.dll runtimes/win-x64/native
-#         }
-#       }
-#     }
+    $IsWindows {
+      $vsPath = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -products "*" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+
+      switch ($runtime) {
+        "win-arm64" {
+          # Build
+          & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch arm64 -SkipAutomaticLocation
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
+          New-Item -ItemType Directory -Force runtimes/win-arm64/native
+          Copy-Item (Get-ChildItem build/bin/assimp-*-mt.dll) runtimes/win-arm64/native/Assimp64.dll
+        }
+
+        "win-x64" {
+          # Build
+          & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch amd64 -SkipAutomaticLocation
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
+          New-Item -ItemType Directory -Force runtimes/win-x64/native
+          Copy-Item (Get-ChildItem build/bin/assimp-*-mt.dll) runtimes/win-x64/native/Assimp64.dll
+        }
+      }
+    }
 
     $IsLinux {
       Enter-SilkDebianContainer $runtime "sources/Assimp/Native/build.ps1"
