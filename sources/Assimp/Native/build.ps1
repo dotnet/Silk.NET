@@ -94,7 +94,7 @@ try {
 #           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-arm64-v8a.cmake"
 #           cmake --install build
 #           New-Item -ItemType Directory -Force runtimes/android-arm64/native
-#           Copy-Item build/install/lib/libSDL3.so runtimes/android-arm64/native
+#           Copy-Item build/install/lib/libassimp.so runtimes/android-arm64/native
 #         }
 #
 #         "android-arm" {
@@ -102,7 +102,7 @@ try {
 #           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-armeabi-v7a.cmake"
 #           cmake --install build
 #           New-Item -ItemType Directory -Force runtimes/android-arm/native
-#           Copy-Item build/install/lib/libSDL3.so runtimes/android-arm/native
+#           Copy-Item build/install/lib/libassimp.so runtimes/android-arm/native
 #         }
 #
 #         "android-x64" {
@@ -110,7 +110,7 @@ try {
 #           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86_64.cmake"
 #           cmake --install build
 #           New-Item -ItemType Directory -Force runtimes/android-x64/native, android
-#           Copy-Item build/install/lib/libSDL3.so runtimes/android-x64/native
+#           Copy-Item build/install/lib/libassimp.so runtimes/android-x64/native
 #
 #           # The jar and proguard files are the same for all 4 Android jobs
 #           Copy-Item (Get-ChildItem build/install/share/java/SDL3/SDL3-*.jar -Exclude "*-sources.jar") android/SDL3.jar
@@ -122,28 +122,28 @@ try {
 #           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
 #           cmake --install build
 #           New-Item -ItemType Directory -Force runtimes/android-x86/native
-#           Copy-Item build/install/lib/libSDL3.so runtimes/android-x86/native
+#           Copy-Item build/install/lib/libassimp.so runtimes/android-x86/native
 #         }
 
         "linux-arm64" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-aarch64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm64/native
-          Copy-Item build/libSDL3.so runtimes/linux-arm64/native
+          Copy-Item build/libassimp.so runtimes/linux-arm64/native
         }
 
         "linux-arm" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm/native
-          Copy-Item build/libSDL3.so runtimes/linux-arm/native
+          Copy-Item build/libassimp.so runtimes/linux-arm/native
         }
 
         "linux-x64" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-x86_64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-x64/native
-          Copy-Item build/libSDL3.so runtimes/linux-x64/native
+          Copy-Item build/libassimp.so runtimes/linux-x64/native
         }
       }
     }
@@ -154,35 +154,35 @@ try {
 #           # Build
 #           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DSDL_STATIC=ON"
 #           New-Item -ItemType Directory -Force runtimes/ios/native
-#           Copy-Item build/libSDL3.a runtimes/ios/native
+#           Copy-Item build/libassimp.a runtimes/ios/native
 #         }
 #
 #         "iossimulator" {
 #           # Build
 #           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DSDL_STATIC=ON"
 #           New-Item -ItemType Directory -Force runtimes/iossimulator/native
-#           Copy-Item build/libSDL3.a runtimes/iossimulator/native
+#           Copy-Item build/libassimp.a runtimes/iossimulator/native
 #         }
 #
 #         "osx" {
 #           # Build
 #           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
 #           New-Item -ItemType Directory -Force runtimes/osx/native
-#           Copy-Item build/libSDL3.dylib runtimes/osx/native
+#           Copy-Item build/libassimp.dylib runtimes/osx/native
 #         }
 #
 #         "tvos" {
 #           # Build
 #           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DSDL_STATIC=ON"
 #           New-Item -ItemType Directory -Force runtimes/tvos/native
-#           Copy-Item build/libSDL3.a runtimes/tvos/native
+#           Copy-Item build/libassimp.a runtimes/tvos/native
 #         }
 #
 #         "tvossimulator" {
 #           # Build
 #           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DSDL_STATIC=ON"
 #           New-Item -ItemType Directory -Force runtimes/tvossimulator/native
-#           Copy-Item build/libSDL3.a runtimes/tvossimulator/native
+#           Copy-Item build/libassimp.a runtimes/tvossimulator/native
 #         }
 #       }
 #     }
