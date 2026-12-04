@@ -41,10 +41,20 @@ internal static partial class Jobs
                     .TransformHandles(new() { UseDsl = true })
                     .TransformFunctions()
                     .TransformProperties()
-                    .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["spv"] })
+                    .IdentifySharedPrefixes(
+                        new()
+                        {
+                            GlobalPrefixHints = ["spv"],
+                            PrefixOverrides = new Dictionary<string, string>() { [""] = "Spv" },
+                        }
+                    )
                     .PrettifyNames(
                         new()
                         {
+                            NameOverrides = new Dictionary<string, string>()
+                            {
+                                ["Spirv"] = "Spirv",
+                            },
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
