@@ -12,7 +12,7 @@ namespace Silk.NET.SPIRV.Reflect;
 public partial struct ImageTraits
 {
     [NativeName("dim")]
-    public SpvDim_ Dim;
+    public Silk.NET.SPIRV.Dim Dim;
 
     [NativeName("depth")]
     public uint Depth;
@@ -27,5 +27,5 @@ public partial struct ImageTraits
     public uint Sampled;
 
     [NativeName("image_format")]
-    public SpvImageFormat_ ImageFormat;
+    public Silk.NET.SPIRV.ImageFormat ImageFormat;
 }

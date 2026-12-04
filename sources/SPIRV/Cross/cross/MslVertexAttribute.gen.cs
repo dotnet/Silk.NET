@@ -29,5 +29,5 @@ public partial struct MslVertexAttribute
     public MslShaderVariableFormat Format;
 
     [NativeName("builtin")]
-    public SpvBuiltIn_ Builtin;
+    public Silk.NET.SPIRV.BuiltIn Builtin;
 }

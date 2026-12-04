@@ -15,7 +15,7 @@ public unsafe partial struct TypeDescription
     public uint Id;
 
     [NativeName("op")]
-    public SpvOp_ Op;
+    public Silk.NET.SPIRV.Op Op;
 
     [NativeName("type_name")]
     public sbyte* TypeName;
