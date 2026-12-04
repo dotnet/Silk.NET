@@ -7,6 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Core\Silk.NET.Core.csproj" />
-    <ProjectReference Include="..\Native\Silk.NET.SPIRV.Cross.Native.csproj" />
+    <ProjectReference Include="..\Cross.Native\Silk.NET.SPIRV.Cross.Native.csproj" />
   </ItemGroup>
 </Project>

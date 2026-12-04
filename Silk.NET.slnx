@@ -121,6 +121,12 @@
     <Folder Name="/tests/SDL/">
         <Project Path="tests/SDL/SDL/Silk.NET.SDL.UnitTests.csproj" />
     </Folder>
+    <Folder Name="/tests/SPIRV/">
+        <Project Path="tests/SPIRV/Cross/Silk.NET.SPIRV.Cross.UnitTests.csproj" />
+        <Project Path="tests/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.UnitTests.csproj" />
+        <Project Path="tests/SPIRV/SPIRV/Silk.NET.SPIRV.UnitTests.csproj" />
+        <Project Path="tests/SPIRV/Tools/Silk.NET.SPIRV.Tools.UnitTests.csproj" />
+    </Folder>
     <Folder Name="/tests/SilkTouch/">
         <Project Path="tests/SilkTouch/SilkTouch/Silk.NET.SilkTouch.UnitTests.csproj" />
     </Folder>
