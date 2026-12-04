@@ -31,7 +31,7 @@ public enum DecorationFlagBits : uint
     BuiltIn = 0x10,
 
     [NativeName("SPV_REFLECT_DECORATION_NOPERSPECTIVE")]
-    Noperspective = 0x20,
+    NoPerspective = 0x20,
 
     [NativeName("SPV_REFLECT_DECORATION_FLAT")]
     Flat = 0x40,
