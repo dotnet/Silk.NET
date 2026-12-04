@@ -48,6 +48,10 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
+                            NameOverrides = new Dictionary<string, string>()
+                            {
+                                ["SpvReflectShaderModule"] = "ReflectShaderModule",
+                            },
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
