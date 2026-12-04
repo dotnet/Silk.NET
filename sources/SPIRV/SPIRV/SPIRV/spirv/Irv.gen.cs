@@ -23,10 +23,4 @@ public static partial class Irv
 
     [NativeName("SpvWordCountShift")]
     public const uint WordCountShift = 16;
-
-    [NativeName("SPV_VERSION")]
-    public const int Version = 0x10600;
-
-    [NativeName("SPV_REVISION")]
-    public const int Revision = 1;
 }
