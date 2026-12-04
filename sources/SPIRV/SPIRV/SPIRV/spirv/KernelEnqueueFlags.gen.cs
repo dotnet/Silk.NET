@@ -8,14 +8,15 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvKernelEnqueueFlags_")]
+[Flags]
 public enum KernelEnqueueFlags : uint
 {
     [NativeName("SpvKernelEnqueueFlagsNoWait")]
-    NoWait = 0,
+    NoWait = 0x0,
 
     [NativeName("SpvKernelEnqueueFlagsWaitKernel")]
-    WaitKernel = 1,
+    WaitKernel = 0x1,
 
     [NativeName("SpvKernelEnqueueFlagsWaitWorkGroup")]
-    WaitWorkGroup = 2,
+    WaitWorkGroup = 0x2,
 }
