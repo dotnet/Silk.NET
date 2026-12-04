@@ -1,5 +1,8 @@
 @../../shared/common.rsp
 
+--language
+c
+
 --define-macro
 TODO_DEFINE_MACROS=HERE
 
