@@ -1,22 +1,42 @@
 ----- Dependencies -----
 ----- Native -----
 workflowFilters<<EOF
+Assimp: ["sources/Assimp/Native/*","eng/submodules/assimp"]
 OpenAL-Soft: ["sources/OpenAL/Soft.Native/*","eng/submodules/openal-soft"]
 SDL: ["sources/SDL/Native/*","eng/submodules/sdl"]
 EOF
 ----- Bindings -----
 workflowFilters<<EOF
-OpenAL: ["sources/SilkTouch/**","eng/submodules/openal-soft","eng/silktouch/openal/**"]
-OpenCL: ["sources/SilkTouch/**","eng/submodules/opencl-docs","eng/submodules/opencl-headers","eng/silktouch/opencl/**"]
-OpenGL: ["sources/SilkTouch/**","eng/submodules/egl-registry","eng/submodules/opengl-registry","eng/silktouch/opengl/**","eng/include/**"]
-OpenXR: ["sources/SilkTouch/**","eng/submodules/openxr-sdk","eng/submodules/vulkan-headers","eng/silktouch/openxr/**"]
-SDL: ["sources/SilkTouch/**","eng/submodules/sdl","eng/silktouch/sdl/**"]
-Vulkan: ["sources/SilkTouch/**","eng/submodules/vulkan-docs","eng/submodules/vulkan-headers","eng/silktouch/vulkan/**"]
+Assimp: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/assimp","sources/SilkTouch/Jobs/Jobs.Assimp.cs","eng/silktouch/assimp/**"]
+OpenAL: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/openal-soft","sources/SilkTouch/Jobs/Jobs.OpenAL.cs","eng/silktouch/openal/**"]
+OpenCL: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/opencl-docs","eng/submodules/opencl-headers","sources/SilkTouch/Jobs/Jobs.OpenCL.cs","eng/silktouch/opencl/**"]
+OpenGL: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/egl-registry","eng/submodules/opengl-registry","sources/SilkTouch/Jobs/Jobs.OpenGL.cs","eng/silktouch/opengl/**"]
+OpenXR: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/openxr-sdk","eng/submodules/vulkan-headers","sources/SilkTouch/Jobs/Jobs.OpenXR.cs","eng/silktouch/openxr/**"]
+SDL: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/sdl","sources/SilkTouch/Jobs/Jobs.SDL.cs","eng/silktouch/sdl/**"]
+SPIRV: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/spirv-headers","sources/SilkTouch/Jobs/Jobs.SPIRV.cs","eng/silktouch/spirv/**"]
+SPIRV-Cross: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/spirv-cross","sources/SilkTouch/Jobs/Jobs.SPIRV.Cross.cs","eng/silktouch/spirv-cross/**"]
+SPIRV-Reflect: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/spirv-reflect","sources/SilkTouch/Jobs/Jobs.SPIRV.Reflect.cs","eng/silktouch/spirv-reflect/**"]
+SPIRV-Tools: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/spirv-tools","sources/SilkTouch/Jobs/Jobs.SPIRV.Tools.cs","eng/silktouch/spirv-tools/**"]
+Vulkan: ["eng/silktouch/shared/**","sources/SilkTouch/**","eng/submodules/vulkan-docs","eng/submodules/vulkan-headers","sources/SilkTouch/Jobs/Jobs.Vulkan.cs","eng/silktouch/vulkan/**"]
 EOF
 ----- Matrix - Valid -----
 ----- Native -----
 matrix<<EOF
 [
+  {
+    "job": "OpenAL-Soft",
+    "runner": "windows-latest",
+    "runtime": "win-arm64",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/win-arm64/**/*\nsources/OpenAL/Soft.Native/lib/*win-arm64*/**/*\nsources/OpenAL/Soft.Native/*win-arm64*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "windows-latest",
+    "runtime": "win-x64",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/win-x64/**/*\nsources/OpenAL/Soft.Native/lib/*win-x64*/**/*\nsources/OpenAL/Soft.Native/*win-x64*/**/*"
+  },
   {
     "job": "OpenAL-Soft",
     "runner": "ubuntu-latest",
@@ -47,20 +67,6 @@ matrix<<EOF
   },
   {
     "job": "OpenAL-Soft",
-    "runner": "macos-latest",
-    "runtime": "ios",
-    "dir": "sources/OpenAL/Soft.Native",
-    "outputs": "sources/OpenAL/Soft.Native/runtimes/ios*/**/*\nsources/OpenAL/Soft.Native/lib/*ios*/**/*\nsources/OpenAL/Soft.Native/*ios*/**/*"
-  },
-  {
-    "job": "OpenAL-Soft",
-    "runner": "macos-latest",
-    "runtime": "iossimulator",
-    "dir": "sources/OpenAL/Soft.Native",
-    "outputs": "sources/OpenAL/Soft.Native/runtimes/iossimulator*/**/*\nsources/OpenAL/Soft.Native/lib/*iossimulator*/**/*\nsources/OpenAL/Soft.Native/*iossimulator*/**/*"
-  },
-  {
-    "job": "OpenAL-Soft",
     "runner": "ubuntu-latest",
     "runtime": "linux-arm64",
     "dir": "sources/OpenAL/Soft.Native",
@@ -79,6 +85,20 @@ matrix<<EOF
     "runtime": "linux-x64",
     "dir": "sources/OpenAL/Soft.Native",
     "outputs": "sources/OpenAL/Soft.Native/runtimes/linux-x64/**/*\nsources/OpenAL/Soft.Native/lib/*linux-x64*/**/*\nsources/OpenAL/Soft.Native/*linux-x64*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "macos-latest",
+    "runtime": "ios",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/ios*/**/*\nsources/OpenAL/Soft.Native/lib/*ios*/**/*\nsources/OpenAL/Soft.Native/*ios*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "macos-latest",
+    "runtime": "iossimulator",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/iossimulator*/**/*\nsources/OpenAL/Soft.Native/lib/*iossimulator*/**/*\nsources/OpenAL/Soft.Native/*iossimulator*/**/*"
   },
   {
     "job": "OpenAL-Soft",
@@ -102,18 +122,18 @@ matrix<<EOF
     "outputs": "sources/OpenAL/Soft.Native/runtimes/tvossimulator*/**/*\nsources/OpenAL/Soft.Native/lib/*tvossimulator*/**/*\nsources/OpenAL/Soft.Native/*tvossimulator*/**/*"
   },
   {
-    "job": "OpenAL-Soft",
+    "job": "SDL",
     "runner": "windows-latest",
     "runtime": "win-arm64",
-    "dir": "sources/OpenAL/Soft.Native",
-    "outputs": "sources/OpenAL/Soft.Native/runtimes/win-arm64/**/*\nsources/OpenAL/Soft.Native/lib/*win-arm64*/**/*\nsources/OpenAL/Soft.Native/*win-arm64*/**/*"
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/win-arm64/**/*\nsources/SDL/Native/lib/*win-arm64*/**/*\nsources/SDL/Native/*win-arm64*/**/*"
   },
   {
-    "job": "OpenAL-Soft",
+    "job": "SDL",
     "runner": "windows-latest",
     "runtime": "win-x64",
-    "dir": "sources/OpenAL/Soft.Native",
-    "outputs": "sources/OpenAL/Soft.Native/runtimes/win-x64/**/*\nsources/OpenAL/Soft.Native/lib/*win-x64*/**/*\nsources/OpenAL/Soft.Native/*win-x64*/**/*"
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/win-x64/**/*\nsources/SDL/Native/lib/*win-x64*/**/*\nsources/SDL/Native/*win-x64*/**/*"
   },
   {
     "job": "SDL",
@@ -145,20 +165,6 @@ matrix<<EOF
   },
   {
     "job": "SDL",
-    "runner": "macos-latest",
-    "runtime": "ios",
-    "dir": "sources/SDL/Native",
-    "outputs": "sources/SDL/Native/runtimes/ios*/**/*\nsources/SDL/Native/lib/*ios*/**/*\nsources/SDL/Native/*ios*/**/*"
-  },
-  {
-    "job": "SDL",
-    "runner": "macos-latest",
-    "runtime": "iossimulator",
-    "dir": "sources/SDL/Native",
-    "outputs": "sources/SDL/Native/runtimes/iossimulator*/**/*\nsources/SDL/Native/lib/*iossimulator*/**/*\nsources/SDL/Native/*iossimulator*/**/*"
-  },
-  {
-    "job": "SDL",
     "runner": "ubuntu-latest",
     "runtime": "linux-arm64",
     "dir": "sources/SDL/Native",
@@ -181,6 +187,20 @@ matrix<<EOF
   {
     "job": "SDL",
     "runner": "macos-latest",
+    "runtime": "ios",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/ios*/**/*\nsources/SDL/Native/lib/*ios*/**/*\nsources/SDL/Native/*ios*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "macos-latest",
+    "runtime": "iossimulator",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/iossimulator*/**/*\nsources/SDL/Native/lib/*iossimulator*/**/*\nsources/SDL/Native/*iossimulator*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "macos-latest",
     "runtime": "osx",
     "dir": "sources/SDL/Native",
     "outputs": "sources/SDL/Native/runtimes/osx*/**/*\nsources/SDL/Native/lib/*osx*/**/*\nsources/SDL/Native/*osx*/**/*"
@@ -198,20 +218,6 @@ matrix<<EOF
     "runtime": "tvossimulator",
     "dir": "sources/SDL/Native",
     "outputs": "sources/SDL/Native/runtimes/tvossimulator*/**/*\nsources/SDL/Native/lib/*tvossimulator*/**/*\nsources/SDL/Native/*tvossimulator*/**/*"
-  },
-  {
-    "job": "SDL",
-    "runner": "windows-latest",
-    "runtime": "win-arm64",
-    "dir": "sources/SDL/Native",
-    "outputs": "sources/SDL/Native/runtimes/win-arm64/**/*\nsources/SDL/Native/lib/*win-arm64*/**/*\nsources/SDL/Native/*win-arm64*/**/*"
-  },
-  {
-    "job": "SDL",
-    "runner": "windows-latest",
-    "runtime": "win-x64",
-    "dir": "sources/SDL/Native",
-    "outputs": "sources/SDL/Native/runtimes/win-x64/**/*\nsources/SDL/Native/lib/*win-x64*/**/*\nsources/SDL/Native/*win-x64*/**/*"
   }
 ]
 EOF
@@ -220,9 +226,23 @@ scrapeMatrix<<EOF
 [
   {
     "job": "Vulkan",
+    "runner": "ubuntu-latest",
+    "caches": [
+      "vulkan-linux-clangsharp.stout"
+    ]
+  },
+  {
+    "job": "Vulkan",
+    "runner": "macos-latest",
+    "caches": [
+      "vulkan-mac-clangsharp.stout"
+    ]
+  },
+  {
+    "job": "Vulkan",
     "runner": "windows-latest",
     "caches": [
-      "vulkan-clangsharp.stout"
+      "vulkan-windows-clangsharp.stout"
     ]
   },
   {
@@ -289,9 +309,9 @@ jobs=
 jobs=
 ----- Parse - Wildcard -----
 ----- Native -----
-jobs=OpenAL-Soft SDL
+jobs=Assimp OpenAL-Soft SDL
 ----- Bindings -----
-jobs=OpenAL OpenCL OpenGL OpenXR SDL Vulkan
+jobs=Assimp OpenAL OpenCL OpenGL OpenXR SDL SPIRV SPIRV-Cross SPIRV-Reflect SPIRV-Tools Vulkan
 ----- Parse - Valid -----
 ----- Native -----
 jobs=OpenAL-Soft SDL
