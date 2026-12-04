@@ -603,7 +603,4 @@ public enum Decoration : uint
 
     [NativeName("SpvDecorationCacheControlStoreINTEL")]
     CacheControlStoreIntel = 6443,
-
-    [NativeName("SpvDecorationMax")]
-    Max = 2147483647,
 }

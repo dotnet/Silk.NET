@@ -78,7 +78,4 @@ public enum ExecutionModel : uint
 
     [NativeName("SpvExecutionModelMeshEXT")]
     MeshExt = 5365,
-
-    [NativeName("SpvExecutionModelMax")]
-    Max = 2147483647,
 }

@@ -24,7 +24,4 @@ public enum LoadCacheControl : uint
 
     [NativeName("SpvLoadCacheControlConstCachedINTEL")]
     ConstCachedIntel = 4,
-
-    [NativeName("SpvLoadCacheControlMax")]
-    Max = 2147483647,
 }

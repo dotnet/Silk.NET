@@ -300,7 +300,4 @@ public enum CompilerOption : uint
 
     [NativeName("SPVC_COMPILER_OPTION_MSL_ENABLE_POINT_SIZE_DEFAULT")]
     MslEnablePointSizeDefault = 134217821,
-
-    [NativeName("SPVC_COMPILER_OPTION_INT_MAX")]
-    IntMax = 2147483647,
 }

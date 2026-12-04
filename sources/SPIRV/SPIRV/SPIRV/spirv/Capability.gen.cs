@@ -1020,7 +1020,4 @@ public enum Capability : uint
 
     [NativeName("SpvCapabilityDotProductFloat8AccFloat32VALVE")]
     DotProductFloat8AccFloat32Valve = 6915,
-
-    [NativeName("SpvCapabilityMax")]
-    Max = 2147483647,
 }

@@ -18,7 +18,4 @@ public enum CooperativeMatrixReduceShift : uint
 
     [NativeName("SpvCooperativeMatrixReduce2x2Shift")]
     Reduce2x2Shift = 2,
-
-    [NativeName("SpvCooperativeMatrixReduceMax")]
-    ReduceMax = 2147483647,
 }

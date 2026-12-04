@@ -21,7 +21,4 @@ public enum HostAccessQualifier : uint
 
     [NativeName("SpvHostAccessQualifierReadWriteINTEL")]
     ReadWriteIntel = 3,
-
-    [NativeName("SpvHostAccessQualifierMax")]
-    Max = 2147483647,
 }

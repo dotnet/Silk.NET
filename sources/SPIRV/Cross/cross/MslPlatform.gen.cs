@@ -15,7 +15,4 @@ public enum MslPlatform : uint
 
     [NativeName("SPVC_MSL_PLATFORM_MACOS")]
     Macos = 1,
-
-    [NativeName("SPVC_MSL_PLATFORM_MAX_INT")]
-    MaxInt = 2147483647,
 }

@@ -27,7 +27,4 @@ public enum FunctionControlShift : uint
 
     [NativeName("SpvFunctionControlOptNoneINTELShift")]
     OptNoneIntelShift = 16,
-
-    [NativeName("SpvFunctionControlMax")]
-    Max = 2147483647,
 }

@@ -15,7 +15,4 @@ public enum TensorAddressingOperandsShift : uint
 
     [NativeName("SpvTensorAddressingOperandsDecodeFuncShift")]
     DecodeFuncShift = 1,
-
-    [NativeName("SpvTensorAddressingOperandsMax")]
-    Max = 2147483647,
 }

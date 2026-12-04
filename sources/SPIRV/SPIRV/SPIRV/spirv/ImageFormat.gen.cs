@@ -135,7 +135,4 @@ public enum ImageFormat : uint
 
     [NativeName("SpvImageFormatR64i")]
     R64I = 41,
-
-    [NativeName("SpvImageFormatMax")]
-    Max = 2147483647,
 }

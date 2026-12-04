@@ -2781,7 +2781,4 @@ public enum Op : uint
 
     [NativeName("SpvOpFDot4MixAcc32VALVE")]
     FDot4MixAcc32Valve = 6918,
-
-    [NativeName("SpvOpMax")]
-    Max = 2147483647,
 }

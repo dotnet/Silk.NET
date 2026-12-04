@@ -15,7 +15,4 @@ public enum FPOperationMode : uint
 
     [NativeName("SpvFPOperationModeALT")]
     Alt = 1,
-
-    [NativeName("SpvFPOperationModeMax")]
-    Max = 2147483647,
 }

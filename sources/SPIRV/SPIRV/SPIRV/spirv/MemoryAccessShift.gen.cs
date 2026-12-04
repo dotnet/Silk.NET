@@ -43,7 +43,4 @@ public enum MemoryAccessShift : uint
 
     [NativeName("SpvMemoryAccessNoAliasINTELMaskShift")]
     NoAliasIntelMaskShift = 0x11,
-
-    [NativeName("SpvMemoryAccessMax")]
-    Max = 0x7FFFFFFF,
 }

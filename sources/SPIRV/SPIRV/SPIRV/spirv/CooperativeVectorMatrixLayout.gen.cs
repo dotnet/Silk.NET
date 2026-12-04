@@ -21,7 +21,4 @@ public enum CooperativeVectorMatrixLayout : uint
 
     [NativeName("SpvCooperativeVectorMatrixLayoutTrainingOptimalNV")]
     TrainingOptimalNV = 3,
-
-    [NativeName("SpvCooperativeVectorMatrixLayoutMax")]
-    Max = 2147483647,
 }

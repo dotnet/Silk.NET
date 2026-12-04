@@ -15,7 +15,4 @@ public enum MslSamplerFilter : uint
 
     [NativeName("SPVC_MSL_SAMPLER_FILTER_LINEAR")]
     Linear = 1,
-
-    [NativeName("SPVC_MSL_SAMPLER_FILTER_INT_MAX")]
-    IntMax = 2147483647,
 }

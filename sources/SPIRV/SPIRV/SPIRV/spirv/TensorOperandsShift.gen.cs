@@ -24,7 +24,4 @@ public enum TensorOperandsShift : uint
 
     [NativeName("SpvTensorOperandsNonPrivateElementARMShift")]
     NonPrivateElementArmShift = 4,
-
-    [NativeName("SpvTensorOperandsMax")]
-    Max = 2147483647,
 }

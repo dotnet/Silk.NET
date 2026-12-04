@@ -48,7 +48,4 @@ public enum MslShaderVariableFormat : uint
 
     [NativeName("SPVC_MSL_SHADER_INPUT_FORMAT_ANY32")]
     ShaderInputFormatAny32 = ShaderVariableFormatAny32,
-
-    [NativeName("SPVC_MSL_SHADER_INPUT_FORMAT_INT_MAX")]
-    ShaderInputFormatIntMax = 2147483647,
 }

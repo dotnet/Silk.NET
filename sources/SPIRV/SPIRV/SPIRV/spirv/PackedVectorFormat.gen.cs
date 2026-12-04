@@ -11,11 +11,8 @@ namespace Silk.NET.SPIRV;
 public enum PackedVectorFormat : uint
 {
     [NativeName("SpvPackedVectorFormatPackedVectorFormat4x8Bit")]
-    PackedVectorFormat4x8Bit = 0,
+    Bit = 0,
 
     [NativeName("SpvPackedVectorFormatPackedVectorFormat4x8BitKHR")]
-    PackedVectorFormat4x8BitKhr = 0,
-
-    [NativeName("SpvPackedVectorFormatMax")]
-    Max = 2147483647,
+    BitKhr = 0,
 }

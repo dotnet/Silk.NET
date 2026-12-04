@@ -24,7 +24,4 @@ public enum SamplerAddressingMode : uint
 
     [NativeName("SpvSamplerAddressingModeRepeatMirrored")]
     RepeatMirrored = 4,
-
-    [NativeName("SpvSamplerAddressingModeMax")]
-    Max = 2147483647,
 }

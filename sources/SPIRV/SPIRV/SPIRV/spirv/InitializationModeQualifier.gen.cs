@@ -11,17 +11,14 @@ namespace Silk.NET.SPIRV;
 public enum InitializationModeQualifier : uint
 {
     [NativeName("SpvInitializationModeQualifierInitOnDeviceReprogramALTERA")]
-    InitOnDeviceReprogramAltera = 0,
+    ReprogramAltera = 0,
 
     [NativeName("SpvInitializationModeQualifierInitOnDeviceReprogramINTEL")]
-    InitOnDeviceReprogramIntel = 0,
+    ReprogramIntel = 0,
 
     [NativeName("SpvInitializationModeQualifierInitOnDeviceResetALTERA")]
-    InitOnDeviceResetAltera = 1,
+    ResetAltera = 1,
 
     [NativeName("SpvInitializationModeQualifierInitOnDeviceResetINTEL")]
-    InitOnDeviceResetIntel = 1,
-
-    [NativeName("SpvInitializationModeQualifierMax")]
-    Max = 2147483647,
+    ResetIntel = 1,
 }

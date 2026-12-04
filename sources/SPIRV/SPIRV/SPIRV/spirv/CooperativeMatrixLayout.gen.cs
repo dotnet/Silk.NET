@@ -21,7 +21,4 @@ public enum CooperativeMatrixLayout : uint
 
     [NativeName("SpvCooperativeMatrixLayoutColumnBlockedInterleavedARM")]
     ColumnBlockedInterleavedArm = 4203,
-
-    [NativeName("SpvCooperativeMatrixLayoutMax")]
-    Max = 2147483647,
 }

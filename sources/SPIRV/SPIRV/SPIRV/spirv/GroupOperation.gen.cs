@@ -39,7 +39,4 @@ public enum GroupOperation : uint
 
     [NativeName("SpvGroupOperationPartitionedExclusiveScanNV")]
     PartitionedExclusiveScanNV = 8,
-
-    [NativeName("SpvGroupOperationMax")]
-    Max = 2147483647,
 }
