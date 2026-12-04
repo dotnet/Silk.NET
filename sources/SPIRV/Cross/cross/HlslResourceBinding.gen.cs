@@ -11,7 +11,7 @@ namespace Silk.NET.SPIRV.Cross;
 public partial struct HlslResourceBinding
 {
     [NativeName("stage")]
-    public SpvExecutionModel_ Stage;
+    public Silk.NET.SPIRV.ExecutionMode Stage;
 
     [NativeName("desc_set")]
     public uint DescSet;

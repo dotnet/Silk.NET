@@ -8,5 +8,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Core\Silk.NET.Core.csproj" />
     <ProjectReference Include="..\Reflect.Native\Silk.NET.SPIRV.Reflect.Native.csproj" />
+    <ProjectReference Include="..\SPIRV\Silk.NET.SPIRV.csproj" />
   </ItemGroup>
 </Project>

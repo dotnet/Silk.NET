@@ -17,7 +17,7 @@ public partial struct MslShaderInterfaceVar2
     public MslShaderVariableFormat Format;
 
     [NativeName("builtin")]
-    public SpvBuiltIn_ Builtin;
+    public Silk.NET.SPIRV.BuiltIn Builtin;
 
     [NativeName("vecsize")]
     public uint Vecsize;

@@ -24,7 +24,7 @@ public unsafe partial struct InterfaceVariable
     public uint Component;
 
     [NativeName("storage_class")]
-    public SpvStorageClass_ StorageClass;
+    public Silk.NET.SPIRV.StorageClass StorageClass;
 
     [NativeName("semantic")]
     public sbyte* Semantic;

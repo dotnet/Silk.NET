@@ -1537,12 +1537,12 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static Ptr<sbyte> SourceLanguage(SpvSourceLanguage_ source_lang) =>
+        public static Ptr<sbyte> SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang) =>
             (sbyte*)SourceLanguageRaw(source_lang);
 
         [NativeName("spvReflectSourceLanguage")]
         [DllImport("spirv-reflect", ExactSpelling = true, EntryPoint = "spvReflectSourceLanguage")]
-        public static extern sbyte* SourceLanguageRaw(SpvSourceLanguage_ source_lang);
+        public static extern sbyte* SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang);
     }
 
     public partial class StaticWrapper<T> : IReflect
@@ -2623,7 +2623,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public Ptr<sbyte> SourceLanguage(SpvSourceLanguage_ source_lang) =>
+        public Ptr<sbyte> SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang) =>
             T.SourceLanguage(source_lang);
 
         [NativeName("spvReflectSourceLanguage")]
@@ -2631,7 +2631,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public sbyte* SourceLanguageRaw(SpvSourceLanguage_ source_lang) =>
+        public sbyte* SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang) =>
             T.SourceLanguageRaw(source_lang);
     }
 
@@ -4260,7 +4260,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static Ptr<sbyte> SourceLanguage(SpvSourceLanguage_ source_lang) =>
+        public static Ptr<sbyte> SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang) =>
             Underlying.Value!.SourceLanguage(source_lang);
 
         [NativeName("spvReflectSourceLanguage")]
@@ -4268,7 +4268,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static sbyte* SourceLanguageRaw(SpvSourceLanguage_ source_lang) =>
+        public static sbyte* SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang) =>
             Underlying.Value!.SourceLanguageRaw(source_lang);
     }
 
@@ -6965,21 +6965,21 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<sbyte> IReflect.SourceLanguage(SpvSourceLanguage_ source_lang) =>
+    Ptr<sbyte> IReflect.SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang) =>
         (sbyte*)((IReflect)this).SourceLanguageRaw(source_lang);
 
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static Ptr<sbyte> SourceLanguage(SpvSourceLanguage_ source_lang) =>
+    public static Ptr<sbyte> SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang) =>
         DllImport.SourceLanguage(source_lang);
 
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    sbyte* IReflect.SourceLanguageRaw(SpvSourceLanguage_ source_lang) =>
+    sbyte* IReflect.SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang) =>
         (
-            (delegate* unmanaged<SpvSourceLanguage_, sbyte*>)(
+            (delegate* unmanaged<Silk.NET.SPIRV.SourceLanguage, sbyte*>)(
                 _slots[44] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[44] = nativeContext.LoadFunction(
@@ -6992,6 +6992,6 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static sbyte* SourceLanguageRaw(SpvSourceLanguage_ source_lang) =>
+    public static sbyte* SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang) =>
         DllImport.SourceLanguageRaw(source_lang);
 }

@@ -793,11 +793,11 @@ public unsafe partial interface IReflect
 
         [NativeName("spvReflectSourceLanguage")]
         [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
-        static abstract Ptr<sbyte> SourceLanguage(SpvSourceLanguage_ source_lang);
+        static abstract Ptr<sbyte> SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang);
 
         [NativeName("spvReflectSourceLanguage")]
         [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
-        static abstract sbyte* SourceLanguageRaw(SpvSourceLanguage_ source_lang);
+        static abstract sbyte* SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang);
     }
 
     [NativeName("spvReflectBlockVariableTypeName")]
@@ -1517,9 +1517,9 @@ public unsafe partial interface IReflect
 
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
-    Ptr<sbyte> SourceLanguage(SpvSourceLanguage_ source_lang);
+    Ptr<sbyte> SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang);
 
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
-    sbyte* SourceLanguageRaw(SpvSourceLanguage_ source_lang);
+    sbyte* SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang);
 }

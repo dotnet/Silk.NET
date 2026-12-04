@@ -11,7 +11,7 @@ namespace Silk.NET.SPIRV.Cross;
 public unsafe partial struct EntryPoint
 {
     [NativeName("execution_model")]
-    public SpvExecutionModel_ ExecutionModel;
+    public Silk.NET.SPIRV.ExecutionMode ExecutionModel;
 
     [NativeName("name")]
     public sbyte* Name;

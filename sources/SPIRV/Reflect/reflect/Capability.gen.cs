@@ -12,7 +12,7 @@ namespace Silk.NET.SPIRV.Reflect;
 public partial struct Capability
 {
     [NativeName("value")]
-    public SpvCapability_ Value;
+    public Silk.NET.SPIRV.Capability Value;
 
     [NativeName("word_offset")]
     public uint WordOffset;
