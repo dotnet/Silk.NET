@@ -80,6 +80,11 @@ internal static partial class Jobs
                             RewriteMemberValues = true,
                             SortMembers = true,
                             IdentifyFlags = true,
+                            FlagsOverrides = new Dictionary<string, bool>()
+                            {
+                                ["SpvReflectModuleFlagBits"] = true,
+                                ["SpvReflectVariableFlagBits"] = true,
+                            },
                         }
                     )
                     .AddVTables()

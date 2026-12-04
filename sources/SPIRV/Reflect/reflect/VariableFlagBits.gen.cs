@@ -9,14 +9,15 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectVariableFlagBits")]
+[Flags]
 public enum VariableFlagBits : uint
 {
     [NativeName("SPV_REFLECT_VARIABLE_FLAGS_NONE")]
-    None = 0,
+    None = 0x0,
 
     [NativeName("SPV_REFLECT_VARIABLE_FLAGS_UNUSED")]
-    Unused = 1,
+    Unused = 0x1,
 
     [NativeName("SPV_REFLECT_VARIABLE_FLAGS_PHYSICAL_POINTER_COPY")]
-    PhysicalPointerCopy = 2,
+    PhysicalPointerCopy = 0x2,
 }
