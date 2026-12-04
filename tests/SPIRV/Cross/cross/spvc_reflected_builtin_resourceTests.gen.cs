@@ -8,40 +8,40 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CReflectedBuiltinResource"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "ReflectedBuiltinResource"/> struct.</summary>
 public static unsafe partial class spvc_reflected_builtin_resourceTests
 {
-    /// <summary>Validates that the <see cref = "CReflectedBuiltinResource"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "ReflectedBuiltinResource"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
         Assert.That(
-            Marshal.SizeOf<CReflectedBuiltinResource>(),
-            Is.EqualTo(sizeof(CReflectedBuiltinResource))
+            Marshal.SizeOf<ReflectedBuiltinResource>(),
+            Is.EqualTo(sizeof(ReflectedBuiltinResource))
         );
     }
 
-    /// <summary>Validates that the <see cref = "CReflectedBuiltinResource"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "ReflectedBuiltinResource"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CReflectedBuiltinResource).IsLayoutSequential, Is.True);
+        Assert.That(typeof(ReflectedBuiltinResource).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CReflectedBuiltinResource"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "ReflectedBuiltinResource"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(CReflectedBuiltinResource), Is.EqualTo(32));
+            Assert.That(sizeof(ReflectedBuiltinResource), Is.EqualTo(32));
         }
         else
         {
-            Assert.That(sizeof(CReflectedBuiltinResource), Is.EqualTo(24));
+            Assert.That(sizeof(ReflectedBuiltinResource), Is.EqualTo(24));
         }
     }
 }

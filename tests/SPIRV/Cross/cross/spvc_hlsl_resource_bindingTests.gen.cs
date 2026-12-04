@@ -7,33 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CHlslResourceBinding"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "HlslResourceBinding"/> struct.</summary>
 public static unsafe partial class spvc_hlsl_resource_bindingTests
 {
-    /// <summary>Validates that the <see cref = "CHlslResourceBinding"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "HlslResourceBinding"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(
-            Marshal.SizeOf<CHlslResourceBinding>(),
-            Is.EqualTo(sizeof(CHlslResourceBinding))
-        );
+        Assert.That(Marshal.SizeOf<HlslResourceBinding>(), Is.EqualTo(sizeof(HlslResourceBinding)));
     }
 
-    /// <summary>Validates that the <see cref = "CHlslResourceBinding"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "HlslResourceBinding"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CHlslResourceBinding).IsLayoutSequential, Is.True);
+        Assert.That(typeof(HlslResourceBinding).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CHlslResourceBinding"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "HlslResourceBinding"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(CHlslResourceBinding), Is.EqualTo(44));
+        Assert.That(sizeof(HlslResourceBinding), Is.EqualTo(44));
     }
 }

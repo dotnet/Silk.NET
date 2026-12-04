@@ -8,40 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectDescriptorBinding"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "DescriptorBinding"/> struct.</summary>
 public static unsafe partial class SpvReflectDescriptorBindingTests
 {
-    /// <summary>Validates that the <see cref = "ReflectDescriptorBinding"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "DescriptorBinding"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(
-            Marshal.SizeOf<ReflectDescriptorBinding>(),
-            Is.EqualTo(sizeof(ReflectDescriptorBinding))
-        );
+        Assert.That(Marshal.SizeOf<DescriptorBinding>(), Is.EqualTo(sizeof(DescriptorBinding)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectDescriptorBinding"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "DescriptorBinding"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectDescriptorBinding).IsLayoutSequential, Is.True);
+        Assert.That(typeof(DescriptorBinding).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectDescriptorBinding"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "DescriptorBinding"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ReflectDescriptorBinding), Is.EqualTo(616));
+            Assert.That(sizeof(DescriptorBinding), Is.EqualTo(616));
         }
         else
         {
-            Assert.That(sizeof(ReflectDescriptorBinding), Is.EqualTo(564));
+            Assert.That(sizeof(DescriptorBinding), Is.EqualTo(564));
         }
     }
 }

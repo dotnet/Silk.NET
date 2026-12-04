@@ -8,37 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectEntryPoint"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "EntryPoint"/> struct.</summary>
 public static unsafe partial class SpvReflectEntryPointTests
 {
-    /// <summary>Validates that the <see cref = "ReflectEntryPoint"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "EntryPoint"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<ReflectEntryPoint>(), Is.EqualTo(sizeof(ReflectEntryPoint)));
+        Assert.That(Marshal.SizeOf<EntryPoint>(), Is.EqualTo(sizeof(EntryPoint)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectEntryPoint"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "EntryPoint"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectEntryPoint).IsLayoutSequential, Is.True);
+        Assert.That(typeof(EntryPoint).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectEntryPoint"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "EntryPoint"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ReflectEntryPoint), Is.EqualTo(152));
+            Assert.That(sizeof(EntryPoint), Is.EqualTo(152));
         }
         else
         {
-            Assert.That(sizeof(ReflectEntryPoint), Is.EqualTo(92));
+            Assert.That(sizeof(EntryPoint), Is.EqualTo(92));
         }
     }
 }

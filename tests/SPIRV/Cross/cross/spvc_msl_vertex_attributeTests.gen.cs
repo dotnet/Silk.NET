@@ -7,30 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CMslVertexAttribute"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "MslVertexAttribute"/> struct.</summary>
 public static unsafe partial class spvc_msl_vertex_attributeTests
 {
-    /// <summary>Validates that the <see cref = "CMslVertexAttribute"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "MslVertexAttribute"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<CMslVertexAttribute>(), Is.EqualTo(sizeof(CMslVertexAttribute)));
+        Assert.That(Marshal.SizeOf<MslVertexAttribute>(), Is.EqualTo(sizeof(MslVertexAttribute)));
     }
 
-    /// <summary>Validates that the <see cref = "CMslVertexAttribute"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "MslVertexAttribute"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CMslVertexAttribute).IsLayoutSequential, Is.True);
+        Assert.That(typeof(MslVertexAttribute).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CMslVertexAttribute"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "MslVertexAttribute"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(CMslVertexAttribute), Is.EqualTo(28));
+        Assert.That(sizeof(MslVertexAttribute), Is.EqualTo(28));
     }
 }

@@ -7,30 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectImageTraits"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "ImageTraits"/> struct.</summary>
 public static unsafe partial class SpvReflectImageTraitsTests
 {
-    /// <summary>Validates that the <see cref = "ReflectImageTraits"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "ImageTraits"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<ReflectImageTraits>(), Is.EqualTo(sizeof(ReflectImageTraits)));
+        Assert.That(Marshal.SizeOf<ImageTraits>(), Is.EqualTo(sizeof(ImageTraits)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectImageTraits"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "ImageTraits"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectImageTraits).IsLayoutSequential, Is.True);
+        Assert.That(typeof(ImageTraits).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectImageTraits"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "ImageTraits"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(ReflectImageTraits), Is.EqualTo(24));
+        Assert.That(sizeof(ImageTraits), Is.EqualTo(24));
     }
 }

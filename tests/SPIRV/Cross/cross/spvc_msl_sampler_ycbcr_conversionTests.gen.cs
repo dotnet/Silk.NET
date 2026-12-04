@@ -7,33 +7,33 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CMslSamplerYcbcrConversion"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "MslSamplerYcbcrConversion"/> struct.</summary>
 public static unsafe partial class spvc_msl_sampler_ycbcr_conversionTests
 {
-    /// <summary>Validates that the <see cref = "CMslSamplerYcbcrConversion"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "MslSamplerYcbcrConversion"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
         Assert.That(
-            Marshal.SizeOf<CMslSamplerYcbcrConversion>(),
-            Is.EqualTo(sizeof(CMslSamplerYcbcrConversion))
+            Marshal.SizeOf<MslSamplerYcbcrConversion>(),
+            Is.EqualTo(sizeof(MslSamplerYcbcrConversion))
         );
     }
 
-    /// <summary>Validates that the <see cref = "CMslSamplerYcbcrConversion"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "MslSamplerYcbcrConversion"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CMslSamplerYcbcrConversion).IsLayoutSequential, Is.True);
+        Assert.That(typeof(MslSamplerYcbcrConversion).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CMslSamplerYcbcrConversion"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "MslSamplerYcbcrConversion"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(CMslSamplerYcbcrConversion), Is.EqualTo(48));
+        Assert.That(sizeof(MslSamplerYcbcrConversion), Is.EqualTo(48));
     }
 }

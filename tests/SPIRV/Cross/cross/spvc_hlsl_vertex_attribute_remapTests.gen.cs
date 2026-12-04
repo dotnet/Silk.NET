@@ -8,40 +8,40 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CHlslVertexAttributeRemap"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "HlslVertexAttributeRemap"/> struct.</summary>
 public static unsafe partial class spvc_hlsl_vertex_attribute_remapTests
 {
-    /// <summary>Validates that the <see cref = "CHlslVertexAttributeRemap"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "HlslVertexAttributeRemap"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
         Assert.That(
-            Marshal.SizeOf<CHlslVertexAttributeRemap>(),
-            Is.EqualTo(sizeof(CHlslVertexAttributeRemap))
+            Marshal.SizeOf<HlslVertexAttributeRemap>(),
+            Is.EqualTo(sizeof(HlslVertexAttributeRemap))
         );
     }
 
-    /// <summary>Validates that the <see cref = "CHlslVertexAttributeRemap"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "HlslVertexAttributeRemap"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CHlslVertexAttributeRemap).IsLayoutSequential, Is.True);
+        Assert.That(typeof(HlslVertexAttributeRemap).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CHlslVertexAttributeRemap"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "HlslVertexAttributeRemap"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(CHlslVertexAttributeRemap), Is.EqualTo(16));
+            Assert.That(sizeof(HlslVertexAttributeRemap), Is.EqualTo(16));
         }
         else
         {
-            Assert.That(sizeof(CHlslVertexAttributeRemap), Is.EqualTo(8));
+            Assert.That(sizeof(HlslVertexAttributeRemap), Is.EqualTo(8));
         }
     }
 }

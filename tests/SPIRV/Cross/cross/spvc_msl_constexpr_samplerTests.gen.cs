@@ -7,33 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CMslConstexprSampler"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "MslConstexprSampler"/> struct.</summary>
 public static unsafe partial class spvc_msl_constexpr_samplerTests
 {
-    /// <summary>Validates that the <see cref = "CMslConstexprSampler"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "MslConstexprSampler"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(
-            Marshal.SizeOf<CMslConstexprSampler>(),
-            Is.EqualTo(sizeof(CMslConstexprSampler))
-        );
+        Assert.That(Marshal.SizeOf<MslConstexprSampler>(), Is.EqualTo(sizeof(MslConstexprSampler)));
     }
 
-    /// <summary>Validates that the <see cref = "CMslConstexprSampler"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "MslConstexprSampler"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CMslConstexprSampler).IsLayoutSequential, Is.True);
+        Assert.That(typeof(MslConstexprSampler).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CMslConstexprSampler"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "MslConstexprSampler"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(CMslConstexprSampler), Is.EqualTo(52));
+        Assert.That(sizeof(MslConstexprSampler), Is.EqualTo(52));
     }
 }

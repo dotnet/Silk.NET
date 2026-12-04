@@ -7,30 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectCapability"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "Capability"/> struct.</summary>
 public static unsafe partial class SpvReflectCapabilityTests
 {
-    /// <summary>Validates that the <see cref = "ReflectCapability"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "Capability"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<ReflectCapability>(), Is.EqualTo(sizeof(ReflectCapability)));
+        Assert.That(Marshal.SizeOf<Capability>(), Is.EqualTo(sizeof(Capability)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectCapability"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "Capability"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectCapability).IsLayoutSequential, Is.True);
+        Assert.That(typeof(Capability).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectCapability"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "Capability"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(ReflectCapability), Is.EqualTo(8));
+        Assert.That(sizeof(Capability), Is.EqualTo(8));
     }
 }

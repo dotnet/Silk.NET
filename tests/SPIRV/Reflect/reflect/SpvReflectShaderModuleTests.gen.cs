@@ -8,37 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectShaderModule"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "ShaderModule"/> struct.</summary>
 public static unsafe partial class SpvReflectShaderModuleTests
 {
-    /// <summary>Validates that the <see cref = "ReflectShaderModule"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "ShaderModule"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<ReflectShaderModule>(), Is.EqualTo(sizeof(ReflectShaderModule)));
+        Assert.That(Marshal.SizeOf<ShaderModule>(), Is.EqualTo(sizeof(ShaderModule)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectShaderModule"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "ShaderModule"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectShaderModule).IsLayoutSequential, Is.True);
+        Assert.That(typeof(ShaderModule).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectShaderModule"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "ShaderModule"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ReflectShaderModule), Is.EqualTo(1216));
+            Assert.That(sizeof(ShaderModule), Is.EqualTo(1216));
         }
         else
         {
-            Assert.That(sizeof(ReflectShaderModule), Is.EqualTo(876));
+            Assert.That(sizeof(ShaderModule), Is.EqualTo(876));
         }
     }
 }

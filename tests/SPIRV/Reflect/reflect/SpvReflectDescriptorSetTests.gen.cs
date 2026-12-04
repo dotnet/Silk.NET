@@ -8,40 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectDescriptorSet"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "DescriptorSet"/> struct.</summary>
 public static unsafe partial class SpvReflectDescriptorSetTests
 {
-    /// <summary>Validates that the <see cref = "ReflectDescriptorSet"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "DescriptorSet"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(
-            Marshal.SizeOf<ReflectDescriptorSet>(),
-            Is.EqualTo(sizeof(ReflectDescriptorSet))
-        );
+        Assert.That(Marshal.SizeOf<DescriptorSet>(), Is.EqualTo(sizeof(DescriptorSet)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectDescriptorSet"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "DescriptorSet"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectDescriptorSet).IsLayoutSequential, Is.True);
+        Assert.That(typeof(DescriptorSet).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectDescriptorSet"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "DescriptorSet"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ReflectDescriptorSet), Is.EqualTo(16));
+            Assert.That(sizeof(DescriptorSet), Is.EqualTo(16));
         }
         else
         {
-            Assert.That(sizeof(ReflectDescriptorSet), Is.EqualTo(12));
+            Assert.That(sizeof(DescriptorSet), Is.EqualTo(12));
         }
     }
 }
