@@ -32,7 +32,7 @@ try {
   }
 
   # Assimp
-  if (($dependency -eq "all") -or ($dependency -eq "assimp")) {
+  if ($dependency -in @("all", "assimp")) {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/assimp"
     $versionFile = "$repoRoot/sources/Assimp/Native/version.txt"
@@ -65,7 +65,7 @@ try {
   }
 
   # OpenAL-Soft
-  if (($dependency -eq "all") -or ($dependency -eq "openal-soft")) {
+  if ($dependency -in @("all", "openal-soft")) {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/openal-soft"
     $versionFile = "$repoRoot/sources/OpenAL/Soft.Native/version.txt"
@@ -98,7 +98,7 @@ try {
   }
 
   # SDL
-  if (($dependency -eq "all") -or ($dependency -eq "sdl")) {
+  if ($dependency -in @("all", "sdl")) {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/sdl"
     $versionFile = "$repoRoot/sources/SDL/Native/version.txt"
