@@ -12,6 +12,7 @@ internal static class Program
     public static Task Main(string[] args) =>
         SilkTouchHost
             .Create()
+            .DefineAssimpJob()
             .DefineMicrosoftJob()
             .DefineOpenALJob()
             .DefineOpenCLJob()

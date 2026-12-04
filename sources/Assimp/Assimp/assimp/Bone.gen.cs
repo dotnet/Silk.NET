@@ -1,0 +1,31 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+// Ported from the Assimp headers and corresponding dependencies of Assimp.
+// Original source is Copyright (c) 2006-2026, assimp team. Licensed under the BSD-3-Clause license.
+using System;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+namespace Silk.NET.Assimp;
+
+[NativeName("aiBone")]
+public unsafe partial struct Bone
+{
+    [NativeName("mName")]
+    public String MName;
+
+    [NativeName("mNumWeights")]
+    public uint MNumWeights;
+
+    [NativeName("mArmature")]
+    public Node* MArmature;
+
+    [NativeName("mNode")]
+    public Node* MNode;
+
+    [NativeName("mWeights")]
+    public VertexWeight* MWeights;
+
+    [NativeName("mOffsetMatrix")]
+    public System.Numerics.Matrix4x4 MOffsetMatrix;
+}

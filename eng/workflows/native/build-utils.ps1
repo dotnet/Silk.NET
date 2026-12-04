@@ -38,7 +38,7 @@ function Enter-SilkDebianContainer {
 
     $name = "silk-native-$PID"
     try {
-      & $docker build -t silkdotnet-builder:latest --platform=linux/amd64 -f $repoRoot/eng/workflows/native/debian/Dockerfile $repoRoot/eng/workflows
+      & $docker build -t silkdotnet-builder:latest --platform=linux/amd64 -f $repoRoot/eng/workflows/dependencies/debian/Dockerfile $repoRoot/eng/workflows
       & $docker run --rm --init --name $name -e SILKDOTNET_DOCKER=1 -e CHOSEN_RUNTIME=$runtime -v "${repoRoot}:/data/repo" silkdotnet-builder:latest bash -c "/data/repo/$script"
     } finally {
       & $docker rm -f $name
