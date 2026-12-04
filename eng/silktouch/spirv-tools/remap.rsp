@@ -1,6 +1,1 @@
 @../../shared/remap-stdint.rsp
-
-@../../shared/remap-vulkan-to-primitive.rsp
-
---remap
-SDL_fabsf=float.Abs
