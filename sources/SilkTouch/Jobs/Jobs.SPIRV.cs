@@ -1,6 +1,7 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
+using Silk.NET.SilkTouch.Mods;
 using static Silk.NET.SilkTouch.SilkConstants;
 
 namespace Silk.NET.SilkTouch.Jobs;
@@ -41,6 +42,19 @@ internal static partial class Jobs
                     .TransformHandles(new() { UseDsl = true })
                     .TransformFunctions()
                     .TransformProperties()
+                    .TransformEnums(
+                        new()
+                        {
+                            RemoveMembers =
+                            [
+                                new TransformEnums.EnumMemberFilterConfiguration()
+                                {
+                                    MemberValue = "2147483647",
+                                    MemberName = "Max",
+                                },
+                            ],
+                        }
+                    )
                     .IdentifySharedPrefixes(
                         new()
                         {

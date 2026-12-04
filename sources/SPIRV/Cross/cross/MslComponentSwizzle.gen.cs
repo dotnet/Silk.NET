@@ -30,7 +30,4 @@ public enum MslComponentSwizzle : uint
 
     [NativeName("SPVC_MSL_COMPONENT_SWIZZLE_A")]
     A = 6,
-
-    [NativeName("SPVC_MSL_COMPONENT_SWIZZLE_INT_MAX")]
-    IntMax = 2147483647,
 }

@@ -87,7 +87,4 @@ public enum ImageChannelDataType : uint
 
     [NativeName("SpvImageChannelDataTypeUnormInt14X2EXT")]
     UnormInt14x2Ext = 26,
-
-    [NativeName("SpvImageChannelDataTypeMax")]
-    Max = 2147483647,
 }

@@ -33,7 +33,4 @@ public enum MslSamplerCompareFunc : uint
 
     [NativeName("SPVC_MSL_SAMPLER_COMPARE_FUNC_ALWAYS")]
     Always = 7,
-
-    [NativeName("SPVC_MSL_SAMPLER_COMPARE_FUNC_INT_MAX")]
-    IntMax = 2147483647,
 }

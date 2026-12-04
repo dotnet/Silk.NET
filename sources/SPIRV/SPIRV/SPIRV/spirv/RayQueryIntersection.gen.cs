@@ -11,11 +11,8 @@ namespace Silk.NET.SPIRV;
 public enum RayQueryIntersection : uint
 {
     [NativeName("SpvRayQueryIntersectionRayQueryCandidateIntersectionKHR")]
-    RayQueryCandidateIntersectionKhr = 0,
+    CandidateIntersectionKhr = 0,
 
     [NativeName("SpvRayQueryIntersectionRayQueryCommittedIntersectionKHR")]
-    RayQueryCommittedIntersectionKhr = 1,
-
-    [NativeName("SpvRayQueryIntersectionMax")]
-    Max = 2147483647,
+    CommittedIntersectionKhr = 1,
 }

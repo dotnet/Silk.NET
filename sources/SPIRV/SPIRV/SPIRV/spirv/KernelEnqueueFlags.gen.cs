@@ -18,7 +18,4 @@ public enum KernelEnqueueFlags : uint
 
     [NativeName("SpvKernelEnqueueFlagsWaitWorkGroup")]
     WaitWorkGroup = 2,
-
-    [NativeName("SpvKernelEnqueueFlagsMax")]
-    Max = 2147483647,
 }

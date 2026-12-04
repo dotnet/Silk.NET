@@ -123,7 +123,4 @@ public enum StorageClass : uint
 
     [NativeName("SpvStorageClassHostOnlyINTEL")]
     HostOnlyIntel = 5937,
-
-    [NativeName("SpvStorageClassMax")]
-    Max = 2147483647,
 }

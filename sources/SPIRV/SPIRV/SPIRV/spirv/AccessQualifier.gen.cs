@@ -18,7 +18,4 @@ public enum AccessQualifier : uint
 
     [NativeName("SpvAccessQualifierReadWrite")]
     ReadWrite = 2,
-
-    [NativeName("SpvAccessQualifierMax")]
-    Max = 2147483647,
 }

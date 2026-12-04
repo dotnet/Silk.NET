@@ -78,7 +78,4 @@ public enum ResultT
 
     [NativeName("SPV_REQUESTED_TERMINATION")]
     RequestedTermination = 5,
-
-    [NativeName("SPV_FORCE_32BIT_spv_result_t")]
-    Force32BitSpvResultT = 2147483647,
 }

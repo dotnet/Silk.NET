@@ -24,7 +24,4 @@ public enum Result
 
     [NativeName("SPVC_SUCCESS")]
     Success = 0,
-
-    [NativeName("SPVC_ERROR_INT_MAX")]
-    ErrorIntMax = 2147483647,
 }

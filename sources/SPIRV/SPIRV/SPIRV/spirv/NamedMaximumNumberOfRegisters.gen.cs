@@ -12,7 +12,4 @@ public enum NamedMaximumNumberOfRegisters : uint
 {
     [NativeName("SpvNamedMaximumNumberOfRegistersAutoINTEL")]
     AutoIntel = 0,
-
-    [NativeName("SpvNamedMaximumNumberOfRegistersMax")]
-    Max = 2147483647,
 }

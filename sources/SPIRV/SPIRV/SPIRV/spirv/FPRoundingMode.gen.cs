@@ -21,7 +21,4 @@ public enum FPRoundingMode : uint
 
     [NativeName("SpvFPRoundingModeRTN")]
     Rtn = 3,
-
-    [NativeName("SpvFPRoundingModeMax")]
-    Max = 2147483647,
 }

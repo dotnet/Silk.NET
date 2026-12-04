@@ -21,7 +21,4 @@ public enum StoreCacheControl : uint
 
     [NativeName("SpvStoreCacheControlStreamingINTEL")]
     StreamingIntel = 3,
-
-    [NativeName("SpvStoreCacheControlMax")]
-    Max = 2147483647,
 }

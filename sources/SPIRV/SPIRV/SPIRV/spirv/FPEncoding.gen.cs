@@ -18,7 +18,4 @@ public enum FPEncoding : uint
 
     [NativeName("SpvFPEncodingFloat8E5M2EXT")]
     Float8E5M2Ext = 4215,
-
-    [NativeName("SpvFPEncodingMax")]
-    Max = 2147483647,
 }

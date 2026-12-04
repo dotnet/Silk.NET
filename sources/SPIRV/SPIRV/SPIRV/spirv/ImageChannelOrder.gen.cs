@@ -69,7 +69,4 @@ public enum ImageChannelOrder : uint
 
     [NativeName("SpvImageChannelOrderABGR")]
     OrderAbgr = 19,
-
-    [NativeName("SpvImageChannelOrderMax")]
-    OrderMax = 2147483647,
 }

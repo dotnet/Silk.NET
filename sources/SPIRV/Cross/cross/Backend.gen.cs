@@ -27,7 +27,4 @@ public enum Backend : uint
 
     [NativeName("SPVC_BACKEND_JSON")]
     Json = 5,
-
-    [NativeName("SPVC_BACKEND_INT_MAX")]
-    IntMax = 2147483647,
 }

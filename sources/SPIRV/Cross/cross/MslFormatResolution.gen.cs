@@ -18,7 +18,4 @@ public enum MslFormatResolution : uint
 
     [NativeName("SPVC_MSL_FORMAT_RESOLUTION_420")]
     Resolution420 = 2,
-
-    [NativeName("SPVC_MSL_FORMAT_RESOLUTION_INT_MAX")]
-    ResolutionIntMax = 2147483647,
 }

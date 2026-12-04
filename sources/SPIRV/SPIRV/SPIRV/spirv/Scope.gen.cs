@@ -33,7 +33,4 @@ public enum Scope : uint
 
     [NativeName("SpvScopeShaderCallKHR")]
     ShaderCallKhr = 6,
-
-    [NativeName("SpvScopeMax")]
-    Max = 2147483647,
 }

@@ -18,7 +18,4 @@ public enum LinkageType : uint
 
     [NativeName("SpvLinkageTypeLinkOnceODR")]
     LinkOnceOdr = 2,
-
-    [NativeName("SpvLinkageTypeMax")]
-    Max = 2147483647,
 }

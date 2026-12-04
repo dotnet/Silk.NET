@@ -21,7 +21,4 @@ public enum OverflowModes : uint
 
     [NativeName("SpvOverflowModesSAT_SYM")]
     SatSym = 3,
-
-    [NativeName("SpvOverflowModesMax")]
-    Max = 2147483647,
 }

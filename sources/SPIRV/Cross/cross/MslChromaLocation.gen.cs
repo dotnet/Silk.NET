@@ -15,7 +15,4 @@ public enum MslChromaLocation : uint
 
     [NativeName("SPVC_MSL_CHROMA_LOCATION_MIDPOINT")]
     Midpoint = 1,
-
-    [NativeName("SPVC_MSL_CHROMA_LOCATION_INT_MAX")]
-    IntMax = 2147483647,
 }

@@ -15,7 +15,4 @@ public enum SamplerFilterMode : uint
 
     [NativeName("SpvSamplerFilterModeLinear")]
     Linear = 1,
-
-    [NativeName("SpvSamplerFilterModeMax")]
-    Max = 2147483647,
 }

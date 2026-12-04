@@ -11,11 +11,8 @@ namespace Silk.NET.SPIRV.Cross;
 public enum MslSamplerCoord : uint
 {
     [NativeName("SPVC_MSL_SAMPLER_COORD_NORMALIZED")]
-    CoordNormalized = 0,
+    Normalized = 0,
 
     [NativeName("SPVC_MSL_SAMPLER_COORD_PIXEL")]
-    CoordPixel = 1,
-
-    [NativeName("SPVC_MSL_SAMPLER_INT_MAX")]
-    IntMax = 2147483647,
+    Pixel = 1,
 }

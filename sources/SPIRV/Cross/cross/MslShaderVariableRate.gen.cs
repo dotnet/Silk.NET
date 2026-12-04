@@ -18,7 +18,4 @@ public enum MslShaderVariableRate : uint
 
     [NativeName("SPVC_MSL_SHADER_VARIABLE_RATE_PER_PATCH")]
     PerPatch = 2,
-
-    [NativeName("SPVC_MSL_SHADER_VARIABLE_RATE_INT_MAX")]
-    IntMax = 2147483647,
 }

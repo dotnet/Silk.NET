@@ -96,7 +96,4 @@ public enum LoopControlShift : uint
 
     [NativeName("SpvLoopControlMaxReinvocationDelayINTELShift")]
     MaxReinvocationDelayIntelShift = 25,
-
-    [NativeName("SpvLoopControlMax")]
-    Max = 2147483647,
 }

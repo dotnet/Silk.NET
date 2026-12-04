@@ -51,7 +51,4 @@ public enum SourceLanguage : uint
 
     [NativeName("SpvSourceLanguageRust")]
     Rust = 13,
-
-    [NativeName("SpvSourceLanguageMax")]
-    Max = 2147483647,
 }

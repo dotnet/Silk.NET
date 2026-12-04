@@ -24,7 +24,4 @@ public enum MslSamplerAddress : uint
 
     [NativeName("SPVC_MSL_SAMPLER_ADDRESS_MIRRORED_REPEAT")]
     MirroredRepeat = 4,
-
-    [NativeName("SPVC_MSL_SAMPLER_ADDRESS_INT_MAX")]
-    IntMax = 2147483647,
 }

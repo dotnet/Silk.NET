@@ -45,7 +45,4 @@ public enum RayFlagsShift : uint
 
     [NativeName("SpvRayFlagsForceOpacityMicromap2StateEXTShift")]
     ForceOpacityMicromap2StateExtShift = 10,
-
-    [NativeName("SpvRayFlagsMax")]
-    Max = 2147483647,
 }

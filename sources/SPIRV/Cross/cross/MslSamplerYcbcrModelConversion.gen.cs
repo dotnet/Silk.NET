@@ -24,7 +24,4 @@ public enum MslSamplerYcbcrModelConversion : uint
 
     [NativeName("SPVC_MSL_SAMPLER_YCBCR_MODEL_CONVERSION_YCBCR_BT_2020")]
     YcbcrBt2020 = 4,
-
-    [NativeName("SPVC_MSL_SAMPLER_YCBCR_MODEL_CONVERSION_INT_MAX")]
-    IntMax = 2147483647,
 }

@@ -39,7 +39,4 @@ public enum FunctionParameterAttribute : uint
 
     [NativeName("SpvFunctionParameterAttributeRuntimeAlignedINTEL")]
     RuntimeAlignedIntel = 5940,
-
-    [NativeName("SpvFunctionParameterAttributeMax")]
-    Max = 2147483647,
 }

@@ -18,7 +18,4 @@ public enum BuiltinResourceType : uint
 
     [NativeName("SPVC_BUILTIN_RESOURCE_TYPE_STAGE_OUTPUT")]
     StageOutput = 2,
-
-    [NativeName("SPVC_BUILTIN_RESOURCE_TYPE_INT_MAX")]
-    IntMax = 2147483647,
 }

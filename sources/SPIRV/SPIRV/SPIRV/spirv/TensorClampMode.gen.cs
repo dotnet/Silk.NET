@@ -24,7 +24,4 @@ public enum TensorClampMode : uint
 
     [NativeName("SpvTensorClampModeRepeatMirrored")]
     RepeatMirrored = 4,
-
-    [NativeName("SpvTensorClampModeMax")]
-    Max = 2147483647,
 }

@@ -69,7 +69,4 @@ public enum ImageOperandsShift : uint
 
     [NativeName("SpvImageOperandsOffsetsShift")]
     OffsetsShift = 16,
-
-    [NativeName("SpvImageOperandsMax")]
-    Max = 2147483647,
 }

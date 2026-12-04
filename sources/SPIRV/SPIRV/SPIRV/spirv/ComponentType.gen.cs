@@ -54,7 +54,4 @@ public enum ComponentType : uint
 
     [NativeName("SpvComponentTypeFloatE5M2NV")]
     FloatE5M2NV = 1000491003,
-
-    [NativeName("SpvComponentTypeMax")]
-    Max = 2147483647,
 }

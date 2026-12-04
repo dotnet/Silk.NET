@@ -33,7 +33,4 @@ public enum QuantizationModes : uint
 
     [NativeName("SpvQuantizationModesRND_CONV_ODD")]
     RndConvOdd = 7,
-
-    [NativeName("SpvQuantizationModesMax")]
-    Max = 2147483647,
 }

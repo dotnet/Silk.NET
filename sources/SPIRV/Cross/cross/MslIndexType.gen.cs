@@ -18,7 +18,4 @@ public enum MslIndexType : uint
 
     [NativeName("SPVC_MSL_INDEX_TYPE_UINT32")]
     Uint32 = 2,
-
-    [NativeName("SPVC_MSL_INDEX_TYPE_MAX_INT")]
-    MaxInt = 2147483647,
 }
