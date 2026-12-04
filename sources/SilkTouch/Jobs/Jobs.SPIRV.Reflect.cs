@@ -26,7 +26,7 @@ internal static partial class Jobs
                     .ClangScraper(
                         new()
                         {
-                            ScrapeIf = static () => OperatingSystem.IsWindows(),
+                            // ScrapeIf = static () => OperatingSystem.IsWindows(),
 
                             ClangSharpResponseFiles =
                             [
@@ -44,7 +44,7 @@ internal static partial class Jobs
                     .TransformHandles(new() { UseDsl = true })
                     .TransformFunctions()
                     .TransformProperties()
-                    .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["spv"] })
+                    .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["spv", "SpvReflect"] })
                     .PrettifyNames(
                         new()
                         {

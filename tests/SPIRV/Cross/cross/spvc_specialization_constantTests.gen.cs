@@ -7,33 +7,33 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CSpecializationConstant"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "SpecializationConstant"/> struct.</summary>
 public static unsafe partial class spvc_specialization_constantTests
 {
-    /// <summary>Validates that the <see cref = "CSpecializationConstant"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "SpecializationConstant"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
         Assert.That(
-            Marshal.SizeOf<CSpecializationConstant>(),
-            Is.EqualTo(sizeof(CSpecializationConstant))
+            Marshal.SizeOf<SpecializationConstant>(),
+            Is.EqualTo(sizeof(SpecializationConstant))
         );
     }
 
-    /// <summary>Validates that the <see cref = "CSpecializationConstant"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "SpecializationConstant"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CSpecializationConstant).IsLayoutSequential, Is.True);
+        Assert.That(typeof(SpecializationConstant).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CSpecializationConstant"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "SpecializationConstant"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(CSpecializationConstant), Is.EqualTo(8));
+        Assert.That(sizeof(SpecializationConstant), Is.EqualTo(8));
     }
 }

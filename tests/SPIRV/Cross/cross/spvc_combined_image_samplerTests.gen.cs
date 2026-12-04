@@ -7,33 +7,33 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CCombinedImageSampler"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "CombinedImageSampler"/> struct.</summary>
 public static unsafe partial class spvc_combined_image_samplerTests
 {
-    /// <summary>Validates that the <see cref = "CCombinedImageSampler"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "CombinedImageSampler"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
         Assert.That(
-            Marshal.SizeOf<CCombinedImageSampler>(),
-            Is.EqualTo(sizeof(CCombinedImageSampler))
+            Marshal.SizeOf<CombinedImageSampler>(),
+            Is.EqualTo(sizeof(CombinedImageSampler))
         );
     }
 
-    /// <summary>Validates that the <see cref = "CCombinedImageSampler"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "CombinedImageSampler"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CCombinedImageSampler).IsLayoutSequential, Is.True);
+        Assert.That(typeof(CombinedImageSampler).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CCombinedImageSampler"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "CombinedImageSampler"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(CCombinedImageSampler), Is.EqualTo(12));
+        Assert.That(sizeof(CombinedImageSampler), Is.EqualTo(12));
     }
 }

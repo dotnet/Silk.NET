@@ -8,40 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectInterfaceVariable"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "InterfaceVariable"/> struct.</summary>
 public static unsafe partial class SpvReflectInterfaceVariableTests
 {
-    /// <summary>Validates that the <see cref = "ReflectInterfaceVariable"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "InterfaceVariable"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(
-            Marshal.SizeOf<ReflectInterfaceVariable>(),
-            Is.EqualTo(sizeof(ReflectInterfaceVariable))
-        );
+        Assert.That(Marshal.SizeOf<InterfaceVariable>(), Is.EqualTo(sizeof(InterfaceVariable)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectInterfaceVariable"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "InterfaceVariable"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectInterfaceVariable).IsLayoutSequential, Is.True);
+        Assert.That(typeof(InterfaceVariable).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectInterfaceVariable"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "InterfaceVariable"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ReflectInterfaceVariable), Is.EqualTo(376));
+            Assert.That(sizeof(InterfaceVariable), Is.EqualTo(376));
         }
         else
         {
-            Assert.That(sizeof(ReflectInterfaceVariable), Is.EqualTo(340));
+            Assert.That(sizeof(InterfaceVariable), Is.EqualTo(340));
         }
     }
 }

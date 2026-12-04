@@ -7,33 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CMslResourceBinding2"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "MslResourceBinding2"/> struct.</summary>
 public static unsafe partial class spvc_msl_resource_binding_2Tests
 {
-    /// <summary>Validates that the <see cref = "CMslResourceBinding2"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "MslResourceBinding2"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(
-            Marshal.SizeOf<CMslResourceBinding2>(),
-            Is.EqualTo(sizeof(CMslResourceBinding2))
-        );
+        Assert.That(Marshal.SizeOf<MslResourceBinding2>(), Is.EqualTo(sizeof(MslResourceBinding2)));
     }
 
-    /// <summary>Validates that the <see cref = "CMslResourceBinding2"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "MslResourceBinding2"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CMslResourceBinding2).IsLayoutSequential, Is.True);
+        Assert.That(typeof(MslResourceBinding2).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CMslResourceBinding2"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "MslResourceBinding2"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(CMslResourceBinding2), Is.EqualTo(28));
+        Assert.That(sizeof(MslResourceBinding2), Is.EqualTo(28));
     }
 }
