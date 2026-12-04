@@ -3,6 +3,10 @@
 --define-macro
 TODO_DEFINE_MACROS=HERE
 
+--exclude
+SPV_VERSION
+SPV_REVISION
+
 --headerFile
 ../header.txt
 
