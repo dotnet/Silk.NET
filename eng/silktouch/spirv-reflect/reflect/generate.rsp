@@ -17,4 +17,4 @@ Silk.NET.SPIRV.Reflect
 ../../../../tests/SPIRV/Reflect/reflect
 
 --traverse
-../../../submodules/assimp/include/assimp/aabb.h
+../../../submodules/spirv-reflect/spirv_reflect.h

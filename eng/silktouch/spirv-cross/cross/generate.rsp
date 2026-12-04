@@ -17,4 +17,4 @@ Silk.NET.SPIRV.Cross
 ../../../../tests/SPIRV/Cross/cross
 
 --traverse
-../../../submodules/assimp/include/assimp/aabb.h
+../../../submodules/spirv-cross/spirv_cross_c.h

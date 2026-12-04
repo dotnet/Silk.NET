@@ -17,4 +17,4 @@ Silk.NET.SPIRV
 ../../../../tests/SPIRV/SPIRV/spirv
 
 --traverse
-../../../submodules/assimp/include/assimp/aabb.h
+../../../submodules/spirv-headers/include/spirv/unified1/spirv.h
