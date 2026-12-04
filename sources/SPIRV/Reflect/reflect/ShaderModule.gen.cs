@@ -15,7 +15,7 @@ public unsafe partial struct ShaderModule
     private Result MResult;
 
     [NativeName("m_module")]
-    private ShaderModule MModule;
+    private ReflectShaderModule MModule;
 
     [DllImport(
         "spirv-reflect",

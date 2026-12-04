@@ -10,7 +10,7 @@ namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("_descriptor_sets_e__FixedBuffer")]
 [InlineArray(64)]
-public partial struct ShaderModuleDescriptorSets
+public partial struct ReflectShaderModuleDescriptorSets
 {
     [NativeName("e0")]
     public DescriptorSet E0;
