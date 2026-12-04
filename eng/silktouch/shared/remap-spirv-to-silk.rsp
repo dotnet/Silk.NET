@@ -1,0 +1,12 @@
+--remap
+SpvAccessQualifier_=Silk.NET.SPIRV.AccessQualifier
+SpvBuiltIn_=Silk.NET.SPIRV.BuiltIn
+SpvCapability_=Silk.NET.SPIRV.Capability
+SpvDecoration_=Silk.NET.SPIRV.Decoration
+SpvDim_=Silk.NET.SPIRV.Dim
+SpvExecutionMode_=Silk.NET.SPIRV.ExecutionModel
+SpvExecutionModel_=Silk.NET.SPIRV.ExecutionMode
+SpvImageFormat_=Silk.NET.SPIRV.ImageFormat
+SpvOp_=Silk.NET.SPIRV.Op
+SpvSourceLanguage_=Silk.NET.SPIRV.SourceLanguage
+SpvStorageClass_=Silk.NET.SPIRV.StorageClass

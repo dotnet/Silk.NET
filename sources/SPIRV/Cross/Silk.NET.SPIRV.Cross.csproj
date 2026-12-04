@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Core\Silk.NET.Core.csproj" />
+    <ProjectReference Include="..\Cross.Native\Silk.NET.SPIRV.Cross.Native.csproj" />
+    <ProjectReference Include="..\SPIRV\Silk.NET.SPIRV.csproj" />
+  </ItemGroup>
+</Project>

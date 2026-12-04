@@ -1,0 +1,95 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+
+using Silk.NET.SilkTouch.Mods;
+using static Silk.NET.SilkTouch.SilkConstants;
+
+namespace Silk.NET.SilkTouch.Jobs;
+
+internal static partial class Jobs
+{
+    public static SilkTouchHost DefineSpirvReflectJob(this SilkTouchHost host) =>
+        host.DefineJob(
+            "SPIRV-Reflect",
+            new()
+            {
+                Solution = "Silk.NET.slnx",
+                SourceProject = "sources/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.csproj",
+                TestProject = "tests/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.UnitTests.csproj",
+                DefaultLicenseHeader = "eng/silktouch/spirv-reflect/header.txt",
+                DefaultNamespace = "Silk.NET.SPIRV.Reflect",
+                DefaultTestNamespace = "Silk.NET.SPIRV.Reflect.UnitTests",
+            },
+            context =>
+                context
+                    .WithDefaultFunctionTransformers()
+                    .AddIncludes()
+                    .ClangScraper(
+                        new()
+                        {
+                            ScrapeIf = static () => OperatingSystem.IsWindows(),
+
+                            ClangSharpResponseFiles =
+                            [
+                                "eng/silktouch/spirv-reflect/**/generate.rsp",
+                            ],
+                            InputSourceRoot = "sources/SPIRV/Reflect",
+                            InputTestRoot = "tests/SPIRV/Reflect",
+                        }
+                    )
+                    .MarkNativeNames()
+                    .ExtractHandles()
+                    .ExtractNestedTypes()
+                    .ExtractEnumConstants()
+                    .ExtractFunctionPointers()
+                    .TransformHandles(new() { UseDsl = true })
+                    .TransformFunctions()
+                    .TransformProperties()
+                    .TransformEnums(
+                        new()
+                        {
+                            RemoveMembers =
+                            [
+                                new TransformEnums.EnumMemberFilterConfiguration()
+                                {
+                                    MemberValue = "2147483647",
+                                    MemberName = "Max",
+                                },
+                            ],
+                        }
+                    )
+                    .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["spv", "SpvReflect"] })
+                    .PrettifyNames(
+                        new()
+                        {
+                            NameOverrides = new Dictionary<string, string>()
+                            {
+                                ["SpvReflectShaderModule"] = "ReflectShaderModule",
+                                ["SPV_REFLECT_DECORATION_NOPERSPECTIVE"] = "NoPerspective",
+                            },
+                            Affixes = new()
+                            {
+                                [NameAffixes.SharedPrefix] = new() { Remove = true },
+                            },
+                        }
+                    )
+                    .TransformEnums(
+                        new()
+                        {
+                            AddNoneMemberToFlags = true,
+                            RewriteMemberValues = true,
+                            SortMembers = true,
+                            IdentifyFlags = true,
+                            FlagsOverrides = new Dictionary<string, bool>()
+                            {
+                                ["SpvReflectModuleFlagBits"] = true,
+                                ["SpvReflectVariableFlagBits"] = true,
+                            },
+                        }
+                    )
+                    .AddVTables()
+                    .StripAttributes(
+                        new() { Remove = ["NativeTypeName", "NameAffix", "Transformed"] }
+                    )
+        );
+}
