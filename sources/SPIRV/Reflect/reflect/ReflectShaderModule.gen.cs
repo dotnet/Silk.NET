@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectShaderModule")]
-public unsafe partial struct ShaderModule
+public unsafe partial struct ReflectShaderModule
 {
     [NativeName("generator")]
     public Generator Generator;
@@ -60,7 +60,7 @@ public unsafe partial struct ShaderModule
     public uint DescriptorSetCount;
 
     [NativeName("descriptor_sets")]
-    public ShaderModuleDescriptorSets DescriptorSets;
+    public ReflectShaderModuleDescriptorSets DescriptorSets;
 
     [NativeName("input_variable_count")]
     public uint InputVariableCount;
