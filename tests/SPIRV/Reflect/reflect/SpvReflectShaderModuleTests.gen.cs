@@ -41,4 +41,40 @@ public static unsafe partial class SpvReflectShaderModuleTests
             Assert.That(sizeof(ReflectShaderModule), Is.EqualTo(876));
         }
     }
+
+    /// <summary>Provides validation of the <see cref = "Internal"/> struct.</summary>
+
+    public static unsafe partial class InternalTests
+    {
+        /// <summary>Validates that the <see cref = "Internal"/> struct is blittable.</summary>
+
+        [Test]
+        public static void IsBlittableTest()
+        {
+            Assert.That(Marshal.SizeOf<Internal>(), Is.EqualTo(sizeof(Internal)));
+        }
+
+        /// <summary>Validates that the <see cref = "Internal"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+
+        [Test]
+        public static void IsLayoutSequentialTest()
+        {
+            Assert.That(typeof(Internal).IsLayoutSequential, Is.True);
+        }
+
+        /// <summary>Validates that the <see cref = "Internal"/> struct has the correct size.</summary>
+
+        [Test]
+        public static void SizeOfTest()
+        {
+            if (Environment.Is64BitProcess)
+            {
+                Assert.That(sizeof(Internal), Is.EqualTo(48));
+            }
+            else
+            {
+                Assert.That(sizeof(Internal), Is.EqualTo(24));
+            }
+        }
+    }
 }
