@@ -9,11 +9,12 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectModuleFlagBits")]
+[Flags]
 public enum ModuleFlagBits : uint
 {
     [NativeName("SPV_REFLECT_MODULE_FLAG_NONE")]
-    None = 0,
+    None = 0x0,
 
     [NativeName("SPV_REFLECT_MODULE_FLAG_NO_COPY")]
-    NoCopy = 1,
+    NoCopy = 0x1,
 }
