@@ -65,6 +65,7 @@ internal static partial class Jobs
                             NameOverrides = new Dictionary<string, string>()
                             {
                                 ["SpvReflectShaderModule"] = "ReflectShaderModule",
+                                ["SPV_REFLECT_DECORATION_NOPERSPECTIVE"] = "NoPerspective",
                             },
                             Affixes = new()
                             {
