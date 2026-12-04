@@ -8,23 +8,24 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvTensorOperandsMask_")]
+[Flags]
 public enum TensorOperandsMask : uint
 {
     [NativeName("SpvTensorOperandsMaskNone")]
-    MaskNone = 0,
+    MaskNone = 0x0,
 
     [NativeName("SpvTensorOperandsNontemporalARMMask")]
-    NontemporalArmMask = 1,
+    NontemporalArmMask = 0x1,
 
     [NativeName("SpvTensorOperandsOutOfBoundsValueARMMask")]
-    OutOfBoundsValueArmMask = 2,
+    OutOfBoundsValueArmMask = 0x2,
 
     [NativeName("SpvTensorOperandsMakeElementAvailableARMMask")]
-    MakeElementAvailableArmMask = 4,
+    MakeElementAvailableArmMask = 0x4,
 
     [NativeName("SpvTensorOperandsMakeElementVisibleARMMask")]
-    MakeElementVisibleArmMask = 8,
+    MakeElementVisibleArmMask = 0x8,
 
     [NativeName("SpvTensorOperandsNonPrivateElementARMMask")]
-    NonPrivateElementArmMask = 16,
+    NonPrivateElementArmMask = 0x10,
 }

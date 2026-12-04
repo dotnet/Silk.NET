@@ -8,26 +8,27 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_hlsl_binding_flag_bits")]
+[Flags]
 public enum HlslBindingFlagBits : uint
 {
     [NativeName("SPVC_HLSL_BINDING_AUTO_NONE_BIT")]
-    NoneBit = 0,
+    NoneBit = 0x0,
 
     [NativeName("SPVC_HLSL_BINDING_AUTO_PUSH_CONSTANT_BIT")]
-    PushConstantBit = 1,
+    PushConstantBit = 0x1,
 
     [NativeName("SPVC_HLSL_BINDING_AUTO_CBV_BIT")]
-    CbvBit = 2,
+    CbvBit = 0x2,
 
     [NativeName("SPVC_HLSL_BINDING_AUTO_SRV_BIT")]
-    SrvBit = 4,
+    SrvBit = 0x4,
 
     [NativeName("SPVC_HLSL_BINDING_AUTO_UAV_BIT")]
-    UavBit = 8,
+    UavBit = 0x8,
 
     [NativeName("SPVC_HLSL_BINDING_AUTO_SAMPLER_BIT")]
-    SamplerBit = 16,
+    SamplerBit = 0x10,
 
     [NativeName("SPVC_HLSL_BINDING_AUTO_ALL")]
-    All = 2147483647,
+    All = 0x7FFFFFFF,
 }

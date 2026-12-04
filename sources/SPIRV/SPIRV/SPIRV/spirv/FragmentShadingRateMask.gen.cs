@@ -8,20 +8,21 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFragmentShadingRateMask_")]
+[Flags]
 public enum FragmentShadingRateMask : uint
 {
     [NativeName("SpvFragmentShadingRateMaskNone")]
-    MaskNone = 0,
+    MaskNone = 0x0,
 
     [NativeName("SpvFragmentShadingRateVertical2PixelsMask")]
-    Vertical2PixelsMask = 1,
+    Vertical2PixelsMask = 0x1,
 
     [NativeName("SpvFragmentShadingRateVertical4PixelsMask")]
-    Vertical4PixelsMask = 2,
+    Vertical4PixelsMask = 0x2,
 
     [NativeName("SpvFragmentShadingRateHorizontal2PixelsMask")]
-    Horizontal2PixelsMask = 4,
+    Horizontal2PixelsMask = 0x4,
 
     [NativeName("SpvFragmentShadingRateHorizontal4PixelsMask")]
-    Horizontal4PixelsMask = 8,
+    Horizontal4PixelsMask = 0x8,
 }

@@ -8,38 +8,39 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFPFastMathModeShift_")]
+[Flags]
 public enum FPFastMathModeShift : uint
 {
     [NativeName("SpvFPFastMathModeNotNaNShift")]
-    NotNaNShift = 0,
+    NotNaNShift = 0x0,
 
     [NativeName("SpvFPFastMathModeNotInfShift")]
-    NotInfShift = 1,
+    NotInfShift = 0x1,
 
     [NativeName("SpvFPFastMathModeNSZShift")]
-    NszShift = 2,
+    NszShift = 0x2,
 
     [NativeName("SpvFPFastMathModeAllowRecipShift")]
-    AllowRecipShift = 3,
+    AllowRecipShift = 0x3,
 
     [NativeName("SpvFPFastMathModeFastShift")]
-    FastShift = 4,
+    FastShift = 0x4,
 
     [NativeName("SpvFPFastMathModeAllowContractShift")]
-    AllowContractShift = 16,
+    AllowContractShift = 0x10,
 
     [NativeName("SpvFPFastMathModeAllowContractFastINTELShift")]
-    AllowContractFastIntelShift = 16,
+    AllowContractFastIntelShift = 0x10,
 
     [NativeName("SpvFPFastMathModeAllowReassocShift")]
-    AllowReassocShift = 17,
+    AllowReassocShift = 0x11,
 
     [NativeName("SpvFPFastMathModeAllowReassocINTELShift")]
-    AllowReassocIntelShift = 17,
+    AllowReassocIntelShift = 0x11,
 
     [NativeName("SpvFPFastMathModeAllowTransformShift")]
-    AllowTransformShift = 18,
+    AllowTransformShift = 0x12,
 
     [NativeName("SpvFPFastMathModeMax")]
-    Max = 2147483647,
+    Max = 0x7FFFFFFF,
 }

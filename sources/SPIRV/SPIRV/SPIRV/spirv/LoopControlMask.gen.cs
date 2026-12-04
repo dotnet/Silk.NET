@@ -8,95 +8,96 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvLoopControlMask_")]
+[Flags]
 public enum LoopControlMask : uint
 {
     [NativeName("SpvLoopControlMaskNone")]
-    MaskNone = 0,
+    MaskNone = 0x0,
 
     [NativeName("SpvLoopControlUnrollMask")]
-    UnrollMask = 1,
+    UnrollMask = 0x1,
 
     [NativeName("SpvLoopControlDontUnrollMask")]
-    DontUnrollMask = 2,
+    DontUnrollMask = 0x2,
 
     [NativeName("SpvLoopControlDependencyInfiniteMask")]
-    DependencyInfiniteMask = 4,
+    DependencyInfiniteMask = 0x4,
 
     [NativeName("SpvLoopControlDependencyLengthMask")]
-    DependencyLengthMask = 8,
+    DependencyLengthMask = 0x8,
 
     [NativeName("SpvLoopControlMinIterationsMask")]
-    MinIterationsMask = 16,
+    MinIterationsMask = 0x10,
 
     [NativeName("SpvLoopControlMaxIterationsMask")]
-    MaxIterationsMask = 32,
+    MaxIterationsMask = 0x20,
 
     [NativeName("SpvLoopControlIterationMultipleMask")]
-    IterationMultipleMask = 64,
+    IterationMultipleMask = 0x40,
 
     [NativeName("SpvLoopControlPeelCountMask")]
-    PeelCountMask = 128,
+    PeelCountMask = 0x80,
 
     [NativeName("SpvLoopControlPartialCountMask")]
-    PartialCountMask = 256,
+    PartialCountMask = 0x100,
 
     [NativeName("SpvLoopControlInitiationIntervalALTERAMask")]
-    InitiationIntervalAlteraMask = 65536,
+    InitiationIntervalAlteraMask = 0x10000,
 
     [NativeName("SpvLoopControlInitiationIntervalINTELMask")]
-    InitiationIntervalIntelMask = 65536,
+    InitiationIntervalIntelMask = 0x10000,
 
     [NativeName("SpvLoopControlMaxConcurrencyALTERAMask")]
-    MaxConcurrencyAlteraMask = 131072,
+    MaxConcurrencyAlteraMask = 0x20000,
 
     [NativeName("SpvLoopControlMaxConcurrencyINTELMask")]
-    MaxConcurrencyIntelMask = 131072,
+    MaxConcurrencyIntelMask = 0x20000,
 
     [NativeName("SpvLoopControlDependencyArrayALTERAMask")]
-    DependencyArrayAlteraMask = 262144,
+    DependencyArrayAlteraMask = 0x40000,
 
     [NativeName("SpvLoopControlDependencyArrayINTELMask")]
-    DependencyArrayIntelMask = 262144,
+    DependencyArrayIntelMask = 0x40000,
 
     [NativeName("SpvLoopControlPipelineEnableALTERAMask")]
-    PipelineEnableAlteraMask = 524288,
+    PipelineEnableAlteraMask = 0x80000,
 
     [NativeName("SpvLoopControlPipelineEnableINTELMask")]
-    PipelineEnableIntelMask = 524288,
+    PipelineEnableIntelMask = 0x80000,
 
     [NativeName("SpvLoopControlLoopCoalesceALTERAMask")]
-    LoopCoalesceAlteraMask = 1048576,
+    LoopCoalesceAlteraMask = 0x100000,
 
     [NativeName("SpvLoopControlLoopCoalesceINTELMask")]
-    LoopCoalesceIntelMask = 1048576,
+    LoopCoalesceIntelMask = 0x100000,
 
     [NativeName("SpvLoopControlMaxInterleavingALTERAMask")]
-    MaxInterleavingAlteraMask = 2097152,
+    MaxInterleavingAlteraMask = 0x200000,
 
     [NativeName("SpvLoopControlMaxInterleavingINTELMask")]
-    MaxInterleavingIntelMask = 2097152,
+    MaxInterleavingIntelMask = 0x200000,
 
     [NativeName("SpvLoopControlSpeculatedIterationsALTERAMask")]
-    SpeculatedIterationsAlteraMask = 4194304,
+    SpeculatedIterationsAlteraMask = 0x400000,
 
     [NativeName("SpvLoopControlSpeculatedIterationsINTELMask")]
-    SpeculatedIterationsIntelMask = 4194304,
+    SpeculatedIterationsIntelMask = 0x400000,
 
     [NativeName("SpvLoopControlNoFusionALTERAMask")]
-    NoFusionAlteraMask = 8388608,
+    NoFusionAlteraMask = 0x800000,
 
     [NativeName("SpvLoopControlNoFusionINTELMask")]
-    NoFusionIntelMask = 8388608,
+    NoFusionIntelMask = 0x800000,
 
     [NativeName("SpvLoopControlLoopCountALTERAMask")]
-    LoopCountAlteraMask = 16777216,
+    LoopCountAlteraMask = 0x1000000,
 
     [NativeName("SpvLoopControlLoopCountINTELMask")]
-    LoopCountIntelMask = 16777216,
+    LoopCountIntelMask = 0x1000000,
 
     [NativeName("SpvLoopControlMaxReinvocationDelayALTERAMask")]
-    MaxReinvocationDelayAlteraMask = 33554432,
+    MaxReinvocationDelayAlteraMask = 0x2000000,
 
     [NativeName("SpvLoopControlMaxReinvocationDelayINTELMask")]
-    MaxReinvocationDelayIntelMask = 33554432,
+    MaxReinvocationDelayIntelMask = 0x2000000,
 }
