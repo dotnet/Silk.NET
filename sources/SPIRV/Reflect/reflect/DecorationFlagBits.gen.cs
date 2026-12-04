@@ -9,53 +9,54 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectDecorationFlagBits")]
+[Flags]
 public enum DecorationFlagBits : uint
 {
     [NativeName("SPV_REFLECT_DECORATION_NONE")]
-    None = 0,
+    None = 0x0,
 
     [NativeName("SPV_REFLECT_DECORATION_BLOCK")]
-    Block = 1,
+    Block = 0x1,
 
     [NativeName("SPV_REFLECT_DECORATION_BUFFER_BLOCK")]
-    BufferBlock = 2,
+    BufferBlock = 0x2,
 
     [NativeName("SPV_REFLECT_DECORATION_ROW_MAJOR")]
-    RowMajor = 4,
+    RowMajor = 0x4,
 
     [NativeName("SPV_REFLECT_DECORATION_COLUMN_MAJOR")]
-    ColumnMajor = 8,
+    ColumnMajor = 0x8,
 
     [NativeName("SPV_REFLECT_DECORATION_BUILT_IN")]
-    BuiltIn = 16,
+    BuiltIn = 0x10,
 
     [NativeName("SPV_REFLECT_DECORATION_NOPERSPECTIVE")]
-    Noperspective = 32,
+    Noperspective = 0x20,
 
     [NativeName("SPV_REFLECT_DECORATION_FLAT")]
-    Flat = 64,
+    Flat = 0x40,
 
     [NativeName("SPV_REFLECT_DECORATION_NON_WRITABLE")]
-    NonWritable = 128,
+    NonWritable = 0x80,
 
     [NativeName("SPV_REFLECT_DECORATION_RELAXED_PRECISION")]
-    RelaxedPrecision = 256,
+    RelaxedPrecision = 0x100,
 
     [NativeName("SPV_REFLECT_DECORATION_NON_READABLE")]
-    NonReadable = 512,
+    NonReadable = 0x200,
 
     [NativeName("SPV_REFLECT_DECORATION_PATCH")]
-    Patch = 1024,
+    Patch = 0x400,
 
     [NativeName("SPV_REFLECT_DECORATION_PER_VERTEX")]
-    PerVertex = 2048,
+    PerVertex = 0x800,
 
     [NativeName("SPV_REFLECT_DECORATION_PER_TASK")]
-    PerTask = 4096,
+    PerTask = 0x1000,
 
     [NativeName("SPV_REFLECT_DECORATION_WEIGHT_TEXTURE")]
-    WeightTexture = 8192,
+    WeightTexture = 0x2000,
 
     [NativeName("SPV_REFLECT_DECORATION_BLOCK_MATCH_TEXTURE")]
-    BlockMatchTexture = 16384,
+    BlockMatchTexture = 0x4000,
 }

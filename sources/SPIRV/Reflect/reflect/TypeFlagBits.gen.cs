@@ -9,53 +9,54 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectTypeFlagBits")]
+[Flags]
 public enum TypeFlagBits : uint
 {
     [NativeName("SPV_REFLECT_TYPE_FLAG_UNDEFINED")]
-    Undefined = 0,
+    Undefined = 0x0,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_VOID")]
-    Void = 1,
+    Void = 0x1,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_BOOL")]
-    Bool = 2,
+    Bool = 0x2,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_INT")]
-    Int = 4,
+    Int = 0x4,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_FLOAT")]
-    Float = 8,
+    Float = 0x8,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_VECTOR")]
-    Vector = 256,
+    Vector = 0x100,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_MATRIX")]
-    Matrix = 512,
+    Matrix = 0x200,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_IMAGE")]
-    ExternalImage = 65536,
+    ExternalImage = 0x10000,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_SAMPLER")]
-    ExternalSampler = 131072,
+    ExternalSampler = 0x20000,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_SAMPLED_IMAGE")]
-    ExternalSampledImage = 262144,
+    ExternalSampledImage = 0x40000,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_BLOCK")]
-    ExternalBlock = 524288,
+    ExternalBlock = 0x80000,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_ACCELERATION_STRUCTURE")]
-    ExternalAccelerationStructure = 1048576,
+    ExternalAccelerationStructure = 0x100000,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_MASK")]
-    ExternalMask = 16711680,
+    ExternalMask = 0xFF0000,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_STRUCT")]
-    Struct = 268435456,
+    Struct = 0x10000000,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_ARRAY")]
-    Array = 536870912,
+    Array = 0x20000000,
 
     [NativeName("SPV_REFLECT_TYPE_FLAG_REF")]
-    Ref = 1073741824,
+    Ref = 0x40000000,
 }

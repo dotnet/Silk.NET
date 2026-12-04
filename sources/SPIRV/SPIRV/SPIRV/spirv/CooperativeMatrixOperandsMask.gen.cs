@@ -8,23 +8,24 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvCooperativeMatrixOperandsMask_")]
+[Flags]
 public enum CooperativeMatrixOperandsMask : uint
 {
     [NativeName("SpvCooperativeMatrixOperandsMaskNone")]
-    MaskNone = 0,
+    MaskNone = 0x0,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixASignedComponentsKHRMask")]
-    MatrixASignedComponentsKhrMask = 1,
+    MatrixASignedComponentsKhrMask = 0x1,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixBSignedComponentsKHRMask")]
-    MatrixBSignedComponentsKhrMask = 2,
+    MatrixBSignedComponentsKhrMask = 0x2,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixCSignedComponentsKHRMask")]
-    MatrixCSignedComponentsKhrMask = 4,
+    MatrixCSignedComponentsKhrMask = 0x4,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixResultSignedComponentsKHRMask")]
-    MatrixResultSignedComponentsKhrMask = 8,
+    MatrixResultSignedComponentsKhrMask = 0x8,
 
     [NativeName("SpvCooperativeMatrixOperandsSaturatingAccumulationKHRMask")]
-    SaturatingAccumulationKhrMask = 16,
+    SaturatingAccumulationKhrMask = 0x10,
 }

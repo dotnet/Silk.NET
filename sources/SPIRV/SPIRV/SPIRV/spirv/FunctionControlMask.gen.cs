@@ -8,26 +8,27 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFunctionControlMask_")]
+[Flags]
 public enum FunctionControlMask : uint
 {
     [NativeName("SpvFunctionControlMaskNone")]
-    MaskNone = 0,
+    MaskNone = 0x0,
 
     [NativeName("SpvFunctionControlInlineMask")]
-    InlineMask = 1,
+    InlineMask = 0x1,
 
     [NativeName("SpvFunctionControlDontInlineMask")]
-    DontInlineMask = 2,
+    DontInlineMask = 0x2,
 
     [NativeName("SpvFunctionControlPureMask")]
-    PureMask = 4,
+    PureMask = 0x4,
 
     [NativeName("SpvFunctionControlConstMask")]
-    ConstMask = 8,
+    ConstMask = 0x8,
 
     [NativeName("SpvFunctionControlOptNoneEXTMask")]
-    OptNoneExtMask = 65536,
+    OptNoneExtMask = 0x10000,
 
     [NativeName("SpvFunctionControlOptNoneINTELMask")]
-    OptNoneIntelMask = 65536,
+    OptNoneIntelMask = 0x10000,
 }

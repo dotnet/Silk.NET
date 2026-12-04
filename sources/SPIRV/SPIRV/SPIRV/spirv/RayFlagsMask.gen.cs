@@ -8,44 +8,45 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvRayFlagsMask_")]
+[Flags]
 public enum RayFlagsMask : uint
 {
     [NativeName("SpvRayFlagsMaskNone")]
-    MaskNone = 0,
+    MaskNone = 0x0,
 
     [NativeName("SpvRayFlagsOpaqueKHRMask")]
-    OpaqueKhrMask = 1,
+    OpaqueKhrMask = 0x1,
 
     [NativeName("SpvRayFlagsNoOpaqueKHRMask")]
-    NoOpaqueKhrMask = 2,
+    NoOpaqueKhrMask = 0x2,
 
     [NativeName("SpvRayFlagsTerminateOnFirstHitKHRMask")]
-    TerminateOnFirstHitKhrMask = 4,
+    TerminateOnFirstHitKhrMask = 0x4,
 
     [NativeName("SpvRayFlagsSkipClosestHitShaderKHRMask")]
-    SkipClosestHitShaderKhrMask = 8,
+    SkipClosestHitShaderKhrMask = 0x8,
 
     [NativeName("SpvRayFlagsCullBackFacingTrianglesKHRMask")]
-    CullBackFacingTrianglesKhrMask = 16,
+    CullBackFacingTrianglesKhrMask = 0x10,
 
     [NativeName("SpvRayFlagsCullFrontFacingTrianglesKHRMask")]
-    CullFrontFacingTrianglesKhrMask = 32,
+    CullFrontFacingTrianglesKhrMask = 0x20,
 
     [NativeName("SpvRayFlagsCullOpaqueKHRMask")]
-    CullOpaqueKhrMask = 64,
+    CullOpaqueKhrMask = 0x40,
 
     [NativeName("SpvRayFlagsCullNoOpaqueKHRMask")]
-    CullNoOpaqueKhrMask = 128,
+    CullNoOpaqueKhrMask = 0x80,
 
     [NativeName("SpvRayFlagsSkipBuiltinPrimitivesNVMask")]
-    SkipBuiltinPrimitivesNVMask = 256,
+    SkipBuiltinPrimitivesNVMask = 0x100,
 
     [NativeName("SpvRayFlagsSkipTrianglesKHRMask")]
-    SkipTrianglesKhrMask = 256,
+    SkipTrianglesKhrMask = 0x100,
 
     [NativeName("SpvRayFlagsSkipAABBsKHRMask")]
-    SkipAabBsKhrMask = 512,
+    SkipAabBsKhrMask = 0x200,
 
     [NativeName("SpvRayFlagsForceOpacityMicromap2StateEXTMask")]
-    ForceOpacityMicromap2StateExtMask = 1024,
+    ForceOpacityMicromap2StateExtMask = 0x400,
 }

@@ -9,20 +9,21 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectResourceType")]
+[Flags]
 public enum ResourceType : uint
 {
     [NativeName("SPV_REFLECT_RESOURCE_FLAG_UNDEFINED")]
-    Undefined = 0,
+    Undefined = 0x0,
 
     [NativeName("SPV_REFLECT_RESOURCE_FLAG_SAMPLER")]
-    Sampler = 1,
+    Sampler = 0x1,
 
     [NativeName("SPV_REFLECT_RESOURCE_FLAG_CBV")]
-    Cbv = 2,
+    Cbv = 0x2,
 
     [NativeName("SPV_REFLECT_RESOURCE_FLAG_SRV")]
-    Srv = 4,
+    Srv = 0x4,
 
     [NativeName("SPV_REFLECT_RESOURCE_FLAG_UAV")]
-    Uav = 8,
+    Uav = 0x8,
 }
