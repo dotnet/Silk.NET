@@ -8,40 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectTypeDescription"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "TypeDescription"/> struct.</summary>
 public static unsafe partial class SpvReflectTypeDescriptionTests
 {
-    /// <summary>Validates that the <see cref = "ReflectTypeDescription"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "TypeDescription"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(
-            Marshal.SizeOf<ReflectTypeDescription>(),
-            Is.EqualTo(sizeof(ReflectTypeDescription))
-        );
+        Assert.That(Marshal.SizeOf<TypeDescription>(), Is.EqualTo(sizeof(TypeDescription)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectTypeDescription"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "TypeDescription"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectTypeDescription).IsLayoutSequential, Is.True);
+        Assert.That(typeof(TypeDescription).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectTypeDescription"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "TypeDescription"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ReflectTypeDescription), Is.EqualTo(376));
+            Assert.That(sizeof(TypeDescription), Is.EqualTo(376));
         }
         else
         {
-            Assert.That(sizeof(ReflectTypeDescription), Is.EqualTo(356));
+            Assert.That(sizeof(TypeDescription), Is.EqualTo(356));
         }
     }
 }

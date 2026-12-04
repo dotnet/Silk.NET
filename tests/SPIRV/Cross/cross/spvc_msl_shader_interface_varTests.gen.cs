@@ -7,33 +7,33 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CMslShaderInterfaceVar"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "MslShaderInterfaceVar"/> struct.</summary>
 public static unsafe partial class spvc_msl_shader_interface_varTests
 {
-    /// <summary>Validates that the <see cref = "CMslShaderInterfaceVar"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "MslShaderInterfaceVar"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
         Assert.That(
-            Marshal.SizeOf<CMslShaderInterfaceVar>(),
-            Is.EqualTo(sizeof(CMslShaderInterfaceVar))
+            Marshal.SizeOf<MslShaderInterfaceVar>(),
+            Is.EqualTo(sizeof(MslShaderInterfaceVar))
         );
     }
 
-    /// <summary>Validates that the <see cref = "CMslShaderInterfaceVar"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "MslShaderInterfaceVar"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CMslShaderInterfaceVar).IsLayoutSequential, Is.True);
+        Assert.That(typeof(MslShaderInterfaceVar).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CMslShaderInterfaceVar"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "MslShaderInterfaceVar"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(CMslShaderInterfaceVar), Is.EqualTo(16));
+        Assert.That(sizeof(MslShaderInterfaceVar), Is.EqualTo(16));
     }
 }

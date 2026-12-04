@@ -12,10 +12,10 @@ namespace Silk.NET.SPIRV.Reflect;
 public unsafe partial struct ShaderModule
 {
     [NativeName("m_result")]
-    private ReflectResult MResult;
+    private Result MResult;
 
     [NativeName("m_module")]
-    private ReflectShaderModule MModule;
+    private ShaderModule MModule;
 
     [DllImport(
         "spirv-reflect",

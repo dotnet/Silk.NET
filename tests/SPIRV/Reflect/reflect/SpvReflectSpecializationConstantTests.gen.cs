@@ -8,40 +8,40 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectSpecializationConstant"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "SpecializationConstant"/> struct.</summary>
 public static unsafe partial class SpvReflectSpecializationConstantTests
 {
-    /// <summary>Validates that the <see cref = "ReflectSpecializationConstant"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "SpecializationConstant"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
         Assert.That(
-            Marshal.SizeOf<ReflectSpecializationConstant>(),
-            Is.EqualTo(sizeof(ReflectSpecializationConstant))
+            Marshal.SizeOf<SpecializationConstant>(),
+            Is.EqualTo(sizeof(SpecializationConstant))
         );
     }
 
-    /// <summary>Validates that the <see cref = "ReflectSpecializationConstant"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "SpecializationConstant"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectSpecializationConstant).IsLayoutSequential, Is.True);
+        Assert.That(typeof(SpecializationConstant).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectSpecializationConstant"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "SpecializationConstant"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ReflectSpecializationConstant), Is.EqualTo(40));
+            Assert.That(sizeof(SpecializationConstant), Is.EqualTo(40));
         }
         else
         {
-            Assert.That(sizeof(ReflectSpecializationConstant), Is.EqualTo(24));
+            Assert.That(sizeof(SpecializationConstant), Is.EqualTo(24));
         }
     }
 }

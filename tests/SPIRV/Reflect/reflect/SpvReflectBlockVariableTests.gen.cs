@@ -8,40 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Reflect.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ReflectBlockVariable"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "BlockVariable"/> struct.</summary>
 public static unsafe partial class SpvReflectBlockVariableTests
 {
-    /// <summary>Validates that the <see cref = "ReflectBlockVariable"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "BlockVariable"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(
-            Marshal.SizeOf<ReflectBlockVariable>(),
-            Is.EqualTo(sizeof(ReflectBlockVariable))
-        );
+        Assert.That(Marshal.SizeOf<BlockVariable>(), Is.EqualTo(sizeof(BlockVariable)));
     }
 
-    /// <summary>Validates that the <see cref = "ReflectBlockVariable"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "BlockVariable"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ReflectBlockVariable).IsLayoutSequential, Is.True);
+        Assert.That(typeof(BlockVariable).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ReflectBlockVariable"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "BlockVariable"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ReflectBlockVariable), Is.EqualTo(360));
+            Assert.That(sizeof(BlockVariable), Is.EqualTo(360));
         }
         else
         {
-            Assert.That(sizeof(ReflectBlockVariable), Is.EqualTo(336));
+            Assert.That(sizeof(BlockVariable), Is.EqualTo(336));
         }
     }
 }

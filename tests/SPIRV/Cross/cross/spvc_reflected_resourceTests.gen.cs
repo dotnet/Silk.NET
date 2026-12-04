@@ -8,37 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Cross.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "CReflectedResource"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "ReflectedResource"/> struct.</summary>
 public static unsafe partial class spvc_reflected_resourceTests
 {
-    /// <summary>Validates that the <see cref = "CReflectedResource"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "ReflectedResource"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<CReflectedResource>(), Is.EqualTo(sizeof(CReflectedResource)));
+        Assert.That(Marshal.SizeOf<ReflectedResource>(), Is.EqualTo(sizeof(ReflectedResource)));
     }
 
-    /// <summary>Validates that the <see cref = "CReflectedResource"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "ReflectedResource"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(CReflectedResource).IsLayoutSequential, Is.True);
+        Assert.That(typeof(ReflectedResource).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "CReflectedResource"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "ReflectedResource"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(CReflectedResource), Is.EqualTo(24));
+            Assert.That(sizeof(ReflectedResource), Is.EqualTo(24));
         }
         else
         {
-            Assert.That(sizeof(CReflectedResource), Is.EqualTo(16));
+            Assert.That(sizeof(ReflectedResource), Is.EqualTo(16));
         }
     }
 }
