@@ -7,7 +7,7 @@ TODO_DEFINE_MACROS=HERE
 ../header.txt
 
 --include-directory
-../../../submodules/spirv-reflect
+../../../submodules/spirv-cross
 
 --with-callconv
 *=Winapi
