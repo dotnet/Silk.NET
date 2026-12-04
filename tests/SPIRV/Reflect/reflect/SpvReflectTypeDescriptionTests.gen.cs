@@ -41,4 +41,33 @@ public static unsafe partial class SpvReflectTypeDescriptionTests
             Assert.That(sizeof(TypeDescription), Is.EqualTo(356));
         }
     }
+
+    /// <summary>Provides validation of the <see cref = "Traits"/> struct.</summary>
+
+    public static unsafe partial class TraitsTests
+    {
+        /// <summary>Validates that the <see cref = "Traits"/> struct is blittable.</summary>
+
+        [Test]
+        public static void IsBlittableTest()
+        {
+            Assert.That(Marshal.SizeOf<Traits>(), Is.EqualTo(sizeof(Traits)));
+        }
+
+        /// <summary>Validates that the <see cref = "Traits"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+
+        [Test]
+        public static void IsLayoutSequentialTest()
+        {
+            Assert.That(typeof(Traits).IsLayoutSequential, Is.True);
+        }
+
+        /// <summary>Validates that the <see cref = "Traits"/> struct has the correct size.</summary>
+
+        [Test]
+        public static void SizeOfTest()
+        {
+            Assert.That(sizeof(Traits), Is.EqualTo(312));
+        }
+    }
 }
