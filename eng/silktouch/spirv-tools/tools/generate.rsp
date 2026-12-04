@@ -17,4 +17,4 @@ Silk.NET.SPIRV.Tools
 ../../../../tests/SPIRV/Tools/tools
 
 --traverse
-../../../submodules/assimp/include/assimp/aabb.h
+../../../submodules/spirv-tools/include/spirv-tools/libspirv.h
