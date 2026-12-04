@@ -27,7 +27,7 @@ public unsafe partial struct ReflectShaderModule
     public EntryPoint* EntryPoints;
 
     [NativeName("source_language")]
-    public SpvSourceLanguage_ SourceLanguage;
+    public Silk.NET.SPIRV.SourceLanguage SourceLanguage;
 
     [NativeName("source_language_version")]
     public uint SourceLanguageVersion;
@@ -45,7 +45,7 @@ public unsafe partial struct ReflectShaderModule
     public Capability* Capabilities;
 
     [NativeName("spirv_execution_model")]
-    public SpvExecutionModel_ SpirvExecutionModel;
+    public Silk.NET.SPIRV.ExecutionMode SpirvExecutionModel;
 
     [NativeName("shader_stage")]
     public ShaderStageFlagBits ShaderStage;

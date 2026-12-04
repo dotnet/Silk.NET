@@ -18,7 +18,7 @@ public unsafe partial struct EntryPoint
     public uint Id;
 
     [NativeName("spirv_execution_model")]
-    public SpvExecutionModel_ SpirvExecutionModel;
+    public Silk.NET.SPIRV.ExecutionMode SpirvExecutionModel;
 
     [NativeName("shader_stage")]
     public ShaderStageFlagBits ShaderStage;
@@ -63,7 +63,7 @@ public unsafe partial struct EntryPoint
     public uint ExecutionModeCount;
 
     [NativeName("execution_modes")]
-    public ExecutionModeHandle ExecutionModes;
+    public Silk.NET.SPIRV.ExecutionModel* ExecutionModes;
 
     [NativeName("local_size")]
     public LocalSize LocalSize;

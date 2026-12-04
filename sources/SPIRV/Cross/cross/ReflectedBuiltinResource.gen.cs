@@ -11,7 +11,7 @@ namespace Silk.NET.SPIRV.Cross;
 public partial struct ReflectedBuiltinResource
 {
     [NativeName("builtin")]
-    public SpvBuiltIn_ Builtin;
+    public Silk.NET.SPIRV.BuiltIn Builtin;
 
     [NativeName("value_type_id")]
     public uint ValueTypeId;

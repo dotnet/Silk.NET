@@ -301,7 +301,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern byte CompilerGetBinaryOffsetForDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint* word_offset
         );
 
@@ -316,7 +316,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static byte CompilerGetBinaryOffsetForDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<uint> word_offset
         )
         {
@@ -340,7 +340,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern Result CompilerGetBufferBlockDecorations(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_** decorations,
+            Silk.NET.SPIRV.Decoration** decorations,
             nuint* num_decorations
         );
 
@@ -352,12 +352,12 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Result CompilerGetBufferBlockDecorations(
             CompilerSHandle compiler,
             uint id,
-            Ref2D<SpvDecoration_> decorations,
+            Ref2D<Silk.NET.SPIRV.Decoration> decorations,
             Ref<nuint> num_decorations
         )
         {
             fixed (nuint* __dsl_num_decorations = num_decorations)
-            fixed (SpvDecoration_** __dsl_decorations = decorations)
+            fixed (Silk.NET.SPIRV.Decoration** __dsl_decorations = decorations)
             {
                 return (Result)CompilerGetBufferBlockDecorations(
                     compiler,
@@ -377,7 +377,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern sbyte* CompilerGetCleansedEntryPointName(
             CompilerSHandle compiler,
             sbyte* name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         );
 
         [NativeName("spvc_compiler_get_cleansed_entry_point_name")]
@@ -388,7 +388,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Ptr<sbyte> CompilerGetCleansedEntryPointName(
             CompilerSHandle compiler,
             Ref<sbyte> name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         )
         {
             fixed (sbyte* __dsl_name = name)
@@ -458,7 +458,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern Result CompilerGetDeclaredCapabilities(
             CompilerSHandle compiler,
-            ApabilityHandle* capabilities,
+            Silk.NET.SPIRV.Capability** capabilities,
             nuint* num_capabilities
         );
 
@@ -469,12 +469,12 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static Result CompilerGetDeclaredCapabilities(
             CompilerSHandle compiler,
-            Ref<ApabilityHandle> capabilities,
+            Ref2D<Silk.NET.SPIRV.Capability> capabilities,
             Ref<nuint> num_capabilities
         )
         {
             fixed (nuint* __dsl_num_capabilities = num_capabilities)
-            fixed (ApabilityHandle* __dsl_capabilities = capabilities)
+            fixed (Silk.NET.SPIRV.Capability** __dsl_capabilities = capabilities)
             {
                 return (Result)CompilerGetDeclaredCapabilities(
                     compiler,
@@ -634,7 +634,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern uint CompilerGetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         );
 
         [NativeName("spvc_compiler_get_decoration_string")]
@@ -645,7 +645,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Ptr<sbyte> CompilerGetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => (sbyte*)CompilerGetDecorationStringRaw(compiler, id, decoration);
 
         [NativeName("spvc_compiler_get_decoration_string")]
@@ -657,7 +657,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern sbyte* CompilerGetDecorationStringRaw(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         );
 
         [NativeName("spvc_compiler_get_entry_points")]
@@ -702,7 +702,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern uint CompilerGetExecutionModeArgument(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode
+            Silk.NET.SPIRV.ExecutionModel mode
         );
 
         [NativeName("spvc_compiler_get_execution_mode_argument_by_index")]
@@ -713,7 +713,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern uint CompilerGetExecutionModeArgumentByIndex(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode,
+            Silk.NET.SPIRV.ExecutionModel mode,
             uint index
         );
 
@@ -723,7 +723,9 @@ public unsafe partial class Cross : ICross, ICross.Static
             ExactSpelling = true,
             EntryPoint = "spvc_compiler_get_execution_model"
         )]
-        public static extern SpvExecutionModel_ CompilerGetExecutionModel(CompilerSHandle compiler);
+        public static extern Silk.NET.SPIRV.ExecutionMode CompilerGetExecutionModel(
+            CompilerSHandle compiler
+        );
 
         [NativeName("spvc_compiler_get_execution_modes")]
         [DllImport(
@@ -733,7 +735,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern Result CompilerGetExecutionModes(
             CompilerSHandle compiler,
-            SpvExecutionMode_** modes,
+            Silk.NET.SPIRV.ExecutionModel** modes,
             nuint* num_modes
         );
 
@@ -744,12 +746,12 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static Result CompilerGetExecutionModes(
             CompilerSHandle compiler,
-            Ref2D<SpvExecutionMode_> modes,
+            Ref2D<Silk.NET.SPIRV.ExecutionModel> modes,
             Ref<nuint> num_modes
         )
         {
             fixed (nuint* __dsl_num_modes = num_modes)
-            fixed (SpvExecutionMode_** __dsl_modes = modes)
+            fixed (Silk.NET.SPIRV.ExecutionModel** __dsl_modes = modes)
             {
                 return (Result)CompilerGetExecutionModes(compiler, __dsl_modes, __dsl_num_modes);
             }
@@ -765,7 +767,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         );
 
         [NativeName("spvc_compiler_get_member_decoration_string")]
@@ -777,7 +779,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => (sbyte*)CompilerGetMemberDecorationStringRaw(compiler, id, member_index, decoration);
 
         [NativeName("spvc_compiler_get_member_decoration_string")]
@@ -790,7 +792,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         );
 
         [NativeName("spvc_compiler_get_member_name")]
@@ -972,8 +974,8 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern byte CompilerHasActiveBuiltin(
             CompilerSHandle compiler,
-            SpvBuiltIn_ builtin,
-            SpvStorageClass_ storage
+            Silk.NET.SPIRV.BuiltIn builtin,
+            Silk.NET.SPIRV.StorageClass storage
         );
 
         [NativeName("spvc_compiler_has_decoration")]
@@ -985,7 +987,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern byte CompilerHasDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         );
 
         [NativeName("spvc_compiler_has_member_decoration")]
@@ -998,7 +1000,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         );
 
         [NativeName("spvc_compiler_hlsl_add_resource_binding")]
@@ -1068,7 +1070,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern byte CompilerHlslIsResourceUsed(
             CompilerSHandle compiler,
-            SpvExecutionModel_ model,
+            Silk.NET.SPIRV.ExecutionMode model,
             uint set,
             uint binding
         );
@@ -1144,7 +1146,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern Result CompilerMaskStageOutputByBuiltin(
             CompilerSHandle compiler,
-            SpvBuiltIn_ builtin
+            Silk.NET.SPIRV.BuiltIn builtin
         );
 
         [NativeName("spvc_compiler_mask_stage_output_by_location")]
@@ -1443,7 +1445,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern byte CompilerMslIsResourceUsed(
             CompilerSHandle compiler,
-            SpvExecutionModel_ model,
+            Silk.NET.SPIRV.ExecutionMode model,
             uint set,
             uint binding
         );
@@ -1768,7 +1770,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             sbyte* old_name,
             sbyte* new_name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         );
 
         [NativeName("spvc_compiler_rename_entry_point")]
@@ -1780,7 +1782,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             Ref<sbyte> old_name,
             Ref<sbyte> new_name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         )
         {
             fixed (sbyte* __dsl_new_name = new_name)
@@ -1825,7 +1827,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern void CompilerSetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint argument
         );
 
@@ -1838,7 +1840,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern void CompilerSetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             sbyte* argument
         );
 
@@ -1850,7 +1852,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static void CompilerSetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<sbyte> argument
         )
         {
@@ -1880,7 +1882,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern Result CompilerSetEntryPoint(
             CompilerSHandle compiler,
             sbyte* name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         );
 
         [NativeName("spvc_compiler_set_entry_point")]
@@ -1891,7 +1893,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Result CompilerSetEntryPoint(
             CompilerSHandle compiler,
             Ref<sbyte> name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         )
         {
             fixed (sbyte* __dsl_name = name)
@@ -1908,7 +1910,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern void CompilerSetExecutionMode(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode
+            Silk.NET.SPIRV.ExecutionModel mode
         );
 
         [NativeName("spvc_compiler_set_execution_mode_with_arguments")]
@@ -1919,7 +1921,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern void CompilerSetExecutionModeWithArguments(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode,
+            Silk.NET.SPIRV.ExecutionModel mode,
             uint arg0,
             uint arg1,
             uint arg2
@@ -1935,7 +1937,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint argument
         );
 
@@ -1949,7 +1951,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             sbyte* argument
         );
 
@@ -1962,7 +1964,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<sbyte> argument
         )
         {
@@ -2148,7 +2150,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static extern void CompilerUnsetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         );
 
         [NativeName("spvc_compiler_unset_execution_mode")]
@@ -2159,7 +2161,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static extern void CompilerUnsetExecutionMode(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode
+            Silk.NET.SPIRV.ExecutionModel mode
         );
 
         [NativeName("spvc_compiler_unset_member_decoration")]
@@ -2172,7 +2174,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         );
 
         [NativeName("spvc_compiler_update_active_builtins")]
@@ -2971,7 +2973,9 @@ public unsafe partial class Cross : ICross, ICross.Static
             ExactSpelling = true,
             EntryPoint = "spvc_type_get_image_access_qualifier"
         )]
-        public static extern SpvAccessQualifier_ TypeGetImageAccessQualifier(TypeSHandle type);
+        public static extern Silk.NET.SPIRV.AccessQualifier TypeGetImageAccessQualifier(
+            TypeSHandle type
+        );
 
         [NativeName("spvc_type_get_image_arrayed")]
         [DllImport("spirv-cross", ExactSpelling = true, EntryPoint = "spvc_type_get_image_arrayed")]
@@ -2983,7 +2987,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             ExactSpelling = true,
             EntryPoint = "spvc_type_get_image_dimension"
         )]
-        public static extern SpvDim_ TypeGetImageDimension(TypeSHandle type);
+        public static extern Silk.NET.SPIRV.Dim TypeGetImageDimension(TypeSHandle type);
 
         [NativeName("spvc_type_get_image_is_depth")]
         [DllImport(
@@ -3023,7 +3027,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             ExactSpelling = true,
             EntryPoint = "spvc_type_get_image_storage_format"
         )]
-        public static extern SpvImageFormat_ TypeGetImageStorageFormat(TypeSHandle type);
+        public static extern Silk.NET.SPIRV.ImageFormat TypeGetImageStorageFormat(TypeSHandle type);
 
         [NativeName("spvc_type_get_member_type")]
         [DllImport("spirv-cross", ExactSpelling = true, EntryPoint = "spvc_type_get_member_type")]
@@ -3047,7 +3051,7 @@ public unsafe partial class Cross : ICross, ICross.Static
 
         [NativeName("spvc_type_get_storage_class")]
         [DllImport("spirv-cross", ExactSpelling = true, EntryPoint = "spvc_type_get_storage_class")]
-        public static extern SpvStorageClass_ TypeGetStorageClass(TypeSHandle type);
+        public static extern Silk.NET.SPIRV.StorageClass TypeGetStorageClass(TypeSHandle type);
 
         [NativeName("spvc_type_get_vector_size")]
         [DllImport("spirv-cross", ExactSpelling = true, EntryPoint = "spvc_type_get_vector_size")]
@@ -3284,7 +3288,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public byte CompilerGetBinaryOffsetForDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint* word_offset
         ) => T.CompilerGetBinaryOffsetForDecoration(compiler, id, decoration, word_offset);
 
@@ -3299,7 +3303,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public byte CompilerGetBinaryOffsetForDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<uint> word_offset
         ) => T.CompilerGetBinaryOffsetForDecoration(compiler, id, decoration, word_offset);
 
@@ -3311,7 +3315,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public Result CompilerGetBufferBlockDecorations(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_** decorations,
+            Silk.NET.SPIRV.Decoration** decorations,
             nuint* num_decorations
         ) => T.CompilerGetBufferBlockDecorations(compiler, id, decorations, num_decorations);
 
@@ -3323,7 +3327,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public Result CompilerGetBufferBlockDecorations(
             CompilerSHandle compiler,
             uint id,
-            Ref2D<SpvDecoration_> decorations,
+            Ref2D<Silk.NET.SPIRV.Decoration> decorations,
             Ref<nuint> num_decorations
         ) => T.CompilerGetBufferBlockDecorations(compiler, id, decorations, num_decorations);
 
@@ -3335,7 +3339,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public sbyte* CompilerGetCleansedEntryPointName(
             CompilerSHandle compiler,
             sbyte* name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => T.CompilerGetCleansedEntryPointName(compiler, name, model);
 
         [NativeName("spvc_compiler_get_cleansed_entry_point_name")]
@@ -3346,7 +3350,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public Ptr<sbyte> CompilerGetCleansedEntryPointName(
             CompilerSHandle compiler,
             Ref<sbyte> name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => T.CompilerGetCleansedEntryPointName(compiler, name, model);
 
         [NativeName("spvc_compiler_get_combined_image_samplers")]
@@ -3394,7 +3398,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public Result CompilerGetDeclaredCapabilities(
             CompilerSHandle compiler,
-            ApabilityHandle* capabilities,
+            Silk.NET.SPIRV.Capability** capabilities,
             nuint* num_capabilities
         ) => T.CompilerGetDeclaredCapabilities(compiler, capabilities, num_capabilities);
 
@@ -3405,7 +3409,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public Result CompilerGetDeclaredCapabilities(
             CompilerSHandle compiler,
-            Ref<ApabilityHandle> capabilities,
+            Ref2D<Silk.NET.SPIRV.Capability> capabilities,
             Ref<nuint> num_capabilities
         ) => T.CompilerGetDeclaredCapabilities(compiler, capabilities, num_capabilities);
 
@@ -3521,7 +3525,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public uint CompilerGetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerGetDecoration(compiler, id, decoration);
 
         [NativeName("spvc_compiler_get_decoration_string")]
@@ -3532,7 +3536,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public Ptr<sbyte> CompilerGetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerGetDecorationString(compiler, id, decoration);
 
         [NativeName("spvc_compiler_get_decoration_string")]
@@ -3543,7 +3547,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public sbyte* CompilerGetDecorationStringRaw(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerGetDecorationStringRaw(compiler, id, decoration);
 
         [NativeName("spvc_compiler_get_entry_points")]
@@ -3575,7 +3579,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public uint CompilerGetExecutionModeArgument(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode
+            Silk.NET.SPIRV.ExecutionModel mode
         ) => T.CompilerGetExecutionModeArgument(compiler, mode);
 
         [NativeName("spvc_compiler_get_execution_mode_argument_by_index")]
@@ -3588,7 +3592,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public uint CompilerGetExecutionModeArgumentByIndex(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode,
+            Silk.NET.SPIRV.ExecutionModel mode,
             uint index
         ) => T.CompilerGetExecutionModeArgumentByIndex(compiler, mode, index);
 
@@ -3597,7 +3601,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public SpvExecutionModel_ CompilerGetExecutionModel(CompilerSHandle compiler) =>
+        public Silk.NET.SPIRV.ExecutionMode CompilerGetExecutionModel(CompilerSHandle compiler) =>
             T.CompilerGetExecutionModel(compiler);
 
         [NativeName("spvc_compiler_get_execution_modes")]
@@ -3607,7 +3611,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public Result CompilerGetExecutionModes(
             CompilerSHandle compiler,
-            SpvExecutionMode_** modes,
+            Silk.NET.SPIRV.ExecutionModel** modes,
             nuint* num_modes
         ) => T.CompilerGetExecutionModes(compiler, modes, num_modes);
 
@@ -3618,7 +3622,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public Result CompilerGetExecutionModes(
             CompilerSHandle compiler,
-            Ref2D<SpvExecutionMode_> modes,
+            Ref2D<Silk.NET.SPIRV.ExecutionModel> modes,
             Ref<nuint> num_modes
         ) => T.CompilerGetExecutionModes(compiler, modes, num_modes);
 
@@ -3631,7 +3635,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerGetMemberDecoration(compiler, id, member_index, decoration);
 
         [NativeName("spvc_compiler_get_member_decoration_string")]
@@ -3643,7 +3647,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerGetMemberDecorationString(compiler, id, member_index, decoration);
 
         [NativeName("spvc_compiler_get_member_decoration_string")]
@@ -3655,7 +3659,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerGetMemberDecorationStringRaw(compiler, id, member_index, decoration);
 
         [NativeName("spvc_compiler_get_member_name")]
@@ -3809,8 +3813,8 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public byte CompilerHasActiveBuiltin(
             CompilerSHandle compiler,
-            SpvBuiltIn_ builtin,
-            SpvStorageClass_ storage
+            Silk.NET.SPIRV.BuiltIn builtin,
+            Silk.NET.SPIRV.StorageClass storage
         ) => T.CompilerHasActiveBuiltin(compiler, builtin, storage);
 
         [NativeName("spvc_compiler_has_decoration")]
@@ -3821,7 +3825,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public byte CompilerHasDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerHasDecoration(compiler, id, decoration);
 
         [NativeName("spvc_compiler_has_member_decoration")]
@@ -3833,7 +3837,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerHasMemberDecoration(compiler, id, member_index, decoration);
 
         [NativeName("spvc_compiler_hlsl_add_resource_binding")]
@@ -3891,7 +3895,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public byte CompilerHlslIsResourceUsed(
             CompilerSHandle compiler,
-            SpvExecutionModel_ model,
+            Silk.NET.SPIRV.ExecutionMode model,
             uint set,
             uint binding
         ) => T.CompilerHlslIsResourceUsed(compiler, model, set, binding);
@@ -3957,7 +3961,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public Result CompilerMaskStageOutputByBuiltin(
             CompilerSHandle compiler,
-            SpvBuiltIn_ builtin
+            Silk.NET.SPIRV.BuiltIn builtin
         ) => T.CompilerMaskStageOutputByBuiltin(compiler, builtin);
 
         [NativeName("spvc_compiler_mask_stage_output_by_location")]
@@ -4208,7 +4212,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public byte CompilerMslIsResourceUsed(
             CompilerSHandle compiler,
-            SpvExecutionModel_ model,
+            Silk.NET.SPIRV.ExecutionMode model,
             uint set,
             uint binding
         ) => T.CompilerMslIsResourceUsed(compiler, model, set, binding);
@@ -4501,7 +4505,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             sbyte* old_name,
             sbyte* new_name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => T.CompilerRenameEntryPoint(compiler, old_name, new_name, model);
 
         [NativeName("spvc_compiler_rename_entry_point")]
@@ -4513,7 +4517,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             Ref<sbyte> old_name,
             Ref<sbyte> new_name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => T.CompilerRenameEntryPoint(compiler, old_name, new_name, model);
 
         [NativeName("spvc_compiler_require_extension")]
@@ -4540,7 +4544,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public void CompilerSetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint argument
         ) => T.CompilerSetDecoration(compiler, id, decoration, argument);
 
@@ -4552,7 +4556,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public void CompilerSetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             sbyte* argument
         ) => T.CompilerSetDecorationString(compiler, id, decoration, argument);
 
@@ -4564,7 +4568,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public void CompilerSetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<sbyte> argument
         ) => T.CompilerSetDecorationString(compiler, id, decoration, argument);
 
@@ -4589,7 +4593,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public Result CompilerSetEntryPoint(
             CompilerSHandle compiler,
             sbyte* name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => T.CompilerSetEntryPoint(compiler, name, model);
 
         [NativeName("spvc_compiler_set_entry_point")]
@@ -4600,7 +4604,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public Result CompilerSetEntryPoint(
             CompilerSHandle compiler,
             Ref<sbyte> name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => T.CompilerSetEntryPoint(compiler, name, model);
 
         [NativeName("spvc_compiler_set_execution_mode")]
@@ -4608,8 +4612,10 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void CompilerSetExecutionMode(CompilerSHandle compiler, SpvExecutionMode_ mode) =>
-            T.CompilerSetExecutionMode(compiler, mode);
+        public void CompilerSetExecutionMode(
+            CompilerSHandle compiler,
+            Silk.NET.SPIRV.ExecutionModel mode
+        ) => T.CompilerSetExecutionMode(compiler, mode);
 
         [NativeName("spvc_compiler_set_execution_mode_with_arguments")]
         [NativeFunction(
@@ -4621,7 +4627,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public void CompilerSetExecutionModeWithArguments(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode,
+            Silk.NET.SPIRV.ExecutionModel mode,
             uint arg0,
             uint arg1,
             uint arg2
@@ -4636,7 +4642,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint argument
         ) => T.CompilerSetMemberDecoration(compiler, id, member_index, decoration, argument);
 
@@ -4649,7 +4655,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             sbyte* argument
         ) => T.CompilerSetMemberDecorationString(compiler, id, member_index, decoration, argument);
 
@@ -4662,7 +4668,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<sbyte> argument
         ) => T.CompilerSetMemberDecorationString(compiler, id, member_index, decoration, argument);
 
@@ -4798,7 +4804,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public void CompilerUnsetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerUnsetDecoration(compiler, id, decoration);
 
         [NativeName("spvc_compiler_unset_execution_mode")]
@@ -4806,8 +4812,10 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void CompilerUnsetExecutionMode(CompilerSHandle compiler, SpvExecutionMode_ mode) =>
-            T.CompilerUnsetExecutionMode(compiler, mode);
+        public void CompilerUnsetExecutionMode(
+            CompilerSHandle compiler,
+            Silk.NET.SPIRV.ExecutionModel mode
+        ) => T.CompilerUnsetExecutionMode(compiler, mode);
 
         [NativeName("spvc_compiler_unset_member_decoration")]
         [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_unset_member_decoration")]
@@ -4818,7 +4826,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => T.CompilerUnsetMemberDecoration(compiler, id, member_index, decoration);
 
         [NativeName("spvc_compiler_update_active_builtins")]
@@ -5488,7 +5496,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public SpvAccessQualifier_ TypeGetImageAccessQualifier(TypeSHandle type) =>
+        public Silk.NET.SPIRV.AccessQualifier TypeGetImageAccessQualifier(TypeSHandle type) =>
             T.TypeGetImageAccessQualifier(type);
 
         [NativeName("spvc_type_get_image_arrayed")]
@@ -5503,7 +5511,8 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public SpvDim_ TypeGetImageDimension(TypeSHandle type) => T.TypeGetImageDimension(type);
+        public Silk.NET.SPIRV.Dim TypeGetImageDimension(TypeSHandle type) =>
+            T.TypeGetImageDimension(type);
 
         [NativeName("spvc_type_get_image_is_depth")]
         [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_image_is_depth")]
@@ -5538,7 +5547,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public SpvImageFormat_ TypeGetImageStorageFormat(TypeSHandle type) =>
+        public Silk.NET.SPIRV.ImageFormat TypeGetImageStorageFormat(TypeSHandle type) =>
             T.TypeGetImageStorageFormat(type);
 
         [NativeName("spvc_type_get_member_type")]
@@ -5569,7 +5578,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public SpvStorageClass_ TypeGetStorageClass(TypeSHandle type) =>
+        public Silk.NET.SPIRV.StorageClass TypeGetStorageClass(TypeSHandle type) =>
             T.TypeGetStorageClass(type);
 
         [NativeName("spvc_type_get_vector_size")]
@@ -5876,7 +5885,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static byte CompilerGetBinaryOffsetForDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint* word_offset
         ) =>
             Underlying.Value!.CompilerGetBinaryOffsetForDecoration(
@@ -5897,7 +5906,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static byte CompilerGetBinaryOffsetForDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<uint> word_offset
         )
         {
@@ -5920,7 +5929,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Result CompilerGetBufferBlockDecorations(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_** decorations,
+            Silk.NET.SPIRV.Decoration** decorations,
             nuint* num_decorations
         ) =>
             Underlying.Value!.CompilerGetBufferBlockDecorations(
@@ -5938,12 +5947,12 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Result CompilerGetBufferBlockDecorations(
             CompilerSHandle compiler,
             uint id,
-            Ref2D<SpvDecoration_> decorations,
+            Ref2D<Silk.NET.SPIRV.Decoration> decorations,
             Ref<nuint> num_decorations
         )
         {
             fixed (nuint* __dsl_num_decorations = num_decorations)
-            fixed (SpvDecoration_** __dsl_decorations = decorations)
+            fixed (Silk.NET.SPIRV.Decoration** __dsl_decorations = decorations)
             {
                 return (Result)CompilerGetBufferBlockDecorations(
                     compiler,
@@ -5962,7 +5971,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static sbyte* CompilerGetCleansedEntryPointName(
             CompilerSHandle compiler,
             sbyte* name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => Underlying.Value!.CompilerGetCleansedEntryPointName(compiler, name, model);
 
         [NativeName("spvc_compiler_get_cleansed_entry_point_name")]
@@ -5973,7 +5982,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Ptr<sbyte> CompilerGetCleansedEntryPointName(
             CompilerSHandle compiler,
             Ref<sbyte> name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         )
         {
             fixed (sbyte* __dsl_name = name)
@@ -6040,7 +6049,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static Result CompilerGetDeclaredCapabilities(
             CompilerSHandle compiler,
-            ApabilityHandle* capabilities,
+            Silk.NET.SPIRV.Capability** capabilities,
             nuint* num_capabilities
         ) =>
             Underlying.Value!.CompilerGetDeclaredCapabilities(
@@ -6056,12 +6065,12 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static Result CompilerGetDeclaredCapabilities(
             CompilerSHandle compiler,
-            Ref<ApabilityHandle> capabilities,
+            Ref2D<Silk.NET.SPIRV.Capability> capabilities,
             Ref<nuint> num_capabilities
         )
         {
             fixed (nuint* __dsl_num_capabilities = num_capabilities)
-            fixed (ApabilityHandle* __dsl_capabilities = capabilities)
+            fixed (Silk.NET.SPIRV.Capability** __dsl_capabilities = capabilities)
             {
                 return (Result)CompilerGetDeclaredCapabilities(
                     compiler,
@@ -6228,7 +6237,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static uint CompilerGetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => Underlying.Value!.CompilerGetDecoration(compiler, id, decoration);
 
         [NativeName("spvc_compiler_get_decoration_string")]
@@ -6239,7 +6248,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Ptr<sbyte> CompilerGetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => Underlying.Value!.CompilerGetDecorationString(compiler, id, decoration);
 
         [NativeName("spvc_compiler_get_decoration_string")]
@@ -6250,7 +6259,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static sbyte* CompilerGetDecorationStringRaw(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => Underlying.Value!.CompilerGetDecorationStringRaw(compiler, id, decoration);
 
         [NativeName("spvc_compiler_get_entry_points")]
@@ -6293,7 +6302,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static uint CompilerGetExecutionModeArgument(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode
+            Silk.NET.SPIRV.ExecutionModel mode
         ) => Underlying.Value!.CompilerGetExecutionModeArgument(compiler, mode);
 
         [NativeName("spvc_compiler_get_execution_mode_argument_by_index")]
@@ -6306,7 +6315,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static uint CompilerGetExecutionModeArgumentByIndex(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode,
+            Silk.NET.SPIRV.ExecutionModel mode,
             uint index
         ) => Underlying.Value!.CompilerGetExecutionModeArgumentByIndex(compiler, mode, index);
 
@@ -6315,8 +6324,9 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static SpvExecutionModel_ CompilerGetExecutionModel(CompilerSHandle compiler) =>
-            Underlying.Value!.CompilerGetExecutionModel(compiler);
+        public static Silk.NET.SPIRV.ExecutionMode CompilerGetExecutionModel(
+            CompilerSHandle compiler
+        ) => Underlying.Value!.CompilerGetExecutionModel(compiler);
 
         [NativeName("spvc_compiler_get_execution_modes")]
         [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_get_execution_modes")]
@@ -6325,7 +6335,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static Result CompilerGetExecutionModes(
             CompilerSHandle compiler,
-            SpvExecutionMode_** modes,
+            Silk.NET.SPIRV.ExecutionModel** modes,
             nuint* num_modes
         ) => Underlying.Value!.CompilerGetExecutionModes(compiler, modes, num_modes);
 
@@ -6336,12 +6346,12 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static Result CompilerGetExecutionModes(
             CompilerSHandle compiler,
-            Ref2D<SpvExecutionMode_> modes,
+            Ref2D<Silk.NET.SPIRV.ExecutionModel> modes,
             Ref<nuint> num_modes
         )
         {
             fixed (nuint* __dsl_num_modes = num_modes)
-            fixed (SpvExecutionMode_** __dsl_modes = modes)
+            fixed (Silk.NET.SPIRV.ExecutionModel** __dsl_modes = modes)
             {
                 return (Result)CompilerGetExecutionModes(compiler, __dsl_modes, __dsl_num_modes);
             }
@@ -6356,7 +6366,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => Underlying.Value!.CompilerGetMemberDecoration(compiler, id, member_index, decoration);
 
         [NativeName("spvc_compiler_get_member_decoration_string")]
@@ -6368,7 +6378,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) =>
             Underlying.Value!.CompilerGetMemberDecorationString(
                 compiler,
@@ -6386,7 +6396,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) =>
             Underlying.Value!.CompilerGetMemberDecorationStringRaw(
                 compiler,
@@ -6583,8 +6593,8 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static byte CompilerHasActiveBuiltin(
             CompilerSHandle compiler,
-            SpvBuiltIn_ builtin,
-            SpvStorageClass_ storage
+            Silk.NET.SPIRV.BuiltIn builtin,
+            Silk.NET.SPIRV.StorageClass storage
         ) => Underlying.Value!.CompilerHasActiveBuiltin(compiler, builtin, storage);
 
         [NativeName("spvc_compiler_has_decoration")]
@@ -6595,7 +6605,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static byte CompilerHasDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => Underlying.Value!.CompilerHasDecoration(compiler, id, decoration);
 
         [NativeName("spvc_compiler_has_member_decoration")]
@@ -6607,7 +6617,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => Underlying.Value!.CompilerHasMemberDecoration(compiler, id, member_index, decoration);
 
         [NativeName("spvc_compiler_hlsl_add_resource_binding")]
@@ -6677,7 +6687,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static byte CompilerHlslIsResourceUsed(
             CompilerSHandle compiler,
-            SpvExecutionModel_ model,
+            Silk.NET.SPIRV.ExecutionMode model,
             uint set,
             uint binding
         ) => Underlying.Value!.CompilerHlslIsResourceUsed(compiler, model, set, binding);
@@ -6755,7 +6765,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static Result CompilerMaskStageOutputByBuiltin(
             CompilerSHandle compiler,
-            SpvBuiltIn_ builtin
+            Silk.NET.SPIRV.BuiltIn builtin
         ) => Underlying.Value!.CompilerMaskStageOutputByBuiltin(compiler, builtin);
 
         [NativeName("spvc_compiler_mask_stage_output_by_location")]
@@ -7050,7 +7060,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static byte CompilerMslIsResourceUsed(
             CompilerSHandle compiler,
-            SpvExecutionModel_ model,
+            Silk.NET.SPIRV.ExecutionMode model,
             uint set,
             uint binding
         ) => Underlying.Value!.CompilerMslIsResourceUsed(compiler, model, set, binding);
@@ -7402,7 +7412,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             sbyte* old_name,
             sbyte* new_name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => Underlying.Value!.CompilerRenameEntryPoint(compiler, old_name, new_name, model);
 
         [NativeName("spvc_compiler_rename_entry_point")]
@@ -7414,7 +7424,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             Ref<sbyte> old_name,
             Ref<sbyte> new_name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         )
         {
             fixed (sbyte* __dsl_new_name = new_name)
@@ -7458,7 +7468,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static void CompilerSetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint argument
         ) => Underlying.Value!.CompilerSetDecoration(compiler, id, decoration, argument);
 
@@ -7470,7 +7480,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static void CompilerSetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             sbyte* argument
         ) => Underlying.Value!.CompilerSetDecorationString(compiler, id, decoration, argument);
 
@@ -7482,7 +7492,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static void CompilerSetDecorationString(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<sbyte> argument
         )
         {
@@ -7513,7 +7523,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Result CompilerSetEntryPoint(
             CompilerSHandle compiler,
             sbyte* name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         ) => Underlying.Value!.CompilerSetEntryPoint(compiler, name, model);
 
         [NativeName("spvc_compiler_set_entry_point")]
@@ -7524,7 +7534,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static Result CompilerSetEntryPoint(
             CompilerSHandle compiler,
             Ref<sbyte> name,
-            SpvExecutionModel_ model
+            Silk.NET.SPIRV.ExecutionMode model
         )
         {
             fixed (sbyte* __dsl_name = name)
@@ -7540,7 +7550,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static void CompilerSetExecutionMode(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode
+            Silk.NET.SPIRV.ExecutionModel mode
         ) => Underlying.Value!.CompilerSetExecutionMode(compiler, mode);
 
         [NativeName("spvc_compiler_set_execution_mode_with_arguments")]
@@ -7553,7 +7563,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static void CompilerSetExecutionModeWithArguments(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode,
+            Silk.NET.SPIRV.ExecutionModel mode,
             uint arg0,
             uint arg1,
             uint arg2
@@ -7575,7 +7585,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             uint argument
         ) =>
             Underlying.Value!.CompilerSetMemberDecoration(
@@ -7595,7 +7605,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             sbyte* argument
         ) =>
             Underlying.Value!.CompilerSetMemberDecorationString(
@@ -7615,7 +7625,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration,
+            Silk.NET.SPIRV.Decoration decoration,
             Ref<sbyte> argument
         )
         {
@@ -7802,7 +7812,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         public static void CompilerUnsetDecoration(
             CompilerSHandle compiler,
             uint id,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) => Underlying.Value!.CompilerUnsetDecoration(compiler, id, decoration);
 
         [NativeName("spvc_compiler_unset_execution_mode")]
@@ -7812,7 +7822,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         )]
         public static void CompilerUnsetExecutionMode(
             CompilerSHandle compiler,
-            SpvExecutionMode_ mode
+            Silk.NET.SPIRV.ExecutionModel mode
         ) => Underlying.Value!.CompilerUnsetExecutionMode(compiler, mode);
 
         [NativeName("spvc_compiler_unset_member_decoration")]
@@ -7824,7 +7834,7 @@ public unsafe partial class Cross : ICross, ICross.Static
             CompilerSHandle compiler,
             uint id,
             uint member_index,
-            SpvDecoration_ decoration
+            Silk.NET.SPIRV.Decoration decoration
         ) =>
             Underlying.Value!.CompilerUnsetMemberDecoration(compiler, id, member_index, decoration);
 
@@ -8639,8 +8649,9 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static SpvAccessQualifier_ TypeGetImageAccessQualifier(TypeSHandle type) =>
-            Underlying.Value!.TypeGetImageAccessQualifier(type);
+        public static Silk.NET.SPIRV.AccessQualifier TypeGetImageAccessQualifier(
+            TypeSHandle type
+        ) => Underlying.Value!.TypeGetImageAccessQualifier(type);
 
         [NativeName("spvc_type_get_image_arrayed")]
         [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_image_arrayed")]
@@ -8655,7 +8666,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static SpvDim_ TypeGetImageDimension(TypeSHandle type) =>
+        public static Silk.NET.SPIRV.Dim TypeGetImageDimension(TypeSHandle type) =>
             Underlying.Value!.TypeGetImageDimension(type);
 
         [NativeName("spvc_type_get_image_is_depth")]
@@ -8695,7 +8706,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static SpvImageFormat_ TypeGetImageStorageFormat(TypeSHandle type) =>
+        public static Silk.NET.SPIRV.ImageFormat TypeGetImageStorageFormat(TypeSHandle type) =>
             Underlying.Value!.TypeGetImageStorageFormat(type);
 
         [NativeName("spvc_type_get_member_type")]
@@ -8727,7 +8738,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static SpvStorageClass_ TypeGetStorageClass(TypeSHandle type) =>
+        public static Silk.NET.SPIRV.StorageClass TypeGetStorageClass(TypeSHandle type) =>
             Underlying.Value!.TypeGetStorageClass(type);
 
         [NativeName("spvc_type_get_vector_size")]
@@ -9316,11 +9327,11 @@ public unsafe partial class Cross : ICross, ICross.Static
     byte ICross.CompilerGetBinaryOffsetForDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         uint* word_offset
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, SpvDecoration_, uint*, byte>)(
+            (delegate* unmanaged<CompilerSHandle, uint, Silk.NET.SPIRV.Decoration, uint*, byte>)(
                 _slots[12] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[12] = nativeContext.LoadFunction(
@@ -9336,7 +9347,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static byte CompilerGetBinaryOffsetForDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         uint* word_offset
     ) => DllImport.CompilerGetBinaryOffsetForDecoration(compiler, id, decoration, word_offset);
 
@@ -9346,7 +9357,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     byte ICross.CompilerGetBinaryOffsetForDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         Ref<uint> word_offset
     )
     {
@@ -9368,7 +9379,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static byte CompilerGetBinaryOffsetForDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         Ref<uint> word_offset
     ) => DllImport.CompilerGetBinaryOffsetForDecoration(compiler, id, decoration, word_offset);
 
@@ -9378,11 +9389,16 @@ public unsafe partial class Cross : ICross, ICross.Static
     Result ICross.CompilerGetBufferBlockDecorations(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_** decorations,
+        Silk.NET.SPIRV.Decoration** decorations,
         nuint* num_decorations
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, SpvDecoration_**, nuint*, Result>)(
+            (delegate* unmanaged<
+                CompilerSHandle,
+                uint,
+                Silk.NET.SPIRV.Decoration**,
+                nuint*,
+                Result>)(
                 _slots[13] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[13] = nativeContext.LoadFunction(
@@ -9398,7 +9414,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static Result CompilerGetBufferBlockDecorations(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_** decorations,
+        Silk.NET.SPIRV.Decoration** decorations,
         nuint* num_decorations
     ) => DllImport.CompilerGetBufferBlockDecorations(compiler, id, decorations, num_decorations);
 
@@ -9408,12 +9424,12 @@ public unsafe partial class Cross : ICross, ICross.Static
     Result ICross.CompilerGetBufferBlockDecorations(
         CompilerSHandle compiler,
         uint id,
-        Ref2D<SpvDecoration_> decorations,
+        Ref2D<Silk.NET.SPIRV.Decoration> decorations,
         Ref<nuint> num_decorations
     )
     {
         fixed (nuint* __dsl_num_decorations = num_decorations)
-        fixed (SpvDecoration_** __dsl_decorations = decorations)
+        fixed (Silk.NET.SPIRV.Decoration** __dsl_decorations = decorations)
         {
             return (Result)
                 ((ICross)this).CompilerGetBufferBlockDecorations(
@@ -9431,7 +9447,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static Result CompilerGetBufferBlockDecorations(
         CompilerSHandle compiler,
         uint id,
-        Ref2D<SpvDecoration_> decorations,
+        Ref2D<Silk.NET.SPIRV.Decoration> decorations,
         Ref<nuint> num_decorations
     ) => DllImport.CompilerGetBufferBlockDecorations(compiler, id, decorations, num_decorations);
 
@@ -9441,10 +9457,10 @@ public unsafe partial class Cross : ICross, ICross.Static
     sbyte* ICross.CompilerGetCleansedEntryPointName(
         CompilerSHandle compiler,
         sbyte* name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, sbyte*, SpvExecutionModel_, sbyte*>)(
+            (delegate* unmanaged<CompilerSHandle, sbyte*, Silk.NET.SPIRV.ExecutionMode, sbyte*>)(
                 _slots[14] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[14] = nativeContext.LoadFunction(
@@ -9460,7 +9476,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static sbyte* CompilerGetCleansedEntryPointName(
         CompilerSHandle compiler,
         sbyte* name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) => DllImport.CompilerGetCleansedEntryPointName(compiler, name, model);
 
     [NativeName("spvc_compiler_get_cleansed_entry_point_name")]
@@ -9469,7 +9485,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     Ptr<sbyte> ICross.CompilerGetCleansedEntryPointName(
         CompilerSHandle compiler,
         Ref<sbyte> name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     )
     {
         fixed (sbyte* __dsl_name = name)
@@ -9485,7 +9501,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static Ptr<sbyte> CompilerGetCleansedEntryPointName(
         CompilerSHandle compiler,
         Ref<sbyte> name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) => DllImport.CompilerGetCleansedEntryPointName(compiler, name, model);
 
     [NativeName("spvc_compiler_get_combined_image_samplers")]
@@ -9593,11 +9609,11 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Result ICross.CompilerGetDeclaredCapabilities(
         CompilerSHandle compiler,
-        ApabilityHandle* capabilities,
+        Silk.NET.SPIRV.Capability** capabilities,
         nuint* num_capabilities
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, ApabilityHandle*, nuint*, Result>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.Capability**, nuint*, Result>)(
                 _slots[18] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[18] = nativeContext.LoadFunction(
@@ -9612,7 +9628,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Result CompilerGetDeclaredCapabilities(
         CompilerSHandle compiler,
-        ApabilityHandle* capabilities,
+        Silk.NET.SPIRV.Capability** capabilities,
         nuint* num_capabilities
     ) => DllImport.CompilerGetDeclaredCapabilities(compiler, capabilities, num_capabilities);
 
@@ -9621,12 +9637,12 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Result ICross.CompilerGetDeclaredCapabilities(
         CompilerSHandle compiler,
-        Ref<ApabilityHandle> capabilities,
+        Ref2D<Silk.NET.SPIRV.Capability> capabilities,
         Ref<nuint> num_capabilities
     )
     {
         fixed (nuint* __dsl_num_capabilities = num_capabilities)
-        fixed (ApabilityHandle* __dsl_capabilities = capabilities)
+        fixed (Silk.NET.SPIRV.Capability** __dsl_capabilities = capabilities)
         {
             return (Result)
                 ((ICross)this).CompilerGetDeclaredCapabilities(
@@ -9642,7 +9658,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Result CompilerGetDeclaredCapabilities(
         CompilerSHandle compiler,
-        Ref<ApabilityHandle> capabilities,
+        Ref2D<Silk.NET.SPIRV.Capability> capabilities,
         Ref<nuint> num_capabilities
     ) => DllImport.CompilerGetDeclaredCapabilities(compiler, capabilities, num_capabilities);
 
@@ -9911,10 +9927,10 @@ public unsafe partial class Cross : ICross, ICross.Static
     uint ICross.CompilerGetDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, SpvDecoration_, uint>)(
+            (delegate* unmanaged<CompilerSHandle, uint, Silk.NET.SPIRV.Decoration, uint>)(
                 _slots[23] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[23] = nativeContext.LoadFunction(
@@ -9930,7 +9946,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static uint CompilerGetDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerGetDecoration(compiler, id, decoration);
 
     [NativeName("spvc_compiler_get_decoration_string")]
@@ -9939,7 +9955,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     Ptr<sbyte> ICross.CompilerGetDecorationString(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => (sbyte*)((ICross)this).CompilerGetDecorationStringRaw(compiler, id, decoration);
 
     [NativeName("spvc_compiler_get_decoration_string")]
@@ -9948,7 +9964,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static Ptr<sbyte> CompilerGetDecorationString(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerGetDecorationString(compiler, id, decoration);
 
     [NativeName("spvc_compiler_get_decoration_string")]
@@ -9957,10 +9973,10 @@ public unsafe partial class Cross : ICross, ICross.Static
     sbyte* ICross.CompilerGetDecorationStringRaw(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, SpvDecoration_, sbyte*>)(
+            (delegate* unmanaged<CompilerSHandle, uint, Silk.NET.SPIRV.Decoration, sbyte*>)(
                 _slots[24] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[24] = nativeContext.LoadFunction(
@@ -9976,7 +9992,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static sbyte* CompilerGetDecorationStringRaw(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerGetDecorationStringRaw(compiler, id, decoration);
 
     [NativeName("spvc_compiler_get_entry_points")]
@@ -10042,10 +10058,10 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     uint ICross.CompilerGetExecutionModeArgument(
         CompilerSHandle compiler,
-        SpvExecutionMode_ mode
+        Silk.NET.SPIRV.ExecutionModel mode
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionMode_, uint>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.ExecutionModel, uint>)(
                 _slots[26] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[26] = nativeContext.LoadFunction(
@@ -10060,7 +10076,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static uint CompilerGetExecutionModeArgument(
         CompilerSHandle compiler,
-        SpvExecutionMode_ mode
+        Silk.NET.SPIRV.ExecutionModel mode
     ) => DllImport.CompilerGetExecutionModeArgument(compiler, mode);
 
     [NativeName("spvc_compiler_get_execution_mode_argument_by_index")]
@@ -10071,11 +10087,11 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     uint ICross.CompilerGetExecutionModeArgumentByIndex(
         CompilerSHandle compiler,
-        SpvExecutionMode_ mode,
+        Silk.NET.SPIRV.ExecutionModel mode,
         uint index
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionMode_, uint, uint>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.ExecutionModel, uint, uint>)(
                 _slots[27] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[27] = nativeContext.LoadFunction(
@@ -10093,16 +10109,16 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static uint CompilerGetExecutionModeArgumentByIndex(
         CompilerSHandle compiler,
-        SpvExecutionMode_ mode,
+        Silk.NET.SPIRV.ExecutionModel mode,
         uint index
     ) => DllImport.CompilerGetExecutionModeArgumentByIndex(compiler, mode, index);
 
     [NativeName("spvc_compiler_get_execution_model")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_get_execution_model")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    SpvExecutionModel_ ICross.CompilerGetExecutionModel(CompilerSHandle compiler) =>
+    Silk.NET.SPIRV.ExecutionMode ICross.CompilerGetExecutionModel(CompilerSHandle compiler) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionModel_>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.ExecutionMode>)(
                 _slots[28] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[28] = nativeContext.LoadFunction(
@@ -10115,19 +10131,20 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_compiler_get_execution_model")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_get_execution_model")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static SpvExecutionModel_ CompilerGetExecutionModel(CompilerSHandle compiler) =>
-        DllImport.CompilerGetExecutionModel(compiler);
+    public static Silk.NET.SPIRV.ExecutionMode CompilerGetExecutionModel(
+        CompilerSHandle compiler
+    ) => DllImport.CompilerGetExecutionModel(compiler);
 
     [NativeName("spvc_compiler_get_execution_modes")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_get_execution_modes")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Result ICross.CompilerGetExecutionModes(
         CompilerSHandle compiler,
-        SpvExecutionMode_** modes,
+        Silk.NET.SPIRV.ExecutionModel** modes,
         nuint* num_modes
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionMode_**, nuint*, Result>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.ExecutionModel**, nuint*, Result>)(
                 _slots[29] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[29] = nativeContext.LoadFunction(
@@ -10142,7 +10159,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Result CompilerGetExecutionModes(
         CompilerSHandle compiler,
-        SpvExecutionMode_** modes,
+        Silk.NET.SPIRV.ExecutionModel** modes,
         nuint* num_modes
     ) => DllImport.CompilerGetExecutionModes(compiler, modes, num_modes);
 
@@ -10151,12 +10168,12 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Result ICross.CompilerGetExecutionModes(
         CompilerSHandle compiler,
-        Ref2D<SpvExecutionMode_> modes,
+        Ref2D<Silk.NET.SPIRV.ExecutionModel> modes,
         Ref<nuint> num_modes
     )
     {
         fixed (nuint* __dsl_num_modes = num_modes)
-        fixed (SpvExecutionMode_** __dsl_modes = modes)
+        fixed (Silk.NET.SPIRV.ExecutionModel** __dsl_modes = modes)
         {
             return (Result)
                 ((ICross)this).CompilerGetExecutionModes(compiler, __dsl_modes, __dsl_num_modes);
@@ -10168,7 +10185,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Result CompilerGetExecutionModes(
         CompilerSHandle compiler,
-        Ref2D<SpvExecutionMode_> modes,
+        Ref2D<Silk.NET.SPIRV.ExecutionModel> modes,
         Ref<nuint> num_modes
     ) => DllImport.CompilerGetExecutionModes(compiler, modes, num_modes);
 
@@ -10179,10 +10196,10 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, uint, SpvDecoration_, uint>)(
+            (delegate* unmanaged<CompilerSHandle, uint, uint, Silk.NET.SPIRV.Decoration, uint>)(
                 _slots[30] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[30] = nativeContext.LoadFunction(
@@ -10199,7 +10216,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerGetMemberDecoration(compiler, id, member_index, decoration);
 
     [NativeName("spvc_compiler_get_member_decoration_string")]
@@ -10209,7 +10226,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (sbyte*)
             ((ICross)this).CompilerGetMemberDecorationStringRaw(
@@ -10226,7 +10243,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerGetMemberDecorationString(compiler, id, member_index, decoration);
 
     [NativeName("spvc_compiler_get_member_decoration_string")]
@@ -10236,10 +10253,10 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, uint, SpvDecoration_, sbyte*>)(
+            (delegate* unmanaged<CompilerSHandle, uint, uint, Silk.NET.SPIRV.Decoration, sbyte*>)(
                 _slots[31] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[31] = nativeContext.LoadFunction(
@@ -10256,7 +10273,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerGetMemberDecorationStringRaw(compiler, id, member_index, decoration);
 
     [NativeName("spvc_compiler_get_member_name")]
@@ -10587,11 +10604,15 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     byte ICross.CompilerHasActiveBuiltin(
         CompilerSHandle compiler,
-        SpvBuiltIn_ builtin,
-        SpvStorageClass_ storage
+        Silk.NET.SPIRV.BuiltIn builtin,
+        Silk.NET.SPIRV.StorageClass storage
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvBuiltIn_, SpvStorageClass_, byte>)(
+            (delegate* unmanaged<
+                CompilerSHandle,
+                Silk.NET.SPIRV.BuiltIn,
+                Silk.NET.SPIRV.StorageClass,
+                byte>)(
                 _slots[40] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[40] = nativeContext.LoadFunction(
@@ -10606,8 +10627,8 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static byte CompilerHasActiveBuiltin(
         CompilerSHandle compiler,
-        SpvBuiltIn_ builtin,
-        SpvStorageClass_ storage
+        Silk.NET.SPIRV.BuiltIn builtin,
+        Silk.NET.SPIRV.StorageClass storage
     ) => DllImport.CompilerHasActiveBuiltin(compiler, builtin, storage);
 
     [NativeName("spvc_compiler_has_decoration")]
@@ -10616,10 +10637,10 @@ public unsafe partial class Cross : ICross, ICross.Static
     byte ICross.CompilerHasDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, SpvDecoration_, byte>)(
+            (delegate* unmanaged<CompilerSHandle, uint, Silk.NET.SPIRV.Decoration, byte>)(
                 _slots[41] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[41] = nativeContext.LoadFunction(
@@ -10635,7 +10656,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static byte CompilerHasDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerHasDecoration(compiler, id, decoration);
 
     [NativeName("spvc_compiler_has_member_decoration")]
@@ -10645,10 +10666,10 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, uint, SpvDecoration_, byte>)(
+            (delegate* unmanaged<CompilerSHandle, uint, uint, Silk.NET.SPIRV.Decoration, byte>)(
                 _slots[42] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[42] = nativeContext.LoadFunction(
@@ -10665,7 +10686,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerHasMemberDecoration(compiler, id, member_index, decoration);
 
     [NativeName("spvc_compiler_hlsl_add_resource_binding")]
@@ -10774,12 +10795,12 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     byte ICross.CompilerHlslIsResourceUsed(
         CompilerSHandle compiler,
-        SpvExecutionModel_ model,
+        Silk.NET.SPIRV.ExecutionMode model,
         uint set,
         uint binding
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionModel_, uint, uint, byte>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.ExecutionMode, uint, uint, byte>)(
                 _slots[45] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[45] = nativeContext.LoadFunction(
@@ -10794,7 +10815,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static byte CompilerHlslIsResourceUsed(
         CompilerSHandle compiler,
-        SpvExecutionModel_ model,
+        Silk.NET.SPIRV.ExecutionMode model,
         uint set,
         uint binding
     ) => DllImport.CompilerHlslIsResourceUsed(compiler, model, set, binding);
@@ -10929,9 +10950,12 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_compiler_mask_stage_output_by_builtin")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_mask_stage_output_by_builtin")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result ICross.CompilerMaskStageOutputByBuiltin(CompilerSHandle compiler, SpvBuiltIn_ builtin) =>
+    Result ICross.CompilerMaskStageOutputByBuiltin(
+        CompilerSHandle compiler,
+        Silk.NET.SPIRV.BuiltIn builtin
+    ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvBuiltIn_, Result>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.BuiltIn, Result>)(
                 _slots[50] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[50] = nativeContext.LoadFunction(
@@ -10946,7 +10970,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Result CompilerMaskStageOutputByBuiltin(
         CompilerSHandle compiler,
-        SpvBuiltIn_ builtin
+        Silk.NET.SPIRV.BuiltIn builtin
     ) => DllImport.CompilerMaskStageOutputByBuiltin(compiler, builtin);
 
     [NativeName("spvc_compiler_mask_stage_output_by_location")]
@@ -11506,12 +11530,12 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     byte ICross.CompilerMslIsResourceUsed(
         CompilerSHandle compiler,
-        SpvExecutionModel_ model,
+        Silk.NET.SPIRV.ExecutionMode model,
         uint set,
         uint binding
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionModel_, uint, uint, byte>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.ExecutionMode, uint, uint, byte>)(
                 _slots[66] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[66] = nativeContext.LoadFunction(
@@ -11526,7 +11550,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static byte CompilerMslIsResourceUsed(
         CompilerSHandle compiler,
-        SpvExecutionModel_ model,
+        Silk.NET.SPIRV.ExecutionMode model,
         uint set,
         uint binding
     ) => DllImport.CompilerMslIsResourceUsed(compiler, model, set, binding);
@@ -12188,10 +12212,15 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         sbyte* old_name,
         sbyte* new_name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, sbyte*, sbyte*, SpvExecutionModel_, Result>)(
+            (delegate* unmanaged<
+                CompilerSHandle,
+                sbyte*,
+                sbyte*,
+                Silk.NET.SPIRV.ExecutionMode,
+                Result>)(
                 _slots[85] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[85] = nativeContext.LoadFunction(
@@ -12208,7 +12237,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         sbyte* old_name,
         sbyte* new_name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) => DllImport.CompilerRenameEntryPoint(compiler, old_name, new_name, model);
 
     [NativeName("spvc_compiler_rename_entry_point")]
@@ -12218,7 +12247,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         Ref<sbyte> old_name,
         Ref<sbyte> new_name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     )
     {
         fixed (sbyte* __dsl_new_name = new_name)
@@ -12241,7 +12270,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         Ref<sbyte> old_name,
         Ref<sbyte> new_name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) => DllImport.CompilerRenameEntryPoint(compiler, old_name, new_name, model);
 
     [NativeName("spvc_compiler_require_extension")]
@@ -12288,11 +12317,11 @@ public unsafe partial class Cross : ICross, ICross.Static
     void ICross.CompilerSetDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         uint argument
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, SpvDecoration_, uint, void>)(
+            (delegate* unmanaged<CompilerSHandle, uint, Silk.NET.SPIRV.Decoration, uint, void>)(
                 _slots[87] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[87] = nativeContext.LoadFunction(
@@ -12308,7 +12337,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static void CompilerSetDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         uint argument
     ) => DllImport.CompilerSetDecoration(compiler, id, decoration, argument);
 
@@ -12318,11 +12347,11 @@ public unsafe partial class Cross : ICross, ICross.Static
     void ICross.CompilerSetDecorationString(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         sbyte* argument
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, SpvDecoration_, sbyte*, void>)(
+            (delegate* unmanaged<CompilerSHandle, uint, Silk.NET.SPIRV.Decoration, sbyte*, void>)(
                 _slots[88] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[88] = nativeContext.LoadFunction(
@@ -12338,7 +12367,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static void CompilerSetDecorationString(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         sbyte* argument
     ) => DllImport.CompilerSetDecorationString(compiler, id, decoration, argument);
 
@@ -12348,7 +12377,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     void ICross.CompilerSetDecorationString(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         Ref<sbyte> argument
     )
     {
@@ -12364,7 +12393,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static void CompilerSetDecorationString(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         Ref<sbyte> argument
     ) => DllImport.CompilerSetDecorationString(compiler, id, decoration, argument);
 
@@ -12397,10 +12426,10 @@ public unsafe partial class Cross : ICross, ICross.Static
     Result ICross.CompilerSetEntryPoint(
         CompilerSHandle compiler,
         sbyte* name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, sbyte*, SpvExecutionModel_, Result>)(
+            (delegate* unmanaged<CompilerSHandle, sbyte*, Silk.NET.SPIRV.ExecutionMode, Result>)(
                 _slots[90] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[90] = nativeContext.LoadFunction(
@@ -12416,7 +12445,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static Result CompilerSetEntryPoint(
         CompilerSHandle compiler,
         sbyte* name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) => DllImport.CompilerSetEntryPoint(compiler, name, model);
 
     [NativeName("spvc_compiler_set_entry_point")]
@@ -12425,7 +12454,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     Result ICross.CompilerSetEntryPoint(
         CompilerSHandle compiler,
         Ref<sbyte> name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     )
     {
         fixed (sbyte* __dsl_name = name)
@@ -12440,15 +12469,18 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static Result CompilerSetEntryPoint(
         CompilerSHandle compiler,
         Ref<sbyte> name,
-        SpvExecutionModel_ model
+        Silk.NET.SPIRV.ExecutionMode model
     ) => DllImport.CompilerSetEntryPoint(compiler, name, model);
 
     [NativeName("spvc_compiler_set_execution_mode")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_set_execution_mode")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ICross.CompilerSetExecutionMode(CompilerSHandle compiler, SpvExecutionMode_ mode) =>
+    void ICross.CompilerSetExecutionMode(
+        CompilerSHandle compiler,
+        Silk.NET.SPIRV.ExecutionModel mode
+    ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionMode_, void>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.ExecutionModel, void>)(
                 _slots[91] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[91] = nativeContext.LoadFunction(
@@ -12461,21 +12493,29 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_compiler_set_execution_mode")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_set_execution_mode")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void CompilerSetExecutionMode(CompilerSHandle compiler, SpvExecutionMode_ mode) =>
-        DllImport.CompilerSetExecutionMode(compiler, mode);
+    public static void CompilerSetExecutionMode(
+        CompilerSHandle compiler,
+        Silk.NET.SPIRV.ExecutionModel mode
+    ) => DllImport.CompilerSetExecutionMode(compiler, mode);
 
     [NativeName("spvc_compiler_set_execution_mode_with_arguments")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_set_execution_mode_with_arguments")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ICross.CompilerSetExecutionModeWithArguments(
         CompilerSHandle compiler,
-        SpvExecutionMode_ mode,
+        Silk.NET.SPIRV.ExecutionModel mode,
         uint arg0,
         uint arg1,
         uint arg2
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionMode_, uint, uint, uint, void>)(
+            (delegate* unmanaged<
+                CompilerSHandle,
+                Silk.NET.SPIRV.ExecutionModel,
+                uint,
+                uint,
+                uint,
+                void>)(
                 _slots[92] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[92] = nativeContext.LoadFunction(
@@ -12490,7 +12530,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CompilerSetExecutionModeWithArguments(
         CompilerSHandle compiler,
-        SpvExecutionMode_ mode,
+        Silk.NET.SPIRV.ExecutionModel mode,
         uint arg0,
         uint arg1,
         uint arg2
@@ -12503,11 +12543,17 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         uint argument
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, uint, SpvDecoration_, uint, void>)(
+            (delegate* unmanaged<
+                CompilerSHandle,
+                uint,
+                uint,
+                Silk.NET.SPIRV.Decoration,
+                uint,
+                void>)(
                 _slots[93] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[93] = nativeContext.LoadFunction(
@@ -12524,7 +12570,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         uint argument
     ) => DllImport.CompilerSetMemberDecoration(compiler, id, member_index, decoration, argument);
 
@@ -12535,11 +12581,17 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         sbyte* argument
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, uint, SpvDecoration_, sbyte*, void>)(
+            (delegate* unmanaged<
+                CompilerSHandle,
+                uint,
+                uint,
+                Silk.NET.SPIRV.Decoration,
+                sbyte*,
+                void>)(
                 _slots[94] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[94] = nativeContext.LoadFunction(
@@ -12556,7 +12608,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         sbyte* argument
     ) =>
         DllImport.CompilerSetMemberDecorationString(
@@ -12574,7 +12626,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         Ref<sbyte> argument
     )
     {
@@ -12597,7 +12649,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration,
+        Silk.NET.SPIRV.Decoration decoration,
         Ref<sbyte> argument
     ) =>
         DllImport.CompilerSetMemberDecorationString(
@@ -12889,10 +12941,10 @@ public unsafe partial class Cross : ICross, ICross.Static
     void ICross.CompilerUnsetDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, SpvDecoration_, void>)(
+            (delegate* unmanaged<CompilerSHandle, uint, Silk.NET.SPIRV.Decoration, void>)(
                 _slots[100] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[100] = nativeContext.LoadFunction(
@@ -12908,15 +12960,18 @@ public unsafe partial class Cross : ICross, ICross.Static
     public static void CompilerUnsetDecoration(
         CompilerSHandle compiler,
         uint id,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerUnsetDecoration(compiler, id, decoration);
 
     [NativeName("spvc_compiler_unset_execution_mode")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_compiler_unset_execution_mode")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ICross.CompilerUnsetExecutionMode(CompilerSHandle compiler, SpvExecutionMode_ mode) =>
+    void ICross.CompilerUnsetExecutionMode(
+        CompilerSHandle compiler,
+        Silk.NET.SPIRV.ExecutionModel mode
+    ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, SpvExecutionMode_, void>)(
+            (delegate* unmanaged<CompilerSHandle, Silk.NET.SPIRV.ExecutionModel, void>)(
                 _slots[101] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[101] = nativeContext.LoadFunction(
@@ -12931,7 +12986,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CompilerUnsetExecutionMode(
         CompilerSHandle compiler,
-        SpvExecutionMode_ mode
+        Silk.NET.SPIRV.ExecutionModel mode
     ) => DllImport.CompilerUnsetExecutionMode(compiler, mode);
 
     [NativeName("spvc_compiler_unset_member_decoration")]
@@ -12941,10 +12996,10 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) =>
         (
-            (delegate* unmanaged<CompilerSHandle, uint, uint, SpvDecoration_, void>)(
+            (delegate* unmanaged<CompilerSHandle, uint, uint, Silk.NET.SPIRV.Decoration, void>)(
                 _slots[102] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[102] = nativeContext.LoadFunction(
@@ -12961,7 +13016,7 @@ public unsafe partial class Cross : ICross, ICross.Static
         CompilerSHandle compiler,
         uint id,
         uint member_index,
-        SpvDecoration_ decoration
+        Silk.NET.SPIRV.Decoration decoration
     ) => DllImport.CompilerUnsetMemberDecoration(compiler, id, member_index, decoration);
 
     [NativeName("spvc_compiler_update_active_builtins")]
@@ -14616,9 +14671,9 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_type_get_image_access_qualifier")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_image_access_qualifier")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    SpvAccessQualifier_ ICross.TypeGetImageAccessQualifier(TypeSHandle type) =>
+    Silk.NET.SPIRV.AccessQualifier ICross.TypeGetImageAccessQualifier(TypeSHandle type) =>
         (
-            (delegate* unmanaged<TypeSHandle, SpvAccessQualifier_>)(
+            (delegate* unmanaged<TypeSHandle, Silk.NET.SPIRV.AccessQualifier>)(
                 _slots[156] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[156] = nativeContext.LoadFunction(
@@ -14631,7 +14686,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_type_get_image_access_qualifier")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_image_access_qualifier")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static SpvAccessQualifier_ TypeGetImageAccessQualifier(TypeSHandle type) =>
+    public static Silk.NET.SPIRV.AccessQualifier TypeGetImageAccessQualifier(TypeSHandle type) =>
         DllImport.TypeGetImageAccessQualifier(type);
 
     [NativeName("spvc_type_get_image_arrayed")]
@@ -14657,9 +14712,9 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_type_get_image_dimension")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_image_dimension")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    SpvDim_ ICross.TypeGetImageDimension(TypeSHandle type) =>
+    Silk.NET.SPIRV.Dim ICross.TypeGetImageDimension(TypeSHandle type) =>
         (
-            (delegate* unmanaged<TypeSHandle, SpvDim_>)(
+            (delegate* unmanaged<TypeSHandle, Silk.NET.SPIRV.Dim>)(
                 _slots[158] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[158] = nativeContext.LoadFunction(
@@ -14672,7 +14727,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_type_get_image_dimension")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_image_dimension")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static SpvDim_ TypeGetImageDimension(TypeSHandle type) =>
+    public static Silk.NET.SPIRV.Dim TypeGetImageDimension(TypeSHandle type) =>
         DllImport.TypeGetImageDimension(type);
 
     [NativeName("spvc_type_get_image_is_depth")]
@@ -14761,9 +14816,9 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_type_get_image_storage_format")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_image_storage_format")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    SpvImageFormat_ ICross.TypeGetImageStorageFormat(TypeSHandle type) =>
+    Silk.NET.SPIRV.ImageFormat ICross.TypeGetImageStorageFormat(TypeSHandle type) =>
         (
-            (delegate* unmanaged<TypeSHandle, SpvImageFormat_>)(
+            (delegate* unmanaged<TypeSHandle, Silk.NET.SPIRV.ImageFormat>)(
                 _slots[163] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[163] = nativeContext.LoadFunction(
@@ -14776,7 +14831,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_type_get_image_storage_format")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_image_storage_format")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static SpvImageFormat_ TypeGetImageStorageFormat(TypeSHandle type) =>
+    public static Silk.NET.SPIRV.ImageFormat TypeGetImageStorageFormat(TypeSHandle type) =>
         DllImport.TypeGetImageStorageFormat(type);
 
     [NativeName("spvc_type_get_member_type")]
@@ -14845,9 +14900,9 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_type_get_storage_class")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_storage_class")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    SpvStorageClass_ ICross.TypeGetStorageClass(TypeSHandle type) =>
+    Silk.NET.SPIRV.StorageClass ICross.TypeGetStorageClass(TypeSHandle type) =>
         (
-            (delegate* unmanaged<TypeSHandle, SpvStorageClass_>)(
+            (delegate* unmanaged<TypeSHandle, Silk.NET.SPIRV.StorageClass>)(
                 _slots[167] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[167] = nativeContext.LoadFunction(
@@ -14860,7 +14915,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     [NativeName("spvc_type_get_storage_class")]
     [NativeFunction("spirv-cross", EntryPoint = "spvc_type_get_storage_class")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static SpvStorageClass_ TypeGetStorageClass(TypeSHandle type) =>
+    public static Silk.NET.SPIRV.StorageClass TypeGetStorageClass(TypeSHandle type) =>
         DllImport.TypeGetStorageClass(type);
 
     [NativeName("spvc_type_get_vector_size")]
