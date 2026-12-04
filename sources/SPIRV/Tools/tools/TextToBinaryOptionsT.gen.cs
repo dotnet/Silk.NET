@@ -11,11 +11,8 @@ namespace Silk.NET.SPIRV.Tools;
 public enum TextToBinaryOptionsT : uint
 {
     [NativeName("SPV_TEXT_TO_BINARY_OPTION_NONE")]
-    TextToBinaryOptionNone = 1,
+    None = 1,
 
     [NativeName("SPV_TEXT_TO_BINARY_OPTION_PRESERVE_NUMERIC_IDS")]
-    TextToBinaryOptionPreserveNumericIds = 2,
-
-    [NativeName("SPV_FORCE_32BIT_spv_text_to_binary_options_t")]
-    Force32BitSpvTextToBinaryOptionsT = 2147483647,
+    PreserveNumericIds = 2,
 }

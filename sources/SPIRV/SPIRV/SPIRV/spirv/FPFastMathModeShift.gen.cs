@@ -40,7 +40,4 @@ public enum FPFastMathModeShift : uint
 
     [NativeName("SpvFPFastMathModeAllowTransformShift")]
     AllowTransformShift = 0x12,
-
-    [NativeName("SpvFPFastMathModeMax")]
-    Max = 0x7FFFFFFF,
 }

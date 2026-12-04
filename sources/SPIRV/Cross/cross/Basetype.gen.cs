@@ -69,7 +69,4 @@ public enum Basetype : uint
 
     [NativeName("SPVC_BASETYPE_ACCELERATION_STRUCTURE")]
     AccelerationStructure = 19,
-
-    [NativeName("SPVC_BASETYPE_INT_MAX")]
-    IntMax = 2147483647,
 }

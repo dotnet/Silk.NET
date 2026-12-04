@@ -21,7 +21,4 @@ public enum FragmentShadingRateShift : uint
 
     [NativeName("SpvFragmentShadingRateHorizontal4PixelsShift")]
     Horizontal4PixelsShift = 3,
-
-    [NativeName("SpvFragmentShadingRateMax")]
-    Max = 2147483647,
 }

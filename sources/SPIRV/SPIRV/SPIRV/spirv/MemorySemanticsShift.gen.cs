@@ -60,7 +60,4 @@ public enum MemorySemanticsShift : uint
 
     [NativeName("SpvMemorySemanticsVolatileShift")]
     VolatileShift = 15,
-
-    [NativeName("SpvMemorySemanticsMax")]
-    Max = 2147483647,
 }

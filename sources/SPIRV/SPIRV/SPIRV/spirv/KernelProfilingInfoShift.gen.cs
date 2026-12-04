@@ -12,7 +12,4 @@ public enum KernelProfilingInfoShift : uint
 {
     [NativeName("SpvKernelProfilingInfoCmdExecTimeShift")]
     CmdExecTimeShift = 0,
-
-    [NativeName("SpvKernelProfilingInfoMax")]
-    Max = 2147483647,
 }

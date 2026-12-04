@@ -24,7 +24,4 @@ public enum MemoryModel : uint
 
     [NativeName("SpvMemoryModelVulkanKHR")]
     VulkanKhr = 3,
-
-    [NativeName("SpvMemoryModelMax")]
-    Max = 2147483647,
 }

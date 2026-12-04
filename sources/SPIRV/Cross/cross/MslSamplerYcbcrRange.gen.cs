@@ -11,11 +11,8 @@ namespace Silk.NET.SPIRV.Cross;
 public enum MslSamplerYcbcrRange : uint
 {
     [NativeName("SPVC_MSL_SAMPLER_YCBCR_RANGE_ITU_FULL")]
-    ItuFull = 0,
+    Full = 0,
 
     [NativeName("SPVC_MSL_SAMPLER_YCBCR_RANGE_ITU_NARROW")]
-    ItuNarrow = 1,
-
-    [NativeName("SPVC_MSL_SAMPLER_YCBCR_RANGE_INT_MAX")]
-    IntMax = 2147483647,
+    Narrow = 1,
 }

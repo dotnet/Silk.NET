@@ -318,7 +318,4 @@ public enum ExecutionMode : uint
 
     [NativeName("SpvExecutionModeNamedMaximumRegistersINTEL")]
     NamedMaximumRegistersIntel = 6463,
-
-    [NativeName("SpvExecutionModeMax")]
-    Max = 2147483647,
 }

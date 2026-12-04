@@ -11,14 +11,11 @@ namespace Silk.NET.SPIRV;
 public enum CooperativeMatrixUse : uint
 {
     [NativeName("SpvCooperativeMatrixUseMatrixAKHR")]
-    MatrixAkhr = 0,
+    Akhr = 0,
 
     [NativeName("SpvCooperativeMatrixUseMatrixBKHR")]
-    MatrixBkhr = 1,
+    Bkhr = 1,
 
     [NativeName("SpvCooperativeMatrixUseMatrixAccumulatorKHR")]
-    MatrixAccumulatorKhr = 2,
-
-    [NativeName("SpvCooperativeMatrixUseMax")]
-    Max = 2147483647,
+    AccumulatorKhr = 2,
 }

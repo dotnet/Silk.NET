@@ -459,7 +459,4 @@ public enum BuiltIn : uint
 
     [NativeName("SpvBuiltInCullMaskKHR")]
     CullMaskKhr = 6021,
-
-    [NativeName("SpvBuiltInMax")]
-    Max = 2147483647,
 }

@@ -24,7 +24,4 @@ public enum CooperativeMatrixOperandsShift : uint
 
     [NativeName("SpvCooperativeMatrixOperandsSaturatingAccumulationKHRShift")]
     SaturatingAccumulationKhrShift = 4,
-
-    [NativeName("SpvCooperativeMatrixOperandsMax")]
-    Max = 2147483647,
 }

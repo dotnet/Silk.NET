@@ -18,7 +18,4 @@ public enum MslSamplerBorderColor : uint
 
     [NativeName("SPVC_MSL_SAMPLER_BORDER_COLOR_OPAQUE_WHITE")]
     OpaqueWhite = 2,
-
-    [NativeName("SPVC_MSL_SAMPLER_BORDER_COLOR_INT_MAX")]
-    IntMax = 2147483647,
 }

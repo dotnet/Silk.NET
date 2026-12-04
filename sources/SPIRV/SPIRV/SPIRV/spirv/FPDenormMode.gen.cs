@@ -15,7 +15,4 @@ public enum FPDenormMode : uint
 
     [NativeName("SpvFPDenormModeFlushToZero")]
     FlushToZero = 1,
-
-    [NativeName("SpvFPDenormModeMax")]
-    Max = 2147483647,
 }

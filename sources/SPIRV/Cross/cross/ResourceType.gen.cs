@@ -60,7 +60,4 @@ public enum ResourceType : uint
 
     [NativeName("SPVC_RESOURCE_TYPE_TENSOR")]
     Tensor = 16,
-
-    [NativeName("SPVC_RESOURCE_TYPE_INT_MAX")]
-    IntMax = 2147483647,
 }

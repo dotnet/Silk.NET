@@ -11,11 +11,8 @@ namespace Silk.NET.SPIRV.Tools;
 public enum EndiannessT : uint
 {
     [NativeName("SPV_ENDIANNESS_LITTLE")]
-    EndiannessLittle = 0,
+    Little = 0,
 
     [NativeName("SPV_ENDIANNESS_BIG")]
-    EndiannessBig = 1,
-
-    [NativeName("SPV_FORCE_32BIT_spv_endianness_t")]
-    Force32BitSpvEndiannessT = 2147483647,
+    Big = 1,
 }

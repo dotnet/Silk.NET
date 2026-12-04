@@ -24,7 +24,4 @@ public enum AddressingModel : uint
 
     [NativeName("SpvAddressingModelPhysicalStorageBuffer64EXT")]
     PhysicalStorageBuffer64Ext = 5348,
-
-    [NativeName("SpvAddressingModelMax")]
-    Max = 2147483647,
 }

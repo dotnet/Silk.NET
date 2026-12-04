@@ -15,7 +15,4 @@ public enum CaptureMode : uint
 
     [NativeName("SPVC_CAPTURE_MODE_TAKE_OWNERSHIP")]
     TakeOwnership = 1,
-
-    [NativeName("SPVC_CAPTURE_MODE_INT_MAX")]
-    IntMax = 2147483647,
 }

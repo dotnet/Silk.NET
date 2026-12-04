@@ -15,7 +15,4 @@ public enum SelectionControlShift : uint
 
     [NativeName("SpvSelectionControlDontFlattenShift")]
     DontFlattenShift = 1,
-
-    [NativeName("SpvSelectionControlMax")]
-    Max = 2147483647,
 }

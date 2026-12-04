@@ -33,7 +33,4 @@ public enum Dim : uint
 
     [NativeName("SpvDimTileImageDataEXT")]
     DimTileImageDataExt = 4173,
-
-    [NativeName("SpvDimMax")]
-    DimMax = 2147483647,
 }
