@@ -8,68 +8,69 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvImageOperandsMask_")]
+[Flags]
 public enum ImageOperandsMask : uint
 {
     [NativeName("SpvImageOperandsMaskNone")]
-    MaskNone = 0,
+    MaskNone = 0x0,
 
     [NativeName("SpvImageOperandsBiasMask")]
-    BiasMask = 1,
+    BiasMask = 0x1,
 
     [NativeName("SpvImageOperandsLodMask")]
-    LodMask = 2,
+    LodMask = 0x2,
 
     [NativeName("SpvImageOperandsGradMask")]
-    GradMask = 4,
+    GradMask = 0x4,
 
     [NativeName("SpvImageOperandsConstOffsetMask")]
-    ConstOffsetMask = 8,
+    ConstOffsetMask = 0x8,
 
     [NativeName("SpvImageOperandsOffsetMask")]
-    OffsetMask = 16,
+    OffsetMask = 0x10,
 
     [NativeName("SpvImageOperandsConstOffsetsMask")]
-    ConstOffsetsMask = 32,
+    ConstOffsetsMask = 0x20,
 
     [NativeName("SpvImageOperandsSampleMask")]
-    SampleMask = 64,
+    SampleMask = 0x40,
 
     [NativeName("SpvImageOperandsMinLodMask")]
-    MinLodMask = 128,
+    MinLodMask = 0x80,
 
     [NativeName("SpvImageOperandsMakeTexelAvailableMask")]
-    MakeTexelAvailableMask = 256,
+    MakeTexelAvailableMask = 0x100,
 
     [NativeName("SpvImageOperandsMakeTexelAvailableKHRMask")]
-    MakeTexelAvailableKhrMask = 256,
+    MakeTexelAvailableKhrMask = 0x100,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleMask")]
-    MakeTexelVisibleMask = 512,
+    MakeTexelVisibleMask = 0x200,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleKHRMask")]
-    MakeTexelVisibleKhrMask = 512,
+    MakeTexelVisibleKhrMask = 0x200,
 
     [NativeName("SpvImageOperandsNonPrivateTexelMask")]
-    NonPrivateTexelMask = 1024,
+    NonPrivateTexelMask = 0x400,
 
     [NativeName("SpvImageOperandsNonPrivateTexelKHRMask")]
-    NonPrivateTexelKhrMask = 1024,
+    NonPrivateTexelKhrMask = 0x400,
 
     [NativeName("SpvImageOperandsVolatileTexelMask")]
-    VolatileTexelMask = 2048,
+    VolatileTexelMask = 0x800,
 
     [NativeName("SpvImageOperandsVolatileTexelKHRMask")]
-    VolatileTexelKhrMask = 2048,
+    VolatileTexelKhrMask = 0x800,
 
     [NativeName("SpvImageOperandsSignExtendMask")]
-    SignExtendMask = 4096,
+    SignExtendMask = 0x1000,
 
     [NativeName("SpvImageOperandsZeroExtendMask")]
-    ZeroExtendMask = 8192,
+    ZeroExtendMask = 0x2000,
 
     [NativeName("SpvImageOperandsNontemporalMask")]
-    NontemporalMask = 16384,
+    NontemporalMask = 0x4000,
 
     [NativeName("SpvImageOperandsOffsetsMask")]
-    OffsetsMask = 65536,
+    OffsetsMask = 0x10000,
 }

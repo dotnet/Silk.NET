@@ -8,41 +8,42 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvMemoryAccessShift_")]
+[Flags]
 public enum MemoryAccessShift : uint
 {
     [NativeName("SpvMemoryAccessVolatileShift")]
-    VolatileShift = 0,
+    VolatileShift = 0x0,
 
     [NativeName("SpvMemoryAccessAlignedShift")]
-    AlignedShift = 1,
+    AlignedShift = 0x1,
 
     [NativeName("SpvMemoryAccessNontemporalShift")]
-    NontemporalShift = 2,
+    NontemporalShift = 0x2,
 
     [NativeName("SpvMemoryAccessMakePointerAvailableShift")]
-    MakePointerAvailableShift = 3,
+    MakePointerAvailableShift = 0x3,
 
     [NativeName("SpvMemoryAccessMakePointerAvailableKHRShift")]
-    MakePointerAvailableKhrShift = 3,
+    MakePointerAvailableKhrShift = 0x3,
 
     [NativeName("SpvMemoryAccessMakePointerVisibleShift")]
-    MakePointerVisibleShift = 4,
+    MakePointerVisibleShift = 0x4,
 
     [NativeName("SpvMemoryAccessMakePointerVisibleKHRShift")]
-    MakePointerVisibleKhrShift = 4,
+    MakePointerVisibleKhrShift = 0x4,
 
     [NativeName("SpvMemoryAccessNonPrivatePointerShift")]
-    NonPrivatePointerShift = 5,
+    NonPrivatePointerShift = 0x5,
 
     [NativeName("SpvMemoryAccessNonPrivatePointerKHRShift")]
-    NonPrivatePointerKhrShift = 5,
+    NonPrivatePointerKhrShift = 0x5,
 
     [NativeName("SpvMemoryAccessAliasScopeINTELMaskShift")]
-    AliasScopeIntelMaskShift = 16,
+    AliasScopeIntelMaskShift = 0x10,
 
     [NativeName("SpvMemoryAccessNoAliasINTELMaskShift")]
-    NoAliasIntelMaskShift = 17,
+    NoAliasIntelMaskShift = 0x11,
 
     [NativeName("SpvMemoryAccessMax")]
-    Max = 2147483647,
+    Max = 0x7FFFFFFF,
 }

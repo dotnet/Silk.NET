@@ -8,41 +8,42 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvMemoryAccessMask_")]
+[Flags]
 public enum MemoryAccessMask : uint
 {
     [NativeName("SpvMemoryAccessMaskNone")]
-    MaskNone = 0,
+    MaskNone = 0x0,
 
     [NativeName("SpvMemoryAccessVolatileMask")]
-    VolatileMask = 1,
+    VolatileMask = 0x1,
 
     [NativeName("SpvMemoryAccessAlignedMask")]
-    AlignedMask = 2,
+    AlignedMask = 0x2,
 
     [NativeName("SpvMemoryAccessNontemporalMask")]
-    NontemporalMask = 4,
+    NontemporalMask = 0x4,
 
     [NativeName("SpvMemoryAccessMakePointerAvailableMask")]
-    MakePointerAvailableMask = 8,
+    MakePointerAvailableMask = 0x8,
 
     [NativeName("SpvMemoryAccessMakePointerAvailableKHRMask")]
-    MakePointerAvailableKhrMask = 8,
+    MakePointerAvailableKhrMask = 0x8,
 
     [NativeName("SpvMemoryAccessMakePointerVisibleMask")]
-    MakePointerVisibleMask = 16,
+    MakePointerVisibleMask = 0x10,
 
     [NativeName("SpvMemoryAccessMakePointerVisibleKHRMask")]
-    MakePointerVisibleKhrMask = 16,
+    MakePointerVisibleKhrMask = 0x10,
 
     [NativeName("SpvMemoryAccessNonPrivatePointerMask")]
-    NonPrivatePointerMask = 32,
+    NonPrivatePointerMask = 0x20,
 
     [NativeName("SpvMemoryAccessNonPrivatePointerKHRMask")]
-    NonPrivatePointerKhrMask = 32,
+    NonPrivatePointerKhrMask = 0x20,
 
     [NativeName("SpvMemoryAccessAliasScopeINTELMaskMask")]
-    AliasScopeIntelMaskMask = 65536,
+    AliasScopeIntelMaskMask = 0x10000,
 
     [NativeName("SpvMemoryAccessNoAliasINTELMaskMask")]
-    NoAliasIntelMaskMask = 131072,
+    NoAliasIntelMaskMask = 0x20000,
 }

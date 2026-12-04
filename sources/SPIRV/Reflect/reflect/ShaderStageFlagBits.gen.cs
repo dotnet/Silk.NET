@@ -9,53 +9,56 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectShaderStageFlagBits")]
+[Flags]
 public enum ShaderStageFlagBits : uint
 {
+    None = 0x0,
+
     [NativeName("SPV_REFLECT_SHADER_STAGE_VERTEX_BIT")]
-    VertexBit = 1,
+    VertexBit = 0x1,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_TESSELLATION_CONTROL_BIT")]
-    TessellationControlBit = 2,
+    TessellationControlBit = 0x2,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_TESSELLATION_EVALUATION_BIT")]
-    TessellationEvaluationBit = 4,
+    TessellationEvaluationBit = 0x4,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_GEOMETRY_BIT")]
-    GeometryBit = 8,
+    GeometryBit = 0x8,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_FRAGMENT_BIT")]
-    FragmentBit = 16,
+    FragmentBit = 0x10,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_COMPUTE_BIT")]
-    ComputeBit = 32,
+    ComputeBit = 0x20,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_TASK_BIT_NV")]
-    TaskBitNv = 64,
+    TaskBitNv = 0x40,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_TASK_BIT_EXT")]
     TaskBitExt = TaskBitNv,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_MESH_BIT_NV")]
-    MeshBitNv = 128,
+    MeshBitNv = 0x80,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_MESH_BIT_EXT")]
     MeshBitExt = MeshBitNv,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_RAYGEN_BIT_KHR")]
-    RaygenBitKhr = 256,
+    RaygenBitKhr = 0x100,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_ANY_HIT_BIT_KHR")]
-    AnyHitBitKhr = 512,
+    AnyHitBitKhr = 0x200,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_CLOSEST_HIT_BIT_KHR")]
-    ClosestHitBitKhr = 1024,
+    ClosestHitBitKhr = 0x400,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_MISS_BIT_KHR")]
-    MissBitKhr = 2048,
+    MissBitKhr = 0x800,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_INTERSECTION_BIT_KHR")]
-    IntersectionBitKhr = 4096,
+    IntersectionBitKhr = 0x1000,
 
     [NativeName("SPV_REFLECT_SHADER_STAGE_CALLABLE_BIT_KHR")]
-    CallableBitKhr = 8192,
+    CallableBitKhr = 0x2000,
 }

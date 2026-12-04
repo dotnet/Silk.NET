@@ -8,17 +8,18 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvCooperativeMatrixReduceMask_")]
+[Flags]
 public enum CooperativeMatrixReduceMask : uint
 {
     [NativeName("SpvCooperativeMatrixReduceMaskNone")]
-    ReduceMaskNone = 0,
+    ReduceMaskNone = 0x0,
 
     [NativeName("SpvCooperativeMatrixReduceRowMask")]
-    ReduceRowMask = 1,
+    ReduceRowMask = 0x1,
 
     [NativeName("SpvCooperativeMatrixReduceColumnMask")]
-    ReduceColumnMask = 2,
+    ReduceColumnMask = 0x2,
 
     [NativeName("SpvCooperativeMatrixReduce2x2Mask")]
-    Reduce2x2Mask = 4,
+    Reduce2x2Mask = 0x4,
 }

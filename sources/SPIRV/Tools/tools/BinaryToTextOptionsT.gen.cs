@@ -8,41 +8,44 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_binary_to_text_options_t")]
+[Flags]
 public enum BinaryToTextOptionsT : uint
 {
+    None = 0x0,
+
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_NONE")]
-    BinaryToTextOptionNone = 1,
+    BinaryToTextOptionNone = 0x1,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_PRINT")]
-    BinaryToTextOptionPrint = 2,
+    BinaryToTextOptionPrint = 0x2,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_COLOR")]
-    BinaryToTextOptionColor = 4,
+    BinaryToTextOptionColor = 0x4,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_INDENT")]
-    BinaryToTextOptionIndent = 8,
+    BinaryToTextOptionIndent = 0x8,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_SHOW_BYTE_OFFSET")]
-    BinaryToTextOptionShowByteOffset = 16,
+    BinaryToTextOptionShowByteOffset = 0x10,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_NO_HEADER")]
-    BinaryToTextOptionNoHeader = 32,
+    BinaryToTextOptionNoHeader = 0x20,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_FRIENDLY_NAMES")]
-    BinaryToTextOptionFriendlyNames = 64,
+    BinaryToTextOptionFriendlyNames = 0x40,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_COMMENT")]
-    BinaryToTextOptionComment = 128,
+    BinaryToTextOptionComment = 0x80,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_NESTED_INDENT")]
-    BinaryToTextOptionNestedIndent = 256,
+    BinaryToTextOptionNestedIndent = 0x100,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_REORDER_BLOCKS")]
-    BinaryToTextOptionReorderBlocks = 512,
+    BinaryToTextOptionReorderBlocks = 0x200,
 
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_HANDLE_UNKNOWN_OPCODES")]
-    BinaryToTextOptionHandleUnknownOpcodes = 1024,
+    BinaryToTextOptionHandleUnknownOpcodes = 0x400,
 
     [NativeName("SPV_FORCE_32BIT_spv_binary_to_text_options_t")]
-    Force32BitSpvBinaryToTextOptionsT = 2147483647,
+    Force32BitSpvBinaryToTextOptionsT = 0x7FFFFFFF,
 }
