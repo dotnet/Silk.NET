@@ -7,11 +7,10 @@ TODO_DEFINE_MACROS=HERE
 ../header.txt
 
 --include-directory
-../../../submodules/assimp/include
-../include
+../../../submodules/spirv-reflect
 
 --with-callconv
 *=Winapi
 
 --with-librarypath
-*=assimp
+*=spirv-reflect
