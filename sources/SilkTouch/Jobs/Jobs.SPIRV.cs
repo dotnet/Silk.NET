@@ -86,6 +86,10 @@ internal static partial class Jobs
                             RewriteMemberValues = true,
                             SortMembers = true,
                             IdentifyFlags = true,
+                            FlagsOverrides = new Dictionary<string, bool>()
+                            {
+                                ["SpvKernelEnqueueFlags_"] = true,
+                            },
                         }
                     )
                     .AddVTables()
