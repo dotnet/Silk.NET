@@ -1,8 +1,6 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using static Silk.NET.SilkTouch.SilkConstants;
-
 namespace Silk.NET.SilkTouch.Jobs;
 
 internal static partial class Jobs
@@ -48,6 +46,7 @@ internal static partial class Jobs
                             NameOverrides = new Dictionary<string, string>()
                             {
                                 ["aiReturn_OUTOFMEMORY"] = "OutOfMemory",
+                                ["aiString"] = "AssimpString",
                             },
                             Affixes = new()
                             {

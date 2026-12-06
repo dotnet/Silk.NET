@@ -7,30 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.Assimp.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "String"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "AssimpString"/> struct.</summary>
 public static unsafe partial class aiStringTests
 {
-    /// <summary>Validates that the <see cref = "String"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "AssimpString"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<String>(), Is.EqualTo(sizeof(String)));
+        Assert.That(Marshal.SizeOf<AssimpString>(), Is.EqualTo(sizeof(AssimpString)));
     }
 
-    /// <summary>Validates that the <see cref = "String"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "AssimpString"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(String).IsLayoutSequential, Is.True);
+        Assert.That(typeof(AssimpString).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "String"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "AssimpString"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(String), Is.EqualTo(1028));
+        Assert.That(sizeof(AssimpString), Is.EqualTo(1028));
     }
 }

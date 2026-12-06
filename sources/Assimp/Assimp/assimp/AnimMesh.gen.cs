@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct AnimMesh
 {
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mVertices")]
     public System.Numerics.Vector3* MVertices;

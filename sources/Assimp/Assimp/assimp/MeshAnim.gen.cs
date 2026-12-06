@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct MeshAnim
 {
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mNumKeys")]
     public uint MNumKeys;

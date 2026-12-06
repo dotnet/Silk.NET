@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct NodeAnim
 {
     [NativeName("mNodeName")]
-    public String MNodeName;
+    public AssimpString MNodeName;
 
     [NativeName("mNumPositionKeys")]
     public uint MNumPositionKeys;

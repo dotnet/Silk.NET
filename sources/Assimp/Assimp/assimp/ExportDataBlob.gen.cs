@@ -18,7 +18,7 @@ public unsafe partial struct ExportDataBlob
     public void* Data;
 
     [NativeName("name")]
-    public String Name;
+    public AssimpString Name;
 
     [NativeName("next")]
     public ExportDataBlob* Next;

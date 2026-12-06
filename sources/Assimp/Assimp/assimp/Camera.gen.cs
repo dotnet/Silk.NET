@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public partial struct Camera
 {
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mPosition")]
     public System.Numerics.Vector3 MPosition;

@@ -9,11 +9,11 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiString")]
-public partial struct String
+public partial struct AssimpString
 {
     [NativeName("length")]
     public uint Length;
 
     [NativeName("data")]
-    public StringData Data;
+    public AssimpStringData Data;
 }

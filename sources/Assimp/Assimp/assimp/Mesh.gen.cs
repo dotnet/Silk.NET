@@ -54,7 +54,7 @@ public unsafe partial struct Mesh
     public uint MMaterialIndex;
 
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mNumAnimMeshes")]
     public uint MNumAnimMeshes;
@@ -69,5 +69,5 @@ public unsafe partial struct Mesh
     public Silk.NET.Maths.Box3D<float> MAabb;
 
     [NativeName("mTextureCoordsNames")]
-    public String** MTextureCoordsNames;
+    public AssimpString** MTextureCoordsNames;
 }

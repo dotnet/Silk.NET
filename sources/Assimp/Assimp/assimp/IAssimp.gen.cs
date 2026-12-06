@@ -199,11 +199,11 @@ public unsafe partial interface IAssimp
 
         [NativeName("aiGetExtensionList")]
         [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
-        static abstract void GetExtensionList(String* szOut);
+        static abstract void GetExtensionList(AssimpString* szOut);
 
         [NativeName("aiGetExtensionList")]
         [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
-        static abstract void GetExtensionList(Ref<String> szOut);
+        static abstract void GetExtensionList(Ref<AssimpString> szOut);
 
         [NativeName("aiGetImporterDesc")]
         [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
@@ -324,7 +324,7 @@ public unsafe partial interface IAssimp
             sbyte* pKey,
             uint type,
             uint index,
-            String* pOut
+            AssimpString* pOut
         );
 
         [NativeName("aiGetMaterialString")]
@@ -334,7 +334,7 @@ public unsafe partial interface IAssimp
             Ref<sbyte> pKey,
             uint type,
             uint index,
-            Ref<String> pOut
+            Ref<AssimpString> pOut
         );
 
         [NativeName("aiGetMaterialTexture")]
@@ -343,7 +343,7 @@ public unsafe partial interface IAssimp
             Material* mat,
             TextureType type,
             uint index,
-            String* path,
+            AssimpString* path,
             TextureMapping* mapping,
             uint* uvindex,
             float* blend,
@@ -358,7 +358,7 @@ public unsafe partial interface IAssimp
             Ref<Material> mat,
             TextureType type,
             uint index,
-            Ref<String> path,
+            Ref<AssimpString> path,
             Ref<TextureMapping> mapping,
             Ref<uint> uvindex,
             Ref<float> blend,
@@ -1140,7 +1140,7 @@ public unsafe partial interface IAssimp
         static abstract void SetImportPropertyString(
             PropertyStore* store,
             sbyte* szName,
-            String* st
+            AssimpString* st
         );
 
         [NativeName("aiSetImportPropertyString")]
@@ -1148,7 +1148,7 @@ public unsafe partial interface IAssimp
         static abstract void SetImportPropertyString(
             Ref<PropertyStore> store,
             Ref<sbyte> szName,
-            Ref<String> st
+            Ref<AssimpString> st
         );
 
         [NativeName("aiTextureTypeToString")]
@@ -1709,11 +1709,11 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiGetExtensionList")]
     [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
-    void GetExtensionList(String* szOut);
+    void GetExtensionList(AssimpString* szOut);
 
     [NativeName("aiGetExtensionList")]
     [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
-    void GetExtensionList(Ref<String> szOut);
+    void GetExtensionList(Ref<AssimpString> szOut);
 
     [NativeName("aiGetImporterDesc")]
     [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
@@ -1829,7 +1829,13 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiGetMaterialString")]
     [NativeFunction("assimp", EntryPoint = "aiGetMaterialString")]
-    Return GetMaterialString(Material* pMat, sbyte* pKey, uint type, uint index, String* pOut);
+    Return GetMaterialString(
+        Material* pMat,
+        sbyte* pKey,
+        uint type,
+        uint index,
+        AssimpString* pOut
+    );
 
     [NativeName("aiGetMaterialString")]
     [NativeFunction("assimp", EntryPoint = "aiGetMaterialString")]
@@ -1838,7 +1844,7 @@ public unsafe partial interface IAssimp
         Ref<sbyte> pKey,
         uint type,
         uint index,
-        Ref<String> pOut
+        Ref<AssimpString> pOut
     );
 
     [NativeName("aiGetMaterialTexture")]
@@ -1847,7 +1853,7 @@ public unsafe partial interface IAssimp
         Material* mat,
         TextureType type,
         uint index,
-        String* path,
+        AssimpString* path,
         TextureMapping* mapping,
         uint* uvindex,
         float* blend,
@@ -1862,7 +1868,7 @@ public unsafe partial interface IAssimp
         Ref<Material> mat,
         TextureType type,
         uint index,
-        Ref<String> path,
+        Ref<AssimpString> path,
         Ref<TextureMapping> mapping,
         Ref<uint> uvindex,
         Ref<float> blend,
@@ -2540,11 +2546,11 @@ public unsafe partial interface IAssimp
 
     [NativeName("aiSetImportPropertyString")]
     [NativeFunction("assimp", EntryPoint = "aiSetImportPropertyString")]
-    void SetImportPropertyString(PropertyStore* store, sbyte* szName, String* st);
+    void SetImportPropertyString(PropertyStore* store, sbyte* szName, AssimpString* st);
 
     [NativeName("aiSetImportPropertyString")]
     [NativeFunction("assimp", EntryPoint = "aiSetImportPropertyString")]
-    void SetImportPropertyString(Ref<PropertyStore> store, Ref<sbyte> szName, Ref<String> st);
+    void SetImportPropertyString(Ref<PropertyStore> store, Ref<sbyte> szName, Ref<AssimpString> st);
 
     [NativeName("aiTextureTypeToString")]
     [NativeFunction("assimp", EntryPoint = "aiTextureTypeToString")]

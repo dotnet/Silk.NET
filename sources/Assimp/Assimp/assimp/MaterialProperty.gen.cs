@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct MaterialProperty
 {
     [NativeName("mKey")]
-    public String MKey;
+    public AssimpString MKey;
 
     [NativeName("mSemantic")]
     public uint MSemantic;

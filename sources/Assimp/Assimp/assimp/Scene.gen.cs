@@ -57,7 +57,7 @@ public unsafe partial struct Scene
     public Metadata* MMetaData;
 
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mNumSkeletons")]
     public uint MNumSkeletons;

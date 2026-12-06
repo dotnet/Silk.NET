@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct Node
 {
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mTransformation")]
     public System.Numerics.Matrix4x4 MTransformation;

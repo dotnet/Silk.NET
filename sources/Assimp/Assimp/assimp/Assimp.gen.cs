@@ -339,16 +339,16 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
 
         [NativeName("aiGetExtensionList")]
         [DllImport("assimp", ExactSpelling = true, EntryPoint = "aiGetExtensionList")]
-        public static extern void GetExtensionList(String* szOut);
+        public static extern void GetExtensionList(AssimpString* szOut);
 
         [NativeName("aiGetExtensionList")]
         [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void GetExtensionList(Ref<String> szOut)
+        public static void GetExtensionList(Ref<AssimpString> szOut)
         {
-            fixed (String* __dsl_szOut = szOut)
+            fixed (AssimpString* __dsl_szOut = szOut)
             {
                 GetExtensionList(__dsl_szOut);
             }
@@ -555,7 +555,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             sbyte* pKey,
             uint type,
             uint index,
-            String* pOut
+            AssimpString* pOut
         );
 
         [NativeName("aiGetMaterialString")]
@@ -568,10 +568,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Ref<sbyte> pKey,
             uint type,
             uint index,
-            Ref<String> pOut
+            Ref<AssimpString> pOut
         )
         {
-            fixed (String* __dsl_pOut = pOut)
+            fixed (AssimpString* __dsl_pOut = pOut)
             fixed (sbyte* __dsl_pKey = pKey)
             fixed (Material* __dsl_pMat = pMat)
             {
@@ -585,7 +585,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Material* mat,
             TextureType type,
             uint index,
-            String* path,
+            AssimpString* path,
             TextureMapping* mapping,
             uint* uvindex,
             float* blend,
@@ -603,7 +603,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Ref<Material> mat,
             TextureType type,
             uint index,
-            Ref<String> path,
+            Ref<AssimpString> path,
             Ref<TextureMapping> mapping,
             Ref<uint> uvindex,
             Ref<float> blend,
@@ -618,7 +618,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (float* __dsl_blend = blend)
             fixed (uint* __dsl_uvindex = uvindex)
             fixed (TextureMapping* __dsl_mapping = mapping)
-            fixed (String* __dsl_path = path)
+            fixed (AssimpString* __dsl_path = path)
             fixed (Material* __dsl_mat = mat)
             {
                 return (Return)GetMaterialTexture(
@@ -2044,7 +2044,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static extern void SetImportPropertyString(
             PropertyStore* store,
             sbyte* szName,
-            String* st
+            AssimpString* st
         );
 
         [NativeName("aiSetImportPropertyString")]
@@ -2055,10 +2055,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void SetImportPropertyString(
             Ref<PropertyStore> store,
             Ref<sbyte> szName,
-            Ref<String> st
+            Ref<AssimpString> st
         )
         {
-            fixed (String* __dsl_st = st)
+            fixed (AssimpString* __dsl_st = st)
             fixed (sbyte* __dsl_szName = szName)
             fixed (PropertyStore* __dsl_store = store)
             {
@@ -3095,14 +3095,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void GetExtensionList(String* szOut) => T.GetExtensionList(szOut);
+        public void GetExtensionList(AssimpString* szOut) => T.GetExtensionList(szOut);
 
         [NativeName("aiGetExtensionList")]
         [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void GetExtensionList(Ref<String> szOut) => T.GetExtensionList(szOut);
+        public void GetExtensionList(Ref<AssimpString> szOut) => T.GetExtensionList(szOut);
 
         [NativeName("aiGetImporterDesc")]
         [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
@@ -3274,7 +3274,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             sbyte* pKey,
             uint type,
             uint index,
-            String* pOut
+            AssimpString* pOut
         ) => T.GetMaterialString(pMat, pKey, type, index, pOut);
 
         [NativeName("aiGetMaterialString")]
@@ -3287,7 +3287,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Ref<sbyte> pKey,
             uint type,
             uint index,
-            Ref<String> pOut
+            Ref<AssimpString> pOut
         ) => T.GetMaterialString(pMat, pKey, type, index, pOut);
 
         [NativeName("aiGetMaterialTexture")]
@@ -3299,7 +3299,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Material* mat,
             TextureType type,
             uint index,
-            String* path,
+            AssimpString* path,
             TextureMapping* mapping,
             uint* uvindex,
             float* blend,
@@ -3329,7 +3329,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Ref<Material> mat,
             TextureType type,
             uint index,
-            Ref<String> path,
+            Ref<AssimpString> path,
             Ref<TextureMapping> mapping,
             Ref<uint> uvindex,
             Ref<float> blend,
@@ -4495,8 +4495,11 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void SetImportPropertyString(PropertyStore* store, sbyte* szName, String* st) =>
-            T.SetImportPropertyString(store, szName, st);
+        public void SetImportPropertyString(
+            PropertyStore* store,
+            sbyte* szName,
+            AssimpString* st
+        ) => T.SetImportPropertyString(store, szName, st);
 
         [NativeName("aiSetImportPropertyString")]
         [NativeFunction("assimp", EntryPoint = "aiSetImportPropertyString")]
@@ -4506,7 +4509,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public void SetImportPropertyString(
             Ref<PropertyStore> store,
             Ref<sbyte> szName,
-            Ref<String> st
+            Ref<AssimpString> st
         ) => T.SetImportPropertyString(store, szName, st);
 
         [NativeName("aiTextureTypeToString")]
@@ -5500,7 +5503,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void GetExtensionList(String* szOut) =>
+        public static void GetExtensionList(AssimpString* szOut) =>
             Underlying.Value!.GetExtensionList(szOut);
 
         [NativeName("aiGetExtensionList")]
@@ -5508,9 +5511,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void GetExtensionList(Ref<String> szOut)
+        public static void GetExtensionList(Ref<AssimpString> szOut)
         {
-            fixed (String* __dsl_szOut = szOut)
+            fixed (AssimpString* __dsl_szOut = szOut)
             {
                 GetExtensionList(__dsl_szOut);
             }
@@ -5746,7 +5749,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             sbyte* pKey,
             uint type,
             uint index,
-            String* pOut
+            AssimpString* pOut
         ) => Underlying.Value!.GetMaterialString(pMat, pKey, type, index, pOut);
 
         [NativeName("aiGetMaterialString")]
@@ -5759,10 +5762,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Ref<sbyte> pKey,
             uint type,
             uint index,
-            Ref<String> pOut
+            Ref<AssimpString> pOut
         )
         {
-            fixed (String* __dsl_pOut = pOut)
+            fixed (AssimpString* __dsl_pOut = pOut)
             fixed (sbyte* __dsl_pKey = pKey)
             fixed (Material* __dsl_pMat = pMat)
             {
@@ -5779,7 +5782,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Material* mat,
             TextureType type,
             uint index,
-            String* path,
+            AssimpString* path,
             TextureMapping* mapping,
             uint* uvindex,
             float* blend,
@@ -5809,7 +5812,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             Ref<Material> mat,
             TextureType type,
             uint index,
-            Ref<String> path,
+            Ref<AssimpString> path,
             Ref<TextureMapping> mapping,
             Ref<uint> uvindex,
             Ref<float> blend,
@@ -5824,7 +5827,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
             fixed (float* __dsl_blend = blend)
             fixed (uint* __dsl_uvindex = uvindex)
             fixed (TextureMapping* __dsl_mapping = mapping)
-            fixed (String* __dsl_path = path)
+            fixed (AssimpString* __dsl_path = path)
             fixed (Material* __dsl_mat = mat)
             {
                 return (Return)GetMaterialTexture(
@@ -7466,7 +7469,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void SetImportPropertyString(
             PropertyStore* store,
             sbyte* szName,
-            String* st
+            AssimpString* st
         ) => Underlying.Value!.SetImportPropertyString(store, szName, st);
 
         [NativeName("aiSetImportPropertyString")]
@@ -7477,10 +7480,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         public static void SetImportPropertyString(
             Ref<PropertyStore> store,
             Ref<sbyte> szName,
-            Ref<String> st
+            Ref<AssimpString> st
         )
         {
-            fixed (String* __dsl_st = st)
+            fixed (AssimpString* __dsl_st = st)
             fixed (sbyte* __dsl_szName = szName)
             fixed (PropertyStore* __dsl_store = store)
             {
@@ -9259,9 +9262,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiGetExtensionList")]
     [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.GetExtensionList(String* szOut) =>
+    void IAssimp.GetExtensionList(AssimpString* szOut) =>
         (
-            (delegate* unmanaged<String*, void>)(
+            (delegate* unmanaged<AssimpString*, void>)(
                 _slots[19] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[19] = nativeContext.LoadFunction("aiGetExtensionList", "assimp")
@@ -9271,14 +9274,14 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiGetExtensionList")]
     [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void GetExtensionList(String* szOut) => DllImport.GetExtensionList(szOut);
+    public static void GetExtensionList(AssimpString* szOut) => DllImport.GetExtensionList(szOut);
 
     [NativeName("aiGetExtensionList")]
     [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.GetExtensionList(Ref<String> szOut)
+    void IAssimp.GetExtensionList(Ref<AssimpString> szOut)
     {
-        fixed (String* __dsl_szOut = szOut)
+        fixed (AssimpString* __dsl_szOut = szOut)
         {
             ((IAssimp)this).GetExtensionList(__dsl_szOut);
         }
@@ -9287,7 +9290,8 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiGetExtensionList")]
     [NativeFunction("assimp", EntryPoint = "aiGetExtensionList")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void GetExtensionList(Ref<String> szOut) => DllImport.GetExtensionList(szOut);
+    public static void GetExtensionList(Ref<AssimpString> szOut) =>
+        DllImport.GetExtensionList(szOut);
 
     [NativeName("aiGetImporterDesc")]
     [NativeFunction("assimp", EntryPoint = "aiGetImporterDesc")]
@@ -9679,10 +9683,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         sbyte* pKey,
         uint type,
         uint index,
-        String* pOut
+        AssimpString* pOut
     ) =>
         (
-            (delegate* unmanaged<Material*, sbyte*, uint, uint, String*, Return>)(
+            (delegate* unmanaged<Material*, sbyte*, uint, uint, AssimpString*, Return>)(
                 _slots[28] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[28] = nativeContext.LoadFunction("aiGetMaterialString", "assimp")
@@ -9697,7 +9701,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         sbyte* pKey,
         uint type,
         uint index,
-        String* pOut
+        AssimpString* pOut
     ) => DllImport.GetMaterialString(pMat, pKey, type, index, pOut);
 
     [NativeName("aiGetMaterialString")]
@@ -9708,10 +9712,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         Ref<sbyte> pKey,
         uint type,
         uint index,
-        Ref<String> pOut
+        Ref<AssimpString> pOut
     )
     {
-        fixed (String* __dsl_pOut = pOut)
+        fixed (AssimpString* __dsl_pOut = pOut)
         fixed (sbyte* __dsl_pKey = pKey)
         fixed (Material* __dsl_pMat = pMat)
         {
@@ -9728,7 +9732,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         Ref<sbyte> pKey,
         uint type,
         uint index,
-        Ref<String> pOut
+        Ref<AssimpString> pOut
     ) => DllImport.GetMaterialString(pMat, pKey, type, index, pOut);
 
     [NativeName("aiGetMaterialTexture")]
@@ -9738,7 +9742,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         Material* mat,
         TextureType type,
         uint index,
-        String* path,
+        AssimpString* path,
         TextureMapping* mapping,
         uint* uvindex,
         float* blend,
@@ -9751,7 +9755,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
                 Material*,
                 TextureType,
                 uint,
-                String*,
+                AssimpString*,
                 TextureMapping*,
                 uint*,
                 float*,
@@ -9772,7 +9776,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         Material* mat,
         TextureType type,
         uint index,
-        String* path,
+        AssimpString* path,
         TextureMapping* mapping,
         uint* uvindex,
         float* blend,
@@ -9800,7 +9804,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         Ref<Material> mat,
         TextureType type,
         uint index,
-        Ref<String> path,
+        Ref<AssimpString> path,
         Ref<TextureMapping> mapping,
         Ref<uint> uvindex,
         Ref<float> blend,
@@ -9815,7 +9819,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         fixed (float* __dsl_blend = blend)
         fixed (uint* __dsl_uvindex = uvindex)
         fixed (TextureMapping* __dsl_mapping = mapping)
-        fixed (String* __dsl_path = path)
+        fixed (AssimpString* __dsl_path = path)
         fixed (Material* __dsl_mat = mat)
         {
             return (Return)
@@ -9841,7 +9845,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
         Ref<Material> mat,
         TextureType type,
         uint index,
-        Ref<String> path,
+        Ref<AssimpString> path,
         Ref<TextureMapping> mapping,
         Ref<uint> uvindex,
         Ref<float> blend,
@@ -12597,9 +12601,9 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiSetImportPropertyString")]
     [NativeFunction("assimp", EntryPoint = "aiSetImportPropertyString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAssimp.SetImportPropertyString(PropertyStore* store, sbyte* szName, String* st) =>
+    void IAssimp.SetImportPropertyString(PropertyStore* store, sbyte* szName, AssimpString* st) =>
         (
-            (delegate* unmanaged<PropertyStore*, sbyte*, String*, void>)(
+            (delegate* unmanaged<PropertyStore*, sbyte*, AssimpString*, void>)(
                 _slots[93] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[93] = nativeContext.LoadFunction("aiSetImportPropertyString", "assimp")
@@ -12609,8 +12613,11 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("aiSetImportPropertyString")]
     [NativeFunction("assimp", EntryPoint = "aiSetImportPropertyString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void SetImportPropertyString(PropertyStore* store, sbyte* szName, String* st) =>
-        DllImport.SetImportPropertyString(store, szName, st);
+    public static void SetImportPropertyString(
+        PropertyStore* store,
+        sbyte* szName,
+        AssimpString* st
+    ) => DllImport.SetImportPropertyString(store, szName, st);
 
     [NativeName("aiSetImportPropertyString")]
     [NativeFunction("assimp", EntryPoint = "aiSetImportPropertyString")]
@@ -12618,10 +12625,10 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     void IAssimp.SetImportPropertyString(
         Ref<PropertyStore> store,
         Ref<sbyte> szName,
-        Ref<String> st
+        Ref<AssimpString> st
     )
     {
-        fixed (String* __dsl_st = st)
+        fixed (AssimpString* __dsl_st = st)
         fixed (sbyte* __dsl_szName = szName)
         fixed (PropertyStore* __dsl_store = store)
         {
@@ -12635,7 +12642,7 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     public static void SetImportPropertyString(
         Ref<PropertyStore> store,
         Ref<sbyte> szName,
-        Ref<String> st
+        Ref<AssimpString> st
     ) => DllImport.SetImportPropertyString(store, szName, st);
 
     [NativeName("aiTextureTypeToString")]

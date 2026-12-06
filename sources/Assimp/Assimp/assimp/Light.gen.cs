@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public partial struct Light
 {
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mType")]
     public LightSourceType MType;

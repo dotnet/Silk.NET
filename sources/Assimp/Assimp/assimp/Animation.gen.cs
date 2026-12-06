@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct Animation
 {
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mDuration")]
     public double MDuration;

@@ -12,7 +12,7 @@ namespace Silk.NET.Assimp;
 public unsafe partial struct Skeleton
 {
     [NativeName("mName")]
-    public String MName;
+    public AssimpString MName;
 
     [NativeName("mNumBones")]
     public uint MNumBones;

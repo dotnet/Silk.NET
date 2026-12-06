@@ -10,7 +10,7 @@ namespace Silk.NET.Assimp;
 
 [NativeName("_data_e__FixedBuffer")]
 [InlineArray(1024)]
-public partial struct StringData
+public partial struct AssimpStringData
 {
     [NativeName("e0")]
     public sbyte E0;

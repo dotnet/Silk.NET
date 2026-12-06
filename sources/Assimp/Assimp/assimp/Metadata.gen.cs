@@ -15,7 +15,7 @@ public unsafe partial struct Metadata
     public uint MNumProperties;
 
     [NativeName("mKeys")]
-    public String* MKeys;
+    public AssimpString* MKeys;
 
     [NativeName("mValues")]
     public MetadataEntry* MValues;

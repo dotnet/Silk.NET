@@ -24,5 +24,5 @@ public unsafe partial struct Texture
     public Texel* PcData;
 
     [NativeName("mFilename")]
-    public String MFilename;
+    public AssimpString MFilename;
 }
