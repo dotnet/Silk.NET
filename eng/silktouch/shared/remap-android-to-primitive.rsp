@@ -1,0 +1,4 @@
+--remap
+AHardwareBuffer*=void*
+AIBinder*=void*
+ANativeWindow*=void*

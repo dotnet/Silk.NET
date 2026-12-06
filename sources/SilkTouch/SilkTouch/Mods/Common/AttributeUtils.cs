@@ -315,6 +315,9 @@ public static class AttributeUtils
         string nativeName
     )
     {
+        // C/C++ names can't start with @ and C# names starting with @ are represented without them in the semantic model
+        nativeName = nativeName.TrimStart('@');
+
         var nativeNameAttribute = AttributeList([
             Attribute(
                 IdentifierName("NativeName"),
@@ -531,5 +534,12 @@ public static class AttributeUtils
                     )
                 )
         )
+    );
+
+    /// <summary>
+    /// Gets an attribute list representing a <see cref="System.Diagnostics.CodeAnalysis.UnscopedRefAttribute"/>.
+    /// </summary>
+    public static readonly AttributeListSyntax UnscopedRef = AttributeList(
+        SingletonSeparatedList(Attribute(IdentifierName("UnscopedRef")))
     );
 }

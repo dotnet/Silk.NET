@@ -35,6 +35,6 @@ public unsafe partial struct DisplayMode
     [NativeName("refresh_rate_denominator")]
     public int RefreshRateDenominator;
 
-    [NativeName("@internal")]
-    public DisplayModeDataHandle @internal;
+    [NativeName("internal")]
+    public DisplayModeDataHandle Internal;
 }
