@@ -130,7 +130,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                             .WithAttributeLists(
                                 structNode.AttributeLists.AddReferencedNameAffix(
                                     NameAffixType.Prefix,
-                                    "NestedStructParent",
+                                    NameAffixes.NestedStructParent,
                                     node.Identifier.ToString()
                                 )
                             )

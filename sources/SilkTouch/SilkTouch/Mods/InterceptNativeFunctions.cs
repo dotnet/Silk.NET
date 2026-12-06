@@ -50,7 +50,7 @@ public class InterceptNativeFunctions(InterceptNativeFunctions.Configuration con
         ctx.SourceProject = proj;
     }
 
-    class Rewriter(Configuration cfg) : CSharpSyntaxRewriter
+    private class Rewriter(Configuration cfg) : CSharpSyntaxRewriter
     {
         private List<MethodDeclarationSyntax> _newMethods = [];
 
@@ -124,7 +124,7 @@ public class InterceptNativeFunctions(InterceptNativeFunctions.Configuration con
             return node.WithAttributeLists(
                 node.AttributeLists.AddNameAffix(
                     NameAffixType.Suffix,
-                    "InterceptedFunction",
+                    NameAffixes.InterceptedFunction,
                     "Internal"
                 )
             );
