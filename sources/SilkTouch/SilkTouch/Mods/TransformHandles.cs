@@ -228,7 +228,7 @@ public class TransformHandles(
                 .WithAttributeLists(
                     node.AttributeLists.AddNameAffix(
                         NameAffixType.Suffix,
-                        SilkTouchNameAffixes.HandleType,
+                        NameAffixes.HandleType,
                         "Handle"
                     )
                 )

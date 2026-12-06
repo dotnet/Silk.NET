@@ -47,7 +47,7 @@ internal static partial class Jobs
                         {
                             Affixes = new()
                             {
-                                [SilkTouchNameAffixes.SharedPrefix] = new() { Remove = true },
+                                [NameAffixes.SharedPrefix] = new() { Remove = true },
                             },
                         }
                     )

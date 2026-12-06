@@ -124,7 +124,7 @@ public class InterceptNativeFunctions(InterceptNativeFunctions.Configuration con
             return node.WithAttributeLists(
                 node.AttributeLists.AddNameAffix(
                     NameAffixType.Suffix,
-                    SilkTouchNameAffixes.InterceptedFunction,
+                    NameAffixes.InterceptedFunction,
                     "Internal"
                 )
             );

@@ -6,7 +6,7 @@ namespace Silk.NET.SilkTouch;
 /// <summary>
 /// Contains the name affix category names used by SilkTouch.
 /// </summary>
-public static class SilkTouchNameAffixes
+public static class NameAffixes
 {
     /// <summary>
     /// The name of the FunctionPointerDelegateType name affix category.

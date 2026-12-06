@@ -643,7 +643,7 @@ public class IdentifySharedPrefixes(IdentifySharedPrefixes.Configuration config)
 
             return memberAttributeLists.AddNameAffix(
                 NameAffixType.Prefix,
-                SilkTouchNameAffixes.SharedPrefix,
+                NameAffixes.SharedPrefix,
                 prefix,
                 true
             );
