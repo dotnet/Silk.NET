@@ -117,7 +117,7 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
             _ => throw new ArgumentOutOfRangeException(nameof(button), button, null)
         };
 
-        AddButtonEvent(pointerButton, timestamp, evt.Down > 0, evt.Down / 255f);
+        AddButtonEvent(pointerButton, timestamp, evt.Down > 0, evt.Down > 0 ? 1 : 0);
     }
 
     private enum SdlPenButton : byte

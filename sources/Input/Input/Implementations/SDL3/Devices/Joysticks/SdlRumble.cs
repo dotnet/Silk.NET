@@ -80,7 +80,6 @@ internal unsafe class SdlRumble : IReadOnlyList<IMotor>
         var left = motorFrequencies[0];
         var right = motorFrequencies[1];
         _rumbleRequests.Add(new RumbleRequest(left, right));
-        _setRumble(_nativeBackend, _handle, left, right);
     }
 
     private static void SetJoystickRumble(ISdl backend, void* handle, ushort left, ushort right)
