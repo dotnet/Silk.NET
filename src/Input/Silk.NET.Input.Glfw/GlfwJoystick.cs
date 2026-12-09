@@ -9,7 +9,7 @@ namespace Silk.NET.Input.Glfw
 {
     internal class GlfwJoystick : IJoystick, IDisposable
     {
-        private bool _connected;
+        private bool _lastReportedConnected;
 
         public GlfwJoystick(int i)
         {
@@ -18,7 +18,7 @@ namespace Silk.NET.Input.Glfw
             Buttons = new Button[0];
             Hats = new Hat[0];
 
-            IsConnected = _connected = GlfwProvider.GLFW.Value.JoystickPresent(i) &&
+            IsConnected = _lastReportedConnected = GlfwProvider.GLFW.Value.JoystickPresent(i) &&
                                        !GlfwProvider.GLFW.Value.JoystickIsGamepad(i);
         }
 
@@ -43,9 +43,9 @@ namespace Silk.NET.Input.Glfw
         {
             if (!IsConnected)
             {
-                if (_connected)
+                if (_lastReportedConnected)
                 {
-                    OnConnectionChanged?.Invoke(this, _connected = false);
+                    OnConnectionChanged?.Invoke(this, _lastReportedConnected = false);
                 }
 
                 return;
@@ -106,9 +106,9 @@ namespace Silk.NET.Input.Glfw
                 }
             }
 
-            if (!_connected)
+            if (!_lastReportedConnected)
             {
-                OnConnectionChanged?.Invoke(this, _connected = true);
+                OnConnectionChanged?.Invoke(this, _lastReportedConnected = true);
             }
         }
 
