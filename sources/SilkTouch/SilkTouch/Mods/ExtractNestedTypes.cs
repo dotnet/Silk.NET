@@ -41,12 +41,12 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                     ?? throw new InvalidOperationException("Visit returned null.")
             ).Project;
 
-            foreach (var newStruct in rewriter.ExtractedNestedStructs)
+            foreach (var newType in rewriter.ExtractedNestedTypes)
             {
-                // Add new documents for each nested struct
+                // Add new documents for each nested type
                 project = project
                     .AddDocument(
-                        $"{newStruct.Identifier}.gen.cs",
+                        $"{newType.Identifier}.gen.cs",
                         documentFactories.Source.PopulateDocument(
                             CompilationUnit()
                                 .WithMembers(
@@ -58,24 +58,22 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                                                     )
                                                 )
                                                 .WithMembers(
-                                                    SingletonList<MemberDeclarationSyntax>(
-                                                        newStruct
-                                                    )
+                                                    SingletonList<MemberDeclarationSyntax>(newType)
                                                 )
                                         )
-                                        : SingletonList<MemberDeclarationSyntax>(newStruct)
+                                        : SingletonList<MemberDeclarationSyntax>(newType)
                                 )
                         ),
-                        // Place extracted struct next to the original file it came from
+                        // Place extracted type next to the original file it came from
                         filePath: project.FullPath(
-                            $"{file.AsSpan()[..file.LastIndexOf('/')]}/{newStruct.Identifier}.gen.cs"
+                            $"{file.AsSpan()[..file.LastIndexOf('/')]}/{newType.Identifier}.gen.cs"
                         )
                     )
                     .Project;
             }
 
             rewriter.Namespace = null;
-            rewriter.ExtractedNestedStructs.Clear();
+            rewriter.ExtractedNestedTypes.Clear();
         }
 
         ctx.SourceProject = project;
@@ -85,7 +83,10 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
     {
         private readonly Dictionary<string, string> _typeRenames = [];
 
-        public List<StructDeclarationSyntax> ExtractedNestedStructs { get; } = [];
+        /// <summary>
+        /// Types identified to be nested and already removed from their originating type.
+        /// </summary>
+        public List<TypeDeclarationSyntax> ExtractedNestedTypes { get; } = [];
 
         public string? Namespace { get; set; }
 
@@ -100,17 +101,14 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
         public override SyntaxNode? VisitStructDeclaration(StructDeclarationSyntax node)
         {
             // Extract nested structs
-            // This will do two things:
-            // 1. Remove the nested structs from the original struct
-            // 2. Add them to the ExtractedNestedStructs list to be processed later
-            var nextExtractedNestedIdx = ExtractedNestedStructs.Count;
+            var nextExtractedNestedIdx = ExtractedNestedTypes.Count;
             var members = node.Members;
             for (var i = 0; i < members.Count; i++)
             {
                 var member = members[i];
                 if (
                     member is not StructDeclarationSyntax structNode
-                    || GeneratedNestedTypeRegex().Match(structNode.Identifier.ToString())
+                    || ClangSharpNestedTypeRegex().Match(structNode.Identifier.ToString())
                         is not { Success: true, Groups.Count: 3 } match
                 )
                 {
@@ -132,17 +130,17 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                             )
                     ) as StructDeclarationSyntax
                     ?? structNode;
-                ExtractedNestedStructs.Add(structNode);
+                ExtractedNestedTypes.Add(structNode);
                 members = members.RemoveAt(i--);
             }
 
             var ret = base.VisitStructDeclaration(node.WithMembers(members));
-            for (var i = nextExtractedNestedIdx; i < ExtractedNestedStructs.Count; i++)
+            for (var i = nextExtractedNestedIdx; i < ExtractedNestedTypes.Count; i++)
             {
                 if (
                     _typeRenames
                         .FirstOrDefault(x =>
-                            x.Value == ExtractedNestedStructs[i].Identifier.ToString()
+                            x.Value == ExtractedNestedTypes[i].Identifier.ToString()
                         )
                         .Key
                     is not { } key
@@ -158,6 +156,6 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
         }
 
         [GeneratedRegex("^_([a-zA-Z0-9_]*)_e__(Union|Struct|FixedBuffer)$")]
-        private partial Regex GeneratedNestedTypeRegex();
+        private partial Regex ClangSharpNestedTypeRegex();
     }
 }
