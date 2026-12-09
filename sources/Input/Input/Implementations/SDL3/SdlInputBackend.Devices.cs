@@ -81,14 +81,14 @@ internal partial class SdlInputBackend
         }
         catch (Exception e)
         {
-            InputLog.Error($"Failed to create device {nameof(T)} with id '{id}': {e}");
+            InputLog.Error($"Failed to create device {typeof(T).Name} with id '{id}': {e}");
             device = null;
             return false;
         }
 
         if (device is null)
         {
-            InputLog.Error($"Failed to create device {nameof(T)} with id '{id}'");
+            InputLog.Error($"Failed to create device {typeof(T).Name} with id '{id}'");
             return false;
         }
 
@@ -98,7 +98,7 @@ internal partial class SdlInputBackend
         }
         catch (Exception e)
         {
-            InputLog.Error($"Failed to initialize device {nameof(T)} with id '{id}': {e}");
+            InputLog.Error($"Failed to initialize device {typeof(T).Name} with id '{id}': {e}");
             device.Dispose();
             device = null;
             return false;

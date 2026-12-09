@@ -199,13 +199,7 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
         if (joystickHandle.Handle == null)
         {
             var error = NativeBackend.GetError();
-            string? errorStr = null;
-            if (error.Native != null)
-            {
-                errorStr = error.ReadToString();
-                NativeBackend.Free(error.Native);
-            }
-
+            var errorStr = error.Native != null ? error.ReadToString() : null;
             throw new Exception($"Failed to open joystick: {errorStr ?? "Unknown error."}");
         }
 
