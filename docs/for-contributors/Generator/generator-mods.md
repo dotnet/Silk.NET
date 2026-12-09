@@ -314,11 +314,8 @@ its results in the mod order.
 
 Mod categories: Creation
 
-This mod extracts unions, fixed buffers, and anonymous structs output `ClangScraper` into their own files as non-nested
-structs.
-
-Contrary to the name, this mod currently does not extract nested types into their own files as non-nested types. We may
-add this functionality in the future to this mod if there is the need.
+This mod extracts nested types into their own files as non-nested types. This mod also has special for unions, fixed
+buffers, and anonymous structs output by `ClangScraper`.
 
 Examples for how `ExtractNestedTypes` works can be found in the `ExtractNestedTypesTests` test cases.
 
