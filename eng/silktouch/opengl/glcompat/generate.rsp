@@ -21,4 +21,4 @@ Silk.NET.OpenGL
 ../../../../tests/OpenGL/glcompat
 
 --traverse
-../../../include/glcompat/OpenGL/gl.h
+../include/glcompat/OpenGL/gl.h

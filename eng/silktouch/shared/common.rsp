@@ -15,8 +15,12 @@
 exclude-com-proxies
 exclude-empty-records
 exclude-enum-operators
+exclude-funcs-with-body
+exclude-using-statics-for-enums
+exclude-using-statics-for-guid-members
 generate-aggressive-inlining
 generate-cpp-attributes
+generate-file-scoped-namespaces
 generate-macro-bindings
 generate-marker-interfaces
 generate-native-inheritance-attribute
@@ -25,7 +29,5 @@ generate-unmanaged-constants
 generate-vtbl-index-attribute
 log-potential-typedef-remappings
 multi-file
-trimmable-vtbls
 preview-codegen
-generate-file-scoped-namespaces
-exclude-using-statics-for-enums
+trimmable-vtbls

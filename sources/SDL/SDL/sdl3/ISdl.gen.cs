@@ -10236,7 +10236,7 @@ public unsafe partial interface ISdl
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
         static abstract byte VulkanGetPresentationSupport(
             void* instance,
-            ulong physicalDevice,
+            void* physicalDevice,
             uint queueFamilyIndex
         );
 
@@ -10244,7 +10244,7 @@ public unsafe partial interface ISdl
         [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
         static abstract MaybeBool<byte> VulkanGetPresentationSupport(
             Ref instance,
-            ulong physicalDevice,
+            Ref physicalDevice,
             uint queueFamilyIndex
         );
 
@@ -19919,13 +19919,13 @@ public unsafe partial interface ISdl
 
     [NativeName("SDL_Vulkan_GetPresentationSupport")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
-    byte VulkanGetPresentationSupport(void* instance, ulong physicalDevice, uint queueFamilyIndex);
+    byte VulkanGetPresentationSupport(void* instance, void* physicalDevice, uint queueFamilyIndex);
 
     [NativeName("SDL_Vulkan_GetPresentationSupport")]
     [NativeFunction("SDL3", EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
     MaybeBool<byte> VulkanGetPresentationSupport(
         Ref instance,
-        ulong physicalDevice,
+        Ref physicalDevice,
         uint queueFamilyIndex
     );
 
