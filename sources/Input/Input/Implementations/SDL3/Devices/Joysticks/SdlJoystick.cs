@@ -258,12 +258,6 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
 
     internal void ApplyMapping(GamepadHandle gamepadHandle, long timestamp)
     {
-        var mapping = NativeBackend.GetGamepadMapping(gamepadHandle);
-        if (mapping == nullptr)
-        {
-            return;
-        }
-
         var bindings = new Dictionary<int, GamepadBinding>();
         // _outputBindings.Clear();
         _hatBindings.Clear();

@@ -78,7 +78,6 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
         if (!nullGamepad)
         {
             SyncGamepadState(timestamp);
-            _joystick.ApplyMapping(gamepadHandle, timestamp);
         }
     }
 
@@ -152,8 +151,7 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
     }
 
     /// <summary>
-    /// Re-reads the gamepad's current button and axis state from SDL. Called on initialization and when SDL
-    /// reports that the gamepad's mapping has changed.
+    /// Re-reads the gamepad's current button and axis state from SDL and applies it to our joystick
     /// </summary>
     public void SyncGamepadState(long timestamp)
     {
@@ -174,6 +172,7 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
             UpdateAxis(axis, value: NativeBackend.GetGamepadAxis(_gamepadHandle, axis), timestamp);
         }
 
+        _joystick.ApplyMapping(_gamepadHandle, timestamp);
     }
 
     /// <summary>
