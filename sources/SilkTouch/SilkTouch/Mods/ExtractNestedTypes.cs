@@ -154,9 +154,12 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
             _parentName =
                 _parentName != null ? $"{_parentName}_{node.Identifier}" : node.Identifier.Text;
             {
-                // TODO: This is kinda horrible, but the original code had an implicit two pass as well (it visits members of the struct, then the whole struct)
                 // First pass extracts and gathers renames
                 // Second pass renames
+                //
+                // This is horrible, but the original code I ported this from had an implicit two pass as well
+                // (it visited members of the struct, then the whole struct).
+                // A fix would be to split the gather and rewrite phases, but that adds tracking complexity.
                 node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
                 node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
             }
@@ -179,64 +182,6 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
             return node;
         }
-
-        //
-        // public override SyntaxNode? VisitStructDeclaration(StructDeclarationSyntax node)
-        // {
-        //     // Extract nested structs
-        //     var nextExtractedNestedIdx = ExtractedNestedTypes.Count;
-        //     var members = node.Members;
-        //     for (var i = 0; i < members.Count; i++)
-        //     {
-        //         var member = members[i];
-        //         if (
-        //             member is not StructDeclarationSyntax structNode
-        //             || ClangSharpNestedStructRegex().Match(structNode.Identifier.ToString())
-        //                 is not { Success: true, Groups.Count: 3 } match
-        //         )
-        //         {
-        //             continue;
-        //         }
-        //
-        //         var extractedIdentifier = $"{node.Identifier}_{match.Groups[1].Value}";
-        //         _typeRenames[structNode.Identifier.ToString()] = extractedIdentifier;
-        //         structNode =
-        //             VisitStructDeclaration(
-        //                 structNode
-        //                     .WithIdentifier(Identifier(extractedIdentifier))
-        //                     .WithAttributeLists(
-        //                         structNode.AttributeLists.AddReferencedNameAffix(
-        //                             NameAffixType.Prefix,
-        //                             NameAffixes.NestedStructParent,
-        //                             node.Identifier.ToString()
-        //                         )
-        //                     )
-        //             ) as StructDeclarationSyntax
-        //             ?? structNode;
-        //         ExtractedNestedTypes.Add(structNode);
-        //         members = members.RemoveAt(i--);
-        //     }
-        //
-        //     var ret = base.VisitStructDeclaration(node.WithMembers(members));
-        //     for (var i = nextExtractedNestedIdx; i < ExtractedNestedTypes.Count; i++)
-        //     {
-        //         if (
-        //             _typeRenames
-        //                 .FirstOrDefault(x =>
-        //                     x.Value == ExtractedNestedTypes[i].Identifier.ToString()
-        //                 )
-        //                 .Key
-        //             is not { } key
-        //         )
-        //         {
-        //             continue;
-        //         }
-        //         _typeRenames.Remove(key);
-        //     }
-        //
-        //     Namespace = node.NamespaceFromSyntaxNode();
-        //     return ret;
-        // }
 
         [GeneratedRegex("^_([a-zA-Z0-9_]*)_e__(Union|Struct|FixedBuffer)$")]
         private partial Regex ClangSharpNestedStructRegex();
