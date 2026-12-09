@@ -25,6 +25,8 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
 
     private bool _hasUpdates;
 
+    public static ulong FallbackIdSalt => 2UL;
+
     public static SdlKeyboard CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated,
         SdlInputBackend backend, SdlInputEventContext sdlInputEvents)
     {
@@ -37,7 +39,7 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
         }
         else
         {
-            if (backend.AttemptUniqueId(namePtr, ref uniqueId))
+            if (backend.TryCreateUniqueId(namePtr, ref uniqueId))
             {
                 return new SdlKeyboard(sdlDeviceId, uniqueId, backend) {
                     KeyChangedEvents = sdlInputEvents.KeyChangedEvents, KeyCharEvents = sdlInputEvents.KeyCharEvents

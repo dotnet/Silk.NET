@@ -66,7 +66,7 @@ internal readonly unsafe ref struct SdlArray<T> : IDisposable, IEquatable<SdlArr
 
     // equality operators against null and other collections
     public static bool operator ==(SdlArray<T> left, SdlArray<T> right) => left._sdl == right._sdl && left._ptr == right._ptr;
-    public static bool operator !=(SdlArray<T> left, SdlArray<T> right) => left._sdl == right._sdl && left._ptr != right._ptr;
+    public static bool operator !=(SdlArray<T> left, SdlArray<T> right) => left._sdl != right._sdl || left._ptr != right._ptr;
     public static bool operator ==(SdlArray<T> left, NullPtr right) => left._ptr == right;
     public static bool operator !=(SdlArray<T> left, NullPtr right) => left._ptr != right;
     public static bool operator ==(NullPtr left, SdlArray<T> right) => left == right._ptr;

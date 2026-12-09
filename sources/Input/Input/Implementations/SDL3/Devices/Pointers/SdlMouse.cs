@@ -45,12 +45,14 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
 
     private static readonly List<SdlMouse> _mice = new();
 
+    public static ulong FallbackIdSalt => 1UL;
+
     public static SdlMouse CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend,
         SdlInputEventContext sdlInputEvents)
     {
         var deviceName = backend.Sdl.GetMouseNameForID((uint)sdlDeviceId);
         nint uniqueId = 0;
-        if (!backend.AttemptUniqueId(deviceName, ref uniqueId))
+        if (!backend.TryCreateUniqueId(deviceName, ref uniqueId))
         {
             uniqueId = SdlInputBackend.FallbackUniqueId<SdlMouse>(sdlDeviceId, uniqueId);
         }

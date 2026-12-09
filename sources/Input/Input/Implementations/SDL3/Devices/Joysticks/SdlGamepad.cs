@@ -106,6 +106,8 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
 
     #endregion
 
+    public static ulong FallbackIdSalt => 4UL;
+
     public static SdlGamepad? CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated,
         SdlInputBackend backend, SdlInputEventContext context)
     {
@@ -120,7 +122,7 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
         var joystickUniqueId = joystick.Id;
         var gpn = backend.Sdl.GetRealGamepadTypeForID((uint)sdlDeviceId);
 
-        if (backend.AttemptUniqueId(gpn, ref joystickUniqueId))
+        if (backend.TryCreateUniqueId(gpn, ref joystickUniqueId))
         {
             return new SdlGamepad(joystick, uniqueId: joystickUniqueId) {
                 ButtonEvents = context.JoyButtonChangedEvents,
@@ -131,7 +133,7 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
 
         // manipulate the joystick id to make a unique gamepad id
         var guid = backend.Sdl.GetGamepadGuidForID((uint)sdlDeviceId);
-        if (backend.AttemptUniqueId(guid, ref joystickUniqueId))
+        if (backend.TryCreateUniqueId(guid, ref joystickUniqueId))
         {
             return new SdlGamepad(joystick, uniqueId: joystickUniqueId) {
                 ButtonEvents = context.JoyButtonChangedEvents,

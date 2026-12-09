@@ -22,6 +22,8 @@ namespace Silk.NET.Input.SDL3.Devices.Pointers;
 /// </summary>
 internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, IPointerDevice
 {
+    public static ulong FallbackIdSalt => 6UL;
+
     // todo - touch surfaces need to stick around forever?
     public static SdlTouchSurface CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated,
         SdlInputBackend backend, SdlInputEventContext sdlInputEvents)
@@ -29,12 +31,12 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
         var namePtr = backend.Sdl.GetTouchDeviceName(sdlDeviceId);
 
         nint uniqueId = 0;
-        if (backend.AttemptUniqueId(sdlDeviceId, ref uniqueId))
+        if (backend.TryCreateUniqueId(sdlDeviceId, ref uniqueId))
         {
             return Create();
         }
 
-        if (backend.AttemptUniqueId(namePtr, ref uniqueId))
+        if (backend.TryCreateUniqueId(namePtr, ref uniqueId))
         {
             return Create();
         }

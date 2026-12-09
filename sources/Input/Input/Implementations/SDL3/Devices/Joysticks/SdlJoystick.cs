@@ -18,31 +18,33 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
     private JoystickType _joystickType;
     private JoystickHandle _joystickHandle;
 
+    public static ulong FallbackIdSalt => 3UL;
+
     public static SdlJoystick CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend,
         SdlInputEventContext sdlInputEvents)
     {
         nint uniqueId = 0;
 
         var guid = backend.Sdl.GetJoystickGuidForID((uint)sdlDeviceId);
-        if (backend.AttemptUniqueId(new ReadOnlySpan<byte>(&guid, 16), ref uniqueId))
+        if (backend.TryCreateUniqueId(new ReadOnlySpan<byte>(&guid, 16), ref uniqueId))
         {
             return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
         }
 
         var pathPtr = backend.Sdl.GetJoystickPathForID((uint)sdlDeviceId);
-        if (backend.AttemptUniqueId(pathPtr, ref uniqueId))
+        if (backend.TryCreateUniqueId(pathPtr, ref uniqueId))
         {
             return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
         }
 
         var name = backend.Sdl.GetJoystickNameForID((uint)sdlDeviceId);
-        if (backend.AttemptUniqueId(name, ref uniqueId))
+        if (backend.TryCreateUniqueId(name, ref uniqueId))
         {
             return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
         }
 
         var type = backend.Sdl.GetJoystickTypeForID((uint)sdlDeviceId);
-        if (backend.AttemptUniqueId(type, ref uniqueId))
+        if (backend.TryCreateUniqueId(type, ref uniqueId))
         {
             return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
         }

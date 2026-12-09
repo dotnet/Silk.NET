@@ -10,6 +10,11 @@ namespace Silk.NET.Input.SDL3;
 internal interface ISdlDevice<out T> : IInputDevice where T : SdlDevice
 {
     public static abstract T? CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend, SdlInputEventContext context);
+
+    /// <summary>
+    /// A salt value used to generate fallback device IDs in a way that is runtime-independent and deterministic.
+    /// </summary>
+    public static abstract ulong FallbackIdSalt { get; }
 }
 
 /// <summary>

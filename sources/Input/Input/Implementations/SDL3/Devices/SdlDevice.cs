@@ -54,8 +54,8 @@ internal abstract class SdlDevice : IInputDevice, IDisposable
     {
         ObjectDisposedException.ThrowIf(_isDisposed, GetType());
         _isDisposed = true;
-        Release();
         GC.SuppressFinalize(this);
+        Release();
     }
 
     ~SdlDevice()

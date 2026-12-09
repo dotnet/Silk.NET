@@ -7,7 +7,6 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Silk.NET.Input.SDL3.Devices.Joysticks;
 using Silk.NET.Input.SDL3.Devices.Pointers;
-using Silk.NET.Input.SDL3.Devices.Pointers.Targets;
 using Silk.NET.SDL;
 
 namespace Silk.NET.Input.SDL3;

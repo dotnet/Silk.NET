@@ -17,6 +17,8 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
         State = new PointerState(Buttons, StatePoints);
     }
 
+    public static ulong FallbackIdSalt => 5UL;
+
     public static SdlPen CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend, SdlInputEventContext sdlInputEvents)
     {
         nint uniqueId = 0;
@@ -27,12 +29,12 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
             SdlLog.Error("Failed to get pen name");
         }
 
-        if (backend.AttemptUniqueId(name, ref uniqueId))
+        if (backend.TryCreateUniqueId(name, ref uniqueId))
         {
             return Create();
         }
 
-        if (backend.AttemptUniqueId(sdlDeviceId, ref uniqueId))
+        if (backend.TryCreateUniqueId(sdlDeviceId, ref uniqueId))
         {
             return Create();
         }

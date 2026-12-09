@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 
 namespace Silk.NET.Input;
 
@@ -23,3 +25,35 @@ public readonly record struct PointChangedEvent(
     TargetPoint? OldPoint,
     TargetPoint? NewPoint
 );
+
+/// <summary>
+/// A hypothetical set of extension methods for <seealso cref="PointChangedEvent"/>s.
+/// </summary>
+/// <remarks>
+/// This extension set has no API/ABI stability guarantees, as it is not defined by the input spec.
+/// </remarks>
+[Experimental(
+    "ST0006",
+    UrlFormat = "https://dotnet.github.io/Silk.NET/docs/v3/silk.net/diagnostics/{0}"
+)]
+public static class PointChangedEventExtensions
+{
+    extension(PointChangedEvent evt)
+    {
+        /// <summary>
+        /// Returns the change in position for this event.
+        /// </summary>
+        public Vector3 Delta
+        {
+            get
+            {
+                if(evt.OldPoint is not { } oldPt || evt.NewPoint is not { } newPt)
+                {
+                    return Vector3.Zero;
+                }
+
+                return newPt.Position - oldPt.Position;
+            }
+        }
+    }
+}
