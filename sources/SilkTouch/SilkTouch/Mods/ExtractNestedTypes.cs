@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System.Text.RegularExpressions;
+using ClangSharp.Interop;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -89,6 +90,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
     private partial class Rewriter : CSharpSyntaxRewriter
     {
         private readonly Dictionary<string, string> _typeRenames = [];
+        private string? _parentName;
 
         /// <summary>
         /// Types identified to be nested and already removed from their originating type.
@@ -110,62 +112,116 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
         public override SyntaxNode? VisitStructDeclaration(StructDeclarationSyntax node)
         {
-            // Extract nested structs
-            var nextExtractedNestedIdx = ExtractedNestedTypes.Count;
-            var members = node.Members;
-            for (var i = 0; i < members.Count; i++)
+            var originalParentName = _parentName;
+            var originalNode = node;
+            var originalSelfName = node.Identifier.Text;
+
+            // Try extract
+            var isExtracted = false;
+            if (_parentName != null)
             {
-                var member = members[i];
+                var selfName = originalSelfName;
+
+                // ClangSharp special structs need special handling
                 if (
-                    member is not StructDeclarationSyntax structNode
-                    || ClangSharpNestedTypeRegex().Match(structNode.Identifier.ToString())
-                        is not { Success: true, Groups.Count: 3 } match
+                    ClangSharpNestedStructRegex().Match(node.Identifier.ToString()) is
+                    { Success: true, Groups.Count: 3 } match
                 )
                 {
-                    continue;
+                    selfName = match.Groups[1].Value;
                 }
 
-                var extractedIdentifier = $"{node.Identifier}_{match.Groups[1].Value}";
-                _typeRenames[structNode.Identifier.ToString()] = extractedIdentifier;
-                structNode =
-                    VisitStructDeclaration(
-                        structNode
-                            .WithIdentifier(Identifier(extractedIdentifier))
-                            .WithAttributeLists(
-                                structNode.AttributeLists.AddReferencedNameAffix(
-                                    NameAffixType.Prefix,
-                                    NameAffixes.NestedStructParent,
-                                    node.Identifier.ToString()
-                                )
+                // Rename
+                var newName = $"{_parentName}_{selfName}";
+                _typeRenames[originalSelfName] = newName;
+
+                // Extract
+                ExtractedNestedTypes.Add(
+                    node.WithIdentifier(Identifier(newName))
+                        .WithAttributeLists(
+                            node.AttributeLists.AddReferencedNameAffix(
+                                NameAffixType.Prefix,
+                                NameAffixes.NestedStructParent,
+                                _parentName
                             )
-                    ) as StructDeclarationSyntax
-                    ?? structNode;
-                ExtractedNestedTypes.Add(structNode);
-                members = members.RemoveAt(i--);
-            }
-
-            var ret = base.VisitStructDeclaration(node.WithMembers(members));
-            for (var i = nextExtractedNestedIdx; i < ExtractedNestedTypes.Count; i++)
-            {
-                if (
-                    _typeRenames
-                        .FirstOrDefault(x =>
-                            x.Value == ExtractedNestedTypes[i].Identifier.ToString()
                         )
-                        .Key
-                    is not { } key
-                )
-                {
-                    continue;
-                }
-                _typeRenames.Remove(key);
+                );
+
+                isExtracted = true;
             }
 
-            Namespace = node.NamespaceFromSyntaxNode();
-            return ret;
+            // Recurse
+            _parentName =
+                _parentName != null ? $"{_parentName}_{node.Identifier}" : node.Identifier.Text;
+            node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
+            _parentName = originalParentName;
+            Namespace = originalNode.NamespaceFromSyntaxNode();
+
+            // Remove rename entry
+            _typeRenames.Remove(originalSelfName);
+
+            return isExtracted ? null : node;
         }
 
+        //
+        // public override SyntaxNode? VisitStructDeclaration(StructDeclarationSyntax node)
+        // {
+        //     // Extract nested structs
+        //     var nextExtractedNestedIdx = ExtractedNestedTypes.Count;
+        //     var members = node.Members;
+        //     for (var i = 0; i < members.Count; i++)
+        //     {
+        //         var member = members[i];
+        //         if (
+        //             member is not StructDeclarationSyntax structNode
+        //             || ClangSharpNestedStructRegex().Match(structNode.Identifier.ToString())
+        //                 is not { Success: true, Groups.Count: 3 } match
+        //         )
+        //         {
+        //             continue;
+        //         }
+        //
+        //         var extractedIdentifier = $"{node.Identifier}_{match.Groups[1].Value}";
+        //         _typeRenames[structNode.Identifier.ToString()] = extractedIdentifier;
+        //         structNode =
+        //             VisitStructDeclaration(
+        //                 structNode
+        //                     .WithIdentifier(Identifier(extractedIdentifier))
+        //                     .WithAttributeLists(
+        //                         structNode.AttributeLists.AddReferencedNameAffix(
+        //                             NameAffixType.Prefix,
+        //                             NameAffixes.NestedStructParent,
+        //                             node.Identifier.ToString()
+        //                         )
+        //                     )
+        //             ) as StructDeclarationSyntax
+        //             ?? structNode;
+        //         ExtractedNestedTypes.Add(structNode);
+        //         members = members.RemoveAt(i--);
+        //     }
+        //
+        //     var ret = base.VisitStructDeclaration(node.WithMembers(members));
+        //     for (var i = nextExtractedNestedIdx; i < ExtractedNestedTypes.Count; i++)
+        //     {
+        //         if (
+        //             _typeRenames
+        //                 .FirstOrDefault(x =>
+        //                     x.Value == ExtractedNestedTypes[i].Identifier.ToString()
+        //                 )
+        //                 .Key
+        //             is not { } key
+        //         )
+        //         {
+        //             continue;
+        //         }
+        //         _typeRenames.Remove(key);
+        //     }
+        //
+        //     Namespace = node.NamespaceFromSyntaxNode();
+        //     return ret;
+        // }
+
         [GeneratedRegex("^_([a-zA-Z0-9_]*)_e__(Union|Struct|FixedBuffer)$")]
-        private partial Regex ClangSharpNestedTypeRegex();
+        private partial Regex ClangSharpNestedStructRegex();
     }
 }
