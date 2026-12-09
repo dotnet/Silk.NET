@@ -106,9 +106,9 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
         public override SyntaxNode? VisitIdentifierName(IdentifierNameSyntax node) =>
             base.VisitIdentifierName(
-                _renames.TryGetValue(node.Identifier.ToString(), out var newType)
-                || (newType = null) is not null
-                    ? node.WithIdentifier(Identifier(newType))
+                _renames.TryGetValue(node.Identifier.ToString(), out var newName)
+                || (newName = null) is not null
+                    ? node.WithIdentifier(Identifier(newName))
                     : node
             );
 
