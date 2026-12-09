@@ -89,7 +89,8 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
     private partial class Rewriter : CSharpSyntaxRewriter
     {
-        private readonly Dictionary<string, string> _typeRenames = [];
+        private readonly Dictionary<string, string> _renames = [];
+        private readonly List<string> _renamesAddedByChildren = [];
         private string? _parentName;
 
         /// <summary>
@@ -104,7 +105,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
         public override SyntaxNode? VisitIdentifierName(IdentifierNameSyntax node) =>
             base.VisitIdentifierName(
-                _typeRenames.TryGetValue(node.Identifier.ToString(), out var newType)
+                _renames.TryGetValue(node.Identifier.ToString(), out var newType)
                 || (newType = null) is not null
                     ? node.WithIdentifier(Identifier(newType))
                     : node
@@ -133,34 +134,50 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
                 // Rename
                 var newName = $"{_parentName}_{selfName}";
-                _typeRenames[originalSelfName] = newName;
+                _renames[originalSelfName] = newName;
+                _renamesAddedByChildren.Add(originalSelfName);
 
                 // Extract
-                ExtractedNestedTypes.Add(
-                    node.WithIdentifier(Identifier(newName))
-                        .WithAttributeLists(
-                            node.AttributeLists.AddReferencedNameAffix(
-                                NameAffixType.Prefix,
-                                NameAffixes.NestedStructParent,
-                                _parentName
-                            )
-                        )
-                );
-
                 isExtracted = true;
+                node = node.WithIdentifier(Identifier(newName))
+                    .WithAttributeLists(
+                        node.AttributeLists.AddReferencedNameAffix(
+                            NameAffixType.Prefix,
+                            NameAffixes.NestedStructParent,
+                            _parentName
+                        )
+                    );
             }
 
             // Recurse
+            var originalRenamesCount = _renamesAddedByChildren.Count;
             _parentName =
                 _parentName != null ? $"{_parentName}_{node.Identifier}" : node.Identifier.Text;
-            node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
+            {
+                // TODO: This is kinda horrible, but the original code had an implicit two pass as well (it visits members of the struct, then the whole struct)
+                // First pass extracts and gathers renames
+                // Second pass renames
+                node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
+                node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
+            }
             _parentName = originalParentName;
             Namespace = originalNode.NamespaceFromSyntaxNode();
 
-            // Remove rename entry
-            _typeRenames.Remove(originalSelfName);
+            // Remove rename entries
+            while (_renamesAddedByChildren.Count > originalRenamesCount)
+            {
+                var key = _renamesAddedByChildren[^1];
+                _renamesAddedByChildren.RemoveAt(_renamesAddedByChildren.Count - 1);
+                _renames.Remove(key);
+            }
 
-            return isExtracted ? null : node;
+            if (isExtracted)
+            {
+                ExtractedNestedTypes.Add(node);
+                return null;
+            }
+
+            return node;
         }
 
         //
