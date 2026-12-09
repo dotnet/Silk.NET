@@ -134,9 +134,11 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
             // lest we make it nullable... nah i'll leave it to the Sdl gods for now
             var supportedStyles = CursorStyles.Default | CursorStyles.Hidden;
 
-#if WebAssembly || ANDROID || IOS || MACCATALYST
-#else
-            supportedStyles |= CursorStyles.Custom;
+#if !IOS && !MACCATALYST
+            if (!OperatingSystem.IsAndroid() || OperatingSystem.IsAndroidVersionAtLeast(24))
+            {
+                supportedStyles |= CursorStyles.Custom;
+            }
 #endif
 
             for (var i = 0; i < mainStyles.Length; i++)
