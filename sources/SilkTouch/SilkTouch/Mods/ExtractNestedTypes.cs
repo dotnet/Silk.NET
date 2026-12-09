@@ -41,12 +41,19 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                     ?? throw new InvalidOperationException("Visit returned null.")
             ).Project;
 
-            foreach (var newType in rewriter.ExtractedNestedTypes)
+            foreach (var type in rewriter.ExtractedNestedTypes)
             {
+                var identifier = type switch
+                {
+                    DelegateDeclarationSyntax member => member.Identifier,
+                    TypeDeclarationSyntax member => member.Identifier,
+                    _ => throw new NotSupportedException(),
+                };
+
                 // Add new documents for each nested type
                 project = project
                     .AddDocument(
-                        $"{newType.Identifier}.gen.cs",
+                        $"{identifier}.gen.cs",
                         documentFactories.Source.PopulateDocument(
                             CompilationUnit()
                                 .WithMembers(
@@ -58,15 +65,15 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                                                     )
                                                 )
                                                 .WithMembers(
-                                                    SingletonList<MemberDeclarationSyntax>(newType)
+                                                    SingletonList<MemberDeclarationSyntax>(type)
                                                 )
                                         )
-                                        : SingletonList<MemberDeclarationSyntax>(newType)
+                                        : SingletonList<MemberDeclarationSyntax>(type)
                                 )
                         ),
                         // Place extracted type next to the original file it came from
                         filePath: project.FullPath(
-                            $"{file.AsSpan()[..file.LastIndexOf('/')]}/{newType.Identifier}.gen.cs"
+                            $"{file.AsSpan()[..file.LastIndexOf('/')]}/{identifier}.gen.cs"
                         )
                     )
                     .Project;
@@ -86,7 +93,10 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
         /// <summary>
         /// Types identified to be nested and already removed from their originating type.
         /// </summary>
-        public List<TypeDeclarationSyntax> ExtractedNestedTypes { get; } = [];
+        /// <remarks>
+        /// Either a <see cref="TypeDeclarationSyntax"/> or <see cref="DelegateDeclarationSyntax"/>.
+        /// </remarks>
+        public List<MemberDeclarationSyntax> ExtractedNestedTypes { get; } = [];
 
         public string? Namespace { get; set; }
 
