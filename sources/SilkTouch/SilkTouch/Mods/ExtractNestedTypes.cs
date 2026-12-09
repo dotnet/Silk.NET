@@ -12,13 +12,9 @@ using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 namespace Silk.NET.SilkTouch.Mods;
 
 /// <summary>
-/// Extracts unions, fixed buffers, and anonymous structs output by <see cref="ClangScraper"/>
-/// into their own files as non-nested structs.
+/// Extracts nested types into their own files as non-nested types.
+/// Has special handling for unions, fixed buffers, and anonymous structs output by <see cref="ClangScraper"/>.
 /// </summary>
-/// <remarks>
-/// Apparently this mod only handles the special nested structs output by <see cref="ClangScraper"/>
-/// right now. We might change this in the future if there is the need.
-/// </remarks>
 public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : IMod
 {
     /// <inheritdoc />
@@ -26,7 +22,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
     {
         var project = ctx.SourceProject;
 
-        // Scan and extract nested structs
+        // Scan and extract nested types
         var rewriter = new Rewriter();
         foreach (var docId in project.DocumentIds)
         {
@@ -87,7 +83,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
     private partial class Rewriter : CSharpSyntaxRewriter
     {
-        private Dictionary<string, string> _typeRenames = [];
+        private readonly Dictionary<string, string> _typeRenames = [];
 
         public List<StructDeclarationSyntax> ExtractedNestedStructs { get; } = [];
 
@@ -105,7 +101,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
         {
             // Extract nested structs
             // This will do two things:
-            // 1. Remove the nested struct(s) from the original struct
+            // 1. Remove the nested structs from the original struct
             // 2. Add them to the ExtractedNestedStructs list to be processed later
             var nextExtractedNestedIdx = ExtractedNestedStructs.Count;
             var members = node.Members;
