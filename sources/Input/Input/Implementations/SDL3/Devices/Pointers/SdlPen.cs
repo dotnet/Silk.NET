@@ -21,18 +21,11 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
 
     public static SdlPen CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend, SdlInputEventContext sdlInputEvents)
     {
+        // SDL exposes no name for pens
+        var name = $"Pen {sdlDeviceId}";
+
         nint uniqueId = 0;
-
-        var name = backend.Sdl.GetTouchDeviceName(sdlDeviceId);
-        if (name == nullptr)
-        {
-            SdlLog.Error("Failed to get pen name");
-        }
-
-        if (backend.TryCreateUniqueId(name, ref uniqueId))
-        {
-            return Create();
-        }
+        // todo - update with pen type from updated sdl bindings (GetPenDeviceType)
 
         if (backend.TryCreateUniqueId(sdlDeviceId, ref uniqueId))
         {
@@ -45,7 +38,7 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
 
         SdlPen Create()
         {
-            return new SdlPen(backend, uniqueId, sdlDeviceId, name.ReadToString()) {
+            return new SdlPen(backend, uniqueId, sdlDeviceId, name) {
                 ScrollEvents = sdlInputEvents.MouseScrollEvents,
                 PointEvents = sdlInputEvents.PointChangedEvents,
                 ClickEvents = sdlInputEvents.PointerClickEvents,
