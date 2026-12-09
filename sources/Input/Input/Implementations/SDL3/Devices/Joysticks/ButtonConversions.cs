@@ -64,10 +64,11 @@ internal static class ButtonConversions
     /// <param name="isDown">Whether the button was pressed or released.</param>
     /// <param name="timestamp">The timestamp from <see cref="InputContext"/>.</param>
     /// <param name="rawButtonState">The button state array, modified within this method</param>
-    /// <param name="buttonEvents">The button event queue this method pushes events to.</param>
+    /// <param name="buttonEvents">The button event queue this method pushes events to, or <c>null</c> to update the
+    /// state without raising an event.</param>
     public static void UpdateFromGamepadButton(IButtonDevice<JoystickButton> device, GamepadButton button, bool isDown,
         long timestamp, Button<JoystickButton>[] rawButtonState,
-        SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> buttonEvents)
+        SdlInputEventQueue<ButtonChangedEvent<JoystickButton>>? buttonEvents)
     {
         if (!button.TryGetJoystickButton(rawButtonState.Length, out var asJoystickButton, out var idx))
         {
@@ -83,7 +84,7 @@ internal static class ButtonConversions
         // ReSharper disable once CompareOfFloatsByEqualityOperator
         if (previous.IsDown != buttonState.IsDown || previous.Pressure != buttonState.Pressure)
         {
-            buttonEvents.Enqueue(new ButtonChangedEvent<JoystickButton>(device, timestamp, buttonState, previous));
+            buttonEvents?.Enqueue(new ButtonChangedEvent<JoystickButton>(device, timestamp, buttonState, previous));
         }
     }
 }

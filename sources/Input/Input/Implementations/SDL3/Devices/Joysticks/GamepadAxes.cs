@@ -3,11 +3,26 @@
 
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using Silk.NET.SDL;
 
 namespace Silk.NET.Input.SDL3.Devices.Joysticks;
 
 internal static class GamepadAxes
 {
+    /// <summary>
+    /// Translates a single thumbstick axis from SDL's [0, 1] range to the gamepad convention of [-1, 1].
+    /// In this library, we are assuming that +1 Y is UP.
+    /// </summary>
+    /// <param name="axis">The thumbstick axis being translated</param>
+    /// <param name="original">The original value in the range [0, 1]</param>
+    /// <returns>The value remapped to the range [-1, 1]</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static float JoystickAxisToThumbstick(GamepadAxis axis, float original) => axis switch {
+        GamepadAxis.Leftx or GamepadAxis.Rightx => (original * 2f) - 1f,
+        GamepadAxis.Lefty or GamepadAxis.Righty => 1f - (original * 2f),
+        _ => throw new ArgumentOutOfRangeException(nameof(axis), axis, null)
+    };
+
     /// <summary>
     /// A simple helper to keep axis mapping consistent. It assumes the given vector was populated with a value range
     /// of [0, 1], and translates it to [-1, 1].
@@ -18,15 +33,12 @@ internal static class GamepadAxes
     /// <param name="original">The original vector with values in the range [0, 1]</param>
     /// <returns>A vector with values remapped to the range [-1, 1]</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-#if !DEBUG
-    public static Vector2 JoystickAxesToThumbstick(Vector2 original) =>
-        (original * new Vector2(2f, -2f)) + new Vector2(-1f, 1f);
-#else
     public static Vector2 JoystickAxesToThumbstick(Vector2 original)
     {
-        var ret = (original * new Vector2(2f, -2f)) + new Vector2(-1f, 1f);
+        var ret = new Vector2(
+            JoystickAxisToThumbstick(GamepadAxis.Leftx, original.X),
+            JoystickAxisToThumbstick(GamepadAxis.Lefty, original.Y));
         System.Diagnostics.Debug.Assert(!(ret.X < -1 || ret.Y < -1 || ret.X > 1 || ret.Y > 1), "Axes out of range");
         return ret;
     }
-#endif
 }

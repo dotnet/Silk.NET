@@ -126,45 +126,47 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
         {
             HatEvents.Enqueue(new JoystickHatMoveEvent(this, timestamp, hatIdx, hatStateRef, delta));
         }
+
+        UpdateGamepadMappedJoyHat(hatIdx, hatState, timestamp);
     }
 
     public void AddAxisEvent(int axis, short joystickInput, long timestamp)
     {
-        if ((uint)axis >= (uint)_rawAxisState.Length)
+        // Unnamed axes are appended after the gamepad-mapped axis slots.
+        var index = ((JoystickAxis)axis).Index();
+        if ((uint)index >= (uint)_rawAxisState.Length)
         {
-            InputLog.Error($"Joystick axis {axis} out of bounds with length {_rawAxisState.Length}");
+            InputLog.Error($"Joystick axis {axis} out of bounds with index {index}");
             return;
         }
 
-        ref var axisState = ref _rawAxisState[axis];
+        ref var axisState = ref _rawAxisState[index];
         var previous = axisState;
         axisState = (float)(joystickInput + short.MaxValue) / ushort.MaxValue;
 
         var delta = axisState - previous;
         if (delta != 0)
         {
-            AxisEvents.Enqueue(new JoystickAxisMoveEvent(this, timestamp, axis, axisState, delta));
+            AxisEvents.Enqueue(new JoystickAxisMoveEvent(this, timestamp, index, axisState, delta));
         }
+
+        UpdateGamepadMappedAxis(axis, joystickInput, timestamp);
     }
 
     public void AddButtonEvent(byte sdlButtonId, byte sdlButtonDown, long timestamp)
     {
         var down = sdlButtonDown > 0;
         var joystickButton = (JoystickButton)sdlButtonId;
-        var idx = joystickButton.Index();
-        if (idx == -1)
+
+        // Unnamed buttons are appended after the gamepad-mapped button slots.
+        var index = joystickButton.Index();
+        if ((uint)index >= (uint)_rawButtonState.Length)
         {
-            InputLog.Error($"No index for button {sdlButtonId} on joystick {Id}");
+            InputLog.Error($"Joystick button {joystickButton} out of bounds with index {index}");
             return;
         }
 
-        if (idx >= _rawButtonState.Length)
-        {
-            InputLog.Error($"Joystick button {joystickButton} out of bounds with index {idx}");
-            return;
-        }
-
-        ref var buttonState = ref _rawButtonState[idx];
+        ref var buttonState = ref _rawButtonState[index];
         var previous = buttonState;
         buttonState = new Button<JoystickButton>(joystickButton, down, down ? 1 : 0);
 
@@ -173,25 +175,24 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
         {
             ButtonEvents.Enqueue(new ButtonChangedEvent<JoystickButton>(this, timestamp, buttonState, previous));
         }
+
+        UpdateGamepadMappedButton(sdlButtonId, down, timestamp);
     }
 
     #endregion
 
     /// <summary>
-    /// Returns a "split" axis vector, taking what would be a single axis value (e.g. Left Thumbstick X) from (0, 1)
-    /// and splitting it into two separate axes from (0, 1)
+    /// Returns a "split" axis vector, taking a single signed axis value (e.g. a Left Thumbstick X in the range
+    /// -1 to 1) and splitting it into its negative and positive parts.
     /// </summary>
-    /// <param name="value">The axis value on a scale of 0 to 1</param>
+    /// <param name="value">The axis value on a scale of -1 to 1</param>
     /// <returns>
     /// A vector representing the split axis values with <br/>
     /// X as the 'minus' component and
     /// Y as the 'plus' component
     /// </returns>
-    internal static Vector2 SplitValue(float value)
-    {
-        value = (float)((value - 0.5d) * 2d);
-        return value > 0 ? new Vector2(0, value) : new Vector2(value, 0);
-    }
+    internal static Vector2 SplitValue(float value) =>
+        value > 0 ? new Vector2(0, value) : new Vector2(value, 0);
 
     protected internal override void Initialize(long timestamp)
     {
@@ -341,14 +342,14 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
         {
             var which = buttonBindings[i];
             var on = NativeBackend.GetJoystickButton(_joystickHandle, which);
-            UpdateFromJoyButton(which, on, timestamp);
+            AddButtonEvent((byte)which, on, timestamp);
         }
 
         for (var i = 0; i < axisBindingsCount; ++i)
         {
             var which = axisBindings[i];
             var state = NativeBackend.GetJoystickAxis(_joystickHandle, which);
-            UpdateFromJoyAxis(which, state, timestamp);
+            AddAxisEvent(which, state, timestamp);
         }
 
         for (var i = 0; i < hatBindingListCount; ++i)
@@ -356,7 +357,7 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
             var which = hatBindings[i];
             Debug.Assert(_hatBindings[which] != null);
             var value = NativeBackend.GetJoystickHat(_joystickHandle, which);
-            UpdateFromJoyHat(which, (SdlJoystick.HatState)value, timestamp);
+            AddHatEvent(which, value, timestamp);
         }
 
         return;
@@ -375,36 +376,19 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
     }
 
     /// <summary>
-    /// Updates the internal state of based on the given SDL <see cref="GamepadAxis"/> input event and joystick mapping
-    /// information
+    /// Updates the internal state of the gamepad-mapped axes based on the given normalized SDL
+    /// <see cref="GamepadAxis"/> value and joystick mapping information
     /// </summary>
     /// <param name="gAxis"></param>
-    /// <param name="value"></param>
-    /// <param name="min"></param>
-    /// <param name="max"></param>
+    /// <param name="normalizedValue">The value of the axis, normalized to the range 0 to 1</param>
     /// <param name="timestamp"></param>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
-    private void UpdateGamepadAxis(GamepadAxis gAxis, int value, int min, int max, long timestamp)
+    private void UpdateGamepadAxis(GamepadAxis gAxis, float normalizedValue, long timestamp)
     {
-        var lower = Math.Min(min, max);
-        var upper = Math.Max(min, max);
-        value = Math.Clamp(value, lower, upper);
-
-        var mappedValue = NormalizeInRange(value, min, max);
+        normalizedValue = Math.Clamp(normalizedValue, 0f, 1f);
         UpdateGAxis();
 
         return;
-
-        static float NormalizeInRange(int current, int rangeMin, int rangeMax)
-        {
-            if (rangeMin == rangeMax)
-            {
-                return 0f;
-            }
-
-            var normalized = (current - rangeMin) / (float)(rangeMax - rangeMin);
-            return Math.Clamp(normalized, 0f, 1f);
-        }
 
         void UpdateGAxis()
         {
@@ -415,32 +399,24 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
                 case GamepadAxis.Leftx or GamepadAxis.Lefty or GamepadAxis.Rightx or GamepadAxis.Righty:
                 {
                     var axis = ToJoystickAxis(gAxis);
-                    var axes = GetJoystickAxis2(axis);
-                    var xIdx = axes.X.Index();
-                    var yIdx = axes.Y.Index();
-                    var previous = GetAxisStateByIndex2D(xIdx, yIdx);
 
-                    if (UpdateRawAxisState(axis, mappedValue, timestamp, out _))
+                    // Gamepad-mapped thumbstick axes follow the gamepad convention ([-1, 1], +1 Y is up).
+                    // Raw joystick axes stay in [0, 1].
+                    var gamepadValue = GamepadAxes.JoystickAxisToThumbstick(gAxis, normalizedValue);
+
+                    if (UpdateRawAxisState(axis, gamepadValue))
                     {
-                        var latest = GamepadAxes.JoystickAxesToThumbstick(GetAxisStateByIndex2D(xIdx, yIdx));
-                        previous = GamepadAxes.JoystickAxesToThumbstick(previous);
-
-
                         ToSplitPair(axis, out var minusAxis, out var plusAxis);
-                        var split = SdlJoystick.SplitValue(mappedValue);
-                        UpdateRawAxisState(minusAxis, split.X, timestamp, out _);
-                        UpdateRawAxisState(plusAxis, split.Y, timestamp, out _);
+                        var split = SplitValue(gamepadValue);
+                        UpdateRawAxisState(minusAxis, split.X);
+                        UpdateRawAxisState(plusAxis, split.Y);
                     }
 
                     break;
                 }
                 case GamepadAxis.LeftTrigger or GamepadAxis.RightTrigger:
                 {
-                    if (UpdateRawAxisState(ToJoystickAxis(gAxis), mappedValue, timestamp,
-                            out var moveEvt))
-                    {
-                    }
-
+                    UpdateRawAxisState(ToJoystickAxis(gAxis), normalizedValue);
                     break;
                 }
                 default:
@@ -460,48 +436,22 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
                 _ => throw new ArgumentOutOfRangeException(nameof(gamepadAxis), gamepadAxis, null)
             };
 
-            static (JoystickAxis X, JoystickAxis Y) GetJoystickAxis2(JoystickAxis axis) =>
-                axis switch {
-                    JoystickAxis.LeftX or JoystickAxis.LeftY => (JoystickAxis.LeftX, JoystickAxis.LeftY),
-                    JoystickAxis.RightX or JoystickAxis.RightY => (JoystickAxis.RightX, JoystickAxis.RightY),
-                    _ => throw new ArgumentOutOfRangeException(nameof(axis), axis, null)
-                };
         }
 
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        float GetAxisState(JoystickAxis axis) => _rawAxisState[axis.Index()];
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        float GetAxisStateByIndex(int index) => _rawAxisState[index];
-
-        [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        Vector2 GetAxisStateByIndex2D(int xIndex, int yIndex) =>
-            new(GetAxisStateByIndex(xIndex), GetAxisStateByIndex(yIndex));
-
-        bool UpdateRawAxisState(JoystickAxis axis, float val, long time, out JoystickAxisMoveEvent evt)
+        // Gamepad-mapped state does not raise joystick events; the joystick's own input already does.
+        bool UpdateRawAxisState(JoystickAxis axis, float val)
         {
             var index = axis.Index();
             if (index < 0)
             {
                 InputLog.Error($"Calculated an invalid SDL axis index?? {axis} ({index})");
-                evt = default;
                 return false;
             }
 
             ref var state = ref _rawAxisState[index];
             var p = state;
             state = val;
-
-            var delta = val - p;
-            if (delta != 0)
-            {
-                evt = new JoystickAxisMoveEvent(this, time, index, val, delta);
-                AxisEvents.Enqueue(evt);
-                return true;
-            }
-
-            evt = default;
-            return false;
+            return val != p;
         }
     }
 
@@ -548,14 +498,19 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
     #region ISdlJoystick
 
     /// <summary>
-    /// Takes the button press from our joystick and updates the internal state of the gamepad accordingly.
+    /// Takes the button press from our joystick and updates the internal state of the gamepad button accordingly.
     /// </summary>
     /// <param name="buttonIdx">The index/id of the button, from SDL.</param>
     /// <param name="down">Whether the button was pressed or released.</param>
     /// <param name="timestamp">The timestamp from <see cref="InputContext"/>.</param>
-    public void UpdateFromJoyButton(int buttonIdx, bool down, long timestamp)
+    private void UpdateGamepadMappedButton(int buttonIdx, bool down, long timestamp)
     {
-        Debug.Assert(_bindings != null, "Bindings not initialized");
+        if (_bindings is null)
+        {
+            // The joystick has no gamepad mapping (yet), so there are no mapped entries to update.
+            return;
+        }
+
         var mappingIndex = InputIndexToMappingIndex(buttonIdx, InputType.Button);
         if (!_bindings.TryGetValue(mappingIndex, out var binding))
         {
@@ -569,31 +524,32 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
         switch (bindingType)
         {
             case GamepadBindingType.Axis:
-                var axis = output->Axis;
-                UpdateGamepadAxis(
-                    gAxis: axis.Axis,
-                    value: down ? axis.AxisMax : axis.AxisMin,
-                    min: axis.AxisMin,
-                    max: axis.AxisMax,
-                    timestamp: timestamp);
+                UpdateGamepadAxis(output->Axis.Axis, down ? 1f : 0f, timestamp);
                 break;
 
             case GamepadBindingType.Button:
-                ButtonConversions.UpdateFromGamepadButton(this, output->Button, down, timestamp, _rawButtonState, ButtonEvents);
+                // Gamepad-mapped state does not raise joystick events.
+                ButtonConversions.UpdateFromGamepadButton(this, output->Button, down, timestamp, _rawButtonState,
+                    buttonEvents: null);
                 break;
         }
     }
 
     /// <summary>
-    /// Takes axis input from SDL's joystick and updates the internal state of the gamepad accordingly.
+    /// Takes axis input from SDL's joystick and updates the internal state of the gamepad axis accordingly.
     /// </summary>
     /// <param name="axis">The index/id of the axis, from SDL.</param>
     /// <param name="joystickInput">The value of the axis from SDL. If this is intended to be a mapped input, this
     /// should be the axis of your binding's output.</param>
     /// <param name="timestamp">The timestamp from <see cref="InputContext"/>.</param>
-    public void UpdateFromJoyAxis(int axis, short joystickInput, long timestamp)
+    private void UpdateGamepadMappedAxis(int axis, short joystickInput, long timestamp)
     {
-        Debug.Assert(_bindings != null, "Bindings not initialized");
+        if (_bindings is null)
+        {
+            // The joystick has no gamepad mapping (yet), so there are no mapped entries to update.
+            return;
+        }
+
         if (!_bindings.TryGetValue(InputIndexToMappingIndex(axis, InputType.Axis), out var binding))
         {
             return;
@@ -609,31 +565,21 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
             case GamepadBindingType.Axis:
             {
                 var inputPercent = NormalizeInRange(joystickInput, input->AxisMin, input->AxisMax);
-
-                ref readonly var outputAxis = ref output->Axis;
-                var outputRaw = MapNormalizedToRange(inputPercent, outputAxis.AxisMin, outputAxis.AxisMax);
-                UpdateGamepadAxis(output->Axis.Axis, outputRaw, outputAxis.AxisMin, outputAxis.AxisMax,
-                    timestamp);
+                UpdateGamepadAxis(output->Axis.Axis, inputPercent, timestamp);
                 break;
             }
             case GamepadBindingType.Button:
             {
-                ButtonConversions.UpdateFromGamepadButton(this, output->Button, IsInPressedRange(joystickInput, input->AxisMin, input->AxisMax),
-                    timestamp, _rawButtonState, ButtonEvents);
+                // Gamepad-mapped state does not raise joystick events.
+                ButtonConversions.UpdateFromGamepadButton(this, output->Button,
+                    IsInPressedRange(joystickInput, input->AxisMin, input->AxisMax),
+                    timestamp, _rawButtonState, buttonEvents: null);
 
                 break;
             }
         }
 
         return;
-
-        static int MapNormalizedToRange(float normalized, int min, int max)
-        {
-            var mapped = min + ((max - min) * normalized);
-            var lower = Math.Min(min, max);
-            var upper = Math.Max(min, max);
-            return Math.Clamp((int)MathF.Round(mapped), lower, upper);
-        }
 
         static float NormalizeInRange(int value, int min, int max)
         {
@@ -663,7 +609,7 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
     /// <param name="hatIdx">The index/id of the hat, from SDL.</param>
     /// <param name="hatState">The state of the hat from SDL.</param>
     /// <param name="timestamp">The timestamp from <see cref="InputContext"/>.</param>
-    public void UpdateFromJoyHat(int hatIdx, SdlJoystick.HatState hatState, long timestamp)
+    public void UpdateGamepadMappedJoyHat(int hatIdx, HatState hatState, long timestamp)
     {
         if (_hatBindings.Count <= hatIdx)
         {
@@ -680,22 +626,18 @@ internal sealed unsafe class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJ
         {
             Debug.Assert(condition: binding.InputType == GamepadBindingType.Hat && binding.Input.Hat.Hat == hatIdx);
             var input = &binding.Input.Hat;
-            var mask = (SdlJoystick.HatState)input->HatMask;
+            var mask = (HatState)input->HatMask;
             var bindingState = hatState & mask;
             switch (binding.OutputType)
             {
                 case GamepadBindingType.Axis:
-                    var axis = binding.Output.Axis;
-                    UpdateGamepadAxis(
-                        gAxis: axis.Axis,
-                        value: bindingState == SdlJoystick.HatState.Centered ? axis.AxisMin : axis.AxisMax,
-                        min: axis.AxisMin,
-                        max: axis.AxisMax,
-                        timestamp: timestamp);
+                    UpdateGamepadAxis(binding.Output.Axis.Axis, bindingState == HatState.Centered ? 0f : 1f,
+                        timestamp);
                     break;
                 case GamepadBindingType.Button:
-                    var button = binding.Output.Button;
-                    ButtonConversions.UpdateFromGamepadButton(this, button, bindingState != SdlJoystick.HatState.Centered, timestamp, _rawButtonState, ButtonEvents);
+                    // Gamepad-mapped state does not raise joystick events.
+                    ButtonConversions.UpdateFromGamepadButton(this, binding.Output.Button,
+                        bindingState != HatState.Centered, timestamp, _rawButtonState, buttonEvents: null);
                     break;
             }
         }
