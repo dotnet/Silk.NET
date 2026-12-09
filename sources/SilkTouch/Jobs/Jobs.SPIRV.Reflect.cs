@@ -14,7 +14,7 @@ internal static partial class Jobs
             {
                 Solution = "Silk.NET.slnx",
                 SourceProject = "sources/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.csproj",
-                TestProject = "tests/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.UnitTests.csproj",
+                // TestProject = "tests/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.UnitTests.csproj", // TODO: Disabled due to issues identified during https://github.com/dotnet/Silk.NET/pull/2654
                 DefaultLicenseHeader = "eng/silktouch/spirv-reflect/header.txt",
                 DefaultNamespace = "Silk.NET.SPIRV.Reflect",
                 DefaultTestNamespace = "Silk.NET.SPIRV.Reflect.UnitTests",
