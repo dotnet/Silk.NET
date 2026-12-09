@@ -87,4 +87,38 @@ public class ExtractNestedTypesTests
         // The nested struct should be extracted and named as Outer_Nested
         await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
+
+    [Test]
+    public async Task SuccessfullyExtractsNestedClass()
+    {
+        var inputDocName = "Outer.gen.cs";
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                inputDocName,
+                """
+                namespace Silk.NET.Vulkan;
+
+                public struct Outer
+                {
+                    public Nested Nested;
+
+                    public class Nested { }
+                }
+                """,
+                // ExtractNestedTyping requires the file path to be set and that the document is under a subfolder
+                filePath: $"Outer/{inputDocName}"
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+        var documentFactories = new DummyDocumentFactories();
+
+        var extractNestedTyping = new ExtractNestedTypes(documentFactories);
+
+        await extractNestedTyping.ExecuteAsync(context);
+
+        // The nested class should be extracted and named as Outer_Nested
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
 }

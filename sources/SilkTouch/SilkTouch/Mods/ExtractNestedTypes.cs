@@ -1,6 +1,7 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 using ClangSharp.Interop;
 using Microsoft.CodeAnalysis;
@@ -46,8 +47,8 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
             {
                 var identifier = type switch
                 {
-                    DelegateDeclarationSyntax member => member.Identifier,
-                    TypeDeclarationSyntax member => member.Identifier,
+                    DelegateDeclarationSyntax member => member.Identifier.Text,
+                    TypeDeclarationSyntax member => member.Identifier.Text,
                     _ => throw new NotSupportedException(),
                 };
 
@@ -111,22 +112,42 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                     : node
             );
 
-        public override SyntaxNode? VisitStructDeclaration(StructDeclarationSyntax node)
+        public override SyntaxNode? Visit(SyntaxNode? node)
+        {
+            switch (node)
+            {
+                case DelegateDeclarationSyntax delegateNode:
+                    return VisitTypeMember(delegateNode);
+                case TypeDeclarationSyntax typeNode:
+                    return VisitTypeMember(typeNode);
+                default:
+                    return base.Visit(node);
+            }
+        }
+
+        private MemberDeclarationSyntax? VisitTypeMember(MemberDeclarationSyntax node)
         {
             var originalParentName = _parentName;
             var originalNode = node;
-            var originalSelfName = node.Identifier.Text;
+
+            var originalSelfName = node switch
+            {
+                DelegateDeclarationSyntax member => member.Identifier.Text,
+                TypeDeclarationSyntax member => member.Identifier.Text,
+                _ => throw new NotSupportedException(),
+            };
+
+            var selfName = originalSelfName;
 
             // Try extract
             var isExtracted = false;
             if (_parentName != null)
             {
-                var selfName = originalSelfName;
-
                 // ClangSharp special structs need special handling
                 if (
-                    ClangSharpNestedStructRegex().Match(node.Identifier.ToString()) is
-                    { Success: true, Groups.Count: 3 } match
+                    node is StructDeclarationSyntax
+                    && ClangSharpNestedStructRegex().Match(originalSelfName)
+                        is { Success: true, Groups.Count: 3 } match
                 )
                 {
                     selfName = match.Groups[1].Value;
@@ -139,29 +160,32 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
                 // Extract
                 isExtracted = true;
-                node = node.WithIdentifier(Identifier(newName))
-                    .WithAttributeLists(
-                        node.AttributeLists.AddReferencedNameAffix(
-                            NameAffixType.Prefix,
-                            NameAffixes.NestedStructParent,
-                            _parentName
-                        )
-                    );
+
+                node = node switch
+                {
+                    DelegateDeclarationSyntax member => member.WithIdentifier(Identifier(newName)),
+                    TypeDeclarationSyntax member => member.WithIdentifier(Identifier(newName)),
+                    _ => throw new NotSupportedException(),
+                };
+
+                node = node.WithAttributeLists(
+                    node.AttributeLists.AddReferencedNameAffix(
+                        NameAffixType.Prefix,
+                        NameAffixes.NestedStructParent,
+                        _parentName
+                    )
+                );
             }
 
             // Recurse
             var originalRenamesCount = _renamesAddedByChildren.Count;
-            _parentName =
-                _parentName != null ? $"{_parentName}_{node.Identifier}" : node.Identifier.Text;
+            _parentName = _parentName != null ? $"{_parentName}_{selfName}" : selfName;
             {
-                // First pass extracts and gathers renames
-                // Second pass renames
-                //
-                // This is horrible, but the original code I ported this from had an implicit two pass as well
-                // (it visited members of the struct, then the whole struct).
-                // A fix would be to split the gather and rewrite phases, but that adds tracking complexity.
-                node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
-                node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
+                // Extract and gather renames
+                node = (MemberDeclarationSyntax)base.Visit(node);
+
+                // Rename
+                node = (MemberDeclarationSyntax)base.Visit(node);
             }
             _parentName = originalParentName;
             Namespace = originalNode.NamespaceFromSyntaxNode();
