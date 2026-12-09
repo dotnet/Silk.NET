@@ -66,24 +66,11 @@ public unsafe partial struct EntryPoint
     public Silk.NET.SPIRV.ExecutionModel* ExecutionModes;
 
     [NativeName("local_size")]
-    public LocalSize LocalSize;
+    public EntryPointLocalSize LocalSize;
 
     [NativeName("invocations")]
     public uint Invocations;
 
     [NativeName("output_vertices")]
     public uint OutputVertices;
-
-    [NativeName("LocalSize")]
-    public partial struct LocalSize
-    {
-        [NativeName("x")]
-        public uint X;
-
-        [NativeName("y")]
-        public uint Y;
-
-        [NativeName("z")]
-        public uint Z;
-    }
 }

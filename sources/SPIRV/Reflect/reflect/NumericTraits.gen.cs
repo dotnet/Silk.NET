@@ -12,41 +12,11 @@ namespace Silk.NET.SPIRV.Reflect;
 public partial struct NumericTraits
 {
     [NativeName("scalar")]
-    public Scalar Scalar;
+    public NumericTraitsScalar Scalar;
 
     [NativeName("vector")]
-    public Vector Vector;
+    public NumericTraitsVector Vector;
 
     [NativeName("matrix")]
-    public Matrix Matrix;
-
-    [NativeName("Scalar")]
-    public partial struct Scalar
-    {
-        [NativeName("width")]
-        public uint Width;
-
-        [NativeName("signedness")]
-        public uint Signedness;
-    }
-
-    [NativeName("Vector")]
-    public partial struct Vector
-    {
-        [NativeName("component_count")]
-        public uint ComponentCount;
-    }
-
-    [NativeName("Matrix")]
-    public partial struct Matrix
-    {
-        [NativeName("column_count")]
-        public uint ColumnCount;
-
-        [NativeName("row_count")]
-        public uint RowCount;
-
-        [NativeName("stride")]
-        public uint Stride;
-    }
+    public NumericTraitsMatrix Matrix;
 }
