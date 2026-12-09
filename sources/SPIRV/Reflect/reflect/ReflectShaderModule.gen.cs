@@ -93,27 +93,5 @@ public unsafe partial struct ReflectShaderModule
     public SpecializationConstant* SpecConstants;
 
     [NativeName("_internal")]
-    public Internal* Internal;
-
-    [NativeName("Internal")]
-    public unsafe partial struct Internal
-    {
-        [NativeName("module_flags")]
-        public uint ModuleFlags;
-
-        [NativeName("spirv_size")]
-        public nuint SpirvSize;
-
-        [NativeName("spirv_code")]
-        public uint* SpirvCode;
-
-        [NativeName("spirv_word_count")]
-        public uint SpirvWordCount;
-
-        [NativeName("type_description_count")]
-        public nuint TypeDescriptionCount;
-
-        [NativeName("type_descriptions")]
-        public TypeDescription* TypeDescriptions;
-    }
+    public ReflectShaderModuleInternal* Internal;
 }

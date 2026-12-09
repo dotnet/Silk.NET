@@ -33,7 +33,7 @@ public unsafe partial struct TypeDescription
     public uint DecorationFlags;
 
     [NativeName("traits")]
-    public Traits Traits;
+    public TypeDescriptionTraits Traits;
 
     [NativeName("struct_type_description")]
     public TypeDescription* StructTypeDescription;
@@ -46,17 +46,4 @@ public unsafe partial struct TypeDescription
 
     [NativeName("members")]
     public TypeDescription* Members;
-
-    [NativeName("Traits")]
-    public partial struct Traits
-    {
-        [NativeName("numeric")]
-        public NumericTraits Numeric;
-
-        [NativeName("image")]
-        public ImageTraits Image;
-
-        [NativeName("array")]
-        public ArrayTraits Array;
-    }
 }
