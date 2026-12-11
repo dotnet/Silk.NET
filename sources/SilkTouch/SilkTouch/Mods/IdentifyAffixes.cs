@@ -36,11 +36,13 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
     /// <param name="affixedName">The managed name of the member, with affixes kept.</param>
     /// <param name="unaffixedName">The managed name of the member, with affixes stripped.</param>
     /// <param name="attributes">The existing list of attributes declared on the member.</param>
+    /// <param name="node">The syntax node for the member.</param>
     public delegate SyntaxList<AttributeListSyntax> IdentifyAffixesCallback(
         string nativeName,
         string affixedName,
         string unaffixedName,
-        SyntaxList<AttributeListSyntax> attributes
+        SyntaxList<AttributeListSyntax> attributes,
+        MemberDeclarationSyntax node
     );
 
     /// <inheritdoc />
@@ -72,7 +74,8 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
     {
         private SyntaxList<AttributeListSyntax> ProcessName(
             SyntaxToken identifier,
-            SyntaxList<AttributeListSyntax> attributeLists
+            SyntaxList<AttributeListSyntax> attributeLists,
+            MemberDeclarationSyntax member
         )
         {
             var nativeName = attributeLists.GetNativeNameOrDefault(identifier);
@@ -80,61 +83,67 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
             var affixes = attributeLists.GetNameAffixes();
             var unaffixedName = NameAffixer.StripAffixes(affixedName, affixes);
 
-            return identifyAffixes.Invoke(nativeName, affixedName, unaffixedName, attributeLists);
+            return identifyAffixes.Invoke(
+                nativeName,
+                affixedName,
+                unaffixedName,
+                attributeLists,
+                member
+            );
         }
 
         // ----- Types -----
 
         public override SyntaxNode VisitClassDeclaration(ClassDeclarationSyntax node)
         {
-            node = (ClassDeclarationSyntax)base.Visit(node);
-            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists));
+            node = (ClassDeclarationSyntax)base.VisitClassDeclaration(node)!;
+            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists, node));
         }
 
         public override SyntaxNode VisitStructDeclaration(StructDeclarationSyntax node)
         {
-            node = (StructDeclarationSyntax)base.Visit(node);
-            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists));
+            node = (StructDeclarationSyntax)base.VisitStructDeclaration(node)!;
+            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists, node));
         }
 
         public override SyntaxNode VisitEnumDeclaration(EnumDeclarationSyntax node)
         {
-            node = (EnumDeclarationSyntax)base.Visit(node);
-            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists));
+            node = (EnumDeclarationSyntax)base.VisitEnumDeclaration(node)!;
+            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists, node));
         }
 
         public override SyntaxNode VisitDelegateDeclaration(DelegateDeclarationSyntax node)
         {
-            node = (DelegateDeclarationSyntax)base.Visit(node);
-            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists));
+            node = (DelegateDeclarationSyntax)base.VisitDelegateDeclaration(node)!;
+            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists, node));
         }
 
         // ----- Members -----
 
         public override SyntaxNode VisitEnumMemberDeclaration(EnumMemberDeclarationSyntax node)
         {
-            node = (EnumMemberDeclarationSyntax)base.Visit(node);
-            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists));
+            node = (EnumMemberDeclarationSyntax)base.VisitEnumMemberDeclaration(node)!;
+            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists, node));
         }
 
         public override SyntaxNode VisitFieldDeclaration(FieldDeclarationSyntax node)
         {
             var firstVariable = node.Declaration.Variables.First();
             return node.WithAttributeLists(
-                ProcessName(firstVariable.Identifier, node.AttributeLists)
+                ProcessName(firstVariable.Identifier, node.AttributeLists, node)
             );
         }
 
         public override SyntaxNode VisitPropertyDeclaration(PropertyDeclarationSyntax node)
         {
-            node = (PropertyDeclarationSyntax)base.Visit(node);
-            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists));
+            node = (PropertyDeclarationSyntax)base.VisitPropertyDeclaration(node)!;
+            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists, node));
         }
 
         public override SyntaxNode VisitMethodDeclaration(MethodDeclarationSyntax node)
         {
-            node = (MethodDeclarationSyntax)base.Visit(node);
-            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists));
+            node = (MethodDeclarationSyntax)base.VisitMethodDeclaration(node)!;
+            return node.WithAttributeLists(ProcessName(node.Identifier, node.AttributeLists, node));
         }
     }
 }
