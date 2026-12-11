@@ -17,7 +17,7 @@ public static class NameAffixer
     /// <summary>
     /// Reads the name affix data from the specified attribute lists.
     /// </summary>
-    public static NameAffix[] GetNameAffixes(this SyntaxList<AttributeListSyntax> attributeLists)
+    internal static NameAffix[] GetNameAffixes(this SyntaxList<AttributeListSyntax> attributeLists)
     {
         NameAffix[] affixes = [];
         var declarationOrder = 0;
@@ -221,7 +221,7 @@ public static class NameAffixer
     /// <param name="name">The name to apply affixes to.</param>
     /// <param name="affixes">The affixes to apply. The span's elements may be reordered by this method.</param>
     /// <returns>The name with affixes applied.</returns>
-    public static string ApplyAffixes(string name, Span<NameAffix> affixes)
+    internal static string ApplyAffixes(string name, Span<NameAffix> affixes)
     {
         if (affixes.Length == 0)
         {
@@ -264,7 +264,7 @@ public static class NameAffixer
     /// <param name="name">The name to strip affixes from.</param>
     /// <param name="affixes">The affixes to remove. The span's elements may be reordered by this method.</param>
     /// <returns>The name with affixes stripped.</returns>
-    public static string StripAffixes(string name, Span<NameAffix> affixes)
+    internal static string StripAffixes(string name, Span<NameAffix> affixes)
     {
         if (affixes.Length == 0)
         {
