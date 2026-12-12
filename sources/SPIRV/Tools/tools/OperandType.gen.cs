@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_operand_type_t")]
-public enum OperandTypeT : uint
+public enum OperandType : uint
 {
     [NativeName("SPV_OPERAND_TYPE_NONE")]
     None = 0,

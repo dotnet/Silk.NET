@@ -7,15 +7,15 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Tools;
 
-[NativeName("spv_position_t")]
-public partial struct PositionT
+[NativeName("spv_diagnostic_t")]
+public unsafe partial struct Diagnostic
 {
-    [NativeName("line")]
-    public nuint Line;
+    [NativeName("position")]
+    public Position Position;
 
-    [NativeName("column")]
-    public nuint Column;
+    [NativeName("error")]
+    public sbyte* Error;
 
-    [NativeName("index")]
-    public nuint Index;
+    [NativeName("isTextSource")]
+    public MaybeBool<byte> IsTextSource;
 }

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_ext_inst_type_t")]
-public enum ExtInstTypeT : uint
+public enum ExtInstType : uint
 {
     [NativeName("SPV_EXT_INST_TYPE_NONE")]
     None = 0,

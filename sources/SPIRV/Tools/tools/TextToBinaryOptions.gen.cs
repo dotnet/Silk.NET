@@ -7,12 +7,12 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Tools;
 
-[NativeName("spv_binary_t")]
-public unsafe partial struct BinaryT
+[NativeName("spv_text_to_binary_options_t")]
+public enum TextToBinaryOptions : uint
 {
-    [NativeName("code")]
-    public uint* Code;
+    [NativeName("SPV_TEXT_TO_BINARY_OPTION_NONE")]
+    None = 1,
 
-    [NativeName("wordCount")]
-    public nuint WordCount;
+    [NativeName("SPV_TEXT_TO_BINARY_OPTION_PRESERVE_NUMERIC_IDS")]
+    PreserveNumericIds = 2,
 }

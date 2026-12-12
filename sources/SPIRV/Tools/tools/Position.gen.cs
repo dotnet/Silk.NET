@@ -7,24 +7,15 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Tools;
 
-[NativeName("spv_message_level_t")]
-public enum MessageLevelT : uint
+[NativeName("spv_position_t")]
+public partial struct Position
 {
-    [NativeName("SPV_MSG_FATAL")]
-    Fatal = 0,
+    [NativeName("line")]
+    public nuint Line;
 
-    [NativeName("SPV_MSG_INTERNAL_ERROR")]
-    InternalError = 1,
+    [NativeName("column")]
+    public nuint Column;
 
-    [NativeName("SPV_MSG_ERROR")]
-    Error = 2,
-
-    [NativeName("SPV_MSG_WARNING")]
-    Warning = 3,
-
-    [NativeName("SPV_MSG_INFO")]
-    Info = 4,
-
-    [NativeName("SPV_MSG_DEBUG")]
-    Debug = 5,
+    [NativeName("index")]
+    public nuint Index;
 }

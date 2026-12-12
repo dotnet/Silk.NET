@@ -8,37 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Tools.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ParsedInstructionT"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "ParsedInstruction"/> struct.</summary>
 public static unsafe partial class spv_parsed_instruction_tTests
 {
-    /// <summary>Validates that the <see cref = "ParsedInstructionT"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "ParsedInstruction"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<ParsedInstructionT>(), Is.EqualTo(sizeof(ParsedInstructionT)));
+        Assert.That(Marshal.SizeOf<ParsedInstruction>(), Is.EqualTo(sizeof(ParsedInstruction)));
     }
 
-    /// <summary>Validates that the <see cref = "ParsedInstructionT"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "ParsedInstruction"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ParsedInstructionT).IsLayoutSequential, Is.True);
+        Assert.That(typeof(ParsedInstruction).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ParsedInstructionT"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "ParsedInstruction"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(ParsedInstructionT), Is.EqualTo(40));
+            Assert.That(sizeof(ParsedInstruction), Is.EqualTo(40));
         }
         else
         {
-            Assert.That(sizeof(ParsedInstructionT), Is.EqualTo(28));
+            Assert.That(sizeof(ParsedInstruction), Is.EqualTo(28));
         }
     }
 }

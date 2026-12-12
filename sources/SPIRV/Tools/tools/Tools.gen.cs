@@ -16,16 +16,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     {
         [NativeName("spvBinaryDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvBinaryDestroy")]
-        public static extern void BinaryDestroy(BinaryT* binary);
+        public static extern void BinaryDestroy(Binary* binary);
 
         [NativeName("spvBinaryDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvBinaryDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void BinaryDestroy(Ref<BinaryT> binary)
+        public static void BinaryDestroy(Ref<Binary> binary)
         {
-            fixed (BinaryT* __dsl_binary = binary)
+            fixed (Binary* __dsl_binary = binary)
             {
                 BinaryDestroy(__dsl_binary);
             }
@@ -33,14 +33,14 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvBinaryParse")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvBinaryParse")]
-        public static extern ResultT BinaryParse(
-            ContextTHandle context,
+        public static extern Result BinaryParse(
+            ContextHandle context,
             void* user_data,
             uint* words,
             nuint num_words,
-            ParsedHeaderFnT parse_header,
-            ParsedInstructionFnT parse_instruction,
-            DiagnosticT** diagnostic
+            ParsedHeaderFn parse_header,
+            ParsedInstructionFn parse_instruction,
+            Diagnostic** diagnostic
         );
 
         [NativeName("spvBinaryParse")]
@@ -48,21 +48,21 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT BinaryParse(
-            ContextTHandle context,
+        public static Result BinaryParse(
+            ContextHandle context,
             Ref user_data,
             Ref<uint> words,
             nuint num_words,
-            ParsedHeaderFnT parse_header,
-            ParsedInstructionFnT parse_instruction,
-            Ref2D<DiagnosticT> diagnostic
+            ParsedHeaderFn parse_header,
+            ParsedInstructionFn parse_instruction,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
             fixed (uint* __dsl_words = words)
             fixed (void* __dsl_user_data = user_data)
             {
-                return (ResultT)BinaryParse(
+                return (Result)BinaryParse(
                     context,
                     __dsl_user_data,
                     __dsl_words,
@@ -76,13 +76,13 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvBinaryToText")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvBinaryToText")]
-        public static extern ResultT BinaryToText(
-            ContextTHandle context,
+        public static extern Result BinaryToText(
+            ContextHandle context,
             uint* binary,
             nuint word_count,
             uint options,
-            TextT** text,
-            DiagnosticT** diagnostic
+            Text** text,
+            Diagnostic** diagnostic
         );
 
         [NativeName("spvBinaryToText")]
@@ -90,20 +90,20 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT BinaryToText(
-            ContextTHandle context,
+        public static Result BinaryToText(
+            ContextHandle context,
             Ref<uint> binary,
             nuint word_count,
             uint options,
-            Ref2D<TextT> text,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Text> text,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (TextT** __dsl_text = text)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (Text** __dsl_text = text)
             fixed (uint* __dsl_binary = binary)
             {
-                return (ResultT)BinaryToText(
+                return (Result)BinaryToText(
                     context,
                     __dsl_binary,
                     word_count,
@@ -116,42 +116,42 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvContextCreate")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvContextCreate")]
-        public static extern ContextTHandle ContextCreate(TargetEnv env);
+        public static extern ContextHandle ContextCreate(TargetEnv env);
 
         [NativeName("spvContextDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvContextDestroy")]
-        public static extern void ContextDestroy(ContextTHandle context);
+        public static extern void ContextDestroy(ContextHandle context);
 
         [NativeName("spvDiagnosticCreate")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvDiagnosticCreate")]
-        public static extern DiagnosticT* DiagnosticCreate(PositionT* position, sbyte* message);
+        public static extern Diagnostic* DiagnosticCreate(Position* position, sbyte* message);
 
         [NativeName("spvDiagnosticCreate")]
         [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticCreate")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static Ptr<DiagnosticT> DiagnosticCreate(Ref<PositionT> position, Ref<sbyte> message)
+        public static Ptr<Diagnostic> DiagnosticCreate(Ref<Position> position, Ref<sbyte> message)
         {
             fixed (sbyte* __dsl_message = message)
-            fixed (PositionT* __dsl_position = position)
+            fixed (Position* __dsl_position = position)
             {
-                return (DiagnosticT*)DiagnosticCreate(__dsl_position, __dsl_message);
+                return (Diagnostic*)DiagnosticCreate(__dsl_position, __dsl_message);
             }
         }
 
         [NativeName("spvDiagnosticDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvDiagnosticDestroy")]
-        public static extern void DiagnosticDestroy(DiagnosticT* diagnostic);
+        public static extern void DiagnosticDestroy(Diagnostic* diagnostic);
 
         [NativeName("spvDiagnosticDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void DiagnosticDestroy(Ref<DiagnosticT> diagnostic)
+        public static void DiagnosticDestroy(Ref<Diagnostic> diagnostic)
         {
-            fixed (DiagnosticT* __dsl_diagnostic = diagnostic)
+            fixed (Diagnostic* __dsl_diagnostic = diagnostic)
             {
                 DiagnosticDestroy(__dsl_diagnostic);
             }
@@ -159,28 +159,28 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvDiagnosticPrint")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvDiagnosticPrint")]
-        public static extern ResultT DiagnosticPrint(DiagnosticT* diagnostic);
+        public static extern Result DiagnosticPrint(Diagnostic* diagnostic);
 
         [NativeName("spvDiagnosticPrint")]
         [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticPrint")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT DiagnosticPrint(Ref<DiagnosticT> diagnostic)
+        public static Result DiagnosticPrint(Ref<Diagnostic> diagnostic)
         {
-            fixed (DiagnosticT* __dsl_diagnostic = diagnostic)
+            fixed (Diagnostic* __dsl_diagnostic = diagnostic)
             {
-                return (ResultT)DiagnosticPrint(__dsl_diagnostic);
+                return (Result)DiagnosticPrint(__dsl_diagnostic);
             }
         }
 
         [NativeName("spvFuzzerOptionsCreate")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvFuzzerOptionsCreate")]
-        public static extern FuzzerOptionsTHandle FuzzerOptionsCreate();
+        public static extern FuzzerOptionsHandle FuzzerOptionsCreate();
 
         [NativeName("spvFuzzerOptionsDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvFuzzerOptionsDestroy")]
-        public static extern void FuzzerOptionsDestroy(FuzzerOptionsTHandle options);
+        public static extern void FuzzerOptionsDestroy(FuzzerOptionsHandle options);
 
         [NativeName("spvFuzzerOptionsEnableAllPasses")]
         [DllImport(
@@ -188,7 +188,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             ExactSpelling = true,
             EntryPoint = "spvFuzzerOptionsEnableAllPasses"
         )]
-        public static extern void FuzzerOptionsEnableAllPasses(FuzzerOptionsTHandle options);
+        public static extern void FuzzerOptionsEnableAllPasses(FuzzerOptionsHandle options);
 
         [NativeName("spvFuzzerOptionsEnableFuzzerPassValidation")]
         [DllImport(
@@ -197,7 +197,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvFuzzerOptionsEnableFuzzerPassValidation"
         )]
         public static extern void FuzzerOptionsEnableFuzzerPassValidation(
-            FuzzerOptionsTHandle options
+            FuzzerOptionsHandle options
         );
 
         [NativeName("spvFuzzerOptionsEnableReplayValidation")]
@@ -206,7 +206,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             ExactSpelling = true,
             EntryPoint = "spvFuzzerOptionsEnableReplayValidation"
         )]
-        public static extern void FuzzerOptionsEnableReplayValidation(FuzzerOptionsTHandle options);
+        public static extern void FuzzerOptionsEnableReplayValidation(FuzzerOptionsHandle options);
 
         [NativeName("spvFuzzerOptionsSetRandomSeed")]
         [DllImport(
@@ -215,7 +215,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvFuzzerOptionsSetRandomSeed"
         )]
         public static extern void FuzzerOptionsSetRandomSeed(
-            FuzzerOptionsTHandle options,
+            FuzzerOptionsHandle options,
             uint seed
         );
 
@@ -226,7 +226,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvFuzzerOptionsSetReplayRange"
         )]
         public static extern void FuzzerOptionsSetReplayRange(
-            FuzzerOptionsTHandle options,
+            FuzzerOptionsHandle options,
             int replay_range
         );
 
@@ -237,7 +237,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvFuzzerOptionsSetShrinkerStepLimit"
         )]
         public static extern void FuzzerOptionsSetShrinkerStepLimit(
-            FuzzerOptionsTHandle options,
+            FuzzerOptionsHandle options,
             uint shrinker_step_limit
         );
 
@@ -254,37 +254,37 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvOperandIsConcrete")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcrete")]
-        public static MaybeBool<byte> OperandIsConcrete(OperandTypeT type) =>
+        public static MaybeBool<byte> OperandIsConcrete(OperandType type) =>
             (MaybeBool<byte>)(byte)OperandIsConcreteRaw(type);
 
         [NativeName("spvOperandIsConcreteMask")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcreteMask")]
-        public static MaybeBool<byte> OperandIsConcreteMask(OperandTypeT type) =>
+        public static MaybeBool<byte> OperandIsConcreteMask(OperandType type) =>
             (MaybeBool<byte>)(byte)OperandIsConcreteMaskRaw(type);
 
         [NativeName("spvOperandIsConcreteMask")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvOperandIsConcreteMask")]
-        public static extern byte OperandIsConcreteMaskRaw(OperandTypeT type);
+        public static extern byte OperandIsConcreteMaskRaw(OperandType type);
 
         [NativeName("spvOperandIsConcrete")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvOperandIsConcrete")]
-        public static extern byte OperandIsConcreteRaw(OperandTypeT type);
+        public static extern byte OperandIsConcreteRaw(OperandType type);
 
         [NativeName("spvOptimizerCreate")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvOptimizerCreate")]
-        public static extern OptimizerTHandle OptimizerCreate(TargetEnv env);
+        public static extern OptimizerHandle OptimizerCreate(TargetEnv env);
 
         [NativeName("spvOptimizerDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvOptimizerDestroy")]
-        public static extern void OptimizerDestroy(OptimizerTHandle optimizer);
+        public static extern void OptimizerDestroy(OptimizerHandle optimizer);
 
         [NativeName("spvOptimizerOptionsCreate")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvOptimizerOptionsCreate")]
-        public static extern OptimizerOptionsTHandle OptimizerOptionsCreate();
+        public static extern OptimizerOptionsHandle OptimizerOptionsCreate();
 
         [NativeName("spvOptimizerOptionsDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvOptimizerOptionsDestroy")]
-        public static extern void OptimizerOptionsDestroy(OptimizerOptionsTHandle options);
+        public static extern void OptimizerOptionsDestroy(OptimizerOptionsHandle options);
 
         [NativeName("spvOptimizerOptionsSetMaxIdBound")]
         [DllImport(
@@ -293,7 +293,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerOptionsSetMaxIdBound"
         )]
         public static extern void OptimizerOptionsSetMaxIdBound(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             uint val
         );
 
@@ -304,14 +304,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerOptionsSetPreserveBindings"
         )]
         public static extern void OptimizerOptionsSetPreserveBindings(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             byte val
         );
 
         [NativeName("spvOptimizerOptionsSetPreserveBindings")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveBindings")]
         public static void OptimizerOptionsSetPreserveBindings(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => OptimizerOptionsSetPreserveBindings(options, (byte)val);
 
@@ -322,14 +322,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerOptionsSetPreserveSpecConstants"
         )]
         public static extern void OptimizerOptionsSetPreserveSpecConstants(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             byte val
         );
 
         [NativeName("spvOptimizerOptionsSetPreserveSpecConstants")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveSpecConstants")]
         public static void OptimizerOptionsSetPreserveSpecConstants(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => OptimizerOptionsSetPreserveSpecConstants(options, (byte)val);
 
@@ -340,14 +340,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerOptionsSetRunValidator"
         )]
         public static extern void OptimizerOptionsSetRunValidator(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             byte val
         );
 
         [NativeName("spvOptimizerOptionsSetRunValidator")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetRunValidator")]
         public static void OptimizerOptionsSetRunValidator(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => OptimizerOptionsSetRunValidator(options, (byte)val);
 
@@ -358,8 +358,8 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerOptionsSetValidatorOptions"
         )]
         public static extern void OptimizerOptionsSetValidatorOptions(
-            OptimizerOptionsTHandle options,
-            ValidatorOptionsTHandle val
+            OptimizerOptionsHandle options,
+            ValidatorOptionsHandle val
         );
 
         [NativeName("spvOptimizerRegisterLegalizationPasses")]
@@ -368,7 +368,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             ExactSpelling = true,
             EntryPoint = "spvOptimizerRegisterLegalizationPasses"
         )]
-        public static extern void OptimizerRegisterLegalizationPasses(OptimizerTHandle optimizer);
+        public static extern void OptimizerRegisterLegalizationPasses(OptimizerHandle optimizer);
 
         [NativeName("spvOptimizerRegisterPassesFromFlags")]
         [DllImport(
@@ -377,7 +377,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerRegisterPassesFromFlags"
         )]
         public static extern byte OptimizerRegisterPassesFromFlags(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             sbyte** flags,
             nuint flag_count
         );
@@ -388,7 +388,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static MaybeBool<byte> OptimizerRegisterPassesFromFlags(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref2D<sbyte> flags,
             nuint flag_count
         )
@@ -407,7 +407,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerRegisterPassesFromFlagsWhilePreservingTheInterface"
         )]
         public static extern byte OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             sbyte** flags,
             nuint flag_count
         );
@@ -421,7 +421,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static MaybeBool<byte> OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref2D<sbyte> flags,
             nuint flag_count
         )
@@ -444,7 +444,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerRegisterPassFromFlag"
         )]
         public static extern byte OptimizerRegisterPassFromFlag(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             sbyte* flag
         );
 
@@ -454,7 +454,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static MaybeBool<byte> OptimizerRegisterPassFromFlag(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref<sbyte> flag
         )
         {
@@ -470,7 +470,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             ExactSpelling = true,
             EntryPoint = "spvOptimizerRegisterPerformancePasses"
         )]
-        public static extern void OptimizerRegisterPerformancePasses(OptimizerTHandle optimizer);
+        public static extern void OptimizerRegisterPerformancePasses(OptimizerHandle optimizer);
 
         [NativeName("spvOptimizerRegisterSizePasses")]
         [DllImport(
@@ -478,16 +478,16 @@ public unsafe partial class Tools : ITools, ITools.Static
             ExactSpelling = true,
             EntryPoint = "spvOptimizerRegisterSizePasses"
         )]
-        public static extern void OptimizerRegisterSizePasses(OptimizerTHandle optimizer);
+        public static extern void OptimizerRegisterSizePasses(OptimizerHandle optimizer);
 
         [NativeName("spvOptimizerRun")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvOptimizerRun")]
-        public static extern ResultT OptimizerRun(
-            OptimizerTHandle optimizer,
+        public static extern Result OptimizerRun(
+            OptimizerHandle optimizer,
             uint* binary,
             nuint word_count,
-            BinaryT** optimized_binary,
-            OptimizerOptionsTHandle options
+            Binary** optimized_binary,
+            OptimizerOptionsHandle options
         );
 
         [NativeName("spvOptimizerRun")]
@@ -495,18 +495,18 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT OptimizerRun(
-            OptimizerTHandle optimizer,
+        public static Result OptimizerRun(
+            OptimizerHandle optimizer,
             Ref<uint> binary,
             nuint word_count,
-            Ref2D<BinaryT> optimized_binary,
-            OptimizerOptionsTHandle options
+            Ref2D<Binary> optimized_binary,
+            OptimizerOptionsHandle options
         )
         {
-            fixed (BinaryT** __dsl_optimized_binary = optimized_binary)
+            fixed (Binary** __dsl_optimized_binary = optimized_binary)
             fixed (uint* __dsl_binary = binary)
             {
-                return (ResultT)OptimizerRun(
+                return (Result)OptimizerRun(
                     optimizer,
                     __dsl_binary,
                     word_count,
@@ -523,7 +523,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvOptimizerSetMessageConsumer"
         )]
         public static extern void OptimizerSetMessageConsumer(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             MessageConsumer consumer
         );
 
@@ -568,11 +568,11 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvReducerOptionsCreate")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvReducerOptionsCreate")]
-        public static extern ReducerOptionsTHandle ReducerOptionsCreate();
+        public static extern ReducerOptionsHandle ReducerOptionsCreate();
 
         [NativeName("spvReducerOptionsDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvReducerOptionsDestroy")]
-        public static extern void ReducerOptionsDestroy(ReducerOptionsTHandle options);
+        public static extern void ReducerOptionsDestroy(ReducerOptionsHandle options);
 
         [NativeName("spvReducerOptionsSetFailOnValidationError")]
         [DllImport(
@@ -581,14 +581,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvReducerOptionsSetFailOnValidationError"
         )]
         public static extern void ReducerOptionsSetFailOnValidationError(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             byte fail_on_validation_error
         );
 
         [NativeName("spvReducerOptionsSetFailOnValidationError")]
         [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetFailOnValidationError")]
         public static void ReducerOptionsSetFailOnValidationError(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             MaybeBool<byte> fail_on_validation_error
         ) => ReducerOptionsSetFailOnValidationError(options, (byte)fail_on_validation_error);
 
@@ -599,7 +599,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvReducerOptionsSetStepLimit"
         )]
         public static extern void ReducerOptionsSetStepLimit(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             uint step_limit
         );
 
@@ -610,7 +610,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvReducerOptionsSetTargetFunction"
         )]
         public static extern void ReducerOptionsSetTargetFunction(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             uint target_function
         );
 
@@ -655,16 +655,16 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvTextDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvTextDestroy")]
-        public static extern void TextDestroy(TextT* text);
+        public static extern void TextDestroy(Text* text);
 
         [NativeName("spvTextDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvTextDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TextDestroy(Ref<TextT> text)
+        public static void TextDestroy(Ref<Text> text)
         {
-            fixed (TextT* __dsl_text = text)
+            fixed (Text* __dsl_text = text)
             {
                 TextDestroy(__dsl_text);
             }
@@ -672,12 +672,12 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvTextToBinary")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvTextToBinary")]
-        public static extern ResultT TextToBinary(
-            ContextTHandle context,
+        public static extern Result TextToBinary(
+            ContextHandle context,
             sbyte* text,
             nuint length,
-            BinaryT** binary,
-            DiagnosticT** diagnostic
+            Binary** binary,
+            Diagnostic** diagnostic
         );
 
         [NativeName("spvTextToBinary")]
@@ -685,19 +685,19 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT TextToBinary(
-            ContextTHandle context,
+        public static Result TextToBinary(
+            ContextHandle context,
             Ref<sbyte> text,
             nuint length,
-            Ref2D<BinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Binary> binary,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (BinaryT** __dsl_binary = binary)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (Binary** __dsl_binary = binary)
             fixed (sbyte* __dsl_text = text)
             {
-                return (ResultT)TextToBinary(
+                return (Result)TextToBinary(
                     context,
                     __dsl_text,
                     length,
@@ -709,13 +709,13 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvTextToBinaryWithOptions")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvTextToBinaryWithOptions")]
-        public static extern ResultT TextToBinaryWithOptions(
-            ContextTHandle context,
+        public static extern Result TextToBinaryWithOptions(
+            ContextHandle context,
             sbyte* text,
             nuint length,
             uint options,
-            BinaryT** binary,
-            DiagnosticT** diagnostic
+            Binary** binary,
+            Diagnostic** diagnostic
         );
 
         [NativeName("spvTextToBinaryWithOptions")]
@@ -723,20 +723,20 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT TextToBinaryWithOptions(
-            ContextTHandle context,
+        public static Result TextToBinaryWithOptions(
+            ContextHandle context,
             Ref<sbyte> text,
             nuint length,
             uint options,
-            Ref2D<BinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Binary> binary,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (BinaryT** __dsl_binary = binary)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (Binary** __dsl_binary = binary)
             fixed (sbyte* __dsl_text = text)
             {
-                return (ResultT)TextToBinaryWithOptions(
+                return (Result)TextToBinaryWithOptions(
                     context,
                     __dsl_text,
                     length,
@@ -749,10 +749,10 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvValidate")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvValidate")]
-        public static extern ResultT Validate(
-            ContextTHandle context,
-            ConstBinaryT* binary,
-            DiagnosticT** diagnostic
+        public static extern Result Validate(
+            ContextHandle context,
+            ConstBinary* binary,
+            Diagnostic** diagnostic
         );
 
         [NativeName("spvValidate")]
@@ -760,26 +760,26 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT Validate(
-            ContextTHandle context,
-            Ref<ConstBinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+        public static Result Validate(
+            ContextHandle context,
+            Ref<ConstBinary> binary,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (ConstBinaryT* __dsl_binary = binary)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (ConstBinary* __dsl_binary = binary)
             {
-                return (ResultT)Validate(context, __dsl_binary, __dsl_diagnostic);
+                return (Result)Validate(context, __dsl_binary, __dsl_diagnostic);
             }
         }
 
         [NativeName("spvValidateBinary")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvValidateBinary")]
-        public static extern ResultT ValidateBinary(
-            ContextTHandle context,
+        public static extern Result ValidateBinary(
+            ContextHandle context,
             uint* words,
             nuint num_words,
-            DiagnosticT** diagnostic
+            Diagnostic** diagnostic
         );
 
         [NativeName("spvValidateBinary")]
@@ -787,27 +787,27 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT ValidateBinary(
-            ContextTHandle context,
+        public static Result ValidateBinary(
+            ContextHandle context,
             Ref<uint> words,
             nuint num_words,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
             fixed (uint* __dsl_words = words)
             {
-                return (ResultT)ValidateBinary(context, __dsl_words, num_words, __dsl_diagnostic);
+                return (Result)ValidateBinary(context, __dsl_words, num_words, __dsl_diagnostic);
             }
         }
 
         [NativeName("spvValidateWithOptions")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvValidateWithOptions")]
-        public static extern ResultT ValidateWithOptions(
-            ContextTHandle context,
-            ValidatorOptionsTHandle options,
-            ConstBinaryT* binary,
-            DiagnosticT** diagnostic
+        public static extern Result ValidateWithOptions(
+            ContextHandle context,
+            ValidatorOptionsHandle options,
+            ConstBinary* binary,
+            Diagnostic** diagnostic
         );
 
         [NativeName("spvValidateWithOptions")]
@@ -815,17 +815,17 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT ValidateWithOptions(
-            ContextTHandle context,
-            ValidatorOptionsTHandle options,
-            Ref<ConstBinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+        public static Result ValidateWithOptions(
+            ContextHandle context,
+            ValidatorOptionsHandle options,
+            Ref<ConstBinary> binary,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (ConstBinaryT* __dsl_binary = binary)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (ConstBinary* __dsl_binary = binary)
             {
-                return (ResultT)ValidateWithOptions(
+                return (Result)ValidateWithOptions(
                     context,
                     options,
                     __dsl_binary,
@@ -836,11 +836,11 @@ public unsafe partial class Tools : ITools, ITools.Static
 
         [NativeName("spvValidatorOptionsCreate")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvValidatorOptionsCreate")]
-        public static extern ValidatorOptionsTHandle ValidatorOptionsCreate();
+        public static extern ValidatorOptionsHandle ValidatorOptionsCreate();
 
         [NativeName("spvValidatorOptionsDestroy")]
         [DllImport("spirv-tools", ExactSpelling = true, EntryPoint = "spvValidatorOptionsDestroy")]
-        public static extern void ValidatorOptionsDestroy(ValidatorOptionsTHandle options);
+        public static extern void ValidatorOptionsDestroy(ValidatorOptionsHandle options);
 
         [NativeName("spvValidatorOptionsSetAllowLocalSizeId")]
         [DllImport(
@@ -849,14 +849,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetAllowLocalSizeId"
         )]
         public static extern void ValidatorOptionsSetAllowLocalSizeId(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
         [NativeName("spvValidatorOptionsSetAllowLocalSizeId")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowLocalSizeId")]
         public static void ValidatorOptionsSetAllowLocalSizeId(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetAllowLocalSizeId(options, (byte)val);
 
@@ -867,7 +867,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetAllowOffsetTextureOperand"
         )]
         public static extern void ValidatorOptionsSetAllowOffsetTextureOperand(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
@@ -877,7 +877,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetAllowOffsetTextureOperand"
         )]
         public static void ValidatorOptionsSetAllowOffsetTextureOperand(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetAllowOffsetTextureOperand(options, (byte)val);
 
@@ -888,7 +888,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetAllowVulkan32BitBitwise"
         )]
         public static extern void ValidatorOptionsSetAllowVulkan32BitBitwise(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
@@ -898,7 +898,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetAllowVulkan32BitBitwise"
         )]
         public static void ValidatorOptionsSetAllowVulkan32BitBitwise(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetAllowVulkan32BitBitwise(options, (byte)val);
 
@@ -909,14 +909,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetBeforeHlslLegalization"
         )]
         public static extern void ValidatorOptionsSetBeforeHlslLegalization(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
         [NativeName("spvValidatorOptionsSetBeforeHlslLegalization")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBeforeHlslLegalization")]
         public static void ValidatorOptionsSetBeforeHlslLegalization(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetBeforeHlslLegalization(options, (byte)val);
 
@@ -927,14 +927,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetFriendlyNames"
         )]
         public static extern void ValidatorOptionsSetFriendlyNames(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
         [NativeName("spvValidatorOptionsSetFriendlyNames")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
         public static void ValidatorOptionsSetFriendlyNames(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetFriendlyNames(options, (byte)val);
 
@@ -945,14 +945,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout"
         )]
         public static extern void ValidatorOptionsSetRelaxBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
         [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
         public static void ValidatorOptionsSetRelaxBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetRelaxBlockLayout(options, (byte)val);
 
@@ -963,14 +963,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetRelaxLogicalPointer"
         )]
         public static extern void ValidatorOptionsSetRelaxLogicalPointer(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
         [NativeName("spvValidatorOptionsSetRelaxLogicalPointer")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxLogicalPointer")]
         public static void ValidatorOptionsSetRelaxLogicalPointer(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetRelaxLogicalPointer(options, (byte)val);
 
@@ -981,14 +981,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetRelaxStoreStruct"
         )]
         public static extern void ValidatorOptionsSetRelaxStoreStruct(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
         [NativeName("spvValidatorOptionsSetRelaxStoreStruct")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxStoreStruct")]
         public static void ValidatorOptionsSetRelaxStoreStruct(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetRelaxStoreStruct(options, (byte)val);
 
@@ -999,14 +999,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetScalarBlockLayout"
         )]
         public static extern void ValidatorOptionsSetScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
         [NativeName("spvValidatorOptionsSetScalarBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
         public static void ValidatorOptionsSetScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetScalarBlockLayout(options, (byte)val);
 
@@ -1017,14 +1017,14 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetSkipBlockLayout"
         )]
         public static extern void ValidatorOptionsSetSkipBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
         [NativeName("spvValidatorOptionsSetSkipBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSkipBlockLayout")]
         public static void ValidatorOptionsSetSkipBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetSkipBlockLayout(options, (byte)val);
 
@@ -1035,7 +1035,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetUniformBufferStandardLayout"
         )]
         public static extern void ValidatorOptionsSetUniformBufferStandardLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
@@ -1045,7 +1045,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetUniformBufferStandardLayout"
         )]
         public static void ValidatorOptionsSetUniformBufferStandardLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetUniformBufferStandardLayout(options, (byte)val);
 
@@ -1056,7 +1056,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetUniversalLimit"
         )]
         public static extern void ValidatorOptionsSetUniversalLimit(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             ValidatorLimit limit_type,
             uint limit
         );
@@ -1068,7 +1068,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetWorkgroupScalarBlockLayout"
         )]
         public static extern void ValidatorOptionsSetWorkgroupScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         );
 
@@ -1078,7 +1078,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             EntryPoint = "spvValidatorOptionsSetWorkgroupScalarBlockLayout"
         )]
         public static void ValidatorOptionsSetWorkgroupScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetWorkgroupScalarBlockLayout(options, (byte)val);
     }
@@ -1091,28 +1091,28 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void BinaryDestroy(BinaryT* binary) => T.BinaryDestroy(binary);
+        public void BinaryDestroy(Binary* binary) => T.BinaryDestroy(binary);
 
         [NativeName("spvBinaryDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvBinaryDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void BinaryDestroy(Ref<BinaryT> binary) => T.BinaryDestroy(binary);
+        public void BinaryDestroy(Ref<Binary> binary) => T.BinaryDestroy(binary);
 
         [NativeName("spvBinaryParse")]
         [NativeFunction("spirv-tools", EntryPoint = "spvBinaryParse")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT BinaryParse(
-            ContextTHandle context,
+        public Result BinaryParse(
+            ContextHandle context,
             void* user_data,
             uint* words,
             nuint num_words,
-            ParsedHeaderFnT parse_header,
-            ParsedInstructionFnT parse_instruction,
-            DiagnosticT** diagnostic
+            ParsedHeaderFn parse_header,
+            ParsedInstructionFn parse_instruction,
+            Diagnostic** diagnostic
         ) =>
             T.BinaryParse(
                 context,
@@ -1129,14 +1129,14 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT BinaryParse(
-            ContextTHandle context,
+        public Result BinaryParse(
+            ContextHandle context,
             Ref user_data,
             Ref<uint> words,
             nuint num_words,
-            ParsedHeaderFnT parse_header,
-            ParsedInstructionFnT parse_instruction,
-            Ref2D<DiagnosticT> diagnostic
+            ParsedHeaderFn parse_header,
+            ParsedInstructionFn parse_instruction,
+            Ref2D<Diagnostic> diagnostic
         ) =>
             T.BinaryParse(
                 context,
@@ -1153,13 +1153,13 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT BinaryToText(
-            ContextTHandle context,
+        public Result BinaryToText(
+            ContextHandle context,
             uint* binary,
             nuint word_count,
             uint options,
-            TextT** text,
-            DiagnosticT** diagnostic
+            Text** text,
+            Diagnostic** diagnostic
         ) => T.BinaryToText(context, binary, word_count, options, text, diagnostic);
 
         [NativeName("spvBinaryToText")]
@@ -1167,13 +1167,13 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT BinaryToText(
-            ContextTHandle context,
+        public Result BinaryToText(
+            ContextHandle context,
             Ref<uint> binary,
             nuint word_count,
             uint options,
-            Ref2D<TextT> text,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Text> text,
+            Ref2D<Diagnostic> diagnostic
         ) => T.BinaryToText(context, binary, word_count, options, text, diagnostic);
 
         [NativeName("spvContextCreate")]
@@ -1181,21 +1181,21 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ContextTHandle ContextCreate(TargetEnv env) => T.ContextCreate(env);
+        public ContextHandle ContextCreate(TargetEnv env) => T.ContextCreate(env);
 
         [NativeName("spvContextDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvContextDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ContextDestroy(ContextTHandle context) => T.ContextDestroy(context);
+        public void ContextDestroy(ContextHandle context) => T.ContextDestroy(context);
 
         [NativeName("spvDiagnosticCreate")]
         [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticCreate")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public DiagnosticT* DiagnosticCreate(PositionT* position, sbyte* message) =>
+        public Diagnostic* DiagnosticCreate(Position* position, sbyte* message) =>
             T.DiagnosticCreate(position, message);
 
         [NativeName("spvDiagnosticCreate")]
@@ -1203,7 +1203,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public Ptr<DiagnosticT> DiagnosticCreate(Ref<PositionT> position, Ref<sbyte> message) =>
+        public Ptr<Diagnostic> DiagnosticCreate(Ref<Position> position, Ref<sbyte> message) =>
             T.DiagnosticCreate(position, message);
 
         [NativeName("spvDiagnosticDestroy")]
@@ -1211,14 +1211,14 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void DiagnosticDestroy(DiagnosticT* diagnostic) => T.DiagnosticDestroy(diagnostic);
+        public void DiagnosticDestroy(Diagnostic* diagnostic) => T.DiagnosticDestroy(diagnostic);
 
         [NativeName("spvDiagnosticDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void DiagnosticDestroy(Ref<DiagnosticT> diagnostic) =>
+        public void DiagnosticDestroy(Ref<Diagnostic> diagnostic) =>
             T.DiagnosticDestroy(diagnostic);
 
         [NativeName("spvDiagnosticPrint")]
@@ -1226,29 +1226,28 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT DiagnosticPrint(DiagnosticT* diagnostic) => T.DiagnosticPrint(diagnostic);
+        public Result DiagnosticPrint(Diagnostic* diagnostic) => T.DiagnosticPrint(diagnostic);
 
         [NativeName("spvDiagnosticPrint")]
         [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticPrint")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT DiagnosticPrint(Ref<DiagnosticT> diagnostic) =>
-            T.DiagnosticPrint(diagnostic);
+        public Result DiagnosticPrint(Ref<Diagnostic> diagnostic) => T.DiagnosticPrint(diagnostic);
 
         [NativeName("spvFuzzerOptionsCreate")]
         [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsCreate")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public FuzzerOptionsTHandle FuzzerOptionsCreate() => T.FuzzerOptionsCreate();
+        public FuzzerOptionsHandle FuzzerOptionsCreate() => T.FuzzerOptionsCreate();
 
         [NativeName("spvFuzzerOptionsDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FuzzerOptionsDestroy(FuzzerOptionsTHandle options) =>
+        public void FuzzerOptionsDestroy(FuzzerOptionsHandle options) =>
             T.FuzzerOptionsDestroy(options);
 
         [NativeName("spvFuzzerOptionsEnableAllPasses")]
@@ -1256,7 +1255,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FuzzerOptionsEnableAllPasses(FuzzerOptionsTHandle options) =>
+        public void FuzzerOptionsEnableAllPasses(FuzzerOptionsHandle options) =>
             T.FuzzerOptionsEnableAllPasses(options);
 
         [NativeName("spvFuzzerOptionsEnableFuzzerPassValidation")]
@@ -1264,7 +1263,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FuzzerOptionsEnableFuzzerPassValidation(FuzzerOptionsTHandle options) =>
+        public void FuzzerOptionsEnableFuzzerPassValidation(FuzzerOptionsHandle options) =>
             T.FuzzerOptionsEnableFuzzerPassValidation(options);
 
         [NativeName("spvFuzzerOptionsEnableReplayValidation")]
@@ -1272,7 +1271,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FuzzerOptionsEnableReplayValidation(FuzzerOptionsTHandle options) =>
+        public void FuzzerOptionsEnableReplayValidation(FuzzerOptionsHandle options) =>
             T.FuzzerOptionsEnableReplayValidation(options);
 
         [NativeName("spvFuzzerOptionsSetRandomSeed")]
@@ -1280,7 +1279,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FuzzerOptionsSetRandomSeed(FuzzerOptionsTHandle options, uint seed) =>
+        public void FuzzerOptionsSetRandomSeed(FuzzerOptionsHandle options, uint seed) =>
             T.FuzzerOptionsSetRandomSeed(options, seed);
 
         [NativeName("spvFuzzerOptionsSetReplayRange")]
@@ -1288,7 +1287,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FuzzerOptionsSetReplayRange(FuzzerOptionsTHandle options, int replay_range) =>
+        public void FuzzerOptionsSetReplayRange(FuzzerOptionsHandle options, int replay_range) =>
             T.FuzzerOptionsSetReplayRange(options, replay_range);
 
         [NativeName("spvFuzzerOptionsSetShrinkerStepLimit")]
@@ -1297,7 +1296,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void FuzzerOptionsSetShrinkerStepLimit(
-            FuzzerOptionsTHandle options,
+            FuzzerOptionsHandle options,
             uint shrinker_step_limit
         ) => T.FuzzerOptionsSetShrinkerStepLimit(options, shrinker_step_limit);
 
@@ -1320,14 +1319,14 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public MaybeBool<byte> OperandIsConcrete(OperandTypeT type) => T.OperandIsConcrete(type);
+        public MaybeBool<byte> OperandIsConcrete(OperandType type) => T.OperandIsConcrete(type);
 
         [NativeName("spvOperandIsConcreteMask")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcreteMask")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public MaybeBool<byte> OperandIsConcreteMask(OperandTypeT type) =>
+        public MaybeBool<byte> OperandIsConcreteMask(OperandType type) =>
             T.OperandIsConcreteMask(type);
 
         [NativeName("spvOperandIsConcreteMask")]
@@ -1335,42 +1334,42 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public byte OperandIsConcreteMaskRaw(OperandTypeT type) => T.OperandIsConcreteMaskRaw(type);
+        public byte OperandIsConcreteMaskRaw(OperandType type) => T.OperandIsConcreteMaskRaw(type);
 
         [NativeName("spvOperandIsConcrete")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcrete")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public byte OperandIsConcreteRaw(OperandTypeT type) => T.OperandIsConcreteRaw(type);
+        public byte OperandIsConcreteRaw(OperandType type) => T.OperandIsConcreteRaw(type);
 
         [NativeName("spvOptimizerCreate")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerCreate")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public OptimizerTHandle OptimizerCreate(TargetEnv env) => T.OptimizerCreate(env);
+        public OptimizerHandle OptimizerCreate(TargetEnv env) => T.OptimizerCreate(env);
 
         [NativeName("spvOptimizerDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void OptimizerDestroy(OptimizerTHandle optimizer) => T.OptimizerDestroy(optimizer);
+        public void OptimizerDestroy(OptimizerHandle optimizer) => T.OptimizerDestroy(optimizer);
 
         [NativeName("spvOptimizerOptionsCreate")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsCreate")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public OptimizerOptionsTHandle OptimizerOptionsCreate() => T.OptimizerOptionsCreate();
+        public OptimizerOptionsHandle OptimizerOptionsCreate() => T.OptimizerOptionsCreate();
 
         [NativeName("spvOptimizerOptionsDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void OptimizerOptionsDestroy(OptimizerOptionsTHandle options) =>
+        public void OptimizerOptionsDestroy(OptimizerOptionsHandle options) =>
             T.OptimizerOptionsDestroy(options);
 
         [NativeName("spvOptimizerOptionsSetMaxIdBound")]
@@ -1378,7 +1377,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void OptimizerOptionsSetMaxIdBound(OptimizerOptionsTHandle options, uint val) =>
+        public void OptimizerOptionsSetMaxIdBound(OptimizerOptionsHandle options, uint val) =>
             T.OptimizerOptionsSetMaxIdBound(options, val);
 
         [NativeName("spvOptimizerOptionsSetPreserveBindings")]
@@ -1386,10 +1385,8 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void OptimizerOptionsSetPreserveBindings(
-            OptimizerOptionsTHandle options,
-            byte val
-        ) => T.OptimizerOptionsSetPreserveBindings(options, val);
+        public void OptimizerOptionsSetPreserveBindings(OptimizerOptionsHandle options, byte val) =>
+            T.OptimizerOptionsSetPreserveBindings(options, val);
 
         [NativeName("spvOptimizerOptionsSetPreserveBindings")]
         [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveBindings")]
@@ -1397,7 +1394,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void OptimizerOptionsSetPreserveBindings(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => T.OptimizerOptionsSetPreserveBindings(options, val);
 
@@ -1407,7 +1404,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void OptimizerOptionsSetPreserveSpecConstants(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             byte val
         ) => T.OptimizerOptionsSetPreserveSpecConstants(options, val);
 
@@ -1417,7 +1414,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void OptimizerOptionsSetPreserveSpecConstants(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => T.OptimizerOptionsSetPreserveSpecConstants(options, val);
 
@@ -1426,7 +1423,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void OptimizerOptionsSetRunValidator(OptimizerOptionsTHandle options, byte val) =>
+        public void OptimizerOptionsSetRunValidator(OptimizerOptionsHandle options, byte val) =>
             T.OptimizerOptionsSetRunValidator(options, val);
 
         [NativeName("spvOptimizerOptionsSetRunValidator")]
@@ -1435,7 +1432,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void OptimizerOptionsSetRunValidator(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => T.OptimizerOptionsSetRunValidator(options, val);
 
@@ -1445,8 +1442,8 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void OptimizerOptionsSetValidatorOptions(
-            OptimizerOptionsTHandle options,
-            ValidatorOptionsTHandle val
+            OptimizerOptionsHandle options,
+            ValidatorOptionsHandle val
         ) => T.OptimizerOptionsSetValidatorOptions(options, val);
 
         [NativeName("spvOptimizerRegisterLegalizationPasses")]
@@ -1454,7 +1451,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void OptimizerRegisterLegalizationPasses(OptimizerTHandle optimizer) =>
+        public void OptimizerRegisterLegalizationPasses(OptimizerHandle optimizer) =>
             T.OptimizerRegisterLegalizationPasses(optimizer);
 
         [NativeName("spvOptimizerRegisterPassesFromFlags")]
@@ -1463,7 +1460,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public byte OptimizerRegisterPassesFromFlags(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             sbyte** flags,
             nuint flag_count
         ) => T.OptimizerRegisterPassesFromFlags(optimizer, flags, flag_count);
@@ -1474,7 +1471,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public MaybeBool<byte> OptimizerRegisterPassesFromFlags(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref2D<sbyte> flags,
             nuint flag_count
         ) => T.OptimizerRegisterPassesFromFlags(optimizer, flags, flag_count);
@@ -1488,7 +1485,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public byte OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             sbyte** flags,
             nuint flag_count
         ) =>
@@ -1507,7 +1504,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public MaybeBool<byte> OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref2D<sbyte> flags,
             nuint flag_count
         ) =>
@@ -1522,7 +1519,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public byte OptimizerRegisterPassFromFlag(OptimizerTHandle optimizer, sbyte* flag) =>
+        public byte OptimizerRegisterPassFromFlag(OptimizerHandle optimizer, sbyte* flag) =>
             T.OptimizerRegisterPassFromFlag(optimizer, flag);
 
         [NativeName("spvOptimizerRegisterPassFromFlag")]
@@ -1531,7 +1528,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public MaybeBool<byte> OptimizerRegisterPassFromFlag(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref<sbyte> flag
         ) => T.OptimizerRegisterPassFromFlag(optimizer, flag);
 
@@ -1540,7 +1537,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void OptimizerRegisterPerformancePasses(OptimizerTHandle optimizer) =>
+        public void OptimizerRegisterPerformancePasses(OptimizerHandle optimizer) =>
             T.OptimizerRegisterPerformancePasses(optimizer);
 
         [NativeName("spvOptimizerRegisterSizePasses")]
@@ -1548,7 +1545,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void OptimizerRegisterSizePasses(OptimizerTHandle optimizer) =>
+        public void OptimizerRegisterSizePasses(OptimizerHandle optimizer) =>
             T.OptimizerRegisterSizePasses(optimizer);
 
         [NativeName("spvOptimizerRun")]
@@ -1556,12 +1553,12 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT OptimizerRun(
-            OptimizerTHandle optimizer,
+        public Result OptimizerRun(
+            OptimizerHandle optimizer,
             uint* binary,
             nuint word_count,
-            BinaryT** optimized_binary,
-            OptimizerOptionsTHandle options
+            Binary** optimized_binary,
+            OptimizerOptionsHandle options
         ) => T.OptimizerRun(optimizer, binary, word_count, optimized_binary, options);
 
         [NativeName("spvOptimizerRun")]
@@ -1569,12 +1566,12 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT OptimizerRun(
-            OptimizerTHandle optimizer,
+        public Result OptimizerRun(
+            OptimizerHandle optimizer,
             Ref<uint> binary,
             nuint word_count,
-            Ref2D<BinaryT> optimized_binary,
-            OptimizerOptionsTHandle options
+            Ref2D<Binary> optimized_binary,
+            OptimizerOptionsHandle options
         ) => T.OptimizerRun(optimizer, binary, word_count, optimized_binary, options);
 
         [NativeName("spvOptimizerSetMessageConsumer")]
@@ -1583,7 +1580,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void OptimizerSetMessageConsumer(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             MessageConsumer consumer
         ) => T.OptimizerSetMessageConsumer(optimizer, consumer);
 
@@ -1626,14 +1623,14 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ReducerOptionsTHandle ReducerOptionsCreate() => T.ReducerOptionsCreate();
+        public ReducerOptionsHandle ReducerOptionsCreate() => T.ReducerOptionsCreate();
 
         [NativeName("spvReducerOptionsDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ReducerOptionsDestroy(ReducerOptionsTHandle options) =>
+        public void ReducerOptionsDestroy(ReducerOptionsHandle options) =>
             T.ReducerOptionsDestroy(options);
 
         [NativeName("spvReducerOptionsSetFailOnValidationError")]
@@ -1642,7 +1639,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ReducerOptionsSetFailOnValidationError(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             byte fail_on_validation_error
         ) => T.ReducerOptionsSetFailOnValidationError(options, fail_on_validation_error);
 
@@ -1652,7 +1649,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ReducerOptionsSetFailOnValidationError(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             MaybeBool<byte> fail_on_validation_error
         ) => T.ReducerOptionsSetFailOnValidationError(options, fail_on_validation_error);
 
@@ -1661,7 +1658,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ReducerOptionsSetStepLimit(ReducerOptionsTHandle options, uint step_limit) =>
+        public void ReducerOptionsSetStepLimit(ReducerOptionsHandle options, uint step_limit) =>
             T.ReducerOptionsSetStepLimit(options, step_limit);
 
         [NativeName("spvReducerOptionsSetTargetFunction")]
@@ -1670,7 +1667,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ReducerOptionsSetTargetFunction(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             uint target_function
         ) => T.ReducerOptionsSetTargetFunction(options, target_function);
 
@@ -1721,26 +1718,26 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void TextDestroy(TextT* text) => T.TextDestroy(text);
+        public void TextDestroy(Text* text) => T.TextDestroy(text);
 
         [NativeName("spvTextDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvTextDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void TextDestroy(Ref<TextT> text) => T.TextDestroy(text);
+        public void TextDestroy(Ref<Text> text) => T.TextDestroy(text);
 
         [NativeName("spvTextToBinary")]
         [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinary")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT TextToBinary(
-            ContextTHandle context,
+        public Result TextToBinary(
+            ContextHandle context,
             sbyte* text,
             nuint length,
-            BinaryT** binary,
-            DiagnosticT** diagnostic
+            Binary** binary,
+            Diagnostic** diagnostic
         ) => T.TextToBinary(context, text, length, binary, diagnostic);
 
         [NativeName("spvTextToBinary")]
@@ -1748,12 +1745,12 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT TextToBinary(
-            ContextTHandle context,
+        public Result TextToBinary(
+            ContextHandle context,
             Ref<sbyte> text,
             nuint length,
-            Ref2D<BinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Binary> binary,
+            Ref2D<Diagnostic> diagnostic
         ) => T.TextToBinary(context, text, length, binary, diagnostic);
 
         [NativeName("spvTextToBinaryWithOptions")]
@@ -1761,13 +1758,13 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT TextToBinaryWithOptions(
-            ContextTHandle context,
+        public Result TextToBinaryWithOptions(
+            ContextHandle context,
             sbyte* text,
             nuint length,
             uint options,
-            BinaryT** binary,
-            DiagnosticT** diagnostic
+            Binary** binary,
+            Diagnostic** diagnostic
         ) => T.TextToBinaryWithOptions(context, text, length, options, binary, diagnostic);
 
         [NativeName("spvTextToBinaryWithOptions")]
@@ -1775,13 +1772,13 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT TextToBinaryWithOptions(
-            ContextTHandle context,
+        public Result TextToBinaryWithOptions(
+            ContextHandle context,
             Ref<sbyte> text,
             nuint length,
             uint options,
-            Ref2D<BinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Binary> binary,
+            Ref2D<Diagnostic> diagnostic
         ) => T.TextToBinaryWithOptions(context, text, length, options, binary, diagnostic);
 
         [NativeName("spvValidate")]
@@ -1789,10 +1786,10 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT Validate(
-            ContextTHandle context,
-            ConstBinaryT* binary,
-            DiagnosticT** diagnostic
+        public Result Validate(
+            ContextHandle context,
+            ConstBinary* binary,
+            Diagnostic** diagnostic
         ) => T.Validate(context, binary, diagnostic);
 
         [NativeName("spvValidate")]
@@ -1800,10 +1797,10 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT Validate(
-            ContextTHandle context,
-            Ref<ConstBinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+        public Result Validate(
+            ContextHandle context,
+            Ref<ConstBinary> binary,
+            Ref2D<Diagnostic> diagnostic
         ) => T.Validate(context, binary, diagnostic);
 
         [NativeName("spvValidateBinary")]
@@ -1811,11 +1808,11 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT ValidateBinary(
-            ContextTHandle context,
+        public Result ValidateBinary(
+            ContextHandle context,
             uint* words,
             nuint num_words,
-            DiagnosticT** diagnostic
+            Diagnostic** diagnostic
         ) => T.ValidateBinary(context, words, num_words, diagnostic);
 
         [NativeName("spvValidateBinary")]
@@ -1823,11 +1820,11 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT ValidateBinary(
-            ContextTHandle context,
+        public Result ValidateBinary(
+            ContextHandle context,
             Ref<uint> words,
             nuint num_words,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Diagnostic> diagnostic
         ) => T.ValidateBinary(context, words, num_words, diagnostic);
 
         [NativeName("spvValidateWithOptions")]
@@ -1835,11 +1832,11 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT ValidateWithOptions(
-            ContextTHandle context,
-            ValidatorOptionsTHandle options,
-            ConstBinaryT* binary,
-            DiagnosticT** diagnostic
+        public Result ValidateWithOptions(
+            ContextHandle context,
+            ValidatorOptionsHandle options,
+            ConstBinary* binary,
+            Diagnostic** diagnostic
         ) => T.ValidateWithOptions(context, options, binary, diagnostic);
 
         [NativeName("spvValidateWithOptions")]
@@ -1847,11 +1844,11 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ResultT ValidateWithOptions(
-            ContextTHandle context,
-            ValidatorOptionsTHandle options,
-            Ref<ConstBinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+        public Result ValidateWithOptions(
+            ContextHandle context,
+            ValidatorOptionsHandle options,
+            Ref<ConstBinary> binary,
+            Ref2D<Diagnostic> diagnostic
         ) => T.ValidateWithOptions(context, options, binary, diagnostic);
 
         [NativeName("spvValidatorOptionsCreate")]
@@ -1859,14 +1856,14 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public ValidatorOptionsTHandle ValidatorOptionsCreate() => T.ValidatorOptionsCreate();
+        public ValidatorOptionsHandle ValidatorOptionsCreate() => T.ValidatorOptionsCreate();
 
         [NativeName("spvValidatorOptionsDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ValidatorOptionsDestroy(ValidatorOptionsTHandle options) =>
+        public void ValidatorOptionsDestroy(ValidatorOptionsHandle options) =>
             T.ValidatorOptionsDestroy(options);
 
         [NativeName("spvValidatorOptionsSetAllowLocalSizeId")]
@@ -1874,10 +1871,8 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ValidatorOptionsSetAllowLocalSizeId(
-            ValidatorOptionsTHandle options,
-            byte val
-        ) => T.ValidatorOptionsSetAllowLocalSizeId(options, val);
+        public void ValidatorOptionsSetAllowLocalSizeId(ValidatorOptionsHandle options, byte val) =>
+            T.ValidatorOptionsSetAllowLocalSizeId(options, val);
 
         [NativeName("spvValidatorOptionsSetAllowLocalSizeId")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowLocalSizeId")]
@@ -1885,7 +1880,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetAllowLocalSizeId(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetAllowLocalSizeId(options, val);
 
@@ -1898,7 +1893,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetAllowOffsetTextureOperand(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => T.ValidatorOptionsSetAllowOffsetTextureOperand(options, val);
 
@@ -1911,7 +1906,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetAllowOffsetTextureOperand(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetAllowOffsetTextureOperand(options, val);
 
@@ -1924,7 +1919,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetAllowVulkan32BitBitwise(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => T.ValidatorOptionsSetAllowVulkan32BitBitwise(options, val);
 
@@ -1937,7 +1932,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetAllowVulkan32BitBitwise(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetAllowVulkan32BitBitwise(options, val);
 
@@ -1947,7 +1942,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetBeforeHlslLegalization(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => T.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
@@ -1957,7 +1952,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetBeforeHlslLegalization(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
@@ -1966,7 +1961,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ValidatorOptionsSetFriendlyNames(ValidatorOptionsTHandle options, byte val) =>
+        public void ValidatorOptionsSetFriendlyNames(ValidatorOptionsHandle options, byte val) =>
             T.ValidatorOptionsSetFriendlyNames(options, val);
 
         [NativeName("spvValidatorOptionsSetFriendlyNames")]
@@ -1975,7 +1970,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetFriendlyNames(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetFriendlyNames(options, val);
 
@@ -1984,10 +1979,8 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ValidatorOptionsSetRelaxBlockLayout(
-            ValidatorOptionsTHandle options,
-            byte val
-        ) => T.ValidatorOptionsSetRelaxBlockLayout(options, val);
+        public void ValidatorOptionsSetRelaxBlockLayout(ValidatorOptionsHandle options, byte val) =>
+            T.ValidatorOptionsSetRelaxBlockLayout(options, val);
 
         [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
@@ -1995,7 +1988,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetRelaxBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetRelaxBlockLayout(options, val);
 
@@ -2005,7 +1998,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetRelaxLogicalPointer(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => T.ValidatorOptionsSetRelaxLogicalPointer(options, val);
 
@@ -2015,7 +2008,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetRelaxLogicalPointer(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetRelaxLogicalPointer(options, val);
 
@@ -2024,10 +2017,8 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ValidatorOptionsSetRelaxStoreStruct(
-            ValidatorOptionsTHandle options,
-            byte val
-        ) => T.ValidatorOptionsSetRelaxStoreStruct(options, val);
+        public void ValidatorOptionsSetRelaxStoreStruct(ValidatorOptionsHandle options, byte val) =>
+            T.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
         [NativeName("spvValidatorOptionsSetRelaxStoreStruct")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxStoreStruct")]
@@ -2035,7 +2026,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetRelaxStoreStruct(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
@@ -2045,7 +2036,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => T.ValidatorOptionsSetScalarBlockLayout(options, val);
 
@@ -2055,7 +2046,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetScalarBlockLayout(options, val);
 
@@ -2064,7 +2055,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ValidatorOptionsSetSkipBlockLayout(ValidatorOptionsTHandle options, byte val) =>
+        public void ValidatorOptionsSetSkipBlockLayout(ValidatorOptionsHandle options, byte val) =>
             T.ValidatorOptionsSetSkipBlockLayout(options, val);
 
         [NativeName("spvValidatorOptionsSetSkipBlockLayout")]
@@ -2073,7 +2064,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetSkipBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetSkipBlockLayout(options, val);
 
@@ -2086,7 +2077,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetUniformBufferStandardLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => T.ValidatorOptionsSetUniformBufferStandardLayout(options, val);
 
@@ -2099,7 +2090,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetUniformBufferStandardLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetUniformBufferStandardLayout(options, val);
 
@@ -2109,7 +2100,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetUniversalLimit(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             ValidatorLimit limit_type,
             uint limit
         ) => T.ValidatorOptionsSetUniversalLimit(options, limit_type, limit);
@@ -2123,7 +2114,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetWorkgroupScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => T.ValidatorOptionsSetWorkgroupScalarBlockLayout(options, val);
 
@@ -2136,7 +2127,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void ValidatorOptionsSetWorkgroupScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetWorkgroupScalarBlockLayout(options, val);
     }
@@ -2148,17 +2139,16 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void BinaryDestroy(BinaryT* binary) =>
-            Underlying.Value!.BinaryDestroy(binary);
+        public static void BinaryDestroy(Binary* binary) => Underlying.Value!.BinaryDestroy(binary);
 
         [NativeName("spvBinaryDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvBinaryDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void BinaryDestroy(Ref<BinaryT> binary)
+        public static void BinaryDestroy(Ref<Binary> binary)
         {
-            fixed (BinaryT* __dsl_binary = binary)
+            fixed (Binary* __dsl_binary = binary)
             {
                 BinaryDestroy(__dsl_binary);
             }
@@ -2169,14 +2159,14 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT BinaryParse(
-            ContextTHandle context,
+        public static Result BinaryParse(
+            ContextHandle context,
             void* user_data,
             uint* words,
             nuint num_words,
-            ParsedHeaderFnT parse_header,
-            ParsedInstructionFnT parse_instruction,
-            DiagnosticT** diagnostic
+            ParsedHeaderFn parse_header,
+            ParsedInstructionFn parse_instruction,
+            Diagnostic** diagnostic
         ) =>
             Underlying.Value!.BinaryParse(
                 context,
@@ -2193,21 +2183,21 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT BinaryParse(
-            ContextTHandle context,
+        public static Result BinaryParse(
+            ContextHandle context,
             Ref user_data,
             Ref<uint> words,
             nuint num_words,
-            ParsedHeaderFnT parse_header,
-            ParsedInstructionFnT parse_instruction,
-            Ref2D<DiagnosticT> diagnostic
+            ParsedHeaderFn parse_header,
+            ParsedInstructionFn parse_instruction,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
             fixed (uint* __dsl_words = words)
             fixed (void* __dsl_user_data = user_data)
             {
-                return (ResultT)BinaryParse(
+                return (Result)BinaryParse(
                     context,
                     __dsl_user_data,
                     __dsl_words,
@@ -2224,13 +2214,13 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT BinaryToText(
-            ContextTHandle context,
+        public static Result BinaryToText(
+            ContextHandle context,
             uint* binary,
             nuint word_count,
             uint options,
-            TextT** text,
-            DiagnosticT** diagnostic
+            Text** text,
+            Diagnostic** diagnostic
         ) => Underlying.Value!.BinaryToText(context, binary, word_count, options, text, diagnostic);
 
         [NativeName("spvBinaryToText")]
@@ -2238,20 +2228,20 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT BinaryToText(
-            ContextTHandle context,
+        public static Result BinaryToText(
+            ContextHandle context,
             Ref<uint> binary,
             nuint word_count,
             uint options,
-            Ref2D<TextT> text,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Text> text,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (TextT** __dsl_text = text)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (Text** __dsl_text = text)
             fixed (uint* __dsl_binary = binary)
             {
-                return (ResultT)BinaryToText(
+                return (Result)BinaryToText(
                     context,
                     __dsl_binary,
                     word_count,
@@ -2267,7 +2257,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ContextTHandle ContextCreate(TargetEnv env) =>
+        public static ContextHandle ContextCreate(TargetEnv env) =>
             Underlying.Value!.ContextCreate(env);
 
         [NativeName("spvContextDestroy")]
@@ -2275,7 +2265,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void ContextDestroy(ContextTHandle context) =>
+        public static void ContextDestroy(ContextHandle context) =>
             Underlying.Value!.ContextDestroy(context);
 
         [NativeName("spvDiagnosticCreate")]
@@ -2283,7 +2273,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static DiagnosticT* DiagnosticCreate(PositionT* position, sbyte* message) =>
+        public static Diagnostic* DiagnosticCreate(Position* position, sbyte* message) =>
             Underlying.Value!.DiagnosticCreate(position, message);
 
         [NativeName("spvDiagnosticCreate")]
@@ -2291,12 +2281,12 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static Ptr<DiagnosticT> DiagnosticCreate(Ref<PositionT> position, Ref<sbyte> message)
+        public static Ptr<Diagnostic> DiagnosticCreate(Ref<Position> position, Ref<sbyte> message)
         {
             fixed (sbyte* __dsl_message = message)
-            fixed (PositionT* __dsl_position = position)
+            fixed (Position* __dsl_position = position)
             {
-                return (DiagnosticT*)DiagnosticCreate(__dsl_position, __dsl_message);
+                return (Diagnostic*)DiagnosticCreate(__dsl_position, __dsl_message);
             }
         }
 
@@ -2305,7 +2295,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void DiagnosticDestroy(DiagnosticT* diagnostic) =>
+        public static void DiagnosticDestroy(Diagnostic* diagnostic) =>
             Underlying.Value!.DiagnosticDestroy(diagnostic);
 
         [NativeName("spvDiagnosticDestroy")]
@@ -2313,9 +2303,9 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void DiagnosticDestroy(Ref<DiagnosticT> diagnostic)
+        public static void DiagnosticDestroy(Ref<Diagnostic> diagnostic)
         {
-            fixed (DiagnosticT* __dsl_diagnostic = diagnostic)
+            fixed (Diagnostic* __dsl_diagnostic = diagnostic)
             {
                 DiagnosticDestroy(__dsl_diagnostic);
             }
@@ -2326,7 +2316,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT DiagnosticPrint(DiagnosticT* diagnostic) =>
+        public static Result DiagnosticPrint(Diagnostic* diagnostic) =>
             Underlying.Value!.DiagnosticPrint(diagnostic);
 
         [NativeName("spvDiagnosticPrint")]
@@ -2334,11 +2324,11 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT DiagnosticPrint(Ref<DiagnosticT> diagnostic)
+        public static Result DiagnosticPrint(Ref<Diagnostic> diagnostic)
         {
-            fixed (DiagnosticT* __dsl_diagnostic = diagnostic)
+            fixed (Diagnostic* __dsl_diagnostic = diagnostic)
             {
-                return (ResultT)DiagnosticPrint(__dsl_diagnostic);
+                return (Result)DiagnosticPrint(__dsl_diagnostic);
             }
         }
 
@@ -2347,7 +2337,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static FuzzerOptionsTHandle FuzzerOptionsCreate() =>
+        public static FuzzerOptionsHandle FuzzerOptionsCreate() =>
             Underlying.Value!.FuzzerOptionsCreate();
 
         [NativeName("spvFuzzerOptionsDestroy")]
@@ -2355,7 +2345,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FuzzerOptionsDestroy(FuzzerOptionsTHandle options) =>
+        public static void FuzzerOptionsDestroy(FuzzerOptionsHandle options) =>
             Underlying.Value!.FuzzerOptionsDestroy(options);
 
         [NativeName("spvFuzzerOptionsEnableAllPasses")]
@@ -2363,7 +2353,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FuzzerOptionsEnableAllPasses(FuzzerOptionsTHandle options) =>
+        public static void FuzzerOptionsEnableAllPasses(FuzzerOptionsHandle options) =>
             Underlying.Value!.FuzzerOptionsEnableAllPasses(options);
 
         [NativeName("spvFuzzerOptionsEnableFuzzerPassValidation")]
@@ -2371,7 +2361,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FuzzerOptionsEnableFuzzerPassValidation(FuzzerOptionsTHandle options) =>
+        public static void FuzzerOptionsEnableFuzzerPassValidation(FuzzerOptionsHandle options) =>
             Underlying.Value!.FuzzerOptionsEnableFuzzerPassValidation(options);
 
         [NativeName("spvFuzzerOptionsEnableReplayValidation")]
@@ -2379,7 +2369,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FuzzerOptionsEnableReplayValidation(FuzzerOptionsTHandle options) =>
+        public static void FuzzerOptionsEnableReplayValidation(FuzzerOptionsHandle options) =>
             Underlying.Value!.FuzzerOptionsEnableReplayValidation(options);
 
         [NativeName("spvFuzzerOptionsSetRandomSeed")]
@@ -2387,7 +2377,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FuzzerOptionsSetRandomSeed(FuzzerOptionsTHandle options, uint seed) =>
+        public static void FuzzerOptionsSetRandomSeed(FuzzerOptionsHandle options, uint seed) =>
             Underlying.Value!.FuzzerOptionsSetRandomSeed(options, seed);
 
         [NativeName("spvFuzzerOptionsSetReplayRange")]
@@ -2396,7 +2386,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void FuzzerOptionsSetReplayRange(
-            FuzzerOptionsTHandle options,
+            FuzzerOptionsHandle options,
             int replay_range
         ) => Underlying.Value!.FuzzerOptionsSetReplayRange(options, replay_range);
 
@@ -2406,7 +2396,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void FuzzerOptionsSetShrinkerStepLimit(
-            FuzzerOptionsTHandle options,
+            FuzzerOptionsHandle options,
             uint shrinker_step_limit
         ) => Underlying.Value!.FuzzerOptionsSetShrinkerStepLimit(options, shrinker_step_limit);
 
@@ -2431,7 +2421,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static MaybeBool<byte> OperandIsConcrete(OperandTypeT type) =>
+        public static MaybeBool<byte> OperandIsConcrete(OperandType type) =>
             Underlying.Value!.OperandIsConcrete(type);
 
         [NativeName("spvOperandIsConcreteMask")]
@@ -2439,7 +2429,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static MaybeBool<byte> OperandIsConcreteMask(OperandTypeT type) =>
+        public static MaybeBool<byte> OperandIsConcreteMask(OperandType type) =>
             Underlying.Value!.OperandIsConcreteMask(type);
 
         [NativeName("spvOperandIsConcreteMask")]
@@ -2447,7 +2437,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static byte OperandIsConcreteMaskRaw(OperandTypeT type) =>
+        public static byte OperandIsConcreteMaskRaw(OperandType type) =>
             Underlying.Value!.OperandIsConcreteMaskRaw(type);
 
         [NativeName("spvOperandIsConcrete")]
@@ -2455,7 +2445,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static byte OperandIsConcreteRaw(OperandTypeT type) =>
+        public static byte OperandIsConcreteRaw(OperandType type) =>
             Underlying.Value!.OperandIsConcreteRaw(type);
 
         [NativeName("spvOptimizerCreate")]
@@ -2463,7 +2453,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static OptimizerTHandle OptimizerCreate(TargetEnv env) =>
+        public static OptimizerHandle OptimizerCreate(TargetEnv env) =>
             Underlying.Value!.OptimizerCreate(env);
 
         [NativeName("spvOptimizerDestroy")]
@@ -2471,7 +2461,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void OptimizerDestroy(OptimizerTHandle optimizer) =>
+        public static void OptimizerDestroy(OptimizerHandle optimizer) =>
             Underlying.Value!.OptimizerDestroy(optimizer);
 
         [NativeName("spvOptimizerOptionsCreate")]
@@ -2479,7 +2469,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static OptimizerOptionsTHandle OptimizerOptionsCreate() =>
+        public static OptimizerOptionsHandle OptimizerOptionsCreate() =>
             Underlying.Value!.OptimizerOptionsCreate();
 
         [NativeName("spvOptimizerOptionsDestroy")]
@@ -2487,7 +2477,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void OptimizerOptionsDestroy(OptimizerOptionsTHandle options) =>
+        public static void OptimizerOptionsDestroy(OptimizerOptionsHandle options) =>
             Underlying.Value!.OptimizerOptionsDestroy(options);
 
         [NativeName("spvOptimizerOptionsSetMaxIdBound")]
@@ -2496,7 +2486,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerOptionsSetMaxIdBound(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             uint val
         ) => Underlying.Value!.OptimizerOptionsSetMaxIdBound(options, val);
 
@@ -2506,7 +2496,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerOptionsSetPreserveBindings(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             byte val
         ) => Underlying.Value!.OptimizerOptionsSetPreserveBindings(options, val);
 
@@ -2516,7 +2506,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerOptionsSetPreserveBindings(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.OptimizerOptionsSetPreserveBindings(options, val);
 
@@ -2526,7 +2516,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerOptionsSetPreserveSpecConstants(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             byte val
         ) => Underlying.Value!.OptimizerOptionsSetPreserveSpecConstants(options, val);
 
@@ -2536,7 +2526,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerOptionsSetPreserveSpecConstants(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.OptimizerOptionsSetPreserveSpecConstants(options, val);
 
@@ -2546,7 +2536,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerOptionsSetRunValidator(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             byte val
         ) => Underlying.Value!.OptimizerOptionsSetRunValidator(options, val);
 
@@ -2556,7 +2546,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerOptionsSetRunValidator(
-            OptimizerOptionsTHandle options,
+            OptimizerOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.OptimizerOptionsSetRunValidator(options, val);
 
@@ -2566,8 +2556,8 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerOptionsSetValidatorOptions(
-            OptimizerOptionsTHandle options,
-            ValidatorOptionsTHandle val
+            OptimizerOptionsHandle options,
+            ValidatorOptionsHandle val
         ) => Underlying.Value!.OptimizerOptionsSetValidatorOptions(options, val);
 
         [NativeName("spvOptimizerRegisterLegalizationPasses")]
@@ -2575,7 +2565,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void OptimizerRegisterLegalizationPasses(OptimizerTHandle optimizer) =>
+        public static void OptimizerRegisterLegalizationPasses(OptimizerHandle optimizer) =>
             Underlying.Value!.OptimizerRegisterLegalizationPasses(optimizer);
 
         [NativeName("spvOptimizerRegisterPassesFromFlags")]
@@ -2584,7 +2574,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static byte OptimizerRegisterPassesFromFlags(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             sbyte** flags,
             nuint flag_count
         ) => Underlying.Value!.OptimizerRegisterPassesFromFlags(optimizer, flags, flag_count);
@@ -2595,7 +2585,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static MaybeBool<byte> OptimizerRegisterPassesFromFlags(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref2D<sbyte> flags,
             nuint flag_count
         )
@@ -2616,7 +2606,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static byte OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             sbyte** flags,
             nuint flag_count
         ) =>
@@ -2635,7 +2625,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static MaybeBool<byte> OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref2D<sbyte> flags,
             nuint flag_count
         )
@@ -2656,7 +2646,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static byte OptimizerRegisterPassFromFlag(OptimizerTHandle optimizer, sbyte* flag) =>
+        public static byte OptimizerRegisterPassFromFlag(OptimizerHandle optimizer, sbyte* flag) =>
             Underlying.Value!.OptimizerRegisterPassFromFlag(optimizer, flag);
 
         [NativeName("spvOptimizerRegisterPassFromFlag")]
@@ -2665,7 +2655,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static MaybeBool<byte> OptimizerRegisterPassFromFlag(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             Ref<sbyte> flag
         )
         {
@@ -2680,7 +2670,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void OptimizerRegisterPerformancePasses(OptimizerTHandle optimizer) =>
+        public static void OptimizerRegisterPerformancePasses(OptimizerHandle optimizer) =>
             Underlying.Value!.OptimizerRegisterPerformancePasses(optimizer);
 
         [NativeName("spvOptimizerRegisterSizePasses")]
@@ -2688,7 +2678,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void OptimizerRegisterSizePasses(OptimizerTHandle optimizer) =>
+        public static void OptimizerRegisterSizePasses(OptimizerHandle optimizer) =>
             Underlying.Value!.OptimizerRegisterSizePasses(optimizer);
 
         [NativeName("spvOptimizerRun")]
@@ -2696,12 +2686,12 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT OptimizerRun(
-            OptimizerTHandle optimizer,
+        public static Result OptimizerRun(
+            OptimizerHandle optimizer,
             uint* binary,
             nuint word_count,
-            BinaryT** optimized_binary,
-            OptimizerOptionsTHandle options
+            Binary** optimized_binary,
+            OptimizerOptionsHandle options
         ) =>
             Underlying.Value!.OptimizerRun(
                 optimizer,
@@ -2716,18 +2706,18 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT OptimizerRun(
-            OptimizerTHandle optimizer,
+        public static Result OptimizerRun(
+            OptimizerHandle optimizer,
             Ref<uint> binary,
             nuint word_count,
-            Ref2D<BinaryT> optimized_binary,
-            OptimizerOptionsTHandle options
+            Ref2D<Binary> optimized_binary,
+            OptimizerOptionsHandle options
         )
         {
-            fixed (BinaryT** __dsl_optimized_binary = optimized_binary)
+            fixed (Binary** __dsl_optimized_binary = optimized_binary)
             fixed (uint* __dsl_binary = binary)
             {
-                return (ResultT)OptimizerRun(
+                return (Result)OptimizerRun(
                     optimizer,
                     __dsl_binary,
                     word_count,
@@ -2743,7 +2733,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void OptimizerSetMessageConsumer(
-            OptimizerTHandle optimizer,
+            OptimizerHandle optimizer,
             MessageConsumer consumer
         ) => Underlying.Value!.OptimizerSetMessageConsumer(optimizer, consumer);
 
@@ -2799,7 +2789,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ReducerOptionsTHandle ReducerOptionsCreate() =>
+        public static ReducerOptionsHandle ReducerOptionsCreate() =>
             Underlying.Value!.ReducerOptionsCreate();
 
         [NativeName("spvReducerOptionsDestroy")]
@@ -2807,7 +2797,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void ReducerOptionsDestroy(ReducerOptionsTHandle options) =>
+        public static void ReducerOptionsDestroy(ReducerOptionsHandle options) =>
             Underlying.Value!.ReducerOptionsDestroy(options);
 
         [NativeName("spvReducerOptionsSetFailOnValidationError")]
@@ -2816,7 +2806,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ReducerOptionsSetFailOnValidationError(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             byte fail_on_validation_error
         ) =>
             Underlying.Value!.ReducerOptionsSetFailOnValidationError(
@@ -2830,7 +2820,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ReducerOptionsSetFailOnValidationError(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             MaybeBool<byte> fail_on_validation_error
         ) =>
             Underlying.Value!.ReducerOptionsSetFailOnValidationError(
@@ -2844,7 +2834,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ReducerOptionsSetStepLimit(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             uint step_limit
         ) => Underlying.Value!.ReducerOptionsSetStepLimit(options, step_limit);
 
@@ -2854,7 +2844,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ReducerOptionsSetTargetFunction(
-            ReducerOptionsTHandle options,
+            ReducerOptionsHandle options,
             uint target_function
         ) => Underlying.Value!.ReducerOptionsSetTargetFunction(options, target_function);
 
@@ -2911,16 +2901,16 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TextDestroy(TextT* text) => Underlying.Value!.TextDestroy(text);
+        public static void TextDestroy(Text* text) => Underlying.Value!.TextDestroy(text);
 
         [NativeName("spvTextDestroy")]
         [NativeFunction("spirv-tools", EntryPoint = "spvTextDestroy")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void TextDestroy(Ref<TextT> text)
+        public static void TextDestroy(Ref<Text> text)
         {
-            fixed (TextT* __dsl_text = text)
+            fixed (Text* __dsl_text = text)
             {
                 TextDestroy(__dsl_text);
             }
@@ -2931,12 +2921,12 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT TextToBinary(
-            ContextTHandle context,
+        public static Result TextToBinary(
+            ContextHandle context,
             sbyte* text,
             nuint length,
-            BinaryT** binary,
-            DiagnosticT** diagnostic
+            Binary** binary,
+            Diagnostic** diagnostic
         ) => Underlying.Value!.TextToBinary(context, text, length, binary, diagnostic);
 
         [NativeName("spvTextToBinary")]
@@ -2944,19 +2934,19 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT TextToBinary(
-            ContextTHandle context,
+        public static Result TextToBinary(
+            ContextHandle context,
             Ref<sbyte> text,
             nuint length,
-            Ref2D<BinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Binary> binary,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (BinaryT** __dsl_binary = binary)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (Binary** __dsl_binary = binary)
             fixed (sbyte* __dsl_text = text)
             {
-                return (ResultT)TextToBinary(
+                return (Result)TextToBinary(
                     context,
                     __dsl_text,
                     length,
@@ -2971,13 +2961,13 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT TextToBinaryWithOptions(
-            ContextTHandle context,
+        public static Result TextToBinaryWithOptions(
+            ContextHandle context,
             sbyte* text,
             nuint length,
             uint options,
-            BinaryT** binary,
-            DiagnosticT** diagnostic
+            Binary** binary,
+            Diagnostic** diagnostic
         ) =>
             Underlying.Value!.TextToBinaryWithOptions(
                 context,
@@ -2993,20 +2983,20 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT TextToBinaryWithOptions(
-            ContextTHandle context,
+        public static Result TextToBinaryWithOptions(
+            ContextHandle context,
             Ref<sbyte> text,
             nuint length,
             uint options,
-            Ref2D<BinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Binary> binary,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (BinaryT** __dsl_binary = binary)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (Binary** __dsl_binary = binary)
             fixed (sbyte* __dsl_text = text)
             {
-                return (ResultT)TextToBinaryWithOptions(
+                return (Result)TextToBinaryWithOptions(
                     context,
                     __dsl_text,
                     length,
@@ -3022,10 +3012,10 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT Validate(
-            ContextTHandle context,
-            ConstBinaryT* binary,
-            DiagnosticT** diagnostic
+        public static Result Validate(
+            ContextHandle context,
+            ConstBinary* binary,
+            Diagnostic** diagnostic
         ) => Underlying.Value!.Validate(context, binary, diagnostic);
 
         [NativeName("spvValidate")]
@@ -3033,16 +3023,16 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT Validate(
-            ContextTHandle context,
-            Ref<ConstBinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+        public static Result Validate(
+            ContextHandle context,
+            Ref<ConstBinary> binary,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (ConstBinaryT* __dsl_binary = binary)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (ConstBinary* __dsl_binary = binary)
             {
-                return (ResultT)Validate(context, __dsl_binary, __dsl_diagnostic);
+                return (Result)Validate(context, __dsl_binary, __dsl_diagnostic);
             }
         }
 
@@ -3051,11 +3041,11 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT ValidateBinary(
-            ContextTHandle context,
+        public static Result ValidateBinary(
+            ContextHandle context,
             uint* words,
             nuint num_words,
-            DiagnosticT** diagnostic
+            Diagnostic** diagnostic
         ) => Underlying.Value!.ValidateBinary(context, words, num_words, diagnostic);
 
         [NativeName("spvValidateBinary")]
@@ -3063,17 +3053,17 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT ValidateBinary(
-            ContextTHandle context,
+        public static Result ValidateBinary(
+            ContextHandle context,
             Ref<uint> words,
             nuint num_words,
-            Ref2D<DiagnosticT> diagnostic
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
             fixed (uint* __dsl_words = words)
             {
-                return (ResultT)ValidateBinary(context, __dsl_words, num_words, __dsl_diagnostic);
+                return (Result)ValidateBinary(context, __dsl_words, num_words, __dsl_diagnostic);
             }
         }
 
@@ -3082,11 +3072,11 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT ValidateWithOptions(
-            ContextTHandle context,
-            ValidatorOptionsTHandle options,
-            ConstBinaryT* binary,
-            DiagnosticT** diagnostic
+        public static Result ValidateWithOptions(
+            ContextHandle context,
+            ValidatorOptionsHandle options,
+            ConstBinary* binary,
+            Diagnostic** diagnostic
         ) => Underlying.Value!.ValidateWithOptions(context, options, binary, diagnostic);
 
         [NativeName("spvValidateWithOptions")]
@@ -3094,17 +3084,17 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ResultT ValidateWithOptions(
-            ContextTHandle context,
-            ValidatorOptionsTHandle options,
-            Ref<ConstBinaryT> binary,
-            Ref2D<DiagnosticT> diagnostic
+        public static Result ValidateWithOptions(
+            ContextHandle context,
+            ValidatorOptionsHandle options,
+            Ref<ConstBinary> binary,
+            Ref2D<Diagnostic> diagnostic
         )
         {
-            fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-            fixed (ConstBinaryT* __dsl_binary = binary)
+            fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+            fixed (ConstBinary* __dsl_binary = binary)
             {
-                return (ResultT)ValidateWithOptions(
+                return (Result)ValidateWithOptions(
                     context,
                     options,
                     __dsl_binary,
@@ -3118,7 +3108,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static ValidatorOptionsTHandle ValidatorOptionsCreate() =>
+        public static ValidatorOptionsHandle ValidatorOptionsCreate() =>
             Underlying.Value!.ValidatorOptionsCreate();
 
         [NativeName("spvValidatorOptionsDestroy")]
@@ -3126,7 +3116,7 @@ public unsafe partial class Tools : ITools, ITools.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void ValidatorOptionsDestroy(ValidatorOptionsTHandle options) =>
+        public static void ValidatorOptionsDestroy(ValidatorOptionsHandle options) =>
             Underlying.Value!.ValidatorOptionsDestroy(options);
 
         [NativeName("spvValidatorOptionsSetAllowLocalSizeId")]
@@ -3135,7 +3125,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetAllowLocalSizeId(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetAllowLocalSizeId(options, val);
 
@@ -3145,7 +3135,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetAllowLocalSizeId(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetAllowLocalSizeId(options, val);
 
@@ -3158,7 +3148,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetAllowOffsetTextureOperand(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetAllowOffsetTextureOperand(options, val);
 
@@ -3171,7 +3161,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetAllowOffsetTextureOperand(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetAllowOffsetTextureOperand(options, val);
 
@@ -3184,7 +3174,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetAllowVulkan32BitBitwise(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetAllowVulkan32BitBitwise(options, val);
 
@@ -3197,7 +3187,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetAllowVulkan32BitBitwise(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetAllowVulkan32BitBitwise(options, val);
 
@@ -3207,7 +3197,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetBeforeHlslLegalization(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
@@ -3217,7 +3207,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetBeforeHlslLegalization(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
@@ -3227,7 +3217,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetFriendlyNames(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetFriendlyNames(options, val);
 
@@ -3237,7 +3227,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetFriendlyNames(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetFriendlyNames(options, val);
 
@@ -3247,7 +3237,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetRelaxBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetRelaxBlockLayout(options, val);
 
@@ -3257,7 +3247,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetRelaxBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetRelaxBlockLayout(options, val);
 
@@ -3267,7 +3257,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetRelaxLogicalPointer(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetRelaxLogicalPointer(options, val);
 
@@ -3277,7 +3267,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetRelaxLogicalPointer(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetRelaxLogicalPointer(options, val);
 
@@ -3287,7 +3277,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetRelaxStoreStruct(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
@@ -3297,7 +3287,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetRelaxStoreStruct(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
@@ -3307,7 +3297,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetScalarBlockLayout(options, val);
 
@@ -3317,7 +3307,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetScalarBlockLayout(options, val);
 
@@ -3327,7 +3317,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetSkipBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetSkipBlockLayout(options, val);
 
@@ -3337,7 +3327,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetSkipBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetSkipBlockLayout(options, val);
 
@@ -3350,7 +3340,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetUniformBufferStandardLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetUniformBufferStandardLayout(options, val);
 
@@ -3363,7 +3353,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetUniformBufferStandardLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetUniformBufferStandardLayout(options, val);
 
@@ -3373,7 +3363,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetUniversalLimit(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             ValidatorLimit limit_type,
             uint limit
         ) => Underlying.Value!.ValidatorOptionsSetUniversalLimit(options, limit_type, limit);
@@ -3387,7 +3377,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetWorkgroupScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             byte val
         ) => Underlying.Value!.ValidatorOptionsSetWorkgroupScalarBlockLayout(options, val);
 
@@ -3400,7 +3390,7 @@ public unsafe partial class Tools : ITools, ITools.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void ValidatorOptionsSetWorkgroupScalarBlockLayout(
-            ValidatorOptionsTHandle options,
+            ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetWorkgroupScalarBlockLayout(options, val);
     }
@@ -3411,9 +3401,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.BinaryDestroy(BinaryT* binary) =>
+    void ITools.BinaryDestroy(Binary* binary) =>
         (
-            (delegate* unmanaged<BinaryT*, void>)(
+            (delegate* unmanaged<Binary*, void>)(
                 _slots[0] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[0] = nativeContext.LoadFunction("spvBinaryDestroy", "spirv-tools")
@@ -3423,14 +3413,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void BinaryDestroy(BinaryT* binary) => DllImport.BinaryDestroy(binary);
+    public static void BinaryDestroy(Binary* binary) => DllImport.BinaryDestroy(binary);
 
     [NativeName("spvBinaryDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.BinaryDestroy(Ref<BinaryT> binary)
+    void ITools.BinaryDestroy(Ref<Binary> binary)
     {
-        fixed (BinaryT* __dsl_binary = binary)
+        fixed (Binary* __dsl_binary = binary)
         {
             ((ITools)this).BinaryDestroy(__dsl_binary);
         }
@@ -3439,30 +3429,30 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void BinaryDestroy(Ref<BinaryT> binary) => DllImport.BinaryDestroy(binary);
+    public static void BinaryDestroy(Ref<Binary> binary) => DllImport.BinaryDestroy(binary);
 
     [NativeName("spvBinaryParse")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryParse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.BinaryParse(
-        ContextTHandle context,
+    Result ITools.BinaryParse(
+        ContextHandle context,
         void* user_data,
         uint* words,
         nuint num_words,
-        ParsedHeaderFnT parse_header,
-        ParsedInstructionFnT parse_instruction,
-        DiagnosticT** diagnostic
+        ParsedHeaderFn parse_header,
+        ParsedInstructionFn parse_instruction,
+        Diagnostic** diagnostic
     ) =>
         (
             (delegate* unmanaged<
-                ContextTHandle,
+                ContextHandle,
                 void*,
                 uint*,
                 nuint,
-                ParsedHeaderFnT,
-                ParsedInstructionFnT,
-                DiagnosticT**,
-                ResultT>)(
+                ParsedHeaderFn,
+                ParsedInstructionFn,
+                Diagnostic**,
+                Result>)(
                 _slots[1] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[1] = nativeContext.LoadFunction("spvBinaryParse", "spirv-tools")
@@ -3472,14 +3462,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryParse")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryParse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT BinaryParse(
-        ContextTHandle context,
+    public static Result BinaryParse(
+        ContextHandle context,
         void* user_data,
         uint* words,
         nuint num_words,
-        ParsedHeaderFnT parse_header,
-        ParsedInstructionFnT parse_instruction,
-        DiagnosticT** diagnostic
+        ParsedHeaderFn parse_header,
+        ParsedInstructionFn parse_instruction,
+        Diagnostic** diagnostic
     ) =>
         DllImport.BinaryParse(
             context,
@@ -3494,21 +3484,21 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryParse")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryParse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.BinaryParse(
-        ContextTHandle context,
+    Result ITools.BinaryParse(
+        ContextHandle context,
         Ref user_data,
         Ref<uint> words,
         nuint num_words,
-        ParsedHeaderFnT parse_header,
-        ParsedInstructionFnT parse_instruction,
-        Ref2D<DiagnosticT> diagnostic
+        ParsedHeaderFn parse_header,
+        ParsedInstructionFn parse_instruction,
+        Ref2D<Diagnostic> diagnostic
     )
     {
-        fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
+        fixed (Diagnostic** __dsl_diagnostic = diagnostic)
         fixed (uint* __dsl_words = words)
         fixed (void* __dsl_user_data = user_data)
         {
-            return (ResultT)
+            return (Result)
                 ((ITools)this).BinaryParse(
                     context,
                     __dsl_user_data,
@@ -3524,14 +3514,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryParse")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryParse")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT BinaryParse(
-        ContextTHandle context,
+    public static Result BinaryParse(
+        ContextHandle context,
         Ref user_data,
         Ref<uint> words,
         nuint num_words,
-        ParsedHeaderFnT parse_header,
-        ParsedInstructionFnT parse_instruction,
-        Ref2D<DiagnosticT> diagnostic
+        ParsedHeaderFn parse_header,
+        ParsedInstructionFn parse_instruction,
+        Ref2D<Diagnostic> diagnostic
     ) =>
         DllImport.BinaryParse(
             context,
@@ -3546,23 +3536,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryToText")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryToText")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.BinaryToText(
-        ContextTHandle context,
+    Result ITools.BinaryToText(
+        ContextHandle context,
         uint* binary,
         nuint word_count,
         uint options,
-        TextT** text,
-        DiagnosticT** diagnostic
+        Text** text,
+        Diagnostic** diagnostic
     ) =>
         (
-            (delegate* unmanaged<
-                ContextTHandle,
-                uint*,
-                nuint,
-                uint,
-                TextT**,
-                DiagnosticT**,
-                ResultT>)(
+            (delegate* unmanaged<ContextHandle, uint*, nuint, uint, Text**, Diagnostic**, Result>)(
                 _slots[2] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[2] = nativeContext.LoadFunction("spvBinaryToText", "spirv-tools")
@@ -3572,32 +3555,32 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryToText")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryToText")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT BinaryToText(
-        ContextTHandle context,
+    public static Result BinaryToText(
+        ContextHandle context,
         uint* binary,
         nuint word_count,
         uint options,
-        TextT** text,
-        DiagnosticT** diagnostic
+        Text** text,
+        Diagnostic** diagnostic
     ) => DllImport.BinaryToText(context, binary, word_count, options, text, diagnostic);
 
     [NativeName("spvBinaryToText")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryToText")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.BinaryToText(
-        ContextTHandle context,
+    Result ITools.BinaryToText(
+        ContextHandle context,
         Ref<uint> binary,
         nuint word_count,
         uint options,
-        Ref2D<TextT> text,
-        Ref2D<DiagnosticT> diagnostic
+        Ref2D<Text> text,
+        Ref2D<Diagnostic> diagnostic
     )
     {
-        fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-        fixed (TextT** __dsl_text = text)
+        fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+        fixed (Text** __dsl_text = text)
         fixed (uint* __dsl_binary = binary)
         {
-            return (ResultT)
+            return (Result)
                 ((ITools)this).BinaryToText(
                     context,
                     __dsl_binary,
@@ -3612,21 +3595,21 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvBinaryToText")]
     [NativeFunction("spirv-tools", EntryPoint = "spvBinaryToText")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT BinaryToText(
-        ContextTHandle context,
+    public static Result BinaryToText(
+        ContextHandle context,
         Ref<uint> binary,
         nuint word_count,
         uint options,
-        Ref2D<TextT> text,
-        Ref2D<DiagnosticT> diagnostic
+        Ref2D<Text> text,
+        Ref2D<Diagnostic> diagnostic
     ) => DllImport.BinaryToText(context, binary, word_count, options, text, diagnostic);
 
     [NativeName("spvContextCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvContextCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ContextTHandle ITools.ContextCreate(TargetEnv env) =>
+    ContextHandle ITools.ContextCreate(TargetEnv env) =>
         (
-            (delegate* unmanaged<TargetEnv, ContextTHandle>)(
+            (delegate* unmanaged<TargetEnv, ContextHandle>)(
                 _slots[3] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[3] = nativeContext.LoadFunction("spvContextCreate", "spirv-tools")
@@ -3636,14 +3619,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvContextCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvContextCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ContextTHandle ContextCreate(TargetEnv env) => DllImport.ContextCreate(env);
+    public static ContextHandle ContextCreate(TargetEnv env) => DllImport.ContextCreate(env);
 
     [NativeName("spvContextDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvContextDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ContextDestroy(ContextTHandle context) =>
+    void ITools.ContextDestroy(ContextHandle context) =>
         (
-            (delegate* unmanaged<ContextTHandle, void>)(
+            (delegate* unmanaged<ContextHandle, void>)(
                 _slots[4] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[4] = nativeContext.LoadFunction("spvContextDestroy", "spirv-tools")
@@ -3653,14 +3636,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvContextDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvContextDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void ContextDestroy(ContextTHandle context) => DllImport.ContextDestroy(context);
+    public static void ContextDestroy(ContextHandle context) => DllImport.ContextDestroy(context);
 
     [NativeName("spvDiagnosticCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    DiagnosticT* ITools.DiagnosticCreate(PositionT* position, sbyte* message) =>
+    Diagnostic* ITools.DiagnosticCreate(Position* position, sbyte* message) =>
         (
-            (delegate* unmanaged<PositionT*, sbyte*, DiagnosticT*>)(
+            (delegate* unmanaged<Position*, sbyte*, Diagnostic*>)(
                 _slots[5] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[5] = nativeContext.LoadFunction("spvDiagnosticCreate", "spirv-tools")
@@ -3670,33 +3653,33 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvDiagnosticCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static DiagnosticT* DiagnosticCreate(PositionT* position, sbyte* message) =>
+    public static Diagnostic* DiagnosticCreate(Position* position, sbyte* message) =>
         DllImport.DiagnosticCreate(position, message);
 
     [NativeName("spvDiagnosticCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<DiagnosticT> ITools.DiagnosticCreate(Ref<PositionT> position, Ref<sbyte> message)
+    Ptr<Diagnostic> ITools.DiagnosticCreate(Ref<Position> position, Ref<sbyte> message)
     {
         fixed (sbyte* __dsl_message = message)
-        fixed (PositionT* __dsl_position = position)
+        fixed (Position* __dsl_position = position)
         {
-            return (DiagnosticT*)((ITools)this).DiagnosticCreate(__dsl_position, __dsl_message);
+            return (Diagnostic*)((ITools)this).DiagnosticCreate(__dsl_position, __dsl_message);
         }
     }
 
     [NativeName("spvDiagnosticCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static Ptr<DiagnosticT> DiagnosticCreate(Ref<PositionT> position, Ref<sbyte> message) =>
+    public static Ptr<Diagnostic> DiagnosticCreate(Ref<Position> position, Ref<sbyte> message) =>
         DllImport.DiagnosticCreate(position, message);
 
     [NativeName("spvDiagnosticDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.DiagnosticDestroy(DiagnosticT* diagnostic) =>
+    void ITools.DiagnosticDestroy(Diagnostic* diagnostic) =>
         (
-            (delegate* unmanaged<DiagnosticT*, void>)(
+            (delegate* unmanaged<Diagnostic*, void>)(
                 _slots[6] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[6] = nativeContext.LoadFunction("spvDiagnosticDestroy", "spirv-tools")
@@ -3706,15 +3689,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvDiagnosticDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DiagnosticDestroy(DiagnosticT* diagnostic) =>
+    public static void DiagnosticDestroy(Diagnostic* diagnostic) =>
         DllImport.DiagnosticDestroy(diagnostic);
 
     [NativeName("spvDiagnosticDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.DiagnosticDestroy(Ref<DiagnosticT> diagnostic)
+    void ITools.DiagnosticDestroy(Ref<Diagnostic> diagnostic)
     {
-        fixed (DiagnosticT* __dsl_diagnostic = diagnostic)
+        fixed (Diagnostic* __dsl_diagnostic = diagnostic)
         {
             ((ITools)this).DiagnosticDestroy(__dsl_diagnostic);
         }
@@ -3723,15 +3706,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvDiagnosticDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DiagnosticDestroy(Ref<DiagnosticT> diagnostic) =>
+    public static void DiagnosticDestroy(Ref<Diagnostic> diagnostic) =>
         DllImport.DiagnosticDestroy(diagnostic);
 
     [NativeName("spvDiagnosticPrint")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticPrint")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.DiagnosticPrint(DiagnosticT* diagnostic) =>
+    Result ITools.DiagnosticPrint(Diagnostic* diagnostic) =>
         (
-            (delegate* unmanaged<DiagnosticT*, ResultT>)(
+            (delegate* unmanaged<Diagnostic*, Result>)(
                 _slots[7] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[7] = nativeContext.LoadFunction("spvDiagnosticPrint", "spirv-tools")
@@ -3741,32 +3724,32 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvDiagnosticPrint")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticPrint")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT DiagnosticPrint(DiagnosticT* diagnostic) =>
+    public static Result DiagnosticPrint(Diagnostic* diagnostic) =>
         DllImport.DiagnosticPrint(diagnostic);
 
     [NativeName("spvDiagnosticPrint")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticPrint")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.DiagnosticPrint(Ref<DiagnosticT> diagnostic)
+    Result ITools.DiagnosticPrint(Ref<Diagnostic> diagnostic)
     {
-        fixed (DiagnosticT* __dsl_diagnostic = diagnostic)
+        fixed (Diagnostic* __dsl_diagnostic = diagnostic)
         {
-            return (ResultT)((ITools)this).DiagnosticPrint(__dsl_diagnostic);
+            return (Result)((ITools)this).DiagnosticPrint(__dsl_diagnostic);
         }
     }
 
     [NativeName("spvDiagnosticPrint")]
     [NativeFunction("spirv-tools", EntryPoint = "spvDiagnosticPrint")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT DiagnosticPrint(Ref<DiagnosticT> diagnostic) =>
+    public static Result DiagnosticPrint(Ref<Diagnostic> diagnostic) =>
         DllImport.DiagnosticPrint(diagnostic);
 
     [NativeName("spvFuzzerOptionsCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    FuzzerOptionsTHandle ITools.FuzzerOptionsCreate() =>
+    FuzzerOptionsHandle ITools.FuzzerOptionsCreate() =>
         (
-            (delegate* unmanaged<FuzzerOptionsTHandle>)(
+            (delegate* unmanaged<FuzzerOptionsHandle>)(
                 _slots[8] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[8] = nativeContext.LoadFunction(
@@ -3779,14 +3762,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvFuzzerOptionsCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static FuzzerOptionsTHandle FuzzerOptionsCreate() => DllImport.FuzzerOptionsCreate();
+    public static FuzzerOptionsHandle FuzzerOptionsCreate() => DllImport.FuzzerOptionsCreate();
 
     [NativeName("spvFuzzerOptionsDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.FuzzerOptionsDestroy(FuzzerOptionsTHandle options) =>
+    void ITools.FuzzerOptionsDestroy(FuzzerOptionsHandle options) =>
         (
-            (delegate* unmanaged<FuzzerOptionsTHandle, void>)(
+            (delegate* unmanaged<FuzzerOptionsHandle, void>)(
                 _slots[9] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[9] = nativeContext.LoadFunction(
@@ -3799,15 +3782,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvFuzzerOptionsDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FuzzerOptionsDestroy(FuzzerOptionsTHandle options) =>
+    public static void FuzzerOptionsDestroy(FuzzerOptionsHandle options) =>
         DllImport.FuzzerOptionsDestroy(options);
 
     [NativeName("spvFuzzerOptionsEnableAllPasses")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsEnableAllPasses")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.FuzzerOptionsEnableAllPasses(FuzzerOptionsTHandle options) =>
+    void ITools.FuzzerOptionsEnableAllPasses(FuzzerOptionsHandle options) =>
         (
-            (delegate* unmanaged<FuzzerOptionsTHandle, void>)(
+            (delegate* unmanaged<FuzzerOptionsHandle, void>)(
                 _slots[10] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[10] = nativeContext.LoadFunction(
@@ -3820,15 +3803,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvFuzzerOptionsEnableAllPasses")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsEnableAllPasses")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FuzzerOptionsEnableAllPasses(FuzzerOptionsTHandle options) =>
+    public static void FuzzerOptionsEnableAllPasses(FuzzerOptionsHandle options) =>
         DllImport.FuzzerOptionsEnableAllPasses(options);
 
     [NativeName("spvFuzzerOptionsEnableFuzzerPassValidation")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsEnableFuzzerPassValidation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.FuzzerOptionsEnableFuzzerPassValidation(FuzzerOptionsTHandle options) =>
+    void ITools.FuzzerOptionsEnableFuzzerPassValidation(FuzzerOptionsHandle options) =>
         (
-            (delegate* unmanaged<FuzzerOptionsTHandle, void>)(
+            (delegate* unmanaged<FuzzerOptionsHandle, void>)(
                 _slots[11] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[11] = nativeContext.LoadFunction(
@@ -3841,15 +3824,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvFuzzerOptionsEnableFuzzerPassValidation")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsEnableFuzzerPassValidation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FuzzerOptionsEnableFuzzerPassValidation(FuzzerOptionsTHandle options) =>
+    public static void FuzzerOptionsEnableFuzzerPassValidation(FuzzerOptionsHandle options) =>
         DllImport.FuzzerOptionsEnableFuzzerPassValidation(options);
 
     [NativeName("spvFuzzerOptionsEnableReplayValidation")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsEnableReplayValidation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.FuzzerOptionsEnableReplayValidation(FuzzerOptionsTHandle options) =>
+    void ITools.FuzzerOptionsEnableReplayValidation(FuzzerOptionsHandle options) =>
         (
-            (delegate* unmanaged<FuzzerOptionsTHandle, void>)(
+            (delegate* unmanaged<FuzzerOptionsHandle, void>)(
                 _slots[12] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[12] = nativeContext.LoadFunction(
@@ -3862,15 +3845,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvFuzzerOptionsEnableReplayValidation")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsEnableReplayValidation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FuzzerOptionsEnableReplayValidation(FuzzerOptionsTHandle options) =>
+    public static void FuzzerOptionsEnableReplayValidation(FuzzerOptionsHandle options) =>
         DllImport.FuzzerOptionsEnableReplayValidation(options);
 
     [NativeName("spvFuzzerOptionsSetRandomSeed")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsSetRandomSeed")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.FuzzerOptionsSetRandomSeed(FuzzerOptionsTHandle options, uint seed) =>
+    void ITools.FuzzerOptionsSetRandomSeed(FuzzerOptionsHandle options, uint seed) =>
         (
-            (delegate* unmanaged<FuzzerOptionsTHandle, uint, void>)(
+            (delegate* unmanaged<FuzzerOptionsHandle, uint, void>)(
                 _slots[13] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[13] = nativeContext.LoadFunction(
@@ -3883,15 +3866,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvFuzzerOptionsSetRandomSeed")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsSetRandomSeed")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FuzzerOptionsSetRandomSeed(FuzzerOptionsTHandle options, uint seed) =>
+    public static void FuzzerOptionsSetRandomSeed(FuzzerOptionsHandle options, uint seed) =>
         DllImport.FuzzerOptionsSetRandomSeed(options, seed);
 
     [NativeName("spvFuzzerOptionsSetReplayRange")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsSetReplayRange")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.FuzzerOptionsSetReplayRange(FuzzerOptionsTHandle options, int replay_range) =>
+    void ITools.FuzzerOptionsSetReplayRange(FuzzerOptionsHandle options, int replay_range) =>
         (
-            (delegate* unmanaged<FuzzerOptionsTHandle, int, void>)(
+            (delegate* unmanaged<FuzzerOptionsHandle, int, void>)(
                 _slots[14] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[14] = nativeContext.LoadFunction(
@@ -3904,20 +3887,18 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvFuzzerOptionsSetReplayRange")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsSetReplayRange")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FuzzerOptionsSetReplayRange(
-        FuzzerOptionsTHandle options,
-        int replay_range
-    ) => DllImport.FuzzerOptionsSetReplayRange(options, replay_range);
+    public static void FuzzerOptionsSetReplayRange(FuzzerOptionsHandle options, int replay_range) =>
+        DllImport.FuzzerOptionsSetReplayRange(options, replay_range);
 
     [NativeName("spvFuzzerOptionsSetShrinkerStepLimit")]
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsSetShrinkerStepLimit")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.FuzzerOptionsSetShrinkerStepLimit(
-        FuzzerOptionsTHandle options,
+        FuzzerOptionsHandle options,
         uint shrinker_step_limit
     ) =>
         (
-            (delegate* unmanaged<FuzzerOptionsTHandle, uint, void>)(
+            (delegate* unmanaged<FuzzerOptionsHandle, uint, void>)(
                 _slots[15] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[15] = nativeContext.LoadFunction(
@@ -3931,7 +3912,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvFuzzerOptionsSetShrinkerStepLimit")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void FuzzerOptionsSetShrinkerStepLimit(
-        FuzzerOptionsTHandle options,
+        FuzzerOptionsHandle options,
         uint shrinker_step_limit
     ) => DllImport.FuzzerOptionsSetShrinkerStepLimit(options, shrinker_step_limit);
 
@@ -3965,33 +3946,33 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOperandIsConcrete")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcrete")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    MaybeBool<byte> ITools.OperandIsConcrete(OperandTypeT type) =>
+    MaybeBool<byte> ITools.OperandIsConcrete(OperandType type) =>
         (MaybeBool<byte>)(byte)((ITools)this).OperandIsConcreteRaw(type);
 
     [NativeName("spvOperandIsConcrete")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcrete")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static MaybeBool<byte> OperandIsConcrete(OperandTypeT type) =>
+    public static MaybeBool<byte> OperandIsConcrete(OperandType type) =>
         DllImport.OperandIsConcrete(type);
 
     [NativeName("spvOperandIsConcreteMask")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcreteMask")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    MaybeBool<byte> ITools.OperandIsConcreteMask(OperandTypeT type) =>
+    MaybeBool<byte> ITools.OperandIsConcreteMask(OperandType type) =>
         (MaybeBool<byte>)(byte)((ITools)this).OperandIsConcreteMaskRaw(type);
 
     [NativeName("spvOperandIsConcreteMask")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcreteMask")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static MaybeBool<byte> OperandIsConcreteMask(OperandTypeT type) =>
+    public static MaybeBool<byte> OperandIsConcreteMask(OperandType type) =>
         DllImport.OperandIsConcreteMask(type);
 
     [NativeName("spvOperandIsConcreteMask")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcreteMask")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    byte ITools.OperandIsConcreteMaskRaw(OperandTypeT type) =>
+    byte ITools.OperandIsConcreteMaskRaw(OperandType type) =>
         (
-            (delegate* unmanaged<OperandTypeT, byte>)(
+            (delegate* unmanaged<OperandType, byte>)(
                 _slots[18] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[18] = nativeContext.LoadFunction(
@@ -4004,15 +3985,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOperandIsConcreteMask")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcreteMask")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static byte OperandIsConcreteMaskRaw(OperandTypeT type) =>
+    public static byte OperandIsConcreteMaskRaw(OperandType type) =>
         DllImport.OperandIsConcreteMaskRaw(type);
 
     [NativeName("spvOperandIsConcrete")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcrete")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    byte ITools.OperandIsConcreteRaw(OperandTypeT type) =>
+    byte ITools.OperandIsConcreteRaw(OperandType type) =>
         (
-            (delegate* unmanaged<OperandTypeT, byte>)(
+            (delegate* unmanaged<OperandType, byte>)(
                 _slots[17] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[17] = nativeContext.LoadFunction("spvOperandIsConcrete", "spirv-tools")
@@ -4022,15 +4003,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOperandIsConcrete")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOperandIsConcrete")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static byte OperandIsConcreteRaw(OperandTypeT type) =>
+    public static byte OperandIsConcreteRaw(OperandType type) =>
         DllImport.OperandIsConcreteRaw(type);
 
     [NativeName("spvOptimizerCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    OptimizerTHandle ITools.OptimizerCreate(TargetEnv env) =>
+    OptimizerHandle ITools.OptimizerCreate(TargetEnv env) =>
         (
-            (delegate* unmanaged<TargetEnv, OptimizerTHandle>)(
+            (delegate* unmanaged<TargetEnv, OptimizerHandle>)(
                 _slots[19] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[19] = nativeContext.LoadFunction("spvOptimizerCreate", "spirv-tools")
@@ -4040,14 +4021,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static OptimizerTHandle OptimizerCreate(TargetEnv env) => DllImport.OptimizerCreate(env);
+    public static OptimizerHandle OptimizerCreate(TargetEnv env) => DllImport.OptimizerCreate(env);
 
     [NativeName("spvOptimizerDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerDestroy(OptimizerTHandle optimizer) =>
+    void ITools.OptimizerDestroy(OptimizerHandle optimizer) =>
         (
-            (delegate* unmanaged<OptimizerTHandle, void>)(
+            (delegate* unmanaged<OptimizerHandle, void>)(
                 _slots[20] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[20] = nativeContext.LoadFunction("spvOptimizerDestroy", "spirv-tools")
@@ -4057,15 +4038,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void OptimizerDestroy(OptimizerTHandle optimizer) =>
+    public static void OptimizerDestroy(OptimizerHandle optimizer) =>
         DllImport.OptimizerDestroy(optimizer);
 
     [NativeName("spvOptimizerOptionsCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    OptimizerOptionsTHandle ITools.OptimizerOptionsCreate() =>
+    OptimizerOptionsHandle ITools.OptimizerOptionsCreate() =>
         (
-            (delegate* unmanaged<OptimizerOptionsTHandle>)(
+            (delegate* unmanaged<OptimizerOptionsHandle>)(
                 _slots[21] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[21] = nativeContext.LoadFunction(
@@ -4078,15 +4059,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerOptionsCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static OptimizerOptionsTHandle OptimizerOptionsCreate() =>
+    public static OptimizerOptionsHandle OptimizerOptionsCreate() =>
         DllImport.OptimizerOptionsCreate();
 
     [NativeName("spvOptimizerOptionsDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerOptionsDestroy(OptimizerOptionsTHandle options) =>
+    void ITools.OptimizerOptionsDestroy(OptimizerOptionsHandle options) =>
         (
-            (delegate* unmanaged<OptimizerOptionsTHandle, void>)(
+            (delegate* unmanaged<OptimizerOptionsHandle, void>)(
                 _slots[22] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[22] = nativeContext.LoadFunction(
@@ -4099,15 +4080,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerOptionsDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void OptimizerOptionsDestroy(OptimizerOptionsTHandle options) =>
+    public static void OptimizerOptionsDestroy(OptimizerOptionsHandle options) =>
         DllImport.OptimizerOptionsDestroy(options);
 
     [NativeName("spvOptimizerOptionsSetMaxIdBound")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetMaxIdBound")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerOptionsSetMaxIdBound(OptimizerOptionsTHandle options, uint val) =>
+    void ITools.OptimizerOptionsSetMaxIdBound(OptimizerOptionsHandle options, uint val) =>
         (
-            (delegate* unmanaged<OptimizerOptionsTHandle, uint, void>)(
+            (delegate* unmanaged<OptimizerOptionsHandle, uint, void>)(
                 _slots[23] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[23] = nativeContext.LoadFunction(
@@ -4120,15 +4101,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerOptionsSetMaxIdBound")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetMaxIdBound")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void OptimizerOptionsSetMaxIdBound(OptimizerOptionsTHandle options, uint val) =>
+    public static void OptimizerOptionsSetMaxIdBound(OptimizerOptionsHandle options, uint val) =>
         DllImport.OptimizerOptionsSetMaxIdBound(options, val);
 
     [NativeName("spvOptimizerOptionsSetPreserveBindings")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveBindings")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerOptionsSetPreserveBindings(OptimizerOptionsTHandle options, byte val) =>
+    void ITools.OptimizerOptionsSetPreserveBindings(OptimizerOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<OptimizerOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<OptimizerOptionsHandle, byte, void>)(
                 _slots[24] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[24] = nativeContext.LoadFunction(
@@ -4142,7 +4123,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveBindings")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void OptimizerOptionsSetPreserveBindings(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         byte val
     ) => DllImport.OptimizerOptionsSetPreserveBindings(options, val);
 
@@ -4150,7 +4131,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveBindings")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.OptimizerOptionsSetPreserveBindings(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).OptimizerOptionsSetPreserveBindings(options, (byte)val);
 
@@ -4158,7 +4139,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveBindings")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void OptimizerOptionsSetPreserveBindings(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.OptimizerOptionsSetPreserveBindings(options, val);
 
@@ -4166,11 +4147,11 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveSpecConstants")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.OptimizerOptionsSetPreserveSpecConstants(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         byte val
     ) =>
         (
-            (delegate* unmanaged<OptimizerOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<OptimizerOptionsHandle, byte, void>)(
                 _slots[25] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[25] = nativeContext.LoadFunction(
@@ -4184,7 +4165,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveSpecConstants")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void OptimizerOptionsSetPreserveSpecConstants(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         byte val
     ) => DllImport.OptimizerOptionsSetPreserveSpecConstants(options, val);
 
@@ -4192,7 +4173,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveSpecConstants")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.OptimizerOptionsSetPreserveSpecConstants(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).OptimizerOptionsSetPreserveSpecConstants(options, (byte)val);
 
@@ -4200,16 +4181,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetPreserveSpecConstants")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void OptimizerOptionsSetPreserveSpecConstants(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.OptimizerOptionsSetPreserveSpecConstants(options, val);
 
     [NativeName("spvOptimizerOptionsSetRunValidator")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetRunValidator")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerOptionsSetRunValidator(OptimizerOptionsTHandle options, byte val) =>
+    void ITools.OptimizerOptionsSetRunValidator(OptimizerOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<OptimizerOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<OptimizerOptionsHandle, byte, void>)(
                 _slots[26] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[26] = nativeContext.LoadFunction(
@@ -4222,14 +4203,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerOptionsSetRunValidator")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetRunValidator")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void OptimizerOptionsSetRunValidator(OptimizerOptionsTHandle options, byte val) =>
+    public static void OptimizerOptionsSetRunValidator(OptimizerOptionsHandle options, byte val) =>
         DllImport.OptimizerOptionsSetRunValidator(options, val);
 
     [NativeName("spvOptimizerOptionsSetRunValidator")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetRunValidator")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.OptimizerOptionsSetRunValidator(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).OptimizerOptionsSetRunValidator(options, (byte)val);
 
@@ -4237,7 +4218,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetRunValidator")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void OptimizerOptionsSetRunValidator(
-        OptimizerOptionsTHandle options,
+        OptimizerOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.OptimizerOptionsSetRunValidator(options, val);
 
@@ -4245,11 +4226,11 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetValidatorOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.OptimizerOptionsSetValidatorOptions(
-        OptimizerOptionsTHandle options,
-        ValidatorOptionsTHandle val
+        OptimizerOptionsHandle options,
+        ValidatorOptionsHandle val
     ) =>
         (
-            (delegate* unmanaged<OptimizerOptionsTHandle, ValidatorOptionsTHandle, void>)(
+            (delegate* unmanaged<OptimizerOptionsHandle, ValidatorOptionsHandle, void>)(
                 _slots[27] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[27] = nativeContext.LoadFunction(
@@ -4263,16 +4244,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerOptionsSetValidatorOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void OptimizerOptionsSetValidatorOptions(
-        OptimizerOptionsTHandle options,
-        ValidatorOptionsTHandle val
+        OptimizerOptionsHandle options,
+        ValidatorOptionsHandle val
     ) => DllImport.OptimizerOptionsSetValidatorOptions(options, val);
 
     [NativeName("spvOptimizerRegisterLegalizationPasses")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterLegalizationPasses")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerRegisterLegalizationPasses(OptimizerTHandle optimizer) =>
+    void ITools.OptimizerRegisterLegalizationPasses(OptimizerHandle optimizer) =>
         (
-            (delegate* unmanaged<OptimizerTHandle, void>)(
+            (delegate* unmanaged<OptimizerHandle, void>)(
                 _slots[28] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[28] = nativeContext.LoadFunction(
@@ -4285,19 +4266,19 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerRegisterLegalizationPasses")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterLegalizationPasses")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void OptimizerRegisterLegalizationPasses(OptimizerTHandle optimizer) =>
+    public static void OptimizerRegisterLegalizationPasses(OptimizerHandle optimizer) =>
         DllImport.OptimizerRegisterLegalizationPasses(optimizer);
 
     [NativeName("spvOptimizerRegisterPassesFromFlags")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPassesFromFlags")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     byte ITools.OptimizerRegisterPassesFromFlags(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         sbyte** flags,
         nuint flag_count
     ) =>
         (
-            (delegate* unmanaged<OptimizerTHandle, sbyte**, nuint, byte>)(
+            (delegate* unmanaged<OptimizerHandle, sbyte**, nuint, byte>)(
                 _slots[29] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[29] = nativeContext.LoadFunction(
@@ -4311,7 +4292,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPassesFromFlags")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static byte OptimizerRegisterPassesFromFlags(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         sbyte** flags,
         nuint flag_count
     ) => DllImport.OptimizerRegisterPassesFromFlags(optimizer, flags, flag_count);
@@ -4320,7 +4301,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPassesFromFlags")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     MaybeBool<byte> ITools.OptimizerRegisterPassesFromFlags(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         Ref2D<sbyte> flags,
         nuint flag_count
     )
@@ -4341,7 +4322,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPassesFromFlags")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static MaybeBool<byte> OptimizerRegisterPassesFromFlags(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         Ref2D<sbyte> flags,
         nuint flag_count
     ) => DllImport.OptimizerRegisterPassesFromFlags(optimizer, flags, flag_count);
@@ -4353,12 +4334,12 @@ public unsafe partial class Tools : ITools, ITools.Static
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     byte ITools.OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         sbyte** flags,
         nuint flag_count
     ) =>
         (
-            (delegate* unmanaged<OptimizerTHandle, sbyte**, nuint, byte>)(
+            (delegate* unmanaged<OptimizerHandle, sbyte**, nuint, byte>)(
                 _slots[30] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[30] = nativeContext.LoadFunction(
@@ -4375,7 +4356,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static byte OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         sbyte** flags,
         nuint flag_count
     ) =>
@@ -4392,7 +4373,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     MaybeBool<byte> ITools.OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         Ref2D<sbyte> flags,
         nuint flag_count
     )
@@ -4416,7 +4397,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static MaybeBool<byte> OptimizerRegisterPassesFromFlagsWhilePreservingTheInterface(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         Ref2D<sbyte> flags,
         nuint flag_count
     ) =>
@@ -4429,9 +4410,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerRegisterPassFromFlag")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPassFromFlag")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    byte ITools.OptimizerRegisterPassFromFlag(OptimizerTHandle optimizer, sbyte* flag) =>
+    byte ITools.OptimizerRegisterPassFromFlag(OptimizerHandle optimizer, sbyte* flag) =>
         (
-            (delegate* unmanaged<OptimizerTHandle, sbyte*, byte>)(
+            (delegate* unmanaged<OptimizerHandle, sbyte*, byte>)(
                 _slots[31] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[31] = nativeContext.LoadFunction(
@@ -4444,16 +4425,13 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerRegisterPassFromFlag")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPassFromFlag")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static byte OptimizerRegisterPassFromFlag(OptimizerTHandle optimizer, sbyte* flag) =>
+    public static byte OptimizerRegisterPassFromFlag(OptimizerHandle optimizer, sbyte* flag) =>
         DllImport.OptimizerRegisterPassFromFlag(optimizer, flag);
 
     [NativeName("spvOptimizerRegisterPassFromFlag")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPassFromFlag")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    MaybeBool<byte> ITools.OptimizerRegisterPassFromFlag(
-        OptimizerTHandle optimizer,
-        Ref<sbyte> flag
-    )
+    MaybeBool<byte> ITools.OptimizerRegisterPassFromFlag(OptimizerHandle optimizer, Ref<sbyte> flag)
     {
         fixed (sbyte* __dsl_flag = flag)
         {
@@ -4466,16 +4444,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPassFromFlag")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static MaybeBool<byte> OptimizerRegisterPassFromFlag(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         Ref<sbyte> flag
     ) => DllImport.OptimizerRegisterPassFromFlag(optimizer, flag);
 
     [NativeName("spvOptimizerRegisterPerformancePasses")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPerformancePasses")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerRegisterPerformancePasses(OptimizerTHandle optimizer) =>
+    void ITools.OptimizerRegisterPerformancePasses(OptimizerHandle optimizer) =>
         (
-            (delegate* unmanaged<OptimizerTHandle, void>)(
+            (delegate* unmanaged<OptimizerHandle, void>)(
                 _slots[32] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[32] = nativeContext.LoadFunction(
@@ -4488,15 +4466,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerRegisterPerformancePasses")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterPerformancePasses")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void OptimizerRegisterPerformancePasses(OptimizerTHandle optimizer) =>
+    public static void OptimizerRegisterPerformancePasses(OptimizerHandle optimizer) =>
         DllImport.OptimizerRegisterPerformancePasses(optimizer);
 
     [NativeName("spvOptimizerRegisterSizePasses")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterSizePasses")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerRegisterSizePasses(OptimizerTHandle optimizer) =>
+    void ITools.OptimizerRegisterSizePasses(OptimizerHandle optimizer) =>
         (
-            (delegate* unmanaged<OptimizerTHandle, void>)(
+            (delegate* unmanaged<OptimizerHandle, void>)(
                 _slots[33] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[33] = nativeContext.LoadFunction(
@@ -4509,27 +4487,27 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerRegisterSizePasses")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRegisterSizePasses")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void OptimizerRegisterSizePasses(OptimizerTHandle optimizer) =>
+    public static void OptimizerRegisterSizePasses(OptimizerHandle optimizer) =>
         DllImport.OptimizerRegisterSizePasses(optimizer);
 
     [NativeName("spvOptimizerRun")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRun")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.OptimizerRun(
-        OptimizerTHandle optimizer,
+    Result ITools.OptimizerRun(
+        OptimizerHandle optimizer,
         uint* binary,
         nuint word_count,
-        BinaryT** optimized_binary,
-        OptimizerOptionsTHandle options
+        Binary** optimized_binary,
+        OptimizerOptionsHandle options
     ) =>
         (
             (delegate* unmanaged<
-                OptimizerTHandle,
+                OptimizerHandle,
                 uint*,
                 nuint,
-                BinaryT**,
-                OptimizerOptionsTHandle,
-                ResultT>)(
+                Binary**,
+                OptimizerOptionsHandle,
+                Result>)(
                 _slots[34] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[34] = nativeContext.LoadFunction("spvOptimizerRun", "spirv-tools")
@@ -4539,29 +4517,29 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerRun")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRun")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT OptimizerRun(
-        OptimizerTHandle optimizer,
+    public static Result OptimizerRun(
+        OptimizerHandle optimizer,
         uint* binary,
         nuint word_count,
-        BinaryT** optimized_binary,
-        OptimizerOptionsTHandle options
+        Binary** optimized_binary,
+        OptimizerOptionsHandle options
     ) => DllImport.OptimizerRun(optimizer, binary, word_count, optimized_binary, options);
 
     [NativeName("spvOptimizerRun")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRun")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.OptimizerRun(
-        OptimizerTHandle optimizer,
+    Result ITools.OptimizerRun(
+        OptimizerHandle optimizer,
         Ref<uint> binary,
         nuint word_count,
-        Ref2D<BinaryT> optimized_binary,
-        OptimizerOptionsTHandle options
+        Ref2D<Binary> optimized_binary,
+        OptimizerOptionsHandle options
     )
     {
-        fixed (BinaryT** __dsl_optimized_binary = optimized_binary)
+        fixed (Binary** __dsl_optimized_binary = optimized_binary)
         fixed (uint* __dsl_binary = binary)
         {
-            return (ResultT)
+            return (Result)
                 ((ITools)this).OptimizerRun(
                     optimizer,
                     __dsl_binary,
@@ -4575,20 +4553,20 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvOptimizerRun")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerRun")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT OptimizerRun(
-        OptimizerTHandle optimizer,
+    public static Result OptimizerRun(
+        OptimizerHandle optimizer,
         Ref<uint> binary,
         nuint word_count,
-        Ref2D<BinaryT> optimized_binary,
-        OptimizerOptionsTHandle options
+        Ref2D<Binary> optimized_binary,
+        OptimizerOptionsHandle options
     ) => DllImport.OptimizerRun(optimizer, binary, word_count, optimized_binary, options);
 
     [NativeName("spvOptimizerSetMessageConsumer")]
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerSetMessageConsumer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.OptimizerSetMessageConsumer(OptimizerTHandle optimizer, MessageConsumer consumer) =>
+    void ITools.OptimizerSetMessageConsumer(OptimizerHandle optimizer, MessageConsumer consumer) =>
         (
-            (delegate* unmanaged<OptimizerTHandle, MessageConsumer, void>)(
+            (delegate* unmanaged<OptimizerHandle, MessageConsumer, void>)(
                 _slots[35] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[35] = nativeContext.LoadFunction(
@@ -4602,7 +4580,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvOptimizerSetMessageConsumer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void OptimizerSetMessageConsumer(
-        OptimizerTHandle optimizer,
+        OptimizerHandle optimizer,
         MessageConsumer consumer
     ) => DllImport.OptimizerSetMessageConsumer(optimizer, consumer);
 
@@ -4683,9 +4661,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvReducerOptionsCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ReducerOptionsTHandle ITools.ReducerOptionsCreate() =>
+    ReducerOptionsHandle ITools.ReducerOptionsCreate() =>
         (
-            (delegate* unmanaged<ReducerOptionsTHandle>)(
+            (delegate* unmanaged<ReducerOptionsHandle>)(
                 _slots[38] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[38] = nativeContext.LoadFunction(
@@ -4698,14 +4676,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvReducerOptionsCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ReducerOptionsTHandle ReducerOptionsCreate() => DllImport.ReducerOptionsCreate();
+    public static ReducerOptionsHandle ReducerOptionsCreate() => DllImport.ReducerOptionsCreate();
 
     [NativeName("spvReducerOptionsDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ReducerOptionsDestroy(ReducerOptionsTHandle options) =>
+    void ITools.ReducerOptionsDestroy(ReducerOptionsHandle options) =>
         (
-            (delegate* unmanaged<ReducerOptionsTHandle, void>)(
+            (delegate* unmanaged<ReducerOptionsHandle, void>)(
                 _slots[39] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[39] = nativeContext.LoadFunction(
@@ -4718,18 +4696,18 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvReducerOptionsDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void ReducerOptionsDestroy(ReducerOptionsTHandle options) =>
+    public static void ReducerOptionsDestroy(ReducerOptionsHandle options) =>
         DllImport.ReducerOptionsDestroy(options);
 
     [NativeName("spvReducerOptionsSetFailOnValidationError")]
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetFailOnValidationError")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ReducerOptionsSetFailOnValidationError(
-        ReducerOptionsTHandle options,
+        ReducerOptionsHandle options,
         byte fail_on_validation_error
     ) =>
         (
-            (delegate* unmanaged<ReducerOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ReducerOptionsHandle, byte, void>)(
                 _slots[40] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[40] = nativeContext.LoadFunction(
@@ -4743,7 +4721,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetFailOnValidationError")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ReducerOptionsSetFailOnValidationError(
-        ReducerOptionsTHandle options,
+        ReducerOptionsHandle options,
         byte fail_on_validation_error
     ) => DllImport.ReducerOptionsSetFailOnValidationError(options, fail_on_validation_error);
 
@@ -4751,7 +4729,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetFailOnValidationError")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ReducerOptionsSetFailOnValidationError(
-        ReducerOptionsTHandle options,
+        ReducerOptionsHandle options,
         MaybeBool<byte> fail_on_validation_error
     ) =>
         ((ITools)this).ReducerOptionsSetFailOnValidationError(
@@ -4763,16 +4741,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetFailOnValidationError")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ReducerOptionsSetFailOnValidationError(
-        ReducerOptionsTHandle options,
+        ReducerOptionsHandle options,
         MaybeBool<byte> fail_on_validation_error
     ) => DllImport.ReducerOptionsSetFailOnValidationError(options, fail_on_validation_error);
 
     [NativeName("spvReducerOptionsSetStepLimit")]
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetStepLimit")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ReducerOptionsSetStepLimit(ReducerOptionsTHandle options, uint step_limit) =>
+    void ITools.ReducerOptionsSetStepLimit(ReducerOptionsHandle options, uint step_limit) =>
         (
-            (delegate* unmanaged<ReducerOptionsTHandle, uint, void>)(
+            (delegate* unmanaged<ReducerOptionsHandle, uint, void>)(
                 _slots[41] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[41] = nativeContext.LoadFunction(
@@ -4785,18 +4763,18 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvReducerOptionsSetStepLimit")]
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetStepLimit")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void ReducerOptionsSetStepLimit(ReducerOptionsTHandle options, uint step_limit) =>
+    public static void ReducerOptionsSetStepLimit(ReducerOptionsHandle options, uint step_limit) =>
         DllImport.ReducerOptionsSetStepLimit(options, step_limit);
 
     [NativeName("spvReducerOptionsSetTargetFunction")]
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetTargetFunction")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ReducerOptionsSetTargetFunction(
-        ReducerOptionsTHandle options,
+        ReducerOptionsHandle options,
         uint target_function
     ) =>
         (
-            (delegate* unmanaged<ReducerOptionsTHandle, uint, void>)(
+            (delegate* unmanaged<ReducerOptionsHandle, uint, void>)(
                 _slots[42] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[42] = nativeContext.LoadFunction(
@@ -4810,7 +4788,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvReducerOptionsSetTargetFunction")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ReducerOptionsSetTargetFunction(
-        ReducerOptionsTHandle options,
+        ReducerOptionsHandle options,
         uint target_function
     ) => DllImport.ReducerOptionsSetTargetFunction(options, target_function);
 
@@ -4913,9 +4891,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvTextDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.TextDestroy(TextT* text) =>
+    void ITools.TextDestroy(Text* text) =>
         (
-            (delegate* unmanaged<TextT*, void>)(
+            (delegate* unmanaged<Text*, void>)(
                 _slots[46] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[46] = nativeContext.LoadFunction("spvTextDestroy", "spirv-tools")
@@ -4925,14 +4903,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvTextDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void TextDestroy(TextT* text) => DllImport.TextDestroy(text);
+    public static void TextDestroy(Text* text) => DllImport.TextDestroy(text);
 
     [NativeName("spvTextDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.TextDestroy(Ref<TextT> text)
+    void ITools.TextDestroy(Ref<Text> text)
     {
-        fixed (TextT* __dsl_text = text)
+        fixed (Text* __dsl_text = text)
         {
             ((ITools)this).TextDestroy(__dsl_text);
         }
@@ -4941,20 +4919,20 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvTextDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void TextDestroy(Ref<TextT> text) => DllImport.TextDestroy(text);
+    public static void TextDestroy(Ref<Text> text) => DllImport.TextDestroy(text);
 
     [NativeName("spvTextToBinary")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinary")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.TextToBinary(
-        ContextTHandle context,
+    Result ITools.TextToBinary(
+        ContextHandle context,
         sbyte* text,
         nuint length,
-        BinaryT** binary,
-        DiagnosticT** diagnostic
+        Binary** binary,
+        Diagnostic** diagnostic
     ) =>
         (
-            (delegate* unmanaged<ContextTHandle, sbyte*, nuint, BinaryT**, DiagnosticT**, ResultT>)(
+            (delegate* unmanaged<ContextHandle, sbyte*, nuint, Binary**, Diagnostic**, Result>)(
                 _slots[47] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[47] = nativeContext.LoadFunction("spvTextToBinary", "spirv-tools")
@@ -4964,30 +4942,30 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvTextToBinary")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinary")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT TextToBinary(
-        ContextTHandle context,
+    public static Result TextToBinary(
+        ContextHandle context,
         sbyte* text,
         nuint length,
-        BinaryT** binary,
-        DiagnosticT** diagnostic
+        Binary** binary,
+        Diagnostic** diagnostic
     ) => DllImport.TextToBinary(context, text, length, binary, diagnostic);
 
     [NativeName("spvTextToBinary")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinary")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.TextToBinary(
-        ContextTHandle context,
+    Result ITools.TextToBinary(
+        ContextHandle context,
         Ref<sbyte> text,
         nuint length,
-        Ref2D<BinaryT> binary,
-        Ref2D<DiagnosticT> diagnostic
+        Ref2D<Binary> binary,
+        Ref2D<Diagnostic> diagnostic
     )
     {
-        fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-        fixed (BinaryT** __dsl_binary = binary)
+        fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+        fixed (Binary** __dsl_binary = binary)
         fixed (sbyte* __dsl_text = text)
         {
-            return (ResultT)
+            return (Result)
                 ((ITools)this).TextToBinary(
                     context,
                     __dsl_text,
@@ -5001,34 +4979,34 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvTextToBinary")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinary")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT TextToBinary(
-        ContextTHandle context,
+    public static Result TextToBinary(
+        ContextHandle context,
         Ref<sbyte> text,
         nuint length,
-        Ref2D<BinaryT> binary,
-        Ref2D<DiagnosticT> diagnostic
+        Ref2D<Binary> binary,
+        Ref2D<Diagnostic> diagnostic
     ) => DllImport.TextToBinary(context, text, length, binary, diagnostic);
 
     [NativeName("spvTextToBinaryWithOptions")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinaryWithOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.TextToBinaryWithOptions(
-        ContextTHandle context,
+    Result ITools.TextToBinaryWithOptions(
+        ContextHandle context,
         sbyte* text,
         nuint length,
         uint options,
-        BinaryT** binary,
-        DiagnosticT** diagnostic
+        Binary** binary,
+        Diagnostic** diagnostic
     ) =>
         (
             (delegate* unmanaged<
-                ContextTHandle,
+                ContextHandle,
                 sbyte*,
                 nuint,
                 uint,
-                BinaryT**,
-                DiagnosticT**,
-                ResultT>)(
+                Binary**,
+                Diagnostic**,
+                Result>)(
                 _slots[48] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[48] = nativeContext.LoadFunction(
@@ -5041,32 +5019,32 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvTextToBinaryWithOptions")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinaryWithOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT TextToBinaryWithOptions(
-        ContextTHandle context,
+    public static Result TextToBinaryWithOptions(
+        ContextHandle context,
         sbyte* text,
         nuint length,
         uint options,
-        BinaryT** binary,
-        DiagnosticT** diagnostic
+        Binary** binary,
+        Diagnostic** diagnostic
     ) => DllImport.TextToBinaryWithOptions(context, text, length, options, binary, diagnostic);
 
     [NativeName("spvTextToBinaryWithOptions")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinaryWithOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.TextToBinaryWithOptions(
-        ContextTHandle context,
+    Result ITools.TextToBinaryWithOptions(
+        ContextHandle context,
         Ref<sbyte> text,
         nuint length,
         uint options,
-        Ref2D<BinaryT> binary,
-        Ref2D<DiagnosticT> diagnostic
+        Ref2D<Binary> binary,
+        Ref2D<Diagnostic> diagnostic
     )
     {
-        fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-        fixed (BinaryT** __dsl_binary = binary)
+        fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+        fixed (Binary** __dsl_binary = binary)
         fixed (sbyte* __dsl_text = text)
         {
-            return (ResultT)
+            return (Result)
                 ((ITools)this).TextToBinaryWithOptions(
                     context,
                     __dsl_text,
@@ -5081,25 +5059,21 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvTextToBinaryWithOptions")]
     [NativeFunction("spirv-tools", EntryPoint = "spvTextToBinaryWithOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT TextToBinaryWithOptions(
-        ContextTHandle context,
+    public static Result TextToBinaryWithOptions(
+        ContextHandle context,
         Ref<sbyte> text,
         nuint length,
         uint options,
-        Ref2D<BinaryT> binary,
-        Ref2D<DiagnosticT> diagnostic
+        Ref2D<Binary> binary,
+        Ref2D<Diagnostic> diagnostic
     ) => DllImport.TextToBinaryWithOptions(context, text, length, options, binary, diagnostic);
 
     [NativeName("spvValidate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.Validate(
-        ContextTHandle context,
-        ConstBinaryT* binary,
-        DiagnosticT** diagnostic
-    ) =>
+    Result ITools.Validate(ContextHandle context, ConstBinary* binary, Diagnostic** diagnostic) =>
         (
-            (delegate* unmanaged<ContextTHandle, ConstBinaryT*, DiagnosticT**, ResultT>)(
+            (delegate* unmanaged<ContextHandle, ConstBinary*, Diagnostic**, Result>)(
                 _slots[49] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[49] = nativeContext.LoadFunction("spvValidate", "spirv-tools")
@@ -5109,48 +5083,48 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvValidate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT Validate(
-        ContextTHandle context,
-        ConstBinaryT* binary,
-        DiagnosticT** diagnostic
+    public static Result Validate(
+        ContextHandle context,
+        ConstBinary* binary,
+        Diagnostic** diagnostic
     ) => DllImport.Validate(context, binary, diagnostic);
 
     [NativeName("spvValidate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.Validate(
-        ContextTHandle context,
-        Ref<ConstBinaryT> binary,
-        Ref2D<DiagnosticT> diagnostic
+    Result ITools.Validate(
+        ContextHandle context,
+        Ref<ConstBinary> binary,
+        Ref2D<Diagnostic> diagnostic
     )
     {
-        fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-        fixed (ConstBinaryT* __dsl_binary = binary)
+        fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+        fixed (ConstBinary* __dsl_binary = binary)
         {
-            return (ResultT)((ITools)this).Validate(context, __dsl_binary, __dsl_diagnostic);
+            return (Result)((ITools)this).Validate(context, __dsl_binary, __dsl_diagnostic);
         }
     }
 
     [NativeName("spvValidate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT Validate(
-        ContextTHandle context,
-        Ref<ConstBinaryT> binary,
-        Ref2D<DiagnosticT> diagnostic
+    public static Result Validate(
+        ContextHandle context,
+        Ref<ConstBinary> binary,
+        Ref2D<Diagnostic> diagnostic
     ) => DllImport.Validate(context, binary, diagnostic);
 
     [NativeName("spvValidateBinary")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidateBinary")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.ValidateBinary(
-        ContextTHandle context,
+    Result ITools.ValidateBinary(
+        ContextHandle context,
         uint* words,
         nuint num_words,
-        DiagnosticT** diagnostic
+        Diagnostic** diagnostic
     ) =>
         (
-            (delegate* unmanaged<ContextTHandle, uint*, nuint, DiagnosticT**, ResultT>)(
+            (delegate* unmanaged<ContextHandle, uint*, nuint, Diagnostic**, Result>)(
                 _slots[50] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[50] = nativeContext.LoadFunction("spvValidateBinary", "spirv-tools")
@@ -5160,27 +5134,27 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvValidateBinary")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidateBinary")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT ValidateBinary(
-        ContextTHandle context,
+    public static Result ValidateBinary(
+        ContextHandle context,
         uint* words,
         nuint num_words,
-        DiagnosticT** diagnostic
+        Diagnostic** diagnostic
     ) => DllImport.ValidateBinary(context, words, num_words, diagnostic);
 
     [NativeName("spvValidateBinary")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidateBinary")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.ValidateBinary(
-        ContextTHandle context,
+    Result ITools.ValidateBinary(
+        ContextHandle context,
         Ref<uint> words,
         nuint num_words,
-        Ref2D<DiagnosticT> diagnostic
+        Ref2D<Diagnostic> diagnostic
     )
     {
-        fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
+        fixed (Diagnostic** __dsl_diagnostic = diagnostic)
         fixed (uint* __dsl_words = words)
         {
-            return (ResultT)
+            return (Result)
                 ((ITools)this).ValidateBinary(context, __dsl_words, num_words, __dsl_diagnostic);
         }
     }
@@ -5188,29 +5162,29 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvValidateBinary")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidateBinary")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT ValidateBinary(
-        ContextTHandle context,
+    public static Result ValidateBinary(
+        ContextHandle context,
         Ref<uint> words,
         nuint num_words,
-        Ref2D<DiagnosticT> diagnostic
+        Ref2D<Diagnostic> diagnostic
     ) => DllImport.ValidateBinary(context, words, num_words, diagnostic);
 
     [NativeName("spvValidateWithOptions")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidateWithOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.ValidateWithOptions(
-        ContextTHandle context,
-        ValidatorOptionsTHandle options,
-        ConstBinaryT* binary,
-        DiagnosticT** diagnostic
+    Result ITools.ValidateWithOptions(
+        ContextHandle context,
+        ValidatorOptionsHandle options,
+        ConstBinary* binary,
+        Diagnostic** diagnostic
     ) =>
         (
             (delegate* unmanaged<
-                ContextTHandle,
-                ValidatorOptionsTHandle,
-                ConstBinaryT*,
-                DiagnosticT**,
-                ResultT>)(
+                ContextHandle,
+                ValidatorOptionsHandle,
+                ConstBinary*,
+                Diagnostic**,
+                Result>)(
                 _slots[51] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[51] = nativeContext.LoadFunction(
@@ -5223,27 +5197,27 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvValidateWithOptions")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidateWithOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT ValidateWithOptions(
-        ContextTHandle context,
-        ValidatorOptionsTHandle options,
-        ConstBinaryT* binary,
-        DiagnosticT** diagnostic
+    public static Result ValidateWithOptions(
+        ContextHandle context,
+        ValidatorOptionsHandle options,
+        ConstBinary* binary,
+        Diagnostic** diagnostic
     ) => DllImport.ValidateWithOptions(context, options, binary, diagnostic);
 
     [NativeName("spvValidateWithOptions")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidateWithOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ResultT ITools.ValidateWithOptions(
-        ContextTHandle context,
-        ValidatorOptionsTHandle options,
-        Ref<ConstBinaryT> binary,
-        Ref2D<DiagnosticT> diagnostic
+    Result ITools.ValidateWithOptions(
+        ContextHandle context,
+        ValidatorOptionsHandle options,
+        Ref<ConstBinary> binary,
+        Ref2D<Diagnostic> diagnostic
     )
     {
-        fixed (DiagnosticT** __dsl_diagnostic = diagnostic)
-        fixed (ConstBinaryT* __dsl_binary = binary)
+        fixed (Diagnostic** __dsl_diagnostic = diagnostic)
+        fixed (ConstBinary* __dsl_binary = binary)
         {
-            return (ResultT)
+            return (Result)
                 ((ITools)this).ValidateWithOptions(
                     context,
                     options,
@@ -5256,19 +5230,19 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvValidateWithOptions")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidateWithOptions")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ResultT ValidateWithOptions(
-        ContextTHandle context,
-        ValidatorOptionsTHandle options,
-        Ref<ConstBinaryT> binary,
-        Ref2D<DiagnosticT> diagnostic
+    public static Result ValidateWithOptions(
+        ContextHandle context,
+        ValidatorOptionsHandle options,
+        Ref<ConstBinary> binary,
+        Ref2D<Diagnostic> diagnostic
     ) => DllImport.ValidateWithOptions(context, options, binary, diagnostic);
 
     [NativeName("spvValidatorOptionsCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    ValidatorOptionsTHandle ITools.ValidatorOptionsCreate() =>
+    ValidatorOptionsHandle ITools.ValidatorOptionsCreate() =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle>)(
+            (delegate* unmanaged<ValidatorOptionsHandle>)(
                 _slots[52] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[52] = nativeContext.LoadFunction(
@@ -5281,15 +5255,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvValidatorOptionsCreate")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsCreate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static ValidatorOptionsTHandle ValidatorOptionsCreate() =>
+    public static ValidatorOptionsHandle ValidatorOptionsCreate() =>
         DllImport.ValidatorOptionsCreate();
 
     [NativeName("spvValidatorOptionsDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ValidatorOptionsDestroy(ValidatorOptionsTHandle options) =>
+    void ITools.ValidatorOptionsDestroy(ValidatorOptionsHandle options) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, void>)(
                 _slots[53] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[53] = nativeContext.LoadFunction(
@@ -5302,15 +5276,15 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvValidatorOptionsDestroy")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsDestroy")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void ValidatorOptionsDestroy(ValidatorOptionsTHandle options) =>
+    public static void ValidatorOptionsDestroy(ValidatorOptionsHandle options) =>
         DllImport.ValidatorOptionsDestroy(options);
 
     [NativeName("spvValidatorOptionsSetAllowLocalSizeId")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowLocalSizeId")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ValidatorOptionsSetAllowLocalSizeId(ValidatorOptionsTHandle options, byte val) =>
+    void ITools.ValidatorOptionsSetAllowLocalSizeId(ValidatorOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[54] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[54] = nativeContext.LoadFunction(
@@ -5324,7 +5298,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowLocalSizeId")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetAllowLocalSizeId(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetAllowLocalSizeId(options, val);
 
@@ -5332,7 +5306,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowLocalSizeId")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetAllowLocalSizeId(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetAllowLocalSizeId(options, (byte)val);
 
@@ -5340,7 +5314,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowLocalSizeId")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetAllowLocalSizeId(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetAllowLocalSizeId(options, val);
 
@@ -5348,11 +5322,11 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowOffsetTextureOperand")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetAllowOffsetTextureOperand(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[55] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[55] = nativeContext.LoadFunction(
@@ -5366,7 +5340,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowOffsetTextureOperand")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetAllowOffsetTextureOperand(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetAllowOffsetTextureOperand(options, val);
 
@@ -5374,7 +5348,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowOffsetTextureOperand")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetAllowOffsetTextureOperand(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetAllowOffsetTextureOperand(options, (byte)val);
 
@@ -5382,7 +5356,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowOffsetTextureOperand")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetAllowOffsetTextureOperand(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetAllowOffsetTextureOperand(options, val);
 
@@ -5390,11 +5364,11 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowVulkan32BitBitwise")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetAllowVulkan32BitBitwise(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[56] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[56] = nativeContext.LoadFunction(
@@ -5408,7 +5382,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowVulkan32BitBitwise")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetAllowVulkan32BitBitwise(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetAllowVulkan32BitBitwise(options, val);
 
@@ -5416,7 +5390,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowVulkan32BitBitwise")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetAllowVulkan32BitBitwise(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetAllowVulkan32BitBitwise(options, (byte)val);
 
@@ -5424,7 +5398,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetAllowVulkan32BitBitwise")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetAllowVulkan32BitBitwise(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetAllowVulkan32BitBitwise(options, val);
 
@@ -5432,11 +5406,11 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBeforeHlslLegalization")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetBeforeHlslLegalization(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[57] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[57] = nativeContext.LoadFunction(
@@ -5450,7 +5424,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBeforeHlslLegalization")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetBeforeHlslLegalization(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
@@ -5458,7 +5432,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBeforeHlslLegalization")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetBeforeHlslLegalization(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetBeforeHlslLegalization(options, (byte)val);
 
@@ -5466,16 +5440,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBeforeHlslLegalization")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetBeforeHlslLegalization(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
     [NativeName("spvValidatorOptionsSetFriendlyNames")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ValidatorOptionsSetFriendlyNames(ValidatorOptionsTHandle options, byte val) =>
+    void ITools.ValidatorOptionsSetFriendlyNames(ValidatorOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[58] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[58] = nativeContext.LoadFunction(
@@ -5488,16 +5462,14 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeName("spvValidatorOptionsSetFriendlyNames")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void ValidatorOptionsSetFriendlyNames(
-        ValidatorOptionsTHandle options,
-        byte val
-    ) => DllImport.ValidatorOptionsSetFriendlyNames(options, val);
+    public static void ValidatorOptionsSetFriendlyNames(ValidatorOptionsHandle options, byte val) =>
+        DllImport.ValidatorOptionsSetFriendlyNames(options, val);
 
     [NativeName("spvValidatorOptionsSetFriendlyNames")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetFriendlyNames(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetFriendlyNames(options, (byte)val);
 
@@ -5505,16 +5477,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetFriendlyNames(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetFriendlyNames(options, val);
 
     [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ValidatorOptionsSetRelaxBlockLayout(ValidatorOptionsTHandle options, byte val) =>
+    void ITools.ValidatorOptionsSetRelaxBlockLayout(ValidatorOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[59] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[59] = nativeContext.LoadFunction(
@@ -5528,7 +5500,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetRelaxBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetRelaxBlockLayout(options, val);
 
@@ -5536,7 +5508,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetRelaxBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetRelaxBlockLayout(options, (byte)val);
 
@@ -5544,16 +5516,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetRelaxBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetRelaxBlockLayout(options, val);
 
     [NativeName("spvValidatorOptionsSetRelaxLogicalPointer")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxLogicalPointer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ValidatorOptionsSetRelaxLogicalPointer(ValidatorOptionsTHandle options, byte val) =>
+    void ITools.ValidatorOptionsSetRelaxLogicalPointer(ValidatorOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[60] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[60] = nativeContext.LoadFunction(
@@ -5567,7 +5539,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxLogicalPointer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetRelaxLogicalPointer(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetRelaxLogicalPointer(options, val);
 
@@ -5575,7 +5547,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxLogicalPointer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetRelaxLogicalPointer(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetRelaxLogicalPointer(options, (byte)val);
 
@@ -5583,16 +5555,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxLogicalPointer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetRelaxLogicalPointer(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetRelaxLogicalPointer(options, val);
 
     [NativeName("spvValidatorOptionsSetRelaxStoreStruct")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxStoreStruct")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ValidatorOptionsSetRelaxStoreStruct(ValidatorOptionsTHandle options, byte val) =>
+    void ITools.ValidatorOptionsSetRelaxStoreStruct(ValidatorOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[61] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[61] = nativeContext.LoadFunction(
@@ -5606,7 +5578,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxStoreStruct")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetRelaxStoreStruct(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
@@ -5614,7 +5586,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxStoreStruct")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetRelaxStoreStruct(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetRelaxStoreStruct(options, (byte)val);
 
@@ -5622,16 +5594,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxStoreStruct")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetRelaxStoreStruct(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
     [NativeName("spvValidatorOptionsSetScalarBlockLayout")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ValidatorOptionsSetScalarBlockLayout(ValidatorOptionsTHandle options, byte val) =>
+    void ITools.ValidatorOptionsSetScalarBlockLayout(ValidatorOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[62] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[62] = nativeContext.LoadFunction(
@@ -5645,7 +5617,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetScalarBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetScalarBlockLayout(options, val);
 
@@ -5653,7 +5625,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetScalarBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetScalarBlockLayout(options, (byte)val);
 
@@ -5661,16 +5633,16 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetScalarBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetScalarBlockLayout(options, val);
 
     [NativeName("spvValidatorOptionsSetSkipBlockLayout")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSkipBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void ITools.ValidatorOptionsSetSkipBlockLayout(ValidatorOptionsTHandle options, byte val) =>
+    void ITools.ValidatorOptionsSetSkipBlockLayout(ValidatorOptionsHandle options, byte val) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[63] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[63] = nativeContext.LoadFunction(
@@ -5684,7 +5656,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSkipBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetSkipBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetSkipBlockLayout(options, val);
 
@@ -5692,7 +5664,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSkipBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetSkipBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetSkipBlockLayout(options, (byte)val);
 
@@ -5700,7 +5672,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSkipBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetSkipBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetSkipBlockLayout(options, val);
 
@@ -5711,11 +5683,11 @@ public unsafe partial class Tools : ITools, ITools.Static
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetUniformBufferStandardLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[64] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[64] = nativeContext.LoadFunction(
@@ -5732,7 +5704,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetUniformBufferStandardLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetUniformBufferStandardLayout(options, val);
 
@@ -5743,7 +5715,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetUniformBufferStandardLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetUniformBufferStandardLayout(options, (byte)val);
 
@@ -5754,7 +5726,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetUniformBufferStandardLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetUniformBufferStandardLayout(options, val);
 
@@ -5762,12 +5734,12 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetUniversalLimit")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetUniversalLimit(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         ValidatorLimit limit_type,
         uint limit
     ) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, ValidatorLimit, uint, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, ValidatorLimit, uint, void>)(
                 _slots[65] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[65] = nativeContext.LoadFunction(
@@ -5781,7 +5753,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetUniversalLimit")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetUniversalLimit(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         ValidatorLimit limit_type,
         uint limit
     ) => DllImport.ValidatorOptionsSetUniversalLimit(options, limit_type, limit);
@@ -5790,11 +5762,11 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetWorkgroupScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetWorkgroupScalarBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) =>
         (
-            (delegate* unmanaged<ValidatorOptionsTHandle, byte, void>)(
+            (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
                 _slots[66] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[66] = nativeContext.LoadFunction(
@@ -5808,7 +5780,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetWorkgroupScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetWorkgroupScalarBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         byte val
     ) => DllImport.ValidatorOptionsSetWorkgroupScalarBlockLayout(options, val);
 
@@ -5816,7 +5788,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetWorkgroupScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetWorkgroupScalarBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => ((ITools)this).ValidatorOptionsSetWorkgroupScalarBlockLayout(options, (byte)val);
 
@@ -5824,7 +5796,7 @@ public unsafe partial class Tools : ITools, ITools.Static
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetWorkgroupScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void ValidatorOptionsSetWorkgroupScalarBlockLayout(
-        ValidatorOptionsTHandle options,
+        ValidatorOptionsHandle options,
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetWorkgroupScalarBlockLayout(options, val);
 }

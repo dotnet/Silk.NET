@@ -9,51 +9,42 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_parsed_header_fn_t")]
-public readonly unsafe struct ParsedHeaderFnT : IDisposable
+public readonly unsafe struct ParsedHeaderFn : IDisposable
 {
     private readonly void* Pointer;
 
     [UnscopedRef]
     public ref delegate* unmanaged<
         void*,
-        EndiannessT,
+        Endianness,
         uint,
         uint,
         uint,
         uint,
         uint,
-        ResultT> Handle =>
-        ref *(delegate* unmanaged<
-            void*,
-            EndiannessT,
-            uint,
-            uint,
-            uint,
-            uint,
-            uint,
-            ResultT>*)Pointer;
+        Result> Handle =>
+        ref *(delegate* unmanaged<void*, Endianness, uint, uint, uint, uint, uint, Result>*)Pointer;
 
-    public ParsedHeaderFnT(
-        delegate* unmanaged<void*, EndiannessT, uint, uint, uint, uint, uint, ResultT> ptr
+    public ParsedHeaderFn(
+        delegate* unmanaged<void*, Endianness, uint, uint, uint, uint, uint, Result> ptr
     ) => Pointer = ptr;
 
-    public ParsedHeaderFnT(ParsedHeaderFnTDelegate proc) =>
-        Pointer = SilkMarshal.DelegateToPtr(proc);
+    public ParsedHeaderFn(ParsedHeaderFnDelegate proc) => Pointer = SilkMarshal.DelegateToPtr(proc);
 
     public void Dispose() => SilkMarshal.Free(Pointer);
 
-    public static implicit operator ParsedHeaderFnT(
-        delegate* unmanaged<void*, EndiannessT, uint, uint, uint, uint, uint, ResultT> pfn
+    public static implicit operator ParsedHeaderFn(
+        delegate* unmanaged<void*, Endianness, uint, uint, uint, uint, uint, Result> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         void*,
-        EndiannessT,
+        Endianness,
         uint,
         uint,
         uint,
         uint,
         uint,
-        ResultT>(ParsedHeaderFnT pfn) =>
-        (delegate* unmanaged<void*, EndiannessT, uint, uint, uint, uint, uint, ResultT>)pfn.Pointer;
+        Result>(ParsedHeaderFn pfn) =>
+        (delegate* unmanaged<void*, Endianness, uint, uint, uint, uint, uint, Result>)pfn.Pointer;
 }

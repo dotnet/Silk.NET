@@ -7,30 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Tools.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ParsedHeaderT"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "ParsedHeader"/> struct.</summary>
 public static unsafe partial class spv_parsed_header_tTests
 {
-    /// <summary>Validates that the <see cref = "ParsedHeaderT"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "ParsedHeader"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<ParsedHeaderT>(), Is.EqualTo(sizeof(ParsedHeaderT)));
+        Assert.That(Marshal.SizeOf<ParsedHeader>(), Is.EqualTo(sizeof(ParsedHeader)));
     }
 
-    /// <summary>Validates that the <see cref = "ParsedHeaderT"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "ParsedHeader"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ParsedHeaderT).IsLayoutSequential, Is.True);
+        Assert.That(typeof(ParsedHeader).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ParsedHeaderT"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "ParsedHeader"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(ParsedHeaderT), Is.EqualTo(20));
+        Assert.That(sizeof(ParsedHeader), Is.EqualTo(20));
     }
 }

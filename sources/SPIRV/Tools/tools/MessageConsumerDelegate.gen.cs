@@ -10,8 +10,8 @@ namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_message_consumer")]
 public unsafe delegate void MessageConsumerDelegate(
-    MessageLevelT arg0,
+    MessageLevel arg0,
     sbyte* arg1,
-    PositionT* arg2,
+    Position* arg2,
     sbyte* arg3
 );

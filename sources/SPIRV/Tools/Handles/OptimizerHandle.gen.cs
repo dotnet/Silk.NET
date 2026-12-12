@@ -8,32 +8,32 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_optimizer_t")]
-public readonly unsafe partial struct OptimizerTHandle : IEquatable<OptimizerTHandle>
+public readonly unsafe partial struct OptimizerHandle : IEquatable<OptimizerHandle>
 {
     public readonly void* Handle;
 
-    public OptimizerTHandle(void* handle)
+    public OptimizerHandle(void* handle)
     {
         Handle = handle;
     }
 
-    public bool Equals(OptimizerTHandle other) => Handle == other.Handle;
+    public bool Equals(OptimizerHandle other) => Handle == other.Handle;
 
-    public override bool Equals(object? obj) => obj is OptimizerTHandle other && Equals(other);
+    public override bool Equals(object? obj) => obj is OptimizerHandle other && Equals(other);
 
     public override int GetHashCode() => HashCode.Combine((nuint)Handle);
 
-    public static bool operator ==(OptimizerTHandle left, OptimizerTHandle right) =>
+    public static bool operator ==(OptimizerHandle left, OptimizerHandle right) =>
         left.Equals(right);
 
-    public static bool operator !=(OptimizerTHandle left, OptimizerTHandle right) =>
+    public static bool operator !=(OptimizerHandle left, OptimizerHandle right) =>
         !left.Equals(right);
 
     public bool Equals(NullPtr _) => Handle is null;
 
-    public static bool operator ==(OptimizerTHandle left, NullPtr right) => left.Equals(right);
+    public static bool operator ==(OptimizerHandle left, NullPtr right) => left.Equals(right);
 
-    public static bool operator !=(OptimizerTHandle left, NullPtr right) => !left.Equals(right);
+    public static bool operator !=(OptimizerHandle left, NullPtr right) => !left.Equals(right);
 
-    public static implicit operator OptimizerTHandle(NullPtr _) => default;
+    public static implicit operator OptimizerHandle(NullPtr _) => default;
 }

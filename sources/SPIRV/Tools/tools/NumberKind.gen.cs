@@ -7,12 +7,18 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Tools;
 
-[NativeName("spv_text_t")]
-public unsafe partial struct TextT
+[NativeName("spv_number_kind_t")]
+public enum NumberKind : uint
 {
-    [NativeName("str")]
-    public sbyte* Str;
+    [NativeName("SPV_NUMBER_NONE")]
+    None = 0,
 
-    [NativeName("length")]
-    public nuint Length;
+    [NativeName("SPV_NUMBER_UNSIGNED_INT")]
+    UnsignedInt = 1,
+
+    [NativeName("SPV_NUMBER_SIGNED_INT")]
+    SignedInt = 2,
+
+    [NativeName("SPV_NUMBER_FLOATING")]
+    Floating = 3,
 }

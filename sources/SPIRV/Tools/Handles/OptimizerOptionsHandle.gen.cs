@@ -7,36 +7,36 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Tools;
 
-[NativeName("spv_validator_options_t")]
-public readonly unsafe partial struct ValidatorOptionsTHandle : IEquatable<ValidatorOptionsTHandle>
+[NativeName("spv_optimizer_options_t")]
+public readonly unsafe partial struct OptimizerOptionsHandle : IEquatable<OptimizerOptionsHandle>
 {
     public readonly void* Handle;
 
-    public ValidatorOptionsTHandle(void* handle)
+    public OptimizerOptionsHandle(void* handle)
     {
         Handle = handle;
     }
 
-    public bool Equals(ValidatorOptionsTHandle other) => Handle == other.Handle;
+    public bool Equals(OptimizerOptionsHandle other) => Handle == other.Handle;
 
     public override bool Equals(object? obj) =>
-        obj is ValidatorOptionsTHandle other && Equals(other);
+        obj is OptimizerOptionsHandle other && Equals(other);
 
     public override int GetHashCode() => HashCode.Combine((nuint)Handle);
 
-    public static bool operator ==(ValidatorOptionsTHandle left, ValidatorOptionsTHandle right) =>
+    public static bool operator ==(OptimizerOptionsHandle left, OptimizerOptionsHandle right) =>
         left.Equals(right);
 
-    public static bool operator !=(ValidatorOptionsTHandle left, ValidatorOptionsTHandle right) =>
+    public static bool operator !=(OptimizerOptionsHandle left, OptimizerOptionsHandle right) =>
         !left.Equals(right);
 
     public bool Equals(NullPtr _) => Handle is null;
 
-    public static bool operator ==(ValidatorOptionsTHandle left, NullPtr right) =>
+    public static bool operator ==(OptimizerOptionsHandle left, NullPtr right) =>
         left.Equals(right);
 
-    public static bool operator !=(ValidatorOptionsTHandle left, NullPtr right) =>
+    public static bool operator !=(OptimizerOptionsHandle left, NullPtr right) =>
         !left.Equals(right);
 
-    public static implicit operator ValidatorOptionsTHandle(NullPtr _) => default;
+    public static implicit operator OptimizerOptionsHandle(NullPtr _) => default;
 }
