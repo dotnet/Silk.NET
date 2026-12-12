@@ -12,13 +12,9 @@ using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 namespace Silk.NET.SilkTouch.Mods;
 
 /// <summary>
-/// Extracts unions, fixed buffers, and anonymous structs output by <see cref="ClangScraper"/>
-/// into their own files as non-nested structs.
+/// Extracts nested types into their own files as non-nested types.
+/// Has special handling for unions, fixed buffers, and anonymous structs output by <see cref="ClangScraper"/>.
 /// </summary>
-/// <remarks>
-/// Apparently this mod only handles the special nested structs output by <see cref="ClangScraper"/>
-/// right now. We might change this in the future if there is the need.
-/// </remarks>
 public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : IMod
 {
     /// <inheritdoc />
@@ -26,7 +22,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
     {
         var project = ctx.SourceProject;
 
-        // Scan and extract nested structs
+        // Scan and extract nested types
         var rewriter = new Rewriter();
         foreach (var docId in project.DocumentIds)
         {
@@ -45,12 +41,19 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                     ?? throw new InvalidOperationException("Visit returned null.")
             ).Project;
 
-            foreach (var newStruct in rewriter.ExtractedNestedStructs)
+            foreach (var type in rewriter.ExtractedNestedTypes)
             {
-                // Add new documents for each nested struct
+                var identifier = type switch
+                {
+                    DelegateDeclarationSyntax member => member.Identifier.Text,
+                    TypeDeclarationSyntax member => member.Identifier.Text,
+                    _ => throw new NotSupportedException(),
+                };
+
+                // Add new documents for each nested type
                 project = project
                     .AddDocument(
-                        $"{newStruct.Identifier}.gen.cs",
+                        $"{identifier}.gen.cs",
                         documentFactories.Source.PopulateDocument(
                             CompilationUnit()
                                 .WithMembers(
@@ -62,24 +65,22 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
                                                     )
                                                 )
                                                 .WithMembers(
-                                                    SingletonList<MemberDeclarationSyntax>(
-                                                        newStruct
-                                                    )
+                                                    SingletonList<MemberDeclarationSyntax>(type)
                                                 )
                                         )
-                                        : SingletonList<MemberDeclarationSyntax>(newStruct)
+                                        : SingletonList<MemberDeclarationSyntax>(type)
                                 )
                         ),
-                        // Place extracted struct next to the original file it came from
+                        // Place extracted type next to the original file it came from
                         filePath: project.FullPath(
-                            $"{file.AsSpan()[..file.LastIndexOf('/')]}/{newStruct.Identifier}.gen.cs"
+                            $"{file.AsSpan()[..file.LastIndexOf('/')]}/{identifier}.gen.cs"
                         )
                     )
                     .Project;
             }
 
             rewriter.Namespace = null;
-            rewriter.ExtractedNestedStructs.Clear();
+            rewriter.ExtractedNestedTypes.Clear();
         }
 
         ctx.SourceProject = project;
@@ -87,81 +88,124 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
     private partial class Rewriter : CSharpSyntaxRewriter
     {
-        private Dictionary<string, string> _typeRenames = [];
+        private readonly Dictionary<string, string> _renames = [];
+        private readonly List<string> _renamesAddedByChildren = [];
+        private string? _parentName;
 
-        public List<StructDeclarationSyntax> ExtractedNestedStructs { get; } = [];
+        /// <summary>
+        /// Types identified to be nested and already removed from their originating type.
+        /// </summary>
+        /// <remarks>
+        /// Either a <see cref="TypeDeclarationSyntax"/> or <see cref="DelegateDeclarationSyntax"/>.
+        /// </remarks>
+        public List<MemberDeclarationSyntax> ExtractedNestedTypes { get; } = [];
 
         public string? Namespace { get; set; }
 
         public override SyntaxNode? VisitIdentifierName(IdentifierNameSyntax node) =>
             base.VisitIdentifierName(
-                _typeRenames.TryGetValue(node.Identifier.ToString(), out var newType)
-                || (newType = null) is not null
-                    ? node.WithIdentifier(Identifier(newType))
+                _renames.TryGetValue(node.Identifier.ToString(), out var newName)
+                || (newName = null) is not null
+                    ? node.WithIdentifier(Identifier(newName))
                     : node
             );
 
-        public override SyntaxNode? VisitStructDeclaration(StructDeclarationSyntax node)
+        public override SyntaxNode? Visit(SyntaxNode? node)
         {
-            // Extract nested structs
-            // This will do two things:
-            // 1. Remove the nested struct(s) from the original struct
-            // 2. Add them to the ExtractedNestedStructs list to be processed later
-            var nextExtractedNestedIdx = ExtractedNestedStructs.Count;
-            var members = node.Members;
-            for (var i = 0; i < members.Count; i++)
+            switch (node)
             {
-                var member = members[i];
+                case DelegateDeclarationSyntax delegateNode:
+                    return VisitTypeMember(delegateNode);
+                case TypeDeclarationSyntax typeNode:
+                    return VisitTypeMember(typeNode);
+                default:
+                    return base.Visit(node);
+            }
+        }
+
+        private MemberDeclarationSyntax? VisitTypeMember(MemberDeclarationSyntax node)
+        {
+            var originalParentName = _parentName;
+            var originalNode = node;
+
+            var originalSelfName = node switch
+            {
+                DelegateDeclarationSyntax member => member.Identifier.Text,
+                TypeDeclarationSyntax member => member.Identifier.Text,
+                _ => throw new NotSupportedException(),
+            };
+
+            var selfName = originalSelfName;
+
+            // Try extract
+            var isExtracted = false;
+            if (_parentName != null)
+            {
+                // ClangSharp special structs need special handling
                 if (
-                    member is not StructDeclarationSyntax structNode
-                    || GeneratedNestedTypeRegex().Match(structNode.Identifier.ToString())
-                        is not { Success: true, Groups.Count: 3 } match
+                    node is StructDeclarationSyntax
+                    && ClangSharpNestedStructRegex().Match(originalSelfName)
+                        is { Success: true, Groups.Count: 3 } match
                 )
                 {
-                    continue;
+                    selfName = match.Groups[1].Value;
                 }
 
-                var extractedIdentifier = $"{node.Identifier}_{match.Groups[1].Value}";
-                _typeRenames[structNode.Identifier.ToString()] = extractedIdentifier;
-                structNode =
-                    VisitStructDeclaration(
-                        structNode
-                            .WithIdentifier(Identifier(extractedIdentifier))
-                            .WithAttributeLists(
-                                structNode.AttributeLists.AddReferencedNameAffix(
-                                    NameAffixType.Prefix,
-                                    NameAffixes.NestedStructParent,
-                                    node.Identifier.ToString()
-                                )
-                            )
-                    ) as StructDeclarationSyntax
-                    ?? structNode;
-                ExtractedNestedStructs.Add(structNode);
-                members = members.RemoveAt(i--);
-            }
+                // Rename
+                var newName = $"{_parentName}_{selfName}";
+                _renames[originalSelfName] = newName;
+                _renamesAddedByChildren.Add(originalSelfName);
 
-            var ret = base.VisitStructDeclaration(node.WithMembers(members));
-            for (var i = nextExtractedNestedIdx; i < ExtractedNestedStructs.Count; i++)
-            {
-                if (
-                    _typeRenames
-                        .FirstOrDefault(x =>
-                            x.Value == ExtractedNestedStructs[i].Identifier.ToString()
-                        )
-                        .Key
-                    is not { } key
-                )
+                // Extract
+                isExtracted = true;
+
+                node = node switch
                 {
-                    continue;
-                }
-                _typeRenames.Remove(key);
+                    DelegateDeclarationSyntax member => member.WithIdentifier(Identifier(newName)),
+                    TypeDeclarationSyntax member => member.WithIdentifier(Identifier(newName)),
+                    _ => throw new NotSupportedException(),
+                };
+
+                node = node.WithAttributeLists(
+                    node.AttributeLists.AddReferencedNameAffix(
+                        NameAffixType.Prefix,
+                        NameAffixes.NestedStructParent,
+                        _parentName
+                    )
+                );
             }
 
-            Namespace = node.NamespaceFromSyntaxNode();
-            return ret;
+            // Recurse
+            var originalRenamesCount = _renamesAddedByChildren.Count;
+            _parentName = _parentName != null ? $"{_parentName}_{selfName}" : selfName;
+            {
+                // Extract and gather renames
+                node = (MemberDeclarationSyntax)base.Visit(node);
+
+                // Rename
+                node = (MemberDeclarationSyntax)base.Visit(node);
+            }
+            _parentName = originalParentName;
+            Namespace = originalNode.NamespaceFromSyntaxNode();
+
+            // Remove rename entries
+            while (_renamesAddedByChildren.Count > originalRenamesCount)
+            {
+                var key = _renamesAddedByChildren[^1];
+                _renamesAddedByChildren.RemoveAt(_renamesAddedByChildren.Count - 1);
+                _renames.Remove(key);
+            }
+
+            if (isExtracted)
+            {
+                ExtractedNestedTypes.Add(node);
+                return null;
+            }
+
+            return node;
         }
 
         [GeneratedRegex("^_([a-zA-Z0-9_]*)_e__(Union|Struct|FixedBuffer)$")]
-        private partial Regex GeneratedNestedTypeRegex();
+        private partial Regex ClangSharpNestedStructRegex();
     }
 }

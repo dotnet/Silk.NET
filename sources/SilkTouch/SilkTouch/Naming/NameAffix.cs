@@ -17,7 +17,7 @@ namespace Silk.NET.SilkTouch.Naming;
 /// Whether the affix uses the name of a referenced symbol.
 /// See <see cref="NameAffixer.AddReferencedNameAffix"/>.
 /// </param>
-public record struct NameAffix(
+internal record struct NameAffix(
     NameAffixType Type,
     string Category,
     string Affix,

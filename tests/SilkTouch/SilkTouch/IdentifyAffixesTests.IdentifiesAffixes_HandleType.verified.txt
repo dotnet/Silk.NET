@@ -1,0 +1,9 @@
+﻿// Device_T.gen.cs
+[NameAffix("Prefix", "HandleType", "_T")]
+public struct Device_T
+{
+}
+
+public struct Device
+{
+}

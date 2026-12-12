@@ -1,0 +1,9 @@
+﻿// IDevice.gen.cs
+[NameAffix("Suffix", "Interface", "I")]
+public struct IDevice
+{
+}
+
+public struct Device
+{
+}

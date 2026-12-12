@@ -73,6 +73,15 @@
         <Project Path="sources/SDL/Native/Silk.NET.SDL.Native.csproj" />
         <Project Path="sources/SDL/SDL/Silk.NET.SDL.csproj" />
     </Folder>
+    <Folder Name="/sources/SPIRV/">
+        <Project Path="sources/SPIRV/Cross.Native/Silk.NET.SPIRV.Cross.Native.csproj" />
+        <Project Path="sources/SPIRV/Cross/Silk.NET.SPIRV.Cross.csproj" />
+        <Project Path="sources/SPIRV/Reflect.Native/Silk.NET.SPIRV.Reflect.Native.csproj" />
+        <Project Path="sources/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.csproj" />
+        <Project Path="sources/SPIRV/SPIRV/Silk.NET.SPIRV.csproj" />
+        <Project Path="sources/SPIRV/Tools.Native/Silk.NET.SPIRV.Tools.Native.csproj" />
+        <Project Path="sources/SPIRV/Tools/Silk.NET.SPIRV.Tools.csproj" />
+    </Folder>
     <Folder Name="/sources/SilkTouch/">
         <Project Path="sources/SilkTouch/Jobs/Silk.NET.SilkTouch.Jobs.csproj" />
         <Project Path="sources/SilkTouch/SilkTouch/Silk.NET.SilkTouch.csproj" />
@@ -111,6 +120,12 @@
     </Folder>
     <Folder Name="/tests/SDL/">
         <Project Path="tests/SDL/SDL/Silk.NET.SDL.UnitTests.csproj" />
+    </Folder>
+    <Folder Name="/tests/SPIRV/">
+        <Project Path="tests/SPIRV/Cross/Silk.NET.SPIRV.Cross.UnitTests.csproj" />
+        <Project Path="tests/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.UnitTests.csproj" />
+        <Project Path="tests/SPIRV/SPIRV/Silk.NET.SPIRV.UnitTests.csproj" />
+        <Project Path="tests/SPIRV/Tools/Silk.NET.SPIRV.Tools.UnitTests.csproj" />
     </Folder>
     <Folder Name="/tests/SilkTouch/">
         <Project Path="tests/SilkTouch/SilkTouch/Silk.NET.SilkTouch.UnitTests.csproj" />

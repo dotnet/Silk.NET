@@ -1,0 +1,13 @@
+﻿// Outer_Nested.gen.cs @ Outer/Outer_Nested.gen.cs
+namespace Silk.NET.Vulkan;
+[NameAffix("Prefix", "NestedStructParent", nameof(Outer))]
+public struct Outer_Nested
+{
+}
+
+// Outer.gen.cs @ Outer/Outer.gen.cs
+namespace Silk.NET.Vulkan;
+public struct Outer
+{
+    public Outer_Nested Nested;
+}

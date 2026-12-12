@@ -183,6 +183,62 @@
           "eng/silktouch/sdl/**"
         ]
       },
+      "SPIRV-Cross": {
+        "submodules": [
+          "eng/submodules/spirv-cross"
+        ],
+        "caches": {
+          "windows-latest": [
+            "spirv-cross-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.SPIRV.Cross.cs",
+          "eng/silktouch/spirv-cross/**"
+        ]
+      },
+      "SPIRV": {
+        "submodules": [
+          "eng/submodules/spirv-headers"
+        ],
+        "caches": {
+          "windows-latest": [
+            "spirv-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.SPIRV.cs",
+          "eng/silktouch/spirv/**"
+        ]
+      },
+      "SPIRV-Reflect": {
+        "submodules": [
+          "eng/submodules/spirv-reflect"
+        ],
+        "caches": {
+          "windows-latest": [
+            "spirv-reflect-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.SPIRV.Reflect.cs",
+          "eng/silktouch/spirv-reflect/**"
+        ]
+      },
+      "SPIRV-Tools": {
+        "submodules": [
+          "eng/submodules/spirv-tools"
+        ],
+        "caches": {
+          "windows-latest": [
+            "spirv-tools-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.SPIRV.Tools.cs",
+          "eng/silktouch/spirv-tools/**"
+        ]
+      },
       "Vulkan": {
         "submodules": [
           "eng/submodules/vulkan-docs",

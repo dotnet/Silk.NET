@@ -1,0 +1,16 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+// Ported from the SPIRV Cross headers and corresponding dependencies of SPIRV Cross.
+// Original source is Copyright (c) 2016-2021 The Khronos Group, Inc. Licensed under the Apache-2.0 license.
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+namespace Silk.NET.SPIRV.Cross;
+
+[NativeName("_swizzle_e__FixedBuffer")]
+[InlineArray(4)]
+public partial struct MslSamplerYcbcrConversionSwizzle
+{
+    [NativeName("e0")]
+    public MslComponentSwizzle E0;
+}

@@ -314,11 +314,8 @@ its results in the mod order.
 
 Mod categories: Creation
 
-This mod extracts unions, fixed buffers, and anonymous structs output `ClangScraper` into their own files as non-nested
-structs.
-
-Contrary to the name, this mod currently does not extract nested types into their own files as non-nested types. We may
-add this functionality in the future to this mod if there is the need.
+This mod extracts nested types into their own files as non-nested types. This mod also has special for unions, fixed
+buffers, and anonymous structs output by `ClangScraper`.
 
 Examples for how `ExtractNestedTypes` works can be found in the `ExtractNestedTypesTests` test cases.
 
@@ -332,10 +329,27 @@ These affixes are usually left unconfigured in `PrettifyNames`.
 
 Usage recommendations:
 
-This mod must be used before `PrettifyNames` when using `PrettifyNames` and there are nested types in the generated
+This mod must be used before `PrettifyNames` if `PrettifyNames` is used and there are nested types in the generated
 bindings. This is because `PrettifyNames` does not handle nesting when renaming identifiers. Other mods may have similar
 restrictions. This restriction is generally because nesting increases complexity, and as such, mods are written with the
 assumption that nested types are extracted beforehand.
+
+### IdentifyAffixes
+
+Mod categories: Metadata, Naming
+
+This mod is designed to handle naming conventions where affixes are appended to a name. For example, `_t` is a common
+suffix used to denote a typedef.
+
+This mod's configuration exposes a callback that is called for each name processed in the bindings, allowing for custom
+identification of affixes.
+
+Examples for how `IdentifyAffixes` works can be found in the `IdentifyAffixesTests` test cases.
+
+Usage recommendations:
+
+This mod should be used before `PrettifyNames` if `PrettifyNames` is used, so that affixes can be identified before
+`PrettifyNames` processes the names. Please see the `PrettifyNames` mod documentation for more information.
 
 ### IdentifySharedPrefixes
 
