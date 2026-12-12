@@ -329,10 +329,27 @@ These affixes are usually left unconfigured in `PrettifyNames`.
 
 Usage recommendations:
 
-This mod must be used before `PrettifyNames` when using `PrettifyNames` and there are nested types in the generated
+This mod must be used before `PrettifyNames` if `PrettifyNames` is used and there are nested types in the generated
 bindings. This is because `PrettifyNames` does not handle nesting when renaming identifiers. Other mods may have similar
 restrictions. This restriction is generally because nesting increases complexity, and as such, mods are written with the
 assumption that nested types are extracted beforehand.
+
+### IdentifyAffixes
+
+Mod categories: Metadata, Naming
+
+This mod is designed to handle naming conventions where affixes are appended to a name. For example, `_t` is a common
+suffix used to denote a typedef.
+
+This mod's configuration exposes a callback that is called for each name processed in the bindings, allowing for custom
+identification of affixes.
+
+Examples for how `IdentifyAffixes` works can be found in the `IdentifyAffixesTests` test cases.
+
+Usage recommendations:
+
+This mod should be used before `PrettifyNames` if `PrettifyNames` is used, so that affixes can be identified before
+`PrettifyNames` processes the names. Please see the `PrettifyNames` mod documentation for more information.
 
 ### IdentifySharedPrefixes
 
