@@ -8,32 +8,32 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_resources_s")]
-public readonly unsafe partial struct ResourcesSHandle : IEquatable<ResourcesSHandle>
+public readonly unsafe partial struct ResourcesHandle : IEquatable<ResourcesHandle>
 {
     public readonly void* Handle;
 
-    public ResourcesSHandle(void* handle)
+    public ResourcesHandle(void* handle)
     {
         Handle = handle;
     }
 
-    public bool Equals(ResourcesSHandle other) => Handle == other.Handle;
+    public bool Equals(ResourcesHandle other) => Handle == other.Handle;
 
-    public override bool Equals(object? obj) => obj is ResourcesSHandle other && Equals(other);
+    public override bool Equals(object? obj) => obj is ResourcesHandle other && Equals(other);
 
     public override int GetHashCode() => HashCode.Combine((nuint)Handle);
 
-    public static bool operator ==(ResourcesSHandle left, ResourcesSHandle right) =>
+    public static bool operator ==(ResourcesHandle left, ResourcesHandle right) =>
         left.Equals(right);
 
-    public static bool operator !=(ResourcesSHandle left, ResourcesSHandle right) =>
+    public static bool operator !=(ResourcesHandle left, ResourcesHandle right) =>
         !left.Equals(right);
 
     public bool Equals(NullPtr _) => Handle is null;
 
-    public static bool operator ==(ResourcesSHandle left, NullPtr right) => left.Equals(right);
+    public static bool operator ==(ResourcesHandle left, NullPtr right) => left.Equals(right);
 
-    public static bool operator !=(ResourcesSHandle left, NullPtr right) => !left.Equals(right);
+    public static bool operator !=(ResourcesHandle left, NullPtr right) => !left.Equals(right);
 
-    public static implicit operator ResourcesSHandle(NullPtr _) => default;
+    public static implicit operator ResourcesHandle(NullPtr _) => default;
 }

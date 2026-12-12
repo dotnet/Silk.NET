@@ -62,7 +62,7 @@ internal static partial class Jobs
                                 node
                             ) =>
                             {
-                                if (unaffixedName.EndsWith("_t"))
+                                if (unaffixedName.EndsWith("_s"))
                                 {
                                     attributes = attributes.AddNameAffix(
                                         NameAffixType.Suffix,
