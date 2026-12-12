@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_binary_to_text_options_t")]
 [Flags]
-public enum BinaryToTextOptionsT : uint
+public enum BinaryToTextOptions : uint
 {
     [NativeName("SPV_BINARY_TO_TEXT_OPTION_NONE")]
     None = 0x1,

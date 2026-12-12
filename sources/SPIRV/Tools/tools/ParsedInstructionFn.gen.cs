@@ -9,27 +9,27 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_parsed_instruction_fn_t")]
-public readonly unsafe struct ParsedInstructionFnT : IDisposable
+public readonly unsafe struct ParsedInstructionFn : IDisposable
 {
     private readonly void* Pointer;
 
     [UnscopedRef]
-    public ref delegate* unmanaged<void*, ParsedInstructionT*, ResultT> Handle =>
-        ref *(delegate* unmanaged<void*, ParsedInstructionT*, ResultT>*)Pointer;
+    public ref delegate* unmanaged<void*, ParsedInstruction*, Result> Handle =>
+        ref *(delegate* unmanaged<void*, ParsedInstruction*, Result>*)Pointer;
 
-    public ParsedInstructionFnT(delegate* unmanaged<void*, ParsedInstructionT*, ResultT> ptr) =>
+    public ParsedInstructionFn(delegate* unmanaged<void*, ParsedInstruction*, Result> ptr) =>
         Pointer = ptr;
 
-    public ParsedInstructionFnT(ParsedInstructionFnTDelegate proc) =>
+    public ParsedInstructionFn(ParsedInstructionFnDelegate proc) =>
         Pointer = SilkMarshal.DelegateToPtr(proc);
 
     public void Dispose() => SilkMarshal.Free(Pointer);
 
-    public static implicit operator ParsedInstructionFnT(
-        delegate* unmanaged<void*, ParsedInstructionT*, ResultT> pfn
+    public static implicit operator ParsedInstructionFn(
+        delegate* unmanaged<void*, ParsedInstruction*, Result> pfn
     ) => new(pfn);
 
-    public static implicit operator delegate* unmanaged<void*, ParsedInstructionT*, ResultT>(
-        ParsedInstructionFnT pfn
-    ) => (delegate* unmanaged<void*, ParsedInstructionT*, ResultT>)pfn.Pointer;
+    public static implicit operator delegate* unmanaged<void*, ParsedInstruction*, Result>(
+        ParsedInstructionFn pfn
+    ) => (delegate* unmanaged<void*, ParsedInstruction*, Result>)pfn.Pointer;
 }

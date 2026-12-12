@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_fp_encoding_t")]
-public enum FpEncodingT : uint
+public enum FpEncoding : uint
 {
     [NativeName("SPV_FP_ENCODING_UNKNOWN")]
     Unknown = 0,

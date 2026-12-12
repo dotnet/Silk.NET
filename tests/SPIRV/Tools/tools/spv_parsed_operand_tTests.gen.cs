@@ -7,30 +7,30 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Tools.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "ParsedOperandT"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "ParsedOperand"/> struct.</summary>
 public static unsafe partial class spv_parsed_operand_tTests
 {
-    /// <summary>Validates that the <see cref = "ParsedOperandT"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "ParsedOperand"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<ParsedOperandT>(), Is.EqualTo(sizeof(ParsedOperandT)));
+        Assert.That(Marshal.SizeOf<ParsedOperand>(), Is.EqualTo(sizeof(ParsedOperand)));
     }
 
-    /// <summary>Validates that the <see cref = "ParsedOperandT"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "ParsedOperand"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(ParsedOperandT).IsLayoutSequential, Is.True);
+        Assert.That(typeof(ParsedOperand).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "ParsedOperandT"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "ParsedOperand"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(ParsedOperandT), Is.EqualTo(20));
+        Assert.That(sizeof(ParsedOperand), Is.EqualTo(20));
     }
 }

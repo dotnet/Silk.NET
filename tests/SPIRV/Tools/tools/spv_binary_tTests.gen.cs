@@ -8,37 +8,37 @@ using NUnit.Framework;
 
 namespace Silk.NET.SPIRV.Tools.UnitTests;
 
-/// <summary>Provides validation of the <see cref = "BinaryT"/> struct.</summary>
+/// <summary>Provides validation of the <see cref = "Binary"/> struct.</summary>
 public static unsafe partial class spv_binary_tTests
 {
-    /// <summary>Validates that the <see cref = "BinaryT"/> struct is blittable.</summary>
+    /// <summary>Validates that the <see cref = "Binary"/> struct is blittable.</summary>
 
     [Test]
     public static void IsBlittableTest()
     {
-        Assert.That(Marshal.SizeOf<BinaryT>(), Is.EqualTo(sizeof(BinaryT)));
+        Assert.That(Marshal.SizeOf<Binary>(), Is.EqualTo(sizeof(Binary)));
     }
 
-    /// <summary>Validates that the <see cref = "BinaryT"/> struct has the right <see cref = "LayoutKind"/>.</summary>
+    /// <summary>Validates that the <see cref = "Binary"/> struct has the right <see cref = "LayoutKind"/>.</summary>
 
     [Test]
     public static void IsLayoutSequentialTest()
     {
-        Assert.That(typeof(BinaryT).IsLayoutSequential, Is.True);
+        Assert.That(typeof(Binary).IsLayoutSequential, Is.True);
     }
 
-    /// <summary>Validates that the <see cref = "BinaryT"/> struct has the correct size.</summary>
+    /// <summary>Validates that the <see cref = "Binary"/> struct has the correct size.</summary>
 
     [Test]
     public static void SizeOfTest()
     {
         if (Environment.Is64BitProcess)
         {
-            Assert.That(sizeof(BinaryT), Is.EqualTo(16));
+            Assert.That(sizeof(Binary), Is.EqualTo(16));
         }
         else
         {
-            Assert.That(sizeof(BinaryT), Is.EqualTo(8));
+            Assert.That(sizeof(Binary), Is.EqualTo(8));
         }
     }
 }

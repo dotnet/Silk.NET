@@ -14,11 +14,11 @@ public readonly unsafe struct MessageConsumer : IDisposable
     private readonly void* Pointer;
 
     [UnscopedRef]
-    public ref delegate* unmanaged<MessageLevelT, sbyte*, PositionT*, sbyte*, void> Handle =>
-        ref *(delegate* unmanaged<MessageLevelT, sbyte*, PositionT*, sbyte*, void>*)Pointer;
+    public ref delegate* unmanaged<MessageLevel, sbyte*, Position*, sbyte*, void> Handle =>
+        ref *(delegate* unmanaged<MessageLevel, sbyte*, Position*, sbyte*, void>*)Pointer;
 
     public MessageConsumer(
-        delegate* unmanaged<MessageLevelT, sbyte*, PositionT*, sbyte*, void> ptr
+        delegate* unmanaged<MessageLevel, sbyte*, Position*, sbyte*, void> ptr
     ) => Pointer = ptr;
 
     public MessageConsumer(MessageConsumerDelegate proc) =>
@@ -27,14 +27,14 @@ public readonly unsafe struct MessageConsumer : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator MessageConsumer(
-        delegate* unmanaged<MessageLevelT, sbyte*, PositionT*, sbyte*, void> pfn
+        delegate* unmanaged<MessageLevel, sbyte*, Position*, sbyte*, void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        MessageLevelT,
+        MessageLevel,
         sbyte*,
-        PositionT*,
+        Position*,
         sbyte*,
         void>(MessageConsumer pfn) =>
-        (delegate* unmanaged<MessageLevelT, sbyte*, PositionT*, sbyte*, void>)pfn.Pointer;
+        (delegate* unmanaged<MessageLevel, sbyte*, Position*, sbyte*, void>)pfn.Pointer;
 }

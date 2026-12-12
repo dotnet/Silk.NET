@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_parsed_operand_t")]
-public partial struct ParsedOperandT
+public partial struct ParsedOperand
 {
     [NativeName("offset")]
     public ushort Offset;
@@ -17,14 +17,14 @@ public partial struct ParsedOperandT
     public ushort NumWords;
 
     [NativeName("type")]
-    public OperandTypeT Type;
+    public OperandType Type;
 
     [NativeName("number_kind")]
-    public NumberKindT NumberKind;
+    public NumberKind NumberKind;
 
     [NativeName("number_bit_width")]
     public uint NumberBitWidth;
 
     [NativeName("fp_encoding")]
-    public FpEncodingT FpEncoding;
+    public FpEncoding FpEncoding;
 }

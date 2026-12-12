@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_result_t")]
-public enum ResultT
+public enum Result
 {
     [NativeName("SPV_ERROR_FNVAR")]
     ErrorFnvar = -17,

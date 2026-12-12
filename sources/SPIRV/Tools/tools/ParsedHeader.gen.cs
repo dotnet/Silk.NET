@@ -7,12 +7,21 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Tools;
 
-[NativeName("spv_const_binary_t")]
-public unsafe partial struct ConstBinaryT
+[NativeName("spv_parsed_header_t")]
+public partial struct ParsedHeader
 {
-    [NativeName("code")]
-    public uint* Code;
+    [NativeName("magic")]
+    public uint Magic;
 
-    [NativeName("wordCount")]
-    public nuint WordCount;
+    [NativeName("version")]
+    public uint Version;
+
+    [NativeName("generator")]
+    public uint Generator;
+
+    [NativeName("bound")]
+    public uint Bound;
+
+    [NativeName("reserved")]
+    public uint Reserved;
 }

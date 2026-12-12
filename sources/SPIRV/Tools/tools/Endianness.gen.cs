@@ -7,12 +7,12 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Tools;
 
-[NativeName("spv_text_to_binary_options_t")]
-public enum TextToBinaryOptionsT : uint
+[NativeName("spv_endianness_t")]
+public enum Endianness : uint
 {
-    [NativeName("SPV_TEXT_TO_BINARY_OPTION_NONE")]
-    None = 1,
+    [NativeName("SPV_ENDIANNESS_LITTLE")]
+    Little = 0,
 
-    [NativeName("SPV_TEXT_TO_BINARY_OPTION_PRESERVE_NUMERIC_IDS")]
-    PreserveNumericIds = 2,
+    [NativeName("SPV_ENDIANNESS_BIG")]
+    Big = 1,
 }

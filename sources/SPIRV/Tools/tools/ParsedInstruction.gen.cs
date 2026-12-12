@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_parsed_instruction_t")]
-public unsafe partial struct ParsedInstructionT
+public unsafe partial struct ParsedInstruction
 {
     [NativeName("words")]
     public uint* Words;
@@ -20,7 +20,7 @@ public unsafe partial struct ParsedInstructionT
     public ushort Opcode;
 
     [NativeName("ext_inst_type")]
-    public ExtInstTypeT ExtInstType;
+    public ExtInstType ExtInstType;
 
     [NativeName("type_id")]
     public uint TypeId;
@@ -29,7 +29,7 @@ public unsafe partial struct ParsedInstructionT
     public uint ResultId;
 
     [NativeName("operands")]
-    public ParsedOperandT* Operands;
+    public ParsedOperand* Operands;
 
     [NativeName("num_operands")]
     public ushort NumOperands;

@@ -7,12 +7,12 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Tools;
 
-[NativeName("spv_endianness_t")]
-public enum EndiannessT : uint
+[NativeName("spv_text_t")]
+public unsafe partial struct Text
 {
-    [NativeName("SPV_ENDIANNESS_LITTLE")]
-    Little = 0,
+    [NativeName("str")]
+    public sbyte* Str;
 
-    [NativeName("SPV_ENDIANNESS_BIG")]
-    Big = 1,
+    [NativeName("length")]
+    public nuint Length;
 }
