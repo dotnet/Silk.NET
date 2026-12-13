@@ -1,6 +1,7 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
+using System.Runtime.InteropServices;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -12,14 +13,16 @@ namespace Silk.NET.SilkTouch.Naming;
 /// <summary>
 /// Handles the parsing and usage of <see cref="NameAffixAttribute"/>s.
 /// </summary>
-public static class NameAffixer
+internal static class NameAffixer
 {
     /// <summary>
     /// Reads the name affix data from the specified attribute lists.
     /// </summary>
-    internal static NameAffix[] GetNameAffixes(this SyntaxList<AttributeListSyntax> attributeLists)
+    public static List<NameAffix> GetNameAffixes(
+        this SyntaxList<AttributeListSyntax> attributeLists
+    )
     {
-        NameAffix[] affixes = [];
+        List<NameAffix> affixes = [];
         var declarationOrder = 0;
         foreach (var list in attributeLists)
         {
@@ -51,12 +54,7 @@ public static class NameAffixer
                     }
                 )
                 {
-                    affixes =
-                    [
-                        .. affixes,
-                        new NameAffix(affixType, category, affix, declarationOrder),
-                    ];
-
+                    affixes.Add(new NameAffix(affixType, category, affix, declarationOrder));
                     declarationOrder++;
                 }
                 else if (
@@ -67,18 +65,15 @@ public static class NameAffixer
                     }
                 )
                 {
-                    affixes =
-                    [
-                        .. affixes,
+                    affixes.Add(
                         new NameAffix(
                             affixType,
                             category,
                             nameofExpression.ToString(),
                             declarationOrder,
                             true
-                        ),
-                    ];
-
+                        )
+                    );
                     declarationOrder++;
                 }
             }
@@ -86,6 +81,35 @@ public static class NameAffixer
 
         return affixes;
     }
+
+    /// <summary>
+    /// Replaces the [NameAffix] attributes present in the provided attribute list with the specified name affixes.
+    /// </summary>
+    /// <remarks>
+    /// The <see cref="NameAffix.DeclarationOrder"/> property is ignored.
+    /// </remarks>
+    public static SyntaxList<AttributeListSyntax> WithNameAffixes(
+        this SyntaxList<AttributeListSyntax> attributeLists,
+        IEnumerable<NameAffix> affixes
+    ) =>
+        List(
+            attributeLists
+                .Select(list =>
+                {
+                    var attributes = list.Attributes;
+                    attributes =
+                    [
+                        .. attributes.Where(attribute =>
+                            !attribute.IsAttribute("Silk.NET.Core.NameAffix")
+                        ),
+                    ];
+
+                    return attributes.Count == 0 ? null : list.WithAttributes(attributes);
+                })
+                .Where(list => list != null)
+                .Cast<AttributeListSyntax>()
+                .Concat(affixes.Select(NameAffixAttribute))
+        );
 
     /// <summary>
     /// Adds a [NameAffix] attribute to the given attribute list.
@@ -107,34 +131,7 @@ public static class NameAffixer
         bool addToInner = false
     )
     {
-        var affixType = type switch
-        {
-            NameAffixType.Prefix => "Prefix",
-            NameAffixType.Suffix => "Suffix",
-            _ => throw new ArgumentOutOfRangeException(nameof(type)),
-        };
-
-        var typeArgument = AttributeArgument(
-            LiteralExpression(
-                SyntaxKind.StringLiteralExpression,
-                Literal($"\"{affixType}\"", affixType)
-            )
-        );
-
-        var categoryArgument = AttributeArgument(
-            LiteralExpression(
-                SyntaxKind.StringLiteralExpression,
-                Literal($"\"{category}\"", category)
-            )
-        );
-
-        var affixArgument = AttributeArgument(
-            LiteralExpression(SyntaxKind.StringLiteralExpression, Literal($"\"{affix}\"", affix))
-        );
-
-        var argumentList = AttributeArgumentList([typeArgument, categoryArgument, affixArgument]);
-        var attribute = AttributeList([Attribute(IdentifierName("NameAffix"), argumentList)]);
-
+        var attribute = NameAffixAttribute(new NameAffix(type, category, affix));
         return addToInner ? [attribute, .. attributeLists] : [.. attributeLists, attribute];
     }
 
@@ -166,11 +163,23 @@ public static class NameAffixer
         bool addToInner = false
     )
     {
-        var affixType = type switch
+        var attribute = NameAffixAttribute(new NameAffix(type, category, referencedAffix, true));
+        return addToInner ? [attribute, .. attributeLists] : [.. attributeLists, attribute];
+    }
+
+    /// <summary>
+    /// Creates a [NameAffix] attribute.
+    /// </summary>
+    /// <remarks>
+    /// Prefer <see cref="AddNameAffix"/> or <see cref="AddReferencedNameAffix"/> for normal use.
+    /// </remarks>
+    public static AttributeListSyntax NameAffixAttribute(NameAffix affix)
+    {
+        var affixType = affix.Type switch
         {
             NameAffixType.Prefix => "Prefix",
             NameAffixType.Suffix => "Suffix",
-            _ => throw new ArgumentOutOfRangeException(nameof(type)),
+            _ => throw new ArgumentOutOfRangeException(nameof(affix)),
         };
 
         var typeArgument = AttributeArgument(
@@ -183,32 +192,44 @@ public static class NameAffixer
         var categoryArgument = AttributeArgument(
             LiteralExpression(
                 SyntaxKind.StringLiteralExpression,
-                Literal($"\"{category}\"", category)
+                Literal($"\"{affix.Category}\"", affix.Category)
             )
         );
 
-        // nameof(referencedAffix)
-        var affixArgument = AttributeArgument(
-            InvocationExpression(
-                    IdentifierName(
-                        Identifier(
-                            TriviaList(),
-                            SyntaxKind.NameOfKeyword,
-                            "nameof",
-                            "nameof",
-                            TriviaList()
+        AttributeArgumentSyntax affixArgument;
+        if (affix.IsReference)
+        {
+            // nameof(referencedAffix)
+            affixArgument = AttributeArgument(
+                InvocationExpression(
+                        IdentifierName(
+                            Identifier(
+                                TriviaList(),
+                                SyntaxKind.NameOfKeyword,
+                                "nameof",
+                                "nameof",
+                                TriviaList()
+                            )
                         )
                     )
+                    .WithArgumentList(
+                        ArgumentList(SingletonSeparatedList(Argument(ParseTypeName(affix.Affix))))
+                    )
+            );
+        }
+        else
+        {
+            affixArgument = AttributeArgument(
+                LiteralExpression(
+                    SyntaxKind.StringLiteralExpression,
+                    Literal($"\"{affix.Affix}\"", affix.Affix)
                 )
-                .WithArgumentList(
-                    ArgumentList(SingletonSeparatedList(Argument(ParseTypeName(referencedAffix))))
-                )
-        );
+            );
+        }
 
         var argumentList = AttributeArgumentList([typeArgument, categoryArgument, affixArgument]);
         var attribute = AttributeList([Attribute(IdentifierName("NameAffix"), argumentList)]);
-
-        return addToInner ? [attribute, .. attributeLists] : [.. attributeLists, attribute];
+        return attribute;
     }
 
     /// <summary>
@@ -219,17 +240,18 @@ public static class NameAffixer
     /// That version is intentionally not exposed since configuration of affixes should be left to the user.
     /// </remarks>
     /// <param name="name">The name to apply affixes to.</param>
-    /// <param name="affixes">The affixes to apply. The span's elements may be reordered by this method.</param>
+    /// <param name="affixes">The affixes to apply.</param>
     /// <returns>The name with affixes applied.</returns>
-    internal static string ApplyAffixes(string name, Span<NameAffix> affixes)
+    public static string ApplyAffixes(string name, IEnumerable<NameAffix> affixes)
     {
-        if (affixes.Length == 0)
+        var affixesList = new List<NameAffix>(affixes);
+        if (affixesList.Count == 0)
         {
             return name;
         }
 
         // Sort affixes so that the inner affixes are first
-        affixes.Sort(
+        affixesList.Sort(
             static (a, b) =>
             {
                 // Sort by ascending declaration order
@@ -238,7 +260,7 @@ public static class NameAffixer
             }
         );
 
-        foreach (var affix in affixes)
+        foreach (var affix in affixesList)
         {
             var affixValue = affix.Affix.LastIndexOf('.') is var index and >= 0
                 ? affix.Affix[(index + 1)..]
@@ -262,17 +284,18 @@ public static class NameAffixer
     /// Affixes not present on the name will be ignored.
     /// </summary>
     /// <param name="name">The name to strip affixes from.</param>
-    /// <param name="affixes">The affixes to remove. The span's elements may be reordered by this method.</param>
+    /// <param name="affixes">The affixes to remove.</param>
     /// <returns>The name with affixes stripped.</returns>
-    internal static string StripAffixes(string name, Span<NameAffix> affixes)
+    public static string StripAffixes(string name, IEnumerable<NameAffix> affixes)
     {
-        if (affixes.Length == 0)
+        var affixesList = new List<NameAffix>(affixes);
+        if (affixesList.Count == 0)
         {
             return name;
         }
 
         // Sort affixes so that the outer affixes are first
-        affixes.Sort(
+        affixesList.Sort(
             static (a, b) =>
             {
                 // Sort so that prefixes are first
@@ -288,16 +311,16 @@ public static class NameAffixer
         );
 
         var firstSuffixI = 0;
-        for (; firstSuffixI < affixes.Length; firstSuffixI++)
+        for (; firstSuffixI < affixesList.Count; firstSuffixI++)
         {
-            if (affixes[firstSuffixI].Type == NameAffixType.Suffix)
+            if (affixesList[firstSuffixI].Type == NameAffixType.Suffix)
             {
                 break;
             }
         }
 
-        var prefixes = affixes[..firstSuffixI];
-        var suffixes = affixes[firstSuffixI..];
+        var prefixes = CollectionsMarshal.AsSpan(affixesList)[..firstSuffixI];
+        var suffixes = CollectionsMarshal.AsSpan(affixesList)[firstSuffixI..];
 
         RemoveSide(true, prefixes);
         RemoveSide(false, suffixes);
