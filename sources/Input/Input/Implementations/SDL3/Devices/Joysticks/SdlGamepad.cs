@@ -16,7 +16,7 @@ namespace Silk.NET.Input.SDL3.Devices.Joysticks;
 internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGamepad>, IOrderedDevice
 {
     // JoystickState IJoystick.State => _joystick.State;
-    ButtonReadOnlyList<JoystickButton> IButtonDevice<JoystickButton>.State => GamepadState.Buttons;
+    ButtonReadOnlyList<JoystickButton> IButtonDevice<JoystickButton>.State => _state.Buttons;
 
     internal required SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> ButtonEvents { get; init; }
     internal required SdlInputEventQueue<GamepadThumbstickMoveEvent> ThumbstickEvents { get; init; }
@@ -47,20 +47,6 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
 
     protected internal override void Initialize(long timestamp)
     {
-        var gamepadHandle = NativeBackend.OpenGamepad((uint)SdlDeviceId);
-        var nullGamepad = gamepadHandle.Handle == null;
-        if (nullGamepad)
-        {
-            // we just continue on to initialize our data,
-            // and if we don't have a handle, we don't use it. we still hold on to the game device, though,
-            // which is likely to be a source of confusion. however at time of writing I choose to assume
-            // this would be an SDL bug, and if not, they would later emit a disconnect event the regular
-            // input flow can handle.
-            InputLog.Error($"Could not open gamepad handle {SdlDeviceId}.");
-        }
-
-        _gamepadHandle = gamepadHandle;
-
         _buttons = new Button<JoystickButton>[EnumInfo<JoystickButton>.DistinctCount];
         for (var i = 0; i < _buttons.Length; i++)
         {
@@ -69,13 +55,19 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
 
         // GamepadState reads the named JoystickAxis slots, so this must match EnumInfo's distinct axis indices.
         _axes = new float[EnumInfo<JoystickAxis>.DistinctCount];
-        _axes[JoystickAxis.LeftX.Index()] = 0.5f;
-        _axes[JoystickAxis.LeftY.Index()] = 0.5f;
-        _axes[JoystickAxis.RightX.Index()] = 0.5f;
-        _axes[JoystickAxis.RightY.Index()] = 0.5f;
         _state = new GamepadState(_buttons, _axes);
+        _joystick.PairGamepad(_buttons);
 
-        if (!nullGamepad)
+        _gamepadHandle = NativeBackend.OpenGamepad((uint)SdlDeviceId);
+        if (_gamepadHandle.Handle == null)
+        {
+            // we just ignore this. we still hold on to the game device,
+            // which is likely to be a source of confusion. however at time of writing I choose to assume
+            // this would be an SDL bug, and if not, they would later emit a disconnect event the regular
+            // input flow can handle.
+            InputLog.Error($"Could not open gamepad handle {SdlDeviceId}.");
+        }
+        else
         {
             SyncGamepadState(timestamp);
         }
@@ -88,6 +80,7 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
 
     protected override void Release()
     {
+        _joystick.UnpairGamepad(_buttons);
         NativeBackend.CloseGamepad(_gamepadHandle);
     }
 
@@ -151,7 +144,7 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
     }
 
     /// <summary>
-    /// Re-reads the gamepad's current button and axis state from SDL and applies it to our joystick
+    /// Re-reads the gamepad's current button and axis state from SDL.
     /// </summary>
     public void SyncGamepadState(long timestamp)
     {
@@ -162,8 +155,13 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
 
         for (var i = 0; i <= (int)GamepadButton.DpadRight; i++)
         {
-            var button = (GamepadButton)i;
-            ButtonConversions.UpdateFromGamepadButton(this, button, isDown: NativeBackend.GetGamepadButtonRaw(_gamepadHandle, button) != 0, timestamp, _buttons, ButtonEvents);
+            ButtonConversions.UpdateFromGamepadButton(
+                device: this,
+                button: (GamepadButton)i,
+                isDown: NativeBackend.GetGamepadButtonRaw(_gamepadHandle, (GamepadButton)i) != 0,
+                timestamp: timestamp,
+                rawButtonState: _buttons,
+                buttonEvents: ButtonEvents);
         }
 
         for (var i = 0; i < (int)GamepadAxis.Count; i++)
@@ -171,8 +169,6 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
             var axis = (GamepadAxis)i;
             UpdateAxis(axis, value: NativeBackend.GetGamepadAxis(_gamepadHandle, axis), timestamp);
         }
-
-        _joystick.ApplyMapping(_gamepadHandle, timestamp);
     }
 
     /// <summary>
@@ -307,13 +303,13 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
         {
             case GamepadAxis.Leftx or GamepadAxis.Lefty or GamepadAxis.Rightx or GamepadAxis.Righty:
             {
-                var joystickAxis = ToJoystickAxis(axis);
+                var joystickAxis = SdlAxes.ToJoystickAxis(axis);
                 var (xIdx, yIdx) = GetAxisPair(joystickAxis);
-                var previous = GamepadAxes.JoystickAxesToThumbstick(new Vector2(_axes[xIdx], _axes[yIdx]));
+                var previous = new Vector2(_axes[xIdx], _axes[yIdx]);
 
-                _axes[joystickAxis.Index()] = (value + 32768f) / 65535f;
+                _axes[joystickAxis.Index()] = SdlAxes.AxisToNormalized(axis, value);
 
-                var latest = GamepadAxes.JoystickAxesToThumbstick(new Vector2(_axes[xIdx], _axes[yIdx]));
+                var latest = new Vector2(_axes[xIdx], _axes[yIdx]);
                 if (latest != previous)
                 {
                     ThumbstickEvents.Enqueue(new GamepadThumbstickMoveEvent(Gamepad: this,
@@ -327,12 +323,12 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
 
             case GamepadAxis.LeftTrigger or GamepadAxis.RightTrigger:
             {
-                var idx = ToJoystickAxis(axis).Index();
+                var idx = SdlAxes.ToJoystickAxis(axis).Index();
                 var previous = _axes[idx];
-                var latest = Math.Clamp(value / (float)short.MaxValue, 0f, 1f);
-                if (Math.Abs(latest - previous) > 1E-7)
+                var latest = SdlAxes.AxisToNormalized(axis, value);
+                _axes[idx] = latest;
+                if (latest != previous)
                 {
-                    _axes[idx] = latest;
                     TriggerEvents.Enqueue(new GamepadTriggerMoveEvent(this, timestamp,
                         axis == GamepadAxis.LeftTrigger ? 0 : 1, latest, latest - previous));
                 }
@@ -347,17 +343,6 @@ internal sealed unsafe class SdlGamepad : SdlDevice, IGamepad, ISdlDevice<SdlGam
             JoystickAxis.LeftX or JoystickAxis.LeftY => (JoystickAxis.LeftX.Index(), JoystickAxis.LeftY.Index()),
             JoystickAxis.RightX or JoystickAxis.RightY => (JoystickAxis.RightX.Index(), JoystickAxis.RightY.Index()),
             _ => throw new ArgumentOutOfRangeException(nameof(axis), axis, null)
-        };
-
-        // SDL -> Silk.NET
-        static JoystickAxis ToJoystickAxis(GamepadAxis gamepadAxis) => gamepadAxis switch {
-            GamepadAxis.Leftx => JoystickAxis.LeftX,
-            GamepadAxis.Lefty => JoystickAxis.LeftY,
-            GamepadAxis.Rightx => JoystickAxis.RightX,
-            GamepadAxis.Righty => JoystickAxis.RightY,
-            GamepadAxis.LeftTrigger => JoystickAxis.LeftTrigger,
-            GamepadAxis.RightTrigger => JoystickAxis.RightTrigger,
-            _ => throw new ArgumentOutOfRangeException(nameof(gamepadAxis), gamepadAxis, null)
         };
     }
 }

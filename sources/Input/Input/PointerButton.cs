@@ -10,7 +10,7 @@ public enum PointerButton
     /// An unrecognised button.
     /// </summary>
     [OrderedIndexIgnore]
-    Unknown = JoystickAxis.Unknown,
+    Unknown = JoystickButton.Unknown,
 
     /// <summary>
     /// The primary button e.g. left click.

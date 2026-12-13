@@ -1,5 +1,4 @@
 using System.Numerics;
-using Silk.NET.Input.SDL3.Devices.Joysticks;
 
 namespace Silk.NET.Input;
 
@@ -33,13 +32,8 @@ public class GamepadState
             getLeft: () => _axisStates[_leftTriggerIndex],
             getRight: () => _axisStates[_rightTriggerIndex]);
         Thumbsticks = new DualReadOnlyList<Vector2>(
-            getLeft: () => GamepadAxes.JoystickAxesToThumbstick(
-                new Vector2(_axisStates[_stickLeftXIndex], _axisStates[_stickLeftYIndex])
-            ),
-            getRight: () => GamepadAxes.JoystickAxesToThumbstick(
-                new Vector2(_axisStates[_stickRightXIndex], _axisStates[_stickRightYIndex])
-            )
-        );
+            getLeft: () => new Vector2(_axisStates[_stickLeftXIndex], _axisStates[_stickLeftYIndex]),
+            getRight: () => new Vector2(_axisStates[_stickRightXIndex], _axisStates[_stickRightYIndex]));
     }
 
     /// <summary>
@@ -48,12 +42,14 @@ public class GamepadState
     public ButtonReadOnlyList<JoystickButton> Buttons { get; }
 
     /// <summary>
-    /// Gets the state of the twin sticks on the gamepad.
+    /// Gets the state of the twin sticks on the gamepad. From <c>-1.0</c> (leftmost, downmost) to
+    /// <c>1.0</c> (rightmost, upmost).
     /// </summary>
     public DualReadOnlyList<Vector2> Thumbsticks { get; }
 
     /// <summary>
-    /// Gets the state of the triggers on the gamepad.
+    /// Gets the state of the triggers on the gamepad. From <c>0.0</c> (unpressed) to <c>1.0</c>
+    /// (fully pressed).
     /// </summary>
     public DualReadOnlyList<float> Triggers { get; }
 

@@ -8,9 +8,7 @@ namespace Silk.NET.Input;
 public class JoystickState
 {
     /// <summary>
-    /// Gets the state of the joystick axes. Raw joystick axes are between <c>0.0</c> and <c>1.0</c>. Axes that a
-    /// backend populates through a gamepad mapping follow the gamepad conventions instead: thumbstick axes are
-    /// between <c>-1.0</c> and <c>1.0</c>, and trigger axes are between <c>0.0</c> and <c>1.0</c>.
+    /// Gets the state of the joystick axes between <c>-1.0</c> and <c>1.0</c>
     /// </summary>
     public InputReadOnlyList<float> Axes { get; }
 

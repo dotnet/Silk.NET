@@ -19,7 +19,7 @@ public enum JoystickButton // question: should we include XInput, PSX, and Ninte
     /// we can still define up to <see cref="ushort.MaxValue"/> predefined, named unique joystick buttons here.
     /// </remarks>
     [OrderedIndexIgnore]
-    Unknown = JoystickAxis.Unknown,
+    Unknown = int.MaxValue - ushort.MaxValue,
 
     /// <summary>
     /// The down-most button of the primary button cluster.

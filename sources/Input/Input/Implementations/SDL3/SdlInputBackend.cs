@@ -320,20 +320,18 @@ internal partial class SdlInputBackend : IInputBackend
                 (uint id, InputEventUpdateMethod<SdlGamepad>? updateEvent) gameEvt = type switch {
                     EventType.GamepadRemapped => (evt.Gdevice.Which,
                         static (g, time, ref readonly _, _) => g.SyncGamepadState(time)),
-                    EventType.GamepadTouchpadDown => (evt.Gtouchpad.Which, static (g, time, ref readonly e, _) =>
+                    EventType.GamepadTouchpadDown  => (evt.Gtouchpad.Which, static (g, time, ref readonly e, _) =>
                         g.AddTouchpadEvent(e.Gtouchpad, down: true, time)),
                     EventType.GamepadTouchpadUp => (evt.Gtouchpad.Which, static (g, time, ref readonly e, _) =>
                         g.AddTouchpadEvent(e.Gtouchpad, down: false, time)),
                     EventType.GamepadTouchpadMotion => (evt.Gtouchpad.Which, static (g, time, ref readonly e, _) =>
-                        g.AddTouchpadEvent(e.Gtouchpad, null, time)),
+                        g.AddTouchpadEvent(e.Gtouchpad, down: null, time)),
                     EventType.GamepadSensorUpdate => (evt.Gsensor.Which, static (g, time, ref readonly e, _) =>
                         g.AddSensorEvent(e.Gsensor, time)),
 
                     EventType.GamepadAxisMotion => (evt.Gaxis.Which, static (g, time, ref readonly e, _) =>
                         g.AddAxisEvent((GamepadAxis)e.Gaxis.Axis, e.Gaxis.Value, time)),
-                    EventType.GamepadButtonDown => (evt.Gbutton.Which, static (g, time, ref readonly e, _) =>
-                        g.AddButtonEvent((GamepadButton)e.Gbutton.Button, e.Gbutton.Down != 0, time)),
-                    EventType.GamepadButtonUp => (evt.Gbutton.Which, static (g, time, ref readonly e, _) =>
+                    EventType.GamepadButtonDown or EventType.GamepadButtonUp => (evt.Gbutton.Which, static (g, time, ref readonly e, _) =>
                         g.AddButtonEvent((GamepadButton)e.Gbutton.Button, e.Gbutton.Down != 0, time)),
                     EventType.GamepadUpdateComplete => (evt.Gdevice.Which, null),
 
@@ -362,8 +360,7 @@ internal partial class SdlInputBackend : IInputBackend
                     EventType.JoystickAxisMotion => (evt.Jaxis.Which, static (j, time, ref readonly e, _) => j.AddAxisEvent(e.Jaxis.Axis, e.Jaxis.Value, time)),
                     EventType.JoystickBallMotion => (evt.Jball.Which, static (j, time, ref readonly e, _) => j.AddBallEvent(e.Jball.Ball, e.Jball.Xrel, e.Jball.Yrel, e.Jball.Timestamp, time)),
                     EventType.JoystickHatMotion => (evt.Jhat.Which, static (j, time, ref readonly e, _) => j.AddHatEvent(e.Jhat.Hat, e.Jhat.Value, time)),
-                    EventType.JoystickButtonDown => (evt.Jbutton.Which, static (j, time, ref readonly e, _) => j.AddButtonEvent(e.Jbutton.Button, e.Jbutton.Down, time)),
-                    EventType.JoystickButtonUp => (evt.Jbutton.Which, static (j, time, ref readonly e, _) => j.AddButtonEvent(e.Jbutton.Button, e.Jbutton.Down, time)),
+                    EventType.JoystickButtonDown or EventType.JoystickButtonUp => (evt.Jbutton.Which, static (j, time, ref readonly e, _) => j.AddButtonEvent(e.Jbutton.Button, e.Jbutton.Down, time)),
                     EventType.JoystickBatteryUpdated => (evt.Jdevice.Which, null),
                     EventType.JoystickUpdateComplete => (evt.Jdevice.Which, null),
                     _ => (0u, null)
