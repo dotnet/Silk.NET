@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFPEncoding_")]
-public enum FPEncoding : uint
+public enum FPEncoding
 {
     [NativeName("SpvFPEncodingBFloat16KHR")]
     BFloat16Khr = 0,

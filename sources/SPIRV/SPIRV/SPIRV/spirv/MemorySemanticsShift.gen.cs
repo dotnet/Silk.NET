@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvMemorySemanticsShift_")]
-public enum MemorySemanticsShift : uint
+public enum MemorySemanticsShift
 {
     [NativeName("SpvMemorySemanticsAcquireShift")]
     AcquireShift = 1,

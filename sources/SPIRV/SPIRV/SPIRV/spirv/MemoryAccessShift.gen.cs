@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvMemoryAccessShift_")]
 [Flags]
-public enum MemoryAccessShift : uint
+public enum MemoryAccessShift
 {
     [NativeName("SpvMemoryAccessVolatileShift")]
     VolatileShift = 0x0,

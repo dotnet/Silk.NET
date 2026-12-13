@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvTensorAddressingOperandsShift_")]
-public enum TensorAddressingOperandsShift : uint
+public enum TensorAddressingOperandsShift
 {
     [NativeName("SpvTensorAddressingOperandsTensorViewShift")]
     TensorViewShift = 0,

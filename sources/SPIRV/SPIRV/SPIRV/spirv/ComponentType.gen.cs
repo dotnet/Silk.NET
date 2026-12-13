@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvComponentType_")]
-public enum ComponentType : uint
+public enum ComponentType
 {
     [NativeName("SpvComponentTypeFloat16NV")]
     Float16NV = 0,

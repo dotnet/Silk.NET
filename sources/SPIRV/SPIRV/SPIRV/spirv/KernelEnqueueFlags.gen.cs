@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvKernelEnqueueFlags_")]
 [Flags]
-public enum KernelEnqueueFlags : uint
+public enum KernelEnqueueFlags
 {
     [NativeName("SpvKernelEnqueueFlagsNoWait")]
     NoWait = 0x0,

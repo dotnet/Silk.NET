@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvMemoryAccessMask_")]
 [Flags]
-public enum MemoryAccessMask : uint
+public enum MemoryAccessMask
 {
     [NativeName("SpvMemoryAccessMaskNone")]
     MaskNone = 0x0,

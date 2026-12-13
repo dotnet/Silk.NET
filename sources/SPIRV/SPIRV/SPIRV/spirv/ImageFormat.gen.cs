@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvImageFormat_")]
-public enum ImageFormat : uint
+public enum ImageFormat
 {
     [NativeName("SpvImageFormatUnknown")]
     Unknown = 0,

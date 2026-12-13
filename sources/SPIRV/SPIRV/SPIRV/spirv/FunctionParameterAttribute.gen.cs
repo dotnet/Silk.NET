@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFunctionParameterAttribute_")]
-public enum FunctionParameterAttribute : uint
+public enum FunctionParameterAttribute
 {
     [NativeName("SpvFunctionParameterAttributeZext")]
     Zext = 0,

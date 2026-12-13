@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvScope_")]
-public enum Scope : uint
+public enum Scope
 {
     [NativeName("SpvScopeCrossDevice")]
     CrossDevice = 0,

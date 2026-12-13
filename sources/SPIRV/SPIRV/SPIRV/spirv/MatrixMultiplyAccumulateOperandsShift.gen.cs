@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvMatrixMultiplyAccumulateOperandsShift_")]
-public enum MatrixMultiplyAccumulateOperandsShift : uint
+public enum MatrixMultiplyAccumulateOperandsShift
 {
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixASignedComponentsINTELShift")]
     ASignedComponentsIntelShift = 0,

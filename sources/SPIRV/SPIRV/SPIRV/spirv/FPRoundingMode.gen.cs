@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFPRoundingMode_")]
-public enum FPRoundingMode : uint
+public enum FPRoundingMode
 {
     [NativeName("SpvFPRoundingModeRTE")]
     Rte = 0,

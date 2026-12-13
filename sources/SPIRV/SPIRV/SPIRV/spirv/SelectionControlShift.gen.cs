@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvSelectionControlShift_")]
-public enum SelectionControlShift : uint
+public enum SelectionControlShift
 {
     [NativeName("SpvSelectionControlFlattenShift")]
     FlattenShift = 0,

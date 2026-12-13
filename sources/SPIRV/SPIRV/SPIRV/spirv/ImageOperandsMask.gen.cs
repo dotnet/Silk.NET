@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvImageOperandsMask_")]
 [Flags]
-public enum ImageOperandsMask : uint
+public enum ImageOperandsMask
 {
     [NativeName("SpvImageOperandsMaskNone")]
     MaskNone = 0x0,

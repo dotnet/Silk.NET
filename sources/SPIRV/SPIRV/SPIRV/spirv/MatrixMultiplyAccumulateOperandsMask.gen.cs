@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvMatrixMultiplyAccumulateOperandsMask_")]
 [Flags]
-public enum MatrixMultiplyAccumulateOperandsMask : uint
+public enum MatrixMultiplyAccumulateOperandsMask
 {
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMaskNone")]
     MaskNone = 0x0,

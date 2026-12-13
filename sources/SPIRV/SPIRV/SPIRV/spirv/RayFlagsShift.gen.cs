@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvRayFlagsShift_")]
-public enum RayFlagsShift : uint
+public enum RayFlagsShift
 {
     [NativeName("SpvRayFlagsOpaqueKHRShift")]
     OpaqueKhrShift = 0,

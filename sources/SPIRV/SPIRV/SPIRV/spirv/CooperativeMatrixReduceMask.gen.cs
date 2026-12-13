@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvCooperativeMatrixReduceMask_")]
 [Flags]
-public enum CooperativeMatrixReduceMask : uint
+public enum CooperativeMatrixReduceMask
 {
     [NativeName("SpvCooperativeMatrixReduceMaskNone")]
     ReduceMaskNone = 0x0,

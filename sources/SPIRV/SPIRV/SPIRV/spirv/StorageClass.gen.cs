@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvStorageClass_")]
-public enum StorageClass : uint
+public enum StorageClass
 {
     [NativeName("SpvStorageClassUniformConstant")]
     UniformConstant = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvBuiltIn_")]
-public enum BuiltIn : uint
+public enum BuiltIn
 {
     [NativeName("SpvBuiltInPosition")]
     Position = 0,

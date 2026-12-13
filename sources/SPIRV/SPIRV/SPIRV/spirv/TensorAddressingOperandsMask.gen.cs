@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvTensorAddressingOperandsMask_")]
-public enum TensorAddressingOperandsMask : uint
+public enum TensorAddressingOperandsMask
 {
     [NativeName("SpvTensorAddressingOperandsMaskNone")]
     MaskNone = 0,

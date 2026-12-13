@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvLoadCacheControl_")]
-public enum LoadCacheControl : uint
+public enum LoadCacheControl
 {
     [NativeName("SpvLoadCacheControlUncachedINTEL")]
     UncachedIntel = 0,

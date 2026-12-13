@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvSamplerAddressingMode_")]
-public enum SamplerAddressingMode : uint
+public enum SamplerAddressingMode
 {
     [NativeName("SpvSamplerAddressingModeNone")]
     None = 0,

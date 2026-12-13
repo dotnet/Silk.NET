@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvQuantizationModes_")]
-public enum QuantizationModes : uint
+public enum QuantizationModes
 {
     [NativeName("SpvQuantizationModesTRN")]
     Trn = 0,

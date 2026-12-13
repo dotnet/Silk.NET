@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvRawAccessChainOperandsShift_")]
-public enum RawAccessChainOperandsShift : uint
+public enum RawAccessChainOperandsShift
 {
     [NativeName("SpvRawAccessChainOperandsRobustnessPerComponentNVShift")]
     PerComponentNVShift = 0,

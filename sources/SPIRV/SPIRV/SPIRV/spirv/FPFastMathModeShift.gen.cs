@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFPFastMathModeShift_")]
 [Flags]
-public enum FPFastMathModeShift : uint
+public enum FPFastMathModeShift
 {
     [NativeName("SpvFPFastMathModeNotNaNShift")]
     NotNaNShift = 0x0,

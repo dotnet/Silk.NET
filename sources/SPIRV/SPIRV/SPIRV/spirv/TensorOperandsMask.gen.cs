@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvTensorOperandsMask_")]
 [Flags]
-public enum TensorOperandsMask : uint
+public enum TensorOperandsMask
 {
     [NativeName("SpvTensorOperandsMaskNone")]
     MaskNone = 0x0,

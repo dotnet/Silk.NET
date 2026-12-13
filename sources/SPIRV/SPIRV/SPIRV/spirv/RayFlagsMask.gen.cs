@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvRayFlagsMask_")]
 [Flags]
-public enum RayFlagsMask : uint
+public enum RayFlagsMask
 {
     [NativeName("SpvRayFlagsMaskNone")]
     MaskNone = 0x0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvLoopControlShift_")]
-public enum LoopControlShift : uint
+public enum LoopControlShift
 {
     [NativeName("SpvLoopControlUnrollShift")]
     UnrollShift = 0,

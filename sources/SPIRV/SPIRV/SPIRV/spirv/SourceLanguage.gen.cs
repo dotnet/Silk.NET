@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvSourceLanguage_")]
-public enum SourceLanguage : uint
+public enum SourceLanguage
 {
     [NativeName("SpvSourceLanguageUnknown")]
     Unknown = 0,

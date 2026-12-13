@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFunctionControlMask_")]
 [Flags]
-public enum FunctionControlMask : uint
+public enum FunctionControlMask
 {
     [NativeName("SpvFunctionControlMaskNone")]
     MaskNone = 0x0,

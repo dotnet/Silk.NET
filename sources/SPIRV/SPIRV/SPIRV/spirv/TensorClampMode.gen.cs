@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvTensorClampMode_")]
-public enum TensorClampMode : uint
+public enum TensorClampMode
 {
     [NativeName("SpvTensorClampModeUndefined")]
     Undefined = 0,

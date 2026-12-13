@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvSamplerFilterMode_")]
-public enum SamplerFilterMode : uint
+public enum SamplerFilterMode
 {
     [NativeName("SpvSamplerFilterModeNearest")]
     Nearest = 0,

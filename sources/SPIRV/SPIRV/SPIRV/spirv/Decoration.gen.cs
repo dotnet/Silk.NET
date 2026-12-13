@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvDecoration_")]
-public enum Decoration : uint
+public enum Decoration
 {
     [NativeName("SpvDecorationRelaxedPrecision")]
     RelaxedPrecision = 0,

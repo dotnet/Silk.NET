@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvImageChannelOrder_")]
-public enum ImageChannelOrder : uint
+public enum ImageChannelOrder
 {
     [NativeName("SpvImageChannelOrderR")]
     OrderR = 0,

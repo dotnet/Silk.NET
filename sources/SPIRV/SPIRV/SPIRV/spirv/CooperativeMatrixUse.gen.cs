@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvCooperativeMatrixUse_")]
-public enum CooperativeMatrixUse : uint
+public enum CooperativeMatrixUse
 {
     [NativeName("SpvCooperativeMatrixUseMatrixAKHR")]
     Akhr = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFPOperationMode_")]
-public enum FPOperationMode : uint
+public enum FPOperationMode
 {
     [NativeName("SpvFPOperationModeIEEE")]
     Ieee = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvRawAccessChainOperandsMask_")]
-public enum RawAccessChainOperandsMask : uint
+public enum RawAccessChainOperandsMask
 {
     [NativeName("SpvRawAccessChainOperandsMaskNone")]
     MaskNone = 0,

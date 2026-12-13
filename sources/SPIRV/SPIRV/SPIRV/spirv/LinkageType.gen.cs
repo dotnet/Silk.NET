@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvLinkageType_")]
-public enum LinkageType : uint
+public enum LinkageType
 {
     [NativeName("SpvLinkageTypeExport")]
     Export = 0,

@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvLoopControlMask_")]
 [Flags]
-public enum LoopControlMask : uint
+public enum LoopControlMask
 {
     [NativeName("SpvLoopControlMaskNone")]
     MaskNone = 0x0,

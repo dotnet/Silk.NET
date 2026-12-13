@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFunctionControlShift_")]
-public enum FunctionControlShift : uint
+public enum FunctionControlShift
 {
     [NativeName("SpvFunctionControlInlineShift")]
     InlineShift = 0,

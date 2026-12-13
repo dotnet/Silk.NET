@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFragmentShadingRateShift_")]
-public enum FragmentShadingRateShift : uint
+public enum FragmentShadingRateShift
 {
     [NativeName("SpvFragmentShadingRateVertical2PixelsShift")]
     Vertical2PixelsShift = 0,

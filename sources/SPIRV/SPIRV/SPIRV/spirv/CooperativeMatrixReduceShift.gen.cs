@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvCooperativeMatrixReduceShift_")]
-public enum CooperativeMatrixReduceShift : uint
+public enum CooperativeMatrixReduceShift
 {
     [NativeName("SpvCooperativeMatrixReduceRowShift")]
     ReduceRowShift = 0,

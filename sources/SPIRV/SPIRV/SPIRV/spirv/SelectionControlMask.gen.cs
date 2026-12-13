@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvSelectionControlMask_")]
-public enum SelectionControlMask : uint
+public enum SelectionControlMask
 {
     [NativeName("SpvSelectionControlMaskNone")]
     MaskNone = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvTensorOperandsShift_")]
-public enum TensorOperandsShift : uint
+public enum TensorOperandsShift
 {
     [NativeName("SpvTensorOperandsNontemporalARMShift")]
     NontemporalArmShift = 0,

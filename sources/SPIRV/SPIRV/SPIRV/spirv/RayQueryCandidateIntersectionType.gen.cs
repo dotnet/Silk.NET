@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvRayQueryCandidateIntersectionType_")]
-public enum RayQueryCandidateIntersectionType : uint
+public enum RayQueryCandidateIntersectionType
 {
     [NativeName("SpvRayQueryCandidateIntersectionTypeRayQueryCandidateIntersectionTriangleKHR")]
     TriangleKhr = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvDim_")]
-public enum Dim : uint
+public enum Dim
 {
     [NativeName("SpvDim1D")]
     Dim1D = 0,

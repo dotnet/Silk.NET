@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFPDenormMode_")]
-public enum FPDenormMode : uint
+public enum FPDenormMode
 {
     [NativeName("SpvFPDenormModePreserve")]
     Preserve = 0,

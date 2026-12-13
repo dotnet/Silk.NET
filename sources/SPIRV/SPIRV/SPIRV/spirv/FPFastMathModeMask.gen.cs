@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFPFastMathModeMask_")]
 [Flags]
-public enum FPFastMathModeMask : uint
+public enum FPFastMathModeMask
 {
     [NativeName("SpvFPFastMathModeMaskNone")]
     MaskNone = 0x0,

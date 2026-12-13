@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvKernelProfilingInfoMask_")]
-public enum KernelProfilingInfoMask : uint
+public enum KernelProfilingInfoMask
 {
     [NativeName("SpvKernelProfilingInfoMaskNone")]
     MaskNone = 0,

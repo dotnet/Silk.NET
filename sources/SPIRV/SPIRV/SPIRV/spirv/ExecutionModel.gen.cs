@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvExecutionModel_")]
-public enum ExecutionModel : uint
+public enum ExecutionModel
 {
     [NativeName("SpvExecutionModelVertex")]
     Vertex = 0,

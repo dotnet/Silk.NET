@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvCapability_")]
-public enum Capability : uint
+public enum Capability
 {
     [NativeName("SpvCapabilityMatrix")]
     Matrix = 0,

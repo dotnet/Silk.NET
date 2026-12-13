@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvInitializationModeQualifier_")]
-public enum InitializationModeQualifier : uint
+public enum InitializationModeQualifier
 {
     [NativeName("SpvInitializationModeQualifierInitOnDeviceReprogramALTERA")]
     ReprogramAltera = 0,

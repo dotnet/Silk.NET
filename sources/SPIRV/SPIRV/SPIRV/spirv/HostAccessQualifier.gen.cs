@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvHostAccessQualifier_")]
-public enum HostAccessQualifier : uint
+public enum HostAccessQualifier
 {
     [NativeName("SpvHostAccessQualifierNoneINTEL")]
     NoneIntel = 0,

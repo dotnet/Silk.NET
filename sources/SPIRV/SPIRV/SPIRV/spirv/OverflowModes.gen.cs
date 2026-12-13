@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvOverflowModes_")]
-public enum OverflowModes : uint
+public enum OverflowModes
 {
     [NativeName("SpvOverflowModesWRAP")]
     Wrap = 0,

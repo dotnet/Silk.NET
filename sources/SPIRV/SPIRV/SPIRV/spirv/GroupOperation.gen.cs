@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvGroupOperation_")]
-public enum GroupOperation : uint
+public enum GroupOperation
 {
     [NativeName("SpvGroupOperationReduce")]
     Reduce = 0,

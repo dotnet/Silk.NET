@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvCooperativeMatrixLayout_")]
-public enum CooperativeMatrixLayout : uint
+public enum CooperativeMatrixLayout
 {
     [NativeName("SpvCooperativeMatrixLayoutRowMajorKHR")]
     RowMajorKhr = 0,

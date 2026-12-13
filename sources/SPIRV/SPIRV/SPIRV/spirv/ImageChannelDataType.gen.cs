@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvImageChannelDataType_")]
-public enum ImageChannelDataType : uint
+public enum ImageChannelDataType
 {
     [NativeName("SpvImageChannelDataTypeSnormInt8")]
     SnormInt8 = 0,

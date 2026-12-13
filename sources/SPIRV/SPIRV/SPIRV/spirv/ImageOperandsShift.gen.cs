@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvImageOperandsShift_")]
-public enum ImageOperandsShift : uint
+public enum ImageOperandsShift
 {
     [NativeName("SpvImageOperandsBiasShift")]
     BiasShift = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvAddressingModel_")]
-public enum AddressingModel : uint
+public enum AddressingModel
 {
     [NativeName("SpvAddressingModelLogical")]
     Logical = 0,

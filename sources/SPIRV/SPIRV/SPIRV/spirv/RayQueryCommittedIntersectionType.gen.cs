@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvRayQueryCommittedIntersectionType_")]
-public enum RayQueryCommittedIntersectionType : uint
+public enum RayQueryCommittedIntersectionType
 {
     [NativeName("SpvRayQueryCommittedIntersectionTypeRayQueryCommittedIntersectionNoneKHR")]
     NoneKhr = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvStoreCacheControl_")]
-public enum StoreCacheControl : uint
+public enum StoreCacheControl
 {
     [NativeName("SpvStoreCacheControlUncachedINTEL")]
     UncachedIntel = 0,

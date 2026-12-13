@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV;
 
 [NativeName("SpvFragmentShadingRateMask_")]
 [Flags]
-public enum FragmentShadingRateMask : uint
+public enum FragmentShadingRateMask
 {
     [NativeName("SpvFragmentShadingRateMaskNone")]
     MaskNone = 0x0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvMemoryModel_")]
-public enum MemoryModel : uint
+public enum MemoryModel
 {
     [NativeName("SpvMemoryModelSimple")]
     Simple = 0,

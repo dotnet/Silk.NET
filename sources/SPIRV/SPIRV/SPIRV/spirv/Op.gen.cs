@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvOp_")]
-public enum Op : uint
+public enum Op
 {
     [NativeName("SpvOpNop")]
     Nop = 0,

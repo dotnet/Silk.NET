@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvNamedMaximumNumberOfRegisters_")]
-public enum NamedMaximumNumberOfRegisters : uint
+public enum NamedMaximumNumberOfRegisters
 {
     [NativeName("SpvNamedMaximumNumberOfRegistersAutoINTEL")]
     AutoIntel = 0,

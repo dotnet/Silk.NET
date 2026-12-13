@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvAccessQualifier_")]
-public enum AccessQualifier : uint
+public enum AccessQualifier
 {
     [NativeName("SpvAccessQualifierReadOnly")]
     ReadOnly = 0,

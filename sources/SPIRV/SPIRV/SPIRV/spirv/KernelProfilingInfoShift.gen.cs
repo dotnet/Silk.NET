@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvKernelProfilingInfoShift_")]
-public enum KernelProfilingInfoShift : uint
+public enum KernelProfilingInfoShift
 {
     [NativeName("SpvKernelProfilingInfoCmdExecTimeShift")]
     CmdExecTimeShift = 0,

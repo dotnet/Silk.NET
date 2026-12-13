@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvExecutionMode_")]
-public enum ExecutionMode : uint
+public enum ExecutionMode
 {
     [NativeName("SpvExecutionModeInvocations")]
     Invocations = 0,
