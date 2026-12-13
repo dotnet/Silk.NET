@@ -115,28 +115,26 @@ internal static class NameAffixer
     /// Adds a [NameAffix] attribute to the given attribute list.
     /// </summary>
     /// <param name="attributeLists">The attribute lists to add the attribute to.</param>
+    /// <param name="position">The position of the affix within the name.</param>
     /// <param name="type">The affix type to add.</param>
     /// <param name="category">The affix category.</param>
     /// <param name="affix">The value of the affix.</param>
-    /// <param name="addToInner">
-    /// Use true if the affix comes from the inside of the name.
-    /// Use false if not (outside or appended to end).
-    /// True means that the attribute is added to the start of the attribute list, meaning that the affix is re-appended earlier.
-    /// </param>
     public static SyntaxList<AttributeListSyntax> AddNameAffix(
         this IEnumerable<AttributeListSyntax> attributeLists,
+        NameAffixPosition position,
         NameAffixType type,
         string category,
-        string affix,
-        bool addToInner = false
+        string affix
     )
     {
         var attribute = NameAffixAttribute(new NameAffix(type, category, affix));
-        return addToInner ? [attribute, .. attributeLists] : [.. attributeLists, attribute];
+        return position == NameAffixPosition.Inner
+            ? [attribute, .. attributeLists]
+            : [.. attributeLists, attribute];
     }
 
     /// <summary>
-    /// This is similar to <see cref="AddNameAffix(IEnumerable{AttributeListSyntax},NameAffixType,string,string,bool)"/>
+    /// This is similar to <see cref="AddNameAffix(IEnumerable{AttributeListSyntax},NameAffixPosition,NameAffixType,string,string)"/>
     /// but allows the name of another symbol to be referenced.
     /// <para/>
     /// This ensures transformations applied to the referenced symbol's name
@@ -157,14 +155,16 @@ internal static class NameAffixer
     /// </example>
     public static SyntaxList<AttributeListSyntax> AddReferencedNameAffix(
         this IEnumerable<AttributeListSyntax> attributeLists,
+        NameAffixPosition position,
         NameAffixType type,
         string category,
-        string referencedAffix,
-        bool addToInner = false
+        string referencedAffix
     )
     {
         var attribute = NameAffixAttribute(new NameAffix(type, category, referencedAffix, true));
-        return addToInner ? [attribute, .. attributeLists] : [.. attributeLists, attribute];
+        return position == NameAffixPosition.Inner
+            ? [attribute, .. attributeLists]
+            : [.. attributeLists, attribute];
     }
 
     /// <summary>

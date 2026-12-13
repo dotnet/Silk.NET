@@ -11,6 +11,10 @@ public enum NameAffixPosition
     /// <summary>
     /// The affix goes on the inside of the name.
     /// </summary>
+    /// <remarks>
+    /// This is recommended to be used when identifying affixes that already exist on the name.
+    /// This is because identifying affixes usually involves stripping existing/outer affixes first.
+    /// </remarks>
     Inner,
 
     /// <summary>

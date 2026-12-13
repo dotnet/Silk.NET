@@ -168,6 +168,7 @@ public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : 
 
                 node = node.WithAttributeLists(
                     node.AttributeLists.AddReferencedNameAffix(
+                        NameAffixPosition.Outer,
                         NameAffixType.Prefix,
                         NameAffixes.NestedStructParent,
                         _parentName

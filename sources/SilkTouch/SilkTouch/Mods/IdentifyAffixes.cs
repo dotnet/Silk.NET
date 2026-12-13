@@ -28,20 +28,42 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
     /// <summary>
     /// Returns a list of attributes given the provided names and existing list of attributes.
     /// </summary>
+    public delegate void IdentifyAffixesCallback(IdentifyAffixesCallbackContext context);
+
+    /// <summary>
+    /// Context provided to <see cref="IdentifyAffixesCallback"/>.
+    /// </summary>
     /// <remarks>
-    /// Prefer using the <paramref name="unaffixedName"/> since
-    /// the <paramref name="affixedName"/> may already contain identified affixes.
+    /// Prefer using the <see name="UnaffixedName"/> since
+    /// the <see name="AffixedName"/> may already contain identified affixes.
     /// </remarks>
-    /// <param name="nativeName">The native name of the member.</param>
-    /// <param name="affixedName">The managed name of the member, with affixes kept.</param>
-    /// <param name="unaffixedName">The managed name of the member, with affixes stripped.</param>
-    /// <param name="attributes">The existing list of attributes declared on the member.</param>
-    public delegate SyntaxList<AttributeListSyntax> IdentifyAffixesCallback(
-        string nativeName,
-        string affixedName,
-        string unaffixedName,
-        SyntaxList<AttributeListSyntax> attributes
-    );
+    public class IdentifyAffixesCallbackContext
+    {
+        /// <summary>
+        /// The native name of the member.
+        /// </summary>
+        public string NativeName { get; internal set; } = "";
+
+        /// <summary>
+        /// The managed name of the member, with affixes kept.
+        /// </summary>
+        public string AffixedName { get; internal set; } = "";
+
+        /// <summary>
+        /// The managed name of the member, with affixes stripped.
+        /// </summary>
+        public string UnaffixedName { get; internal set; } = "";
+
+        /// <summary>
+        /// The attribute lists declared on the member.
+        /// </summary>
+        internal SyntaxList<AttributeListSyntax> AttributeLists { get; set; }
+
+        /// <summary>
+        /// Creates a <see cref="IdentifyAffixesCallbackContext"/>.
+        /// </summary>
+        internal IdentifyAffixesCallbackContext() { }
+    }
 
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
@@ -70,6 +92,8 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
 
     private class Rewriter(IdentifyAffixesCallback identifyAffixes) : CSharpSyntaxRewriter
     {
+        private readonly IdentifyAffixesCallbackContext _context = new();
+
         private SyntaxList<AttributeListSyntax> ProcessName(
             SyntaxToken identifier,
             SyntaxList<AttributeListSyntax> attributeLists
@@ -80,7 +104,13 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
             var affixes = attributeLists.GetNameAffixes();
             var unaffixedName = NameAffixer.StripAffixes(affixedName, affixes);
 
-            return identifyAffixes.Invoke(nativeName, affixedName, unaffixedName, attributeLists);
+            _context.NativeName = nativeName;
+            _context.AffixedName = affixedName;
+            _context.UnaffixedName = unaffixedName;
+            _context.AttributeLists = attributeLists;
+            identifyAffixes.Invoke(_context);
+
+            return _context.AttributeLists;
         }
 
         // ----- Types -----

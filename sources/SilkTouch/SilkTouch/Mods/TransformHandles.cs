@@ -227,6 +227,7 @@ public class TransformHandles(
             return node.WithIdentifier(Identifier(structName))
                 .WithAttributeLists(
                     node.AttributeLists.AddNameAffix(
+                        NameAffixPosition.Outer,
                         NameAffixType.Suffix,
                         NameAffixes.HandleType,
                         "Handle"
