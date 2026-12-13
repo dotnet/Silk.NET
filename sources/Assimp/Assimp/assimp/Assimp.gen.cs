@@ -8576,66 +8576,6 @@ public unsafe partial class Assimp : IAssimp, IAssimp.Static
     [NativeName("ASSIMP_CFLAGS_DOUBLE_SUPPORT")]
     public const int AssimpCflagsDoubleSupport = 0x20;
 
-    [NativeName("aiGetMaterialFloat")]
-    public static Return GetMaterialFloat(
-        Material* pMat,
-        sbyte* pKey,
-        uint type,
-        uint index,
-        float* pOut
-    )
-    {
-        return GetMaterialFloatArray(pMat, pKey, type, index, pOut, uncheckednull);
-    }
-
-    [NativeName("aiGetMaterialFloat")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static Return GetMaterialFloat(
-        Ref<Material> pMat,
-        Ref<sbyte> pKey,
-        uint type,
-        uint index,
-        Ref<float> pOut
-    )
-    {
-        fixed (float* __dsl_pOut = pOut)
-        fixed (sbyte* __dsl_pKey = pKey)
-        fixed (Material* __dsl_pMat = pMat)
-        {
-            return (Return)GetMaterialFloat(__dsl_pMat, __dsl_pKey, type, index, __dsl_pOut);
-        }
-    }
-
-    [NativeName("aiGetMaterialInteger")]
-    public static Return GetMaterialInteger(
-        Material* pMat,
-        sbyte* pKey,
-        uint type,
-        uint index,
-        int* pOut
-    )
-    {
-        return GetMaterialIntegerArray(pMat, pKey, type, index, pOut, uncheckednull);
-    }
-
-    [NativeName("aiGetMaterialInteger")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static Return GetMaterialInteger(
-        Ref<Material> pMat,
-        Ref<sbyte> pKey,
-        uint type,
-        uint index,
-        Ref<int> pOut
-    )
-    {
-        fixed (int* __dsl_pOut = pOut)
-        fixed (sbyte* __dsl_pKey = pKey)
-        fixed (Material* __dsl_pMat = pMat)
-        {
-            return (Return)GetMaterialInteger(__dsl_pMat, __dsl_pKey, type, index, __dsl_pOut);
-        }
-    }
-
     [NativeName("aiApplyPostProcessing")]
     [NativeFunction("assimp", EntryPoint = "aiApplyPostProcessing")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
