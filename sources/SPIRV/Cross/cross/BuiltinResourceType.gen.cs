@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_builtin_resource_type")]
-public enum BuiltinResourceType : uint
+public enum BuiltinResourceType
 {
     [NativeName("SPVC_BUILTIN_RESOURCE_TYPE_UNKNOWN")]
     Unknown = 0,

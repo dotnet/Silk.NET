@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_sampler_ycbcr_model_conversion")]
-public enum MslSamplerYcbcrModelConversion : uint
+public enum MslSamplerYcbcrModelConversion
 {
     [NativeName("SPVC_MSL_SAMPLER_YCBCR_MODEL_CONVERSION_RGB_IDENTITY")]
     RgbIdentity = 0,

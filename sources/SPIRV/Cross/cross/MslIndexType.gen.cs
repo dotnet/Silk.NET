@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_index_type")]
-public enum MslIndexType : uint
+public enum MslIndexType
 {
     [NativeName("SPVC_MSL_INDEX_TYPE_NONE")]
     None = 0,

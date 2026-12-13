@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_shader_variable_format")]
-public enum MslShaderVariableFormat : uint
+public enum MslShaderVariableFormat
 {
     [NativeName("SPVC_MSL_SHADER_VARIABLE_FORMAT_OTHER")]
     ShaderVariableFormatOther = 0,

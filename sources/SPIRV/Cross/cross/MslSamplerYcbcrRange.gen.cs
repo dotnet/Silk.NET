@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_sampler_ycbcr_range")]
-public enum MslSamplerYcbcrRange : uint
+public enum MslSamplerYcbcrRange
 {
     [NativeName("SPVC_MSL_SAMPLER_YCBCR_RANGE_ITU_FULL")]
     Full = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_sampler_compare_func")]
-public enum MslSamplerCompareFunc : uint
+public enum MslSamplerCompareFunc
 {
     [NativeName("SPVC_MSL_SAMPLER_COMPARE_FUNC_NEVER")]
     Never = 0,

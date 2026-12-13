@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_basetype")]
-public enum Basetype : uint
+public enum Basetype
 {
     [NativeName("SPVC_BASETYPE_UNKNOWN")]
     Unknown = 0,

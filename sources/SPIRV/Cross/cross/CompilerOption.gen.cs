@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_compiler_option")]
-public enum CompilerOption : uint
+public enum CompilerOption
 {
     [NativeName("SPVC_COMPILER_OPTION_UNKNOWN")]
     Unknown = 0,

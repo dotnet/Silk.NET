@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_chroma_location")]
-public enum MslChromaLocation : uint
+public enum MslChromaLocation
 {
     [NativeName("SPVC_MSL_CHROMA_LOCATION_COSITED_EVEN")]
     CositedEven = 0,

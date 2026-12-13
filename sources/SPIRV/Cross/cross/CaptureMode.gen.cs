@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_capture_mode")]
-public enum CaptureMode : uint
+public enum CaptureMode
 {
     [NativeName("SPVC_CAPTURE_MODE_COPY")]
     Copy = 0,

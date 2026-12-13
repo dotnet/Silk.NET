@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_sampler_filter")]
-public enum MslSamplerFilter : uint
+public enum MslSamplerFilter
 {
     [NativeName("SPVC_MSL_SAMPLER_FILTER_NEAREST")]
     Nearest = 0,

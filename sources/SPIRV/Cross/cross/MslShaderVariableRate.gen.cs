@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_shader_variable_rate")]
-public enum MslShaderVariableRate : uint
+public enum MslShaderVariableRate
 {
     [NativeName("SPVC_MSL_SHADER_VARIABLE_RATE_PER_VERTEX")]
     PerVertex = 0,

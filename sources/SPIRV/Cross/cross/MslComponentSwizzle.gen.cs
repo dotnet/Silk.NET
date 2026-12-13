@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_component_swizzle")]
-public enum MslComponentSwizzle : uint
+public enum MslComponentSwizzle
 {
     [NativeName("SPVC_MSL_COMPONENT_SWIZZLE_IDENTITY")]
     Identity = 0,

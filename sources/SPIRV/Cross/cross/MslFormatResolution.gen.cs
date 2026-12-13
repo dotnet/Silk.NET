@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_format_resolution")]
-public enum MslFormatResolution : uint
+public enum MslFormatResolution
 {
     [NativeName("SPVC_MSL_FORMAT_RESOLUTION_444")]
     Resolution444 = 0,

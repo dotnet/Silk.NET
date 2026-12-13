@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_sampler_border_color")]
-public enum MslSamplerBorderColor : uint
+public enum MslSamplerBorderColor
 {
     [NativeName("SPVC_MSL_SAMPLER_BORDER_COLOR_TRANSPARENT_BLACK")]
     TransparentBlack = 0,

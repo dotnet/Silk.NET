@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_sampler_coord")]
-public enum MslSamplerCoord : uint
+public enum MslSamplerCoord
 {
     [NativeName("SPVC_MSL_SAMPLER_COORD_NORMALIZED")]
     Normalized = 0,

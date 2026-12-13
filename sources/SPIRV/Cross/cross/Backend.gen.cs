@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_backend")]
-public enum Backend : uint
+public enum Backend
 {
     [NativeName("SPVC_BACKEND_NONE")]
     None = 0,

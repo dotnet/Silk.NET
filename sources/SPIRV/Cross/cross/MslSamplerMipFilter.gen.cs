@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_sampler_mip_filter")]
-public enum MslSamplerMipFilter : uint
+public enum MslSamplerMipFilter
 {
     [NativeName("SPVC_MSL_SAMPLER_MIP_FILTER_NONE")]
     None = 0,

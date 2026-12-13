@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_msl_platform")]
-public enum MslPlatform : uint
+public enum MslPlatform
 {
     [NativeName("SPVC_MSL_PLATFORM_IOS")]
     Ios = 0,
