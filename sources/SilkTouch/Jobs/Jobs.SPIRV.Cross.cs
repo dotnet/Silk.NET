@@ -58,8 +58,7 @@ internal static partial class Jobs
                                 nativeName,
                                 affixedName,
                                 unaffixedName,
-                                attributes,
-                                node
+                                attributes
                             ) =>
                             {
                                 if (unaffixedName.EndsWith("_s"))
