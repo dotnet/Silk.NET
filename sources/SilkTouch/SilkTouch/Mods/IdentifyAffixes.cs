@@ -33,20 +33,24 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
     /// <summary>
     /// Context provided to <see cref="IdentifyAffixesCallback"/>.
     /// </summary>
-    /// <remarks>
-    /// Prefer using the <see name="UnaffixedName"/> since
-    /// the <see name="AffixedName"/> may already contain identified affixes.
-    /// </remarks>
     public class IdentifyAffixesCallbackContext
     {
         /// <summary>
         /// The native name of the member.
         /// </summary>
+        /// <remarks>
+        /// Prefer using <see name="UnaffixedName"/> since
+        /// <see name="NativeName"/> does not represent the actual name in use.
+        /// </remarks>
         public string NativeName { get; internal set; } = "";
 
         /// <summary>
         /// The managed name of the member, with affixes kept.
         /// </summary>
+        /// <remarks>
+        /// Prefer using <see name="UnaffixedName"/> since
+        /// <see name="AffixedName"/> may already contain identified affixes.
+        /// </remarks>
         public string AffixedName { get; internal set; } = "";
 
         /// <summary>
