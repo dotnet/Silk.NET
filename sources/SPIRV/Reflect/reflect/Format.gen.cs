@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectFormat")]
-public enum Format : uint
+public enum Format
 {
     [NativeName("SPV_REFLECT_FORMAT_UNDEFINED")]
     Undefined = 0,

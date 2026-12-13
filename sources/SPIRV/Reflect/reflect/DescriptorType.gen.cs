@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectDescriptorType")]
-public enum DescriptorType : uint
+public enum DescriptorType
 {
     [NativeName("SPV_REFLECT_DESCRIPTOR_TYPE_SAMPLER")]
     Sampler = 0,

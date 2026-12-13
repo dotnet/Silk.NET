@@ -10,7 +10,7 @@ namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectResourceType")]
 [Flags]
-public enum ResourceType : uint
+public enum ResourceType
 {
     [NativeName("SPV_REFLECT_RESOURCE_FLAG_UNDEFINED")]
     Undefined = 0x0,

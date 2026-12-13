@@ -4273,10 +4273,10 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     }
 
     [NativeName("SPV_REFLECT_MAX_ARRAY_DIMS")]
-    public const uint MaxArrayDims = 32;
+    public const int MaxArrayDims = 32;
 
     [NativeName("SPV_REFLECT_MAX_DESCRIPTOR_SETS")]
-    public const uint MaxDescriptorSets = 64;
+    public const int MaxDescriptorSets = 64;
 
     [NativeName("SPV_REFLECT_BINDING_NUMBER_DONT_CHANGE")]
     public const int BindingNumberDontChange = ~0;

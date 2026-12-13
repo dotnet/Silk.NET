@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectResult")]
-public enum Result : uint
+public enum Result
 {
     [NativeName("SPV_REFLECT_RESULT_SUCCESS")]
     Success = 0,

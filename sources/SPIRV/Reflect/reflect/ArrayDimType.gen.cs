@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectArrayDimType")]
-public enum ArrayDimType : uint
+public enum ArrayDimType
 {
     [NativeName("SPV_REFLECT_ARRAY_DIM_RUNTIME")]
     Runtime = 0,

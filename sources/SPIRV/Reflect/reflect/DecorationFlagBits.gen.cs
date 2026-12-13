@@ -10,7 +10,7 @@ namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectDecorationFlagBits")]
 [Flags]
-public enum DecorationFlagBits : uint
+public enum DecorationFlagBits
 {
     [NativeName("SPV_REFLECT_DECORATION_NONE")]
     None = 0x0,

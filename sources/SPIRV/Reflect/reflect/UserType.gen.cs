@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectUserType")]
-public enum UserType : uint
+public enum UserType
 {
     [NativeName("SPV_REFLECT_USER_TYPE_INVALID")]
     Invalid = 0,

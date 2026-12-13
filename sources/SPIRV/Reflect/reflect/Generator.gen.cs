@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectGenerator")]
-public enum Generator : uint
+public enum Generator
 {
     [NativeName("SPV_REFLECT_GENERATOR_KHRONOS_LLVM_SPIRV_TRANSLATOR")]
     KhronosLlvmSpirvTranslator = 6,
