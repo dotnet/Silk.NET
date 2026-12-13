@@ -16438,7 +16438,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         [DllImport("SDL3", ExactSpelling = true, EntryPoint = "SDL_Vulkan_GetPresentationSupport")]
         public static extern byte VulkanGetPresentationSupport(
             void* instance,
-            ulong physicalDevice,
+            void* physicalDevice,
             uint queueFamilyIndex
         );
 
@@ -16449,16 +16449,17 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         )]
         public static MaybeBool<byte> VulkanGetPresentationSupport(
             Ref instance,
-            ulong physicalDevice,
+            Ref physicalDevice,
             uint queueFamilyIndex
         )
         {
+            fixed (void* __dsl_physicalDevice = physicalDevice)
             fixed (void* __dsl_instance = instance)
             {
                 return (MaybeBool<byte>)
                     (byte)VulkanGetPresentationSupport(
                         __dsl_instance,
-                        physicalDevice,
+                        __dsl_physicalDevice,
                         queueFamilyIndex
                     );
             }
@@ -33903,7 +33904,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         )]
         public byte VulkanGetPresentationSupport(
             void* instance,
-            ulong physicalDevice,
+            void* physicalDevice,
             uint queueFamilyIndex
         ) => T.VulkanGetPresentationSupport(instance, physicalDevice, queueFamilyIndex);
 
@@ -33914,7 +33915,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         )]
         public MaybeBool<byte> VulkanGetPresentationSupport(
             Ref instance,
-            ulong physicalDevice,
+            Ref physicalDevice,
             uint queueFamilyIndex
         ) => T.VulkanGetPresentationSupport(instance, physicalDevice, queueFamilyIndex);
 
@@ -55974,7 +55975,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         )]
         public static byte VulkanGetPresentationSupport(
             void* instance,
-            ulong physicalDevice,
+            void* physicalDevice,
             uint queueFamilyIndex
         ) =>
             Underlying.Value!.VulkanGetPresentationSupport(
@@ -55990,16 +55991,17 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
         )]
         public static MaybeBool<byte> VulkanGetPresentationSupport(
             Ref instance,
-            ulong physicalDevice,
+            Ref physicalDevice,
             uint queueFamilyIndex
         )
         {
+            fixed (void* __dsl_physicalDevice = physicalDevice)
             fixed (void* __dsl_instance = instance)
             {
                 return (MaybeBool<byte>)
                     (byte)VulkanGetPresentationSupport(
                         __dsl_instance,
-                        physicalDevice,
+                        __dsl_physicalDevice,
                         queueFamilyIndex
                     );
             }
@@ -60284,226 +60286,6 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
 
     [NativeName("main")]
     public static delegate* <int, sbyte**, int> MainValue => &Main;
-
-    [NativeName("SDL_PointInRect")]
-    public static bool PointInRect(Point* p, Rect* r)
-    {
-        return (
-            (p) != null
-            && (r) != null
-            && (p->X >= r->X)
-            && (p->X < (r->X + r->W))
-            && (p->Y >= r->Y)
-            && (p->Y < (r->Y + r->H))
-        )
-            ? true
-            : false;
-    }
-
-    [NativeName("SDL_PointInRect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool PointInRect(Ref<Point> p, Ref<Rect> r)
-    {
-        fixed (Rect* __dsl_r = r)
-        fixed (Point* __dsl_p = p)
-        {
-            return (bool)PointInRect(__dsl_p, __dsl_r);
-        }
-    }
-
-    [NativeName("SDL_PointInRectFloat")]
-    public static bool PointInRectFloat(FPoint* p, FRect* r)
-    {
-        return (
-            (p) != null
-            && (r) != null
-            && (p->X >= r->X)
-            && (p->X <= (r->X + r->W))
-            && (p->Y >= r->Y)
-            && (p->Y <= (r->Y + r->H))
-        )
-            ? true
-            : false;
-    }
-
-    [NativeName("SDL_PointInRectFloat")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool PointInRectFloat(Ref<FPoint> p, Ref<FRect> r)
-    {
-        fixed (FRect* __dsl_r = r)
-        fixed (FPoint* __dsl_p = p)
-        {
-            return (bool)PointInRectFloat(__dsl_p, __dsl_r);
-        }
-    }
-
-    [NativeName("SDL_RectEmpty")]
-    public static bool RectEmpty(Rect* r)
-    {
-        return ((r == null) || (r->W <= 0) || (r->H <= 0)) ? true : false;
-    }
-
-    [NativeName("SDL_RectEmpty")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool RectEmpty(Ref<Rect> r)
-    {
-        fixed (Rect* __dsl_r = r)
-        {
-            return (bool)RectEmpty(__dsl_r);
-        }
-    }
-
-    [NativeName("SDL_RectEmptyFloat")]
-    public static bool RectEmptyFloat(FRect* r)
-    {
-        return ((r == null) || (r->W < 0.0f) || (r->H < 0.0f)) ? true : false;
-    }
-
-    [NativeName("SDL_RectEmptyFloat")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool RectEmptyFloat(Ref<FRect> r)
-    {
-        fixed (FRect* __dsl_r = r)
-        {
-            return (bool)RectEmptyFloat(__dsl_r);
-        }
-    }
-
-    [NativeName("SDL_RectsEqual")]
-    public static bool RectsEqual(Rect* a, Rect* b)
-    {
-        return (
-            (a) != null
-            && (b) != null
-            && (a->X == b->X)
-            && (a->Y == b->Y)
-            && (a->W == b->W)
-            && (a->H == b->H)
-        )
-            ? true
-            : false;
-    }
-
-    [NativeName("SDL_RectsEqual")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool RectsEqual(Ref<Rect> a, Ref<Rect> b)
-    {
-        fixed (Rect* __dsl_b = b)
-        fixed (Rect* __dsl_a = a)
-        {
-            return (bool)RectsEqual(__dsl_a, __dsl_b);
-        }
-    }
-
-    [NativeName("SDL_RectsEqualEpsilon")]
-    public static bool RectsEqualEpsilon(FRect* a, FRect* b, float epsilon)
-    {
-        return (
-            (a) != null
-            && (b) != null
-            && (
-                (a == b)
-                || (
-                    (float.Abs(a->X - b->X) <= epsilon)
-                    && (float.Abs(a->Y - b->Y) <= epsilon)
-                    && (float.Abs(a->W - b->W) <= epsilon)
-                    && (float.Abs(a->H - b->H) <= epsilon)
-                )
-            )
-        )
-            ? true
-            : false;
-    }
-
-    [NativeName("SDL_RectsEqualEpsilon")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool RectsEqualEpsilon(Ref<FRect> a, Ref<FRect> b, float epsilon)
-    {
-        fixed (FRect* __dsl_b = b)
-        fixed (FRect* __dsl_a = a)
-        {
-            return (bool)RectsEqualEpsilon(__dsl_a, __dsl_b, epsilon);
-        }
-    }
-
-    [NativeName("SDL_RectsEqualFloat")]
-    public static bool RectsEqualFloat(FRect* a, FRect* b)
-    {
-        return RectsEqualEpsilon(a, b, 1.1920928955078125e-07F);
-    }
-
-    [NativeName("SDL_RectsEqualFloat")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool RectsEqualFloat(Ref<FRect> a, Ref<FRect> b)
-    {
-        fixed (FRect* __dsl_b = b)
-        fixed (FRect* __dsl_a = a)
-        {
-            return (bool)RectsEqualFloat(__dsl_a, __dsl_b);
-        }
-    }
-
-    [NativeName("SDL_RectToFRect")]
-    public static void RectToFRect(Rect* rect, FRect* frect)
-    {
-        frect->X = (float)(rect->X);
-        frect->Y = (float)(rect->Y);
-        frect->W = (float)(rect->W);
-        frect->H = (float)(rect->H);
-    }
-
-    [NativeName("SDL_RectToFRect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void RectToFRect(Ref<Rect> rect, Ref<FRect> frect)
-    {
-        fixed (FRect* __dsl_frect = frect)
-        fixed (Rect* __dsl_rect = rect)
-        {
-            RectToFRect(__dsl_rect, __dsl_frect);
-        }
-    }
-
-    [NativeName("SDL_size_add_check_overflow")]
-    public static bool SizeAddCheckOverflow(nuint a, nuint b, nuint* ret)
-    {
-        if (b > 0xffffffffffffffffUL - a)
-        {
-            return false;
-        }
-        *ret = a + b;
-        return true;
-    }
-
-    [NativeName("SDL_size_add_check_overflow")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool SizeAddCheckOverflow(nuint a, nuint b, Ref<nuint> ret)
-    {
-        fixed (nuint* __dsl_ret = ret)
-        {
-            return (bool)SizeAddCheckOverflow(a, b, __dsl_ret);
-        }
-    }
-
-    [NativeName("SDL_size_mul_check_overflow")]
-    public static bool SizeMulCheckOverflow(nuint a, nuint b, nuint* ret)
-    {
-        if (a != 0 && b > 0xffffffffffffffffUL / a)
-        {
-            return false;
-        }
-        *ret = a * b;
-        return true;
-    }
-
-    [NativeName("SDL_size_mul_check_overflow")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool SizeMulCheckOverflow(nuint a, nuint b, Ref<nuint> ret)
-    {
-        fixed (nuint* __dsl_ret = ret)
-        {
-            return (bool)SizeMulCheckOverflow(a, b, __dsl_ret);
-        }
-    }
 
     [NativeName("SDL_abs")]
     [NativeFunction("SDL3", EntryPoint = "SDL_abs")]
@@ -98476,11 +98258,11 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     byte ISdl.VulkanGetPresentationSupport(
         void* instance,
-        ulong physicalDevice,
+        void* physicalDevice,
         uint queueFamilyIndex
     ) =>
         (
-            (delegate* unmanaged<void*, ulong, uint, byte>)(
+            (delegate* unmanaged<void*, void*, uint, byte>)(
                 _slots[1140] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[1140] = nativeContext.LoadFunction(
@@ -98495,7 +98277,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static byte VulkanGetPresentationSupport(
         void* instance,
-        ulong physicalDevice,
+        void* physicalDevice,
         uint queueFamilyIndex
     ) => DllImport.VulkanGetPresentationSupport(instance, physicalDevice, queueFamilyIndex);
 
@@ -98504,17 +98286,18 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     MaybeBool<byte> ISdl.VulkanGetPresentationSupport(
         Ref instance,
-        ulong physicalDevice,
+        Ref physicalDevice,
         uint queueFamilyIndex
     )
     {
+        fixed (void* __dsl_physicalDevice = physicalDevice)
         fixed (void* __dsl_instance = instance)
         {
             return (MaybeBool<byte>)
                 (byte)
                     ((ISdl)this).VulkanGetPresentationSupport(
                         __dsl_instance,
-                        physicalDevice,
+                        __dsl_physicalDevice,
                         queueFamilyIndex
                     );
         }
@@ -98525,7 +98308,7 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static MaybeBool<byte> VulkanGetPresentationSupport(
         Ref instance,
-        ulong physicalDevice,
+        Ref physicalDevice,
         uint queueFamilyIndex
     ) => DllImport.VulkanGetPresentationSupport(instance, physicalDevice, queueFamilyIndex);
 

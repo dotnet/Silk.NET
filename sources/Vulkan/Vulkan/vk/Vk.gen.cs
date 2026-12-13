@@ -124381,44 +124381,6 @@ public unsafe partial class Vk : IVk, IVk.Static
     public static Utf8String FuchsiaBufferCollectionExtensionName =>
         "VK_FUCHSIA_buffer_collection"u8;
 
-    [NativeName("set_loader_magic_value")]
-    [SupportedApiProfile("vulkan")]
-    public static void SetLoaderMagicValue(void* pNewObject)
-    {
-        LoaderData* loader_info = (LoaderData*)(pNewObject);
-        loader_info->LoaderMagic = 0x01CDC0DE;
-    }
-
-    [NativeName("set_loader_magic_value")]
-    [SupportedApiProfile("vulkan")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void SetLoaderMagicValue(Ref pNewObject)
-    {
-        fixed (void* __dsl_pNewObject = pNewObject)
-        {
-            SetLoaderMagicValue(__dsl_pNewObject);
-        }
-    }
-
-    [NativeName("valid_loader_magic_value")]
-    [SupportedApiProfile("vulkan")]
-    public static bool ValidLoaderMagicValue(void* pNewObject)
-    {
-        LoaderData* loader_info = (LoaderData*)(pNewObject);
-        return (loader_info->LoaderMagic & 0xffffffff) == 0x01CDC0DE;
-    }
-
-    [NativeName("valid_loader_magic_value")]
-    [SupportedApiProfile("vulkan")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static bool ValidLoaderMagicValue(Ref pNewObject)
-    {
-        fixed (void* __dsl_pNewObject = pNewObject)
-        {
-            return (bool)ValidLoaderMagicValue(__dsl_pNewObject);
-        }
-    }
-
     [NativeName("vk_icdEnumerateAdapterPhysicalDevices")]
     [SupportedApiProfile("vulkan")]
     [NativeFunction("vulkan", EntryPoint = "vk_icdEnumerateAdapterPhysicalDevices")]

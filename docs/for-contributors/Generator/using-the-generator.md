@@ -59,8 +59,6 @@ Aside from reading documentation, some other ways to learn about the mods are to
 
 - Add them one by one. Mods run in the order you define them and work off the output of the previous mod.
 
-(TODO: Not sure how to set up bindings test projects. This refers to the `TestProject` property in `generator.json`.)
-
 ## ClangSharpPInvokeGenerator Configuration
 
 Due to SilkTouch using ClangSharpPInvokeGenerator as an input, ClangSharpPInvokeGenerator must also be configured.

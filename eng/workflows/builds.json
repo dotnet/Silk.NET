@@ -2,12 +2,63 @@
   "native": {
     "sharedDependencies": [],
     "jobs": {
+      "Assimp": {
+        "path": "sources/Assimp/Native",
+        "submodules": [
+          "eng/submodules/assimp"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "android-arm64": { "runner": "ubuntu-latest" },
+          "android-arm": { "runner": "ubuntu-latest" },
+          "android-x64": { "runner": "ubuntu-latest" },
+          "android-x86": { "runner": "ubuntu-latest" },
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
+          "osx": { "runner": "macos-latest" },
+          "tvos": { "runner": "macos-latest" },
+          "tvossimulator": { "runner": "macos-latest" }
+        }
+      },
+      "OpenAL-Soft": {
+        "path": "sources/OpenAL/Soft.Native",
+        "submodules": [
+          "eng/submodules/openal-soft"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "android-arm64": { "runner": "ubuntu-latest" },
+          "android-arm": { "runner": "ubuntu-latest" },
+          "android-x64": { "runner": "ubuntu-latest" },
+          "android-x86": { "runner": "ubuntu-latest" },
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
+          "osx": { "runner": "macos-latest" },
+          "tvos": { "runner": "macos-latest" },
+          "tvossimulator": { "runner": "macos-latest" }
+        }
+      },
       "SDL": {
         "path": "sources/SDL/Native",
         "submodules": [
           "eng/submodules/sdl"
         ],
         "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
           "android-arm64": { "runner": "ubuntu-latest" },
           "android-arm": { "runner": "ubuntu-latest" },
           "android-x64": {
@@ -17,38 +68,15 @@
             ]
           },
           "android-x86": { "runner": "ubuntu-latest" },
-          "ios": { "runner": "macos-latest" },
-          "iossimulator": { "runner": "macos-latest" },
           "linux-arm64": { "runner": "ubuntu-latest" },
           "linux-arm": { "runner": "ubuntu-latest" },
           "linux-x64": { "runner": "ubuntu-latest" },
-          "osx": { "runner": "macos-latest" },
-          "tvos": { "runner": "macos-latest" },
-          "tvossimulator": { "runner": "macos-latest" },
-          "win-arm64": { "runner": "windows-latest" },
-          "win-x64": { "runner": "windows-latest" }
-        }
-      },
-      "OpenAL-Soft": {
-        "path": "sources/OpenAL/Soft.Native",
-        "submodules": [
-          "eng/submodules/openal-soft"
-        ],
-        "builds": {
-          "android-arm64": { "runner": "ubuntu-latest" },
-          "android-arm": { "runner": "ubuntu-latest" },
-          "android-x64": { "runner": "ubuntu-latest" },
-          "android-x86": { "runner": "ubuntu-latest" },
+
           "ios": { "runner": "macos-latest" },
           "iossimulator": { "runner": "macos-latest" },
-          "linux-arm64": { "runner": "ubuntu-latest" },
-          "linux-arm": { "runner": "ubuntu-latest" },
-          "linux-x64": { "runner": "ubuntu-latest" },
           "osx": { "runner": "macos-latest" },
           "tvos": { "runner": "macos-latest" },
-          "tvossimulator": { "runner": "macos-latest" },
-          "win-arm64": { "runner": "windows-latest" },
-          "win-x64": { "runner": "windows-latest" }
+          "tvossimulator": { "runner": "macos-latest" }
         }
       }
     }
@@ -59,6 +87,20 @@
       "sources/SilkTouch/**"
     ],
     "jobs": {
+      "Assimp": {
+        "submodules": [
+          "eng/submodules/assimp"
+        ],
+        "caches": {
+          "windows-latest": [
+            "assimp-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.Assimp.cs",
+          "eng/silktouch/assimp/**"
+        ]
+      },
       "OpenAL": {
         "submodules": [
           "eng/submodules/openal-soft"
@@ -104,7 +146,6 @@
         "dependencies": [
           "sources/SilkTouch/Jobs/Jobs.OpenGL.cs",
           "eng/silktouch/opengl/**",
-          "eng/include/**"
         ]
       },
       "OpenXR": {

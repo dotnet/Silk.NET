@@ -9,20 +9,22 @@ try {
   $repoRoot = Join-Path $PSScriptRoot "../../.."
   $submodulePath = Join-Path $repoRoot "eng/submodules/openal-soft"
   $supportedRuntimes = @(
+    "win-arm64",
+    "win-x64",
+
     "android-arm64",
     "android-arm",
     "android-x64",
     "android-x86",
-    "ios",
-    "iossimulator",
     "linux-arm64",
     "linux-arm",
     "linux-x64",
+
+    "ios",
+    "iossimulator",
     "osx",
     "tvos",
-    "tvossimulator",
-    "win-arm64",
-    "win-x64"
+    "tvossimulator"
   )
 
   # Imports
