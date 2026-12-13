@@ -6,7 +6,7 @@ namespace Silk.NET.SilkTouch.Naming;
 /// <summary>
 /// Represents a parsed <see cref="NameAffixAttribute"/>.
 /// </summary>
-public record struct NameAffix
+internal record struct NameAffix
 {
     /// <summary>
     /// Creates a <see cref="NameAffixAttribute"/>.
