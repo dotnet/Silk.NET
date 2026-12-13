@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_endianness_t")]
-public enum Endianness : uint
+public enum Endianness
 {
     [NativeName("SPV_ENDIANNESS_LITTLE")]
     Little = 0,

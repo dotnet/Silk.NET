@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_target_env")]
-public enum TargetEnv : uint
+public enum TargetEnv
 {
     [NativeName("SPV_ENV_UNIVERSAL_1_0")]
     Universal1x0 = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_text_to_binary_options_t")]
-public enum TextToBinaryOptions : uint
+public enum TextToBinaryOptions
 {
     [NativeName("SPV_TEXT_TO_BINARY_OPTION_NONE")]
     None = 1,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_validator_limit")]
-public enum ValidatorLimit : uint
+public enum ValidatorLimit
 {
     [NativeName("spv_validator_limit_max_struct_members")]
     StructMembers = 0,

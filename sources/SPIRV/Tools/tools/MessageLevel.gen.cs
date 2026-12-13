@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_message_level_t")]
-public enum MessageLevel : uint
+public enum MessageLevel
 {
     [NativeName("SPV_MSG_FATAL")]
     Fatal = 0,

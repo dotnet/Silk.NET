@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV.Tools;
 
 [NativeName("spv_number_kind_t")]
-public enum NumberKind : uint
+public enum NumberKind
 {
     [NativeName("SPV_NUMBER_NONE")]
     None = 0,
