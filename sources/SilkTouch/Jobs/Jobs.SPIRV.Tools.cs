@@ -54,24 +54,17 @@ internal static partial class Jobs
                     .IdentifyAffixes(
                         new()
                         {
-                            IdentifyAffixes = (
-                                nativeName,
-                                affixedName,
-                                unaffixedName,
-                                attributes
-                            ) =>
+                            IdentifyAffixes = context =>
                             {
-                                if (unaffixedName.EndsWith("_t"))
+                                if (context.UnaffixedName.EndsWith("_t"))
                                 {
-                                    attributes = attributes.AddNameAffix(
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
                                         "TypeSuffix",
-                                        "_t",
-                                        true
+                                        "_t"
                                     );
                                 }
-
-                                return attributes;
                             },
                         }
                     )

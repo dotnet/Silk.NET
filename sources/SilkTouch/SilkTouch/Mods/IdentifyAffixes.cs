@@ -63,6 +63,20 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
         /// Creates a <see cref="IdentifyAffixesCallbackContext"/>.
         /// </summary>
         internal IdentifyAffixesCallbackContext() { }
+
+        /// <summary>
+        /// Adds a name affix to the name.
+        /// </summary>
+        /// <param name="position">The position of the affix within the name.</param>
+        /// <param name="type">The affix type to add.</param>
+        /// <param name="category">The affix category.</param>
+        /// <param name="affix">The value of the affix.</param>
+        public void AddNameAffix(
+            NameAffixPosition position,
+            NameAffixType type,
+            string category,
+            string affix
+        ) => AttributeLists = AttributeLists.AddNameAffix(position, type, category, affix);
     }
 
     /// <inheritdoc />

@@ -35,19 +35,17 @@ public class IdentifyAffixesTests
         var extractHandles = new IdentifyAffixes(
             new IdentifyAffixes.Configuration()
             {
-                IdentifyAffixes = (nativeName, affixedName, unaffixedName, attributes, node) =>
+                IdentifyAffixes = context =>
                 {
-                    if (unaffixedName.StartsWith('I'))
+                    if (context.UnaffixedName.StartsWith('I'))
                     {
-                        attributes = attributes.AddNameAffix(
+                        context.AddNameAffix(
+                            NameAffixPosition.Inner,
                             NameAffixType.Suffix,
                             "Interface",
-                            "I",
-                            true
+                            "I"
                         );
                     }
-
-                    return attributes;
                 },
             }
         );
@@ -78,19 +76,17 @@ public class IdentifyAffixesTests
         var extractHandles = new IdentifyAffixes(
             new IdentifyAffixes.Configuration()
             {
-                IdentifyAffixes = (nativeName, affixedName, unaffixedName, attributes, node) =>
+                IdentifyAffixes = context =>
                 {
-                    if (unaffixedName.EndsWith("_T"))
+                    if (context.UnaffixedName.EndsWith("_T"))
                     {
-                        attributes = attributes.AddNameAffix(
+                        context.AddNameAffix(
+                            NameAffixPosition.Inner,
                             NameAffixType.Prefix,
                             "HandleType",
-                            "_T",
-                            true
+                            "_T"
                         );
                     }
-
-                    return attributes;
                 },
             }
         );
