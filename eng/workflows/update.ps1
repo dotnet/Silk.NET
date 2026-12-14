@@ -14,6 +14,7 @@ $supportedDependencies = @(
 
   "sdl",
 
+  "spirv",
   "spirv-cross",
   "spirv-headers",
   "spirv-reflect",
@@ -142,19 +143,19 @@ try {
   }
 
   # SPIRV Cross
-  if ($dependency -in @("all", "spirv-cross")) {
+  if ($dependency -in @("all", "spirv", "spirv-cross")) {
   }
 
   # SPIRV Headers
-  if ($dependency -in @("all", "spirv-headers")) {
+  if ($dependency -in @("all", "spirv", "spirv-headers")) {
   }
 
   # SPIRV Reflect
-  if ($dependency -in @("all", "spirv-reflect")) {
+  if ($dependency -in @("all", "spirv", "spirv-reflect")) {
   }
 
   # SPIRV Tools
-  if ($dependency -in @("all", "spirv-tools")) {
+  if ($dependency -in @("all", "spirv", "spirv-tools")) {
   }
 } finally {
   Pop-Location
