@@ -78,6 +78,54 @@
           "tvos": { "runner": "macos-latest" },
           "tvossimulator": { "runner": "macos-latest" }
         }
+      },
+      "SPIRV-Cross": {
+        "path": "sources/SPIRV/Cross.Native",
+        "submodules": [
+          "eng/submodules/spirv-cross"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "osx": { "runner": "macos-latest" }
+        }
+      },
+      "SPIRV-Reflect": {
+        "path": "sources/SPIRV/Cross.Reflect",
+        "submodules": [
+          "eng/submodules/spirv-reflect"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "osx": { "runner": "macos-latest" }
+        }
+      },
+      "SPIRV-Tools": {
+        "path": "sources/SPIRV/Tools.Native",
+        "submodules": [
+          "eng/submodules/spirv-tools"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "osx": { "runner": "macos-latest" }
+        }
       }
     }
   },
