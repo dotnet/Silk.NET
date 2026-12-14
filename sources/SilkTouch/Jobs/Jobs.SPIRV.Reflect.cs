@@ -77,6 +77,23 @@ internal static partial class Jobs
                                         "Flags"
                                     );
                                 }
+
+                                var vendorSuffixesMatch = SpirvBindings
+                                    .VendorSuffixes()
+                                    .Match(name);
+                                if (
+                                    vendorSuffixesMatch.Success
+                                    && !SpirvBindings.NotVendorSuffixes().IsMatch(name)
+                                )
+                                {
+                                    name = name[..^vendorSuffixesMatch.Groups["Suffix"].Length];
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        NameAffixes.KhronosVendor,
+                                        vendorSuffixesMatch.Groups["Suffix"].Value
+                                    );
+                                }
                             },
                         }
                     )

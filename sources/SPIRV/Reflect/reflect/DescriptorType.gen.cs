@@ -45,5 +45,5 @@ public enum DescriptorType
     InputAttachment = 10,
 
     [NativeName("SPV_REFLECT_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR")]
-    AccelerationStructureKhr = 1000150000,
+    AccelerationStructureKHR = 1000150000,
 }
