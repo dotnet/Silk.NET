@@ -39,7 +39,7 @@ try {
           & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch arm64 -SkipAutomaticLocation
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
           New-Item -ItemType Directory -Force runtimes/win-arm64/native
-          Copy-Item (Get-ChildItem build/bin/assimp-*-mt.dll) runtimes/win-arm64/native/Assimp64.dll
+          Copy-Item build/spirv-cross-c-shared.dll  runtimes/win-arm64/native/spirv-cross.dll
         }
 
         "win-x64" {
@@ -47,7 +47,7 @@ try {
           & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch amd64 -SkipAutomaticLocation
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
           New-Item -ItemType Directory -Force runtimes/win-x64/native
-          Copy-Item (Get-ChildItem build/bin/assimp-*-mt.dll) runtimes/win-x64/native/Assimp64.dll
+          Copy-Item build/spirv-cross-c-shared.dll  runtimes/win-x64/native/spirv-cross.dll
         }
       }
     }
@@ -60,21 +60,21 @@ try {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-aarch64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm64/native
-          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-arm64/native/libspirv-cross.dll
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-arm64/native/libspirv-cross.so
         }
 
         "linux-arm" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm/native
-          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-arm/native/libspirv-cross.dll
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-arm/native/libspirv-cross.so
         }
 
         "linux-x64" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-x86_64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-x64/native
-          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-x64/native/libspirv-cross.dll
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-x64/native/libspirv-cross.so
         }
       }
     }
@@ -85,7 +85,7 @@ try {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
           New-Item -ItemType Directory -Force runtimes/osx/native
-          Copy-Item build/bin/libassimp.dylib runtimes/osx/native
+          Copy-Item build/libspirv-cross-c-shared.dylib  runtimes/osx/native/libspirv-cross.dylib
         }
       }
     }
