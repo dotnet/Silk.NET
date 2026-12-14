@@ -51,6 +51,7 @@ internal static partial class Jobs
                             ],
                         }
                     )
+                    .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["spv", "spvc"] })
                     .IdentifyAffixes(
                         new()
                         {
@@ -85,7 +86,6 @@ internal static partial class Jobs
                             },
                         }
                     )
-                    .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["spv", "spvc"] })
                     .PrettifyNames(
                         new()
                         {

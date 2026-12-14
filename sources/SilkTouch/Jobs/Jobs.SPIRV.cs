@@ -50,6 +50,17 @@ internal static partial class Jobs
                             ],
                         }
                     )
+                    .IdentifySharedPrefixes(
+                        new()
+                        {
+                            GlobalPrefixHints = ["spv"],
+                            PrefixOverrides = new Dictionary<string, string>()
+                            {
+                                [""] = "Spv",
+                                ["SpvPackedVectorFormat_"] = "SpvPackedVectorFormatPackedVector",
+                            },
+                        }
+                    )
                     .IdentifyAffixes(
                         new()
                         {
@@ -88,17 +99,6 @@ internal static partial class Jobs
                             },
                         }
                     )
-                    .IdentifySharedPrefixes(
-                        new()
-                        {
-                            GlobalPrefixHints = ["spv"],
-                            PrefixOverrides = new Dictionary<string, string>()
-                            {
-                                [""] = "Spv",
-                                ["SpvPackedVectorFormat_"] = "SpvPackedVectorFormatPackedVector",
-                            },
-                        }
-                    )
                     .PrettifyNames(
                         new()
                         {
@@ -110,6 +110,7 @@ internal static partial class Jobs
                             {
                                 [NameAffixes.KhronosVendor] = new() { Order = -1 },
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
+                                ["SpirvEnumMaskNoneMember"] = new() { Remove = true },
                             },
                         }
                     )
