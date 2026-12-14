@@ -16,7 +16,7 @@ try {
     "linux-arm",
     "linux-x64",
 
-    "osx",
+    "osx"
   )
 
   # Imports
