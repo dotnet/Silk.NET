@@ -23,5 +23,5 @@ public enum MemoryModel
     Vulkan = 3,
 
     [NativeName("SpvMemoryModelVulkanKHR")]
-    VulkanKhr = 3,
+    VulkanKHR = 3,
 }

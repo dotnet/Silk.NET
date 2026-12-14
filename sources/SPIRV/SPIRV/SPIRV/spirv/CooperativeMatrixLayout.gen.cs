@@ -11,14 +11,14 @@ namespace Silk.NET.SPIRV;
 public enum CooperativeMatrixLayout
 {
     [NativeName("SpvCooperativeMatrixLayoutRowMajorKHR")]
-    RowMajorKhr = 0,
+    RowMajorKHR = 0,
 
     [NativeName("SpvCooperativeMatrixLayoutColumnMajorKHR")]
-    ColumnMajorKhr = 1,
+    ColumnMajorKHR = 1,
 
     [NativeName("SpvCooperativeMatrixLayoutRowBlockedInterleavedARM")]
-    RowBlockedInterleavedArm = 4202,
+    RowBlockedInterleavedARM = 4202,
 
     [NativeName("SpvCooperativeMatrixLayoutColumnBlockedInterleavedARM")]
-    ColumnBlockedInterleavedArm = 4203,
+    ColumnBlockedInterleavedARM = 4203,
 }

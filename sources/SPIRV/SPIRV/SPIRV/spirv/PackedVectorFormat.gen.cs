@@ -14,5 +14,5 @@ public enum PackedVectorFormat
     Format4x8Bit = 0,
 
     [NativeName("SpvPackedVectorFormatPackedVectorFormat4x8BitKHR")]
-    Format4x8BitKhr = 0,
+    Format4x8BitKHR = 0,
 }

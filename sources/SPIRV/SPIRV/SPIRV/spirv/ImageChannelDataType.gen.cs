@@ -62,29 +62,29 @@ public enum ImageChannelDataType
     UnormInt101010x2 = 16,
 
     [NativeName("SpvImageChannelDataTypeUnormInt10X6EXT")]
-    UnormInt10x6Ext = 17,
+    UnormInt10x6EXT = 17,
 
     [NativeName("SpvImageChannelDataTypeUnsignedIntRaw10EXT")]
-    UnsignedIntRaw10Ext = 19,
+    UnsignedIntRaw10EXT = 19,
 
     [NativeName("SpvImageChannelDataTypeUnsignedIntRaw12EXT")]
-    UnsignedIntRaw12Ext = 20,
+    UnsignedIntRaw12EXT = 20,
 
     [NativeName("SpvImageChannelDataTypeUnormInt2_101010EXT")]
-    UnormInt2x101010Ext = 21,
+    UnormInt2x101010EXT = 21,
 
     [NativeName("SpvImageChannelDataTypeUnsignedInt10X6EXT")]
-    UnsignedInt10x6Ext = 22,
+    UnsignedInt10x6EXT = 22,
 
     [NativeName("SpvImageChannelDataTypeUnsignedInt12X4EXT")]
-    UnsignedInt12x4Ext = 23,
+    UnsignedInt12x4EXT = 23,
 
     [NativeName("SpvImageChannelDataTypeUnsignedInt14X2EXT")]
-    UnsignedInt14x2Ext = 24,
+    UnsignedInt14x2EXT = 24,
 
     [NativeName("SpvImageChannelDataTypeUnormInt12X4EXT")]
-    UnormInt12x4Ext = 25,
+    UnormInt12x4EXT = 25,
 
     [NativeName("SpvImageChannelDataTypeUnormInt14X2EXT")]
-    UnormInt14x2Ext = 26,
+    UnormInt14x2EXT = 26,
 }

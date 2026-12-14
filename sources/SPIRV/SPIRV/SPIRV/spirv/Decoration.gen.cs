@@ -152,7 +152,7 @@ public enum Decoration
     MaxByteOffsetId = 47,
 
     [NativeName("SpvDecorationSaturatedToLargestFloat8NormalConversionEXT")]
-    SaturatedToLargestFloat8NormalConversionExt = 4216,
+    SaturatedToLargestFloat8NormalConversionEXT = 4216,
 
     [NativeName("SpvDecorationNoSignedWrap")]
     NoSignedWrap = 4469,
@@ -161,49 +161,49 @@ public enum Decoration
     NoUnsignedWrap = 4470,
 
     [NativeName("SpvDecorationWeightTextureQCOM")]
-    WeightTextureQcom = 4487,
+    WeightTextureQCOM = 4487,
 
     [NativeName("SpvDecorationBlockMatchTextureQCOM")]
-    BlockMatchTextureQcom = 4488,
+    BlockMatchTextureQCOM = 4488,
 
     [NativeName("SpvDecorationBlockMatchSamplerQCOM")]
-    BlockMatchSamplerQcom = 4499,
+    BlockMatchSamplerQCOM = 4499,
 
     [NativeName("SpvDecorationExplicitInterpAMD")]
-    ExplicitInterpAmd = 4999,
+    ExplicitInterpAMD = 4999,
 
     [NativeName("SpvDecorationNodeSharesPayloadLimitsWithAMDX")]
-    NodeSharesPayloadLimitsWithAmdx = 5019,
+    NodeSharesPayloadLimitsWithAMDX = 5019,
 
     [NativeName("SpvDecorationNodeMaxPayloadsAMDX")]
-    NodeMaxPayloadsAmdx = 5020,
+    NodeMaxPayloadsAMDX = 5020,
 
     [NativeName("SpvDecorationTrackFinishWritingAMDX")]
-    TrackFinishWritingAmdx = 5078,
+    TrackFinishWritingAMDX = 5078,
 
     [NativeName("SpvDecorationPayloadNodeNameAMDX")]
-    PayloadNodeNameAmdx = 5091,
+    PayloadNodeNameAMDX = 5091,
 
     [NativeName("SpvDecorationPayloadNodeBaseIndexAMDX")]
-    PayloadNodeBaseIndexAmdx = 5098,
+    PayloadNodeBaseIndexAMDX = 5098,
 
     [NativeName("SpvDecorationPayloadNodeSparseArrayAMDX")]
-    PayloadNodeSparseArrayAmdx = 5099,
+    PayloadNodeSparseArrayAMDX = 5099,
 
     [NativeName("SpvDecorationPayloadNodeArraySizeAMDX")]
-    PayloadNodeArraySizeAmdx = 5100,
+    PayloadNodeArraySizeAMDX = 5100,
 
     [NativeName("SpvDecorationPayloadDispatchIndirectAMDX")]
-    PayloadDispatchIndirectAmdx = 5105,
+    PayloadDispatchIndirectAMDX = 5105,
 
     [NativeName("SpvDecorationArrayStrideIdEXT")]
-    ArrayStrideIdExt = 5124,
+    ArrayStrideIdEXT = 5124,
 
     [NativeName("SpvDecorationOffsetIdEXT")]
-    OffsetIdExt = 5125,
+    OffsetIdEXT = 5125,
 
     [NativeName("SpvDecorationUTFEncodedKHR")]
-    UtfEncodedKhr = 5145,
+    UtfEncodedKHR = 5145,
 
     [NativeName("SpvDecorationOverrideCoverageNV")]
     OverrideCoverageNV = 5248,
@@ -218,7 +218,7 @@ public enum Decoration
     SecondaryViewportRelativeNV = 5256,
 
     [NativeName("SpvDecorationPerPrimitiveEXT")]
-    PerPrimitiveExt = 5271,
+    PerPrimitiveEXT = 5271,
 
     [NativeName("SpvDecorationPerPrimitiveNV")]
     PerPrimitiveNV = 5271,
@@ -230,7 +230,7 @@ public enum Decoration
     PerTaskNV = 5273,
 
     [NativeName("SpvDecorationPerVertexKHR")]
-    PerVertexKhr = 5285,
+    PerVertexKHR = 5285,
 
     [NativeName("SpvDecorationPerVertexNV")]
     PerVertexNV = 5285,
@@ -239,19 +239,19 @@ public enum Decoration
     NonUniform = 5300,
 
     [NativeName("SpvDecorationNonUniformEXT")]
-    NonUniformExt = 5300,
+    NonUniformEXT = 5300,
 
     [NativeName("SpvDecorationRestrictPointer")]
     RestrictPointer = 5355,
 
     [NativeName("SpvDecorationRestrictPointerEXT")]
-    RestrictPointerExt = 5355,
+    RestrictPointerEXT = 5355,
 
     [NativeName("SpvDecorationAliasedPointer")]
     AliasedPointer = 5356,
 
     [NativeName("SpvDecorationAliasedPointerEXT")]
-    AliasedPointerExt = 5356,
+    AliasedPointerEXT = 5356,
 
     [NativeName("SpvDecorationMemberOffsetNV")]
     MemberOffsetNV = 5358,
@@ -260,7 +260,7 @@ public enum Decoration
     HitObjectShaderRecordBufferNV = 5386,
 
     [NativeName("SpvDecorationHitObjectShaderRecordBufferEXT")]
-    HitObjectShaderRecordBufferExt = 5389,
+    HitObjectShaderRecordBufferEXT = 5389,
 
     [NativeName("SpvDecorationBankNV")]
     BankNV = 5397,
@@ -278,329 +278,329 @@ public enum Decoration
     BoundImageNV = 5401,
 
     [NativeName("SpvDecorationSIMTCallINTEL")]
-    SimtCallIntel = 5599,
+    SimtCallINTEL = 5599,
 
     [NativeName("SpvDecorationReferencedIndirectlyINTEL")]
-    ReferencedIndirectlyIntel = 5602,
+    ReferencedIndirectlyINTEL = 5602,
 
     [NativeName("SpvDecorationClobberINTEL")]
-    ClobberIntel = 5607,
+    ClobberINTEL = 5607,
 
     [NativeName("SpvDecorationSideEffectsINTEL")]
-    SideEffectsIntel = 5608,
+    SideEffectsINTEL = 5608,
 
     [NativeName("SpvDecorationVectorComputeVariableINTEL")]
-    VectorComputeVariableIntel = 5624,
+    VectorComputeVariableINTEL = 5624,
 
     [NativeName("SpvDecorationFuncParamIOKindINTEL")]
-    FuncParamIOKindIntel = 5625,
+    FuncParamIOKindINTEL = 5625,
 
     [NativeName("SpvDecorationVectorComputeFunctionINTEL")]
-    VectorComputeFunctionIntel = 5626,
+    VectorComputeFunctionINTEL = 5626,
 
     [NativeName("SpvDecorationStackCallINTEL")]
-    StackCallIntel = 5627,
+    StackCallINTEL = 5627,
 
     [NativeName("SpvDecorationGlobalVariableOffsetINTEL")]
-    GlobalVariableOffsetIntel = 5628,
+    GlobalVariableOffsetINTEL = 5628,
 
     [NativeName("SpvDecorationCounterBuffer")]
     CounterBuffer = 5634,
 
     [NativeName("SpvDecorationHlslCounterBufferGOOGLE")]
-    HlslCounterBufferGoogle = 5634,
+    HlslCounterBufferGOOGLE = 5634,
 
     [NativeName("SpvDecorationHlslSemanticGOOGLE")]
-    HlslSemanticGoogle = 5635,
+    HlslSemanticGOOGLE = 5635,
 
     [NativeName("SpvDecorationUserSemantic")]
     UserSemantic = 5635,
 
     [NativeName("SpvDecorationUserTypeGOOGLE")]
-    UserTypeGoogle = 5636,
+    UserTypeGOOGLE = 5636,
 
     [NativeName("SpvDecorationFunctionRoundingModeINTEL")]
-    FunctionRoundingModeIntel = 5822,
+    FunctionRoundingModeINTEL = 5822,
 
     [NativeName("SpvDecorationFunctionDenormModeINTEL")]
-    FunctionDenormModeIntel = 5823,
+    FunctionDenormModeINTEL = 5823,
 
     [NativeName("SpvDecorationRegisterALTERA")]
-    RegisterAltera = 5825,
+    RegisterALTERA = 5825,
 
     [NativeName("SpvDecorationRegisterINTEL")]
-    RegisterIntel = 5825,
+    RegisterINTEL = 5825,
 
     [NativeName("SpvDecorationMemoryALTERA")]
-    MemoryAltera = 5826,
+    MemoryALTERA = 5826,
 
     [NativeName("SpvDecorationMemoryINTEL")]
-    MemoryIntel = 5826,
+    MemoryINTEL = 5826,
 
     [NativeName("SpvDecorationNumbanksALTERA")]
-    NumbanksAltera = 5827,
+    NumbanksALTERA = 5827,
 
     [NativeName("SpvDecorationNumbanksINTEL")]
-    NumbanksIntel = 5827,
+    NumbanksINTEL = 5827,
 
     [NativeName("SpvDecorationBankwidthALTERA")]
-    BankwidthAltera = 5828,
+    BankwidthALTERA = 5828,
 
     [NativeName("SpvDecorationBankwidthINTEL")]
-    BankwidthIntel = 5828,
+    BankwidthINTEL = 5828,
 
     [NativeName("SpvDecorationMaxPrivateCopiesALTERA")]
-    MaxPrivateCopiesAltera = 5829,
+    MaxPrivateCopiesALTERA = 5829,
 
     [NativeName("SpvDecorationMaxPrivateCopiesINTEL")]
-    MaxPrivateCopiesIntel = 5829,
+    MaxPrivateCopiesINTEL = 5829,
 
     [NativeName("SpvDecorationSinglepumpALTERA")]
-    SinglepumpAltera = 5830,
+    SinglepumpALTERA = 5830,
 
     [NativeName("SpvDecorationSinglepumpINTEL")]
-    SinglepumpIntel = 5830,
+    SinglepumpINTEL = 5830,
 
     [NativeName("SpvDecorationDoublepumpALTERA")]
-    DoublepumpAltera = 5831,
+    DoublepumpALTERA = 5831,
 
     [NativeName("SpvDecorationDoublepumpINTEL")]
-    DoublepumpIntel = 5831,
+    DoublepumpINTEL = 5831,
 
     [NativeName("SpvDecorationMaxReplicatesALTERA")]
-    MaxReplicatesAltera = 5832,
+    MaxReplicatesALTERA = 5832,
 
     [NativeName("SpvDecorationMaxReplicatesINTEL")]
-    MaxReplicatesIntel = 5832,
+    MaxReplicatesINTEL = 5832,
 
     [NativeName("SpvDecorationSimpleDualPortALTERA")]
-    SimpleDualPortAltera = 5833,
+    SimpleDualPortALTERA = 5833,
 
     [NativeName("SpvDecorationSimpleDualPortINTEL")]
-    SimpleDualPortIntel = 5833,
+    SimpleDualPortINTEL = 5833,
 
     [NativeName("SpvDecorationMergeALTERA")]
-    MergeAltera = 5834,
+    MergeALTERA = 5834,
 
     [NativeName("SpvDecorationMergeINTEL")]
-    MergeIntel = 5834,
+    MergeINTEL = 5834,
 
     [NativeName("SpvDecorationBankBitsALTERA")]
-    BankBitsAltera = 5835,
+    BankBitsALTERA = 5835,
 
     [NativeName("SpvDecorationBankBitsINTEL")]
-    BankBitsIntel = 5835,
+    BankBitsINTEL = 5835,
 
     [NativeName("SpvDecorationForcePow2DepthALTERA")]
-    ForcePow2DepthAltera = 5836,
+    ForcePow2DepthALTERA = 5836,
 
     [NativeName("SpvDecorationForcePow2DepthINTEL")]
-    ForcePow2DepthIntel = 5836,
+    ForcePow2DepthINTEL = 5836,
 
     [NativeName("SpvDecorationStridesizeALTERA")]
-    StridesizeAltera = 5883,
+    StridesizeALTERA = 5883,
 
     [NativeName("SpvDecorationStridesizeINTEL")]
-    StridesizeIntel = 5883,
+    StridesizeINTEL = 5883,
 
     [NativeName("SpvDecorationWordsizeALTERA")]
-    WordsizeAltera = 5884,
+    WordsizeALTERA = 5884,
 
     [NativeName("SpvDecorationWordsizeINTEL")]
-    WordsizeIntel = 5884,
+    WordsizeINTEL = 5884,
 
     [NativeName("SpvDecorationTrueDualPortALTERA")]
-    TrueDualPortAltera = 5885,
+    TrueDualPortALTERA = 5885,
 
     [NativeName("SpvDecorationTrueDualPortINTEL")]
-    TrueDualPortIntel = 5885,
+    TrueDualPortINTEL = 5885,
 
     [NativeName("SpvDecorationBurstCoalesceALTERA")]
-    BurstCoalesceAltera = 5899,
+    BurstCoalesceALTERA = 5899,
 
     [NativeName("SpvDecorationBurstCoalesceINTEL")]
-    BurstCoalesceIntel = 5899,
+    BurstCoalesceINTEL = 5899,
 
     [NativeName("SpvDecorationCacheSizeALTERA")]
-    CacheSizeAltera = 5900,
+    CacheSizeALTERA = 5900,
 
     [NativeName("SpvDecorationCacheSizeINTEL")]
-    CacheSizeIntel = 5900,
+    CacheSizeINTEL = 5900,
 
     [NativeName("SpvDecorationDontStaticallyCoalesceALTERA")]
-    DontStaticallyCoalesceAltera = 5901,
+    DontStaticallyCoalesceALTERA = 5901,
 
     [NativeName("SpvDecorationDontStaticallyCoalesceINTEL")]
-    DontStaticallyCoalesceIntel = 5901,
+    DontStaticallyCoalesceINTEL = 5901,
 
     [NativeName("SpvDecorationPrefetchALTERA")]
-    PrefetchAltera = 5902,
+    PrefetchALTERA = 5902,
 
     [NativeName("SpvDecorationPrefetchINTEL")]
-    PrefetchIntel = 5902,
+    PrefetchINTEL = 5902,
 
     [NativeName("SpvDecorationStallEnableALTERA")]
-    StallEnableAltera = 5905,
+    StallEnableALTERA = 5905,
 
     [NativeName("SpvDecorationStallEnableINTEL")]
-    StallEnableIntel = 5905,
+    StallEnableINTEL = 5905,
 
     [NativeName("SpvDecorationFuseLoopsInFunctionALTERA")]
-    FuseLoopsInFunctionAltera = 5907,
+    FuseLoopsInFunctionALTERA = 5907,
 
     [NativeName("SpvDecorationFuseLoopsInFunctionINTEL")]
-    FuseLoopsInFunctionIntel = 5907,
+    FuseLoopsInFunctionINTEL = 5907,
 
     [NativeName("SpvDecorationMathOpDSPModeALTERA")]
-    MathOpDspModeAltera = 5909,
+    MathOpDspModeALTERA = 5909,
 
     [NativeName("SpvDecorationMathOpDSPModeINTEL")]
-    MathOpDspModeIntel = 5909,
+    MathOpDspModeINTEL = 5909,
 
     [NativeName("SpvDecorationAliasScopeINTEL")]
-    AliasScopeIntel = 5914,
+    AliasScopeINTEL = 5914,
 
     [NativeName("SpvDecorationNoAliasINTEL")]
-    NoAliasIntel = 5915,
+    NoAliasINTEL = 5915,
 
     [NativeName("SpvDecorationInitiationIntervalALTERA")]
-    InitiationIntervalAltera = 5917,
+    InitiationIntervalALTERA = 5917,
 
     [NativeName("SpvDecorationInitiationIntervalINTEL")]
-    InitiationIntervalIntel = 5917,
+    InitiationIntervalINTEL = 5917,
 
     [NativeName("SpvDecorationMaxConcurrencyALTERA")]
-    MaxConcurrencyAltera = 5918,
+    MaxConcurrencyALTERA = 5918,
 
     [NativeName("SpvDecorationMaxConcurrencyINTEL")]
-    MaxConcurrencyIntel = 5918,
+    MaxConcurrencyINTEL = 5918,
 
     [NativeName("SpvDecorationPipelineEnableALTERA")]
-    PipelineEnableAltera = 5919,
+    PipelineEnableALTERA = 5919,
 
     [NativeName("SpvDecorationPipelineEnableINTEL")]
-    PipelineEnableIntel = 5919,
+    PipelineEnableINTEL = 5919,
 
     [NativeName("SpvDecorationBufferLocationALTERA")]
-    BufferLocationAltera = 5921,
+    BufferLocationALTERA = 5921,
 
     [NativeName("SpvDecorationBufferLocationINTEL")]
-    BufferLocationIntel = 5921,
+    BufferLocationINTEL = 5921,
 
     [NativeName("SpvDecorationIOPipeStorageALTERA")]
-    IOPipeStorageAltera = 5944,
+    IOPipeStorageALTERA = 5944,
 
     [NativeName("SpvDecorationIOPipeStorageINTEL")]
-    IOPipeStorageIntel = 5944,
+    IOPipeStorageINTEL = 5944,
 
     [NativeName("SpvDecorationFunctionFloatingPointModeINTEL")]
-    FunctionFloatingPointModeIntel = 6080,
+    FunctionFloatingPointModeINTEL = 6080,
 
     [NativeName("SpvDecorationSingleElementVectorINTEL")]
-    SingleElementVectorIntel = 6085,
+    SingleElementVectorINTEL = 6085,
 
     [NativeName("SpvDecorationVectorComputeCallableFunctionINTEL")]
-    VectorComputeCallableFunctionIntel = 6087,
+    VectorComputeCallableFunctionINTEL = 6087,
 
     [NativeName("SpvDecorationMediaBlockIOINTEL")]
-    MediaBlockIointel = 6140,
+    MediaBlockIOINTEL = 6140,
 
     [NativeName("SpvDecorationStallFreeALTERA")]
-    StallFreeAltera = 6151,
+    StallFreeALTERA = 6151,
 
     [NativeName("SpvDecorationStallFreeINTEL")]
-    StallFreeIntel = 6151,
+    StallFreeINTEL = 6151,
 
     [NativeName("SpvDecorationFPMaxErrorDecorationINTEL")]
-    FPMaxErrorDecorationIntel = 6170,
+    FPMaxErrorDecorationINTEL = 6170,
 
     [NativeName("SpvDecorationLatencyControlLabelALTERA")]
-    LatencyControlLabelAltera = 6172,
+    LatencyControlLabelALTERA = 6172,
 
     [NativeName("SpvDecorationLatencyControlLabelINTEL")]
-    LatencyControlLabelIntel = 6172,
+    LatencyControlLabelINTEL = 6172,
 
     [NativeName("SpvDecorationLatencyControlConstraintALTERA")]
-    LatencyControlConstraintAltera = 6173,
+    LatencyControlConstraintALTERA = 6173,
 
     [NativeName("SpvDecorationLatencyControlConstraintINTEL")]
-    LatencyControlConstraintIntel = 6173,
+    LatencyControlConstraintINTEL = 6173,
 
     [NativeName("SpvDecorationConduitKernelArgumentALTERA")]
-    ConduitKernelArgumentAltera = 6175,
+    ConduitKernelArgumentALTERA = 6175,
 
     [NativeName("SpvDecorationConduitKernelArgumentINTEL")]
-    ConduitKernelArgumentIntel = 6175,
+    ConduitKernelArgumentINTEL = 6175,
 
     [NativeName("SpvDecorationRegisterMapKernelArgumentALTERA")]
-    RegisterMapKernelArgumentAltera = 6176,
+    RegisterMapKernelArgumentALTERA = 6176,
 
     [NativeName("SpvDecorationRegisterMapKernelArgumentINTEL")]
-    RegisterMapKernelArgumentIntel = 6176,
+    RegisterMapKernelArgumentINTEL = 6176,
 
     [NativeName("SpvDecorationMMHostInterfaceAddressWidthALTERA")]
-    MMHostInterfaceAddressWidthAltera = 6177,
+    MMHostInterfaceAddressWidthALTERA = 6177,
 
     [NativeName("SpvDecorationMMHostInterfaceAddressWidthINTEL")]
-    MMHostInterfaceAddressWidthIntel = 6177,
+    MMHostInterfaceAddressWidthINTEL = 6177,
 
     [NativeName("SpvDecorationMMHostInterfaceDataWidthALTERA")]
-    MMHostInterfaceDataWidthAltera = 6178,
+    MMHostInterfaceDataWidthALTERA = 6178,
 
     [NativeName("SpvDecorationMMHostInterfaceDataWidthINTEL")]
-    MMHostInterfaceDataWidthIntel = 6178,
+    MMHostInterfaceDataWidthINTEL = 6178,
 
     [NativeName("SpvDecorationMMHostInterfaceLatencyALTERA")]
-    MMHostInterfaceLatencyAltera = 6179,
+    MMHostInterfaceLatencyALTERA = 6179,
 
     [NativeName("SpvDecorationMMHostInterfaceLatencyINTEL")]
-    MMHostInterfaceLatencyIntel = 6179,
+    MMHostInterfaceLatencyINTEL = 6179,
 
     [NativeName("SpvDecorationMMHostInterfaceReadWriteModeALTERA")]
-    MMHostInterfaceReadWriteModeAltera = 6180,
+    MMHostInterfaceReadWriteModeALTERA = 6180,
 
     [NativeName("SpvDecorationMMHostInterfaceReadWriteModeINTEL")]
-    MMHostInterfaceReadWriteModeIntel = 6180,
+    MMHostInterfaceReadWriteModeINTEL = 6180,
 
     [NativeName("SpvDecorationMMHostInterfaceMaxBurstALTERA")]
-    MMHostInterfaceMaxBurstAltera = 6181,
+    MMHostInterfaceMaxBurstALTERA = 6181,
 
     [NativeName("SpvDecorationMMHostInterfaceMaxBurstINTEL")]
-    MMHostInterfaceMaxBurstIntel = 6181,
+    MMHostInterfaceMaxBurstINTEL = 6181,
 
     [NativeName("SpvDecorationMMHostInterfaceWaitRequestALTERA")]
-    MMHostInterfaceWaitRequestAltera = 6182,
+    MMHostInterfaceWaitRequestALTERA = 6182,
 
     [NativeName("SpvDecorationMMHostInterfaceWaitRequestINTEL")]
-    MMHostInterfaceWaitRequestIntel = 6182,
+    MMHostInterfaceWaitRequestINTEL = 6182,
 
     [NativeName("SpvDecorationStableKernelArgumentALTERA")]
-    StableKernelArgumentAltera = 6183,
+    StableKernelArgumentALTERA = 6183,
 
     [NativeName("SpvDecorationStableKernelArgumentINTEL")]
-    StableKernelArgumentIntel = 6183,
+    StableKernelArgumentINTEL = 6183,
 
     [NativeName("SpvDecorationHostAccessINTEL")]
-    HostAccessIntel = 6188,
+    HostAccessINTEL = 6188,
 
     [NativeName("SpvDecorationInitModeALTERA")]
-    InitModeAltera = 6190,
+    InitModeALTERA = 6190,
 
     [NativeName("SpvDecorationInitModeINTEL")]
-    InitModeIntel = 6190,
+    InitModeINTEL = 6190,
 
     [NativeName("SpvDecorationImplementInRegisterMapALTERA")]
-    ImplementInRegisterMapAltera = 6191,
+    ImplementInRegisterMapALTERA = 6191,
 
     [NativeName("SpvDecorationImplementInRegisterMapINTEL")]
-    ImplementInRegisterMapIntel = 6191,
+    ImplementInRegisterMapINTEL = 6191,
 
     [NativeName("SpvDecorationConditionalINTEL")]
-    ConditionalIntel = 6247,
+    ConditionalINTEL = 6247,
 
     [NativeName("SpvDecorationCacheControlLoadINTEL")]
-    CacheControlLoadIntel = 6442,
+    CacheControlLoadINTEL = 6442,
 
     [NativeName("SpvDecorationCacheControlStoreINTEL")]
-    CacheControlStoreIntel = 6443,
+    CacheControlStoreINTEL = 6443,
 }

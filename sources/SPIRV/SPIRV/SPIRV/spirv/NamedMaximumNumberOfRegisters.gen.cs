@@ -11,5 +11,5 @@ namespace Silk.NET.SPIRV;
 public enum NamedMaximumNumberOfRegisters
 {
     [NativeName("SpvNamedMaximumNumberOfRegistersAutoINTEL")]
-    AutoIntel = 0,
+    AutoINTEL = 0,
 }

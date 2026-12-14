@@ -38,44 +38,44 @@ public enum ExecutionModel
     MeshNV = 5268,
 
     [NativeName("SpvExecutionModelRayGenerationKHR")]
-    RayGenerationKhr = 5313,
+    RayGenerationKHR = 5313,
 
     [NativeName("SpvExecutionModelRayGenerationNV")]
     RayGenerationNV = 5313,
 
     [NativeName("SpvExecutionModelIntersectionKHR")]
-    IntersectionKhr = 5314,
+    IntersectionKHR = 5314,
 
     [NativeName("SpvExecutionModelIntersectionNV")]
     IntersectionNV = 5314,
 
     [NativeName("SpvExecutionModelAnyHitKHR")]
-    AnyHitKhr = 5315,
+    AnyHitKHR = 5315,
 
     [NativeName("SpvExecutionModelAnyHitNV")]
     AnyHitNV = 5315,
 
     [NativeName("SpvExecutionModelClosestHitKHR")]
-    ClosestHitKhr = 5316,
+    ClosestHitKHR = 5316,
 
     [NativeName("SpvExecutionModelClosestHitNV")]
     ClosestHitNV = 5316,
 
     [NativeName("SpvExecutionModelMissKHR")]
-    MissKhr = 5317,
+    MissKHR = 5317,
 
     [NativeName("SpvExecutionModelMissNV")]
     MissNV = 5317,
 
     [NativeName("SpvExecutionModelCallableKHR")]
-    CallableKhr = 5318,
+    CallableKHR = 5318,
 
     [NativeName("SpvExecutionModelCallableNV")]
     CallableNV = 5318,
 
     [NativeName("SpvExecutionModelTaskEXT")]
-    TaskExt = 5364,
+    TaskEXT = 5364,
 
     [NativeName("SpvExecutionModelMeshEXT")]
-    MeshExt = 5365,
+    MeshEXT = 5365,
 }

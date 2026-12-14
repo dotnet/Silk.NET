@@ -11,14 +11,14 @@ namespace Silk.NET.SPIRV;
 public enum HostAccessQualifier
 {
     [NativeName("SpvHostAccessQualifierNoneINTEL")]
-    NoneIntel = 0,
+    NoneINTEL = 0,
 
     [NativeName("SpvHostAccessQualifierReadINTEL")]
-    ReadIntel = 1,
+    ReadINTEL = 1,
 
     [NativeName("SpvHostAccessQualifierWriteINTEL")]
-    WriteIntel = 2,
+    WriteINTEL = 2,
 
     [NativeName("SpvHostAccessQualifierReadWriteINTEL")]
-    ReadWriteIntel = 3,
+    ReadWriteINTEL = 3,
 }

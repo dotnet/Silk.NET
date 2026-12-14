@@ -23,19 +23,19 @@ public enum GroupOperation
     ClusteredReduce = 3,
 
     [NativeName("SpvGroupOperationPartitionedReduceEXT")]
-    PartitionedReduceExt = 6,
+    PartitionedReduceEXT = 6,
 
     [NativeName("SpvGroupOperationPartitionedReduceNV")]
     PartitionedReduceNV = 6,
 
     [NativeName("SpvGroupOperationPartitionedInclusiveScanEXT")]
-    PartitionedInclusiveScanExt = 7,
+    PartitionedInclusiveScanEXT = 7,
 
     [NativeName("SpvGroupOperationPartitionedInclusiveScanNV")]
     PartitionedInclusiveScanNV = 7,
 
     [NativeName("SpvGroupOperationPartitionedExclusiveScanEXT")]
-    PartitionedExclusiveScanExt = 8,
+    PartitionedExclusiveScanEXT = 8,
 
     [NativeName("SpvGroupOperationPartitionedExclusiveScanNV")]
     PartitionedExclusiveScanNV = 8,

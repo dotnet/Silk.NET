@@ -125,16 +125,16 @@ public enum ExecutionMode
     LocalSizeHintId = 39,
 
     [NativeName("SpvExecutionModeNonCoherentColorAttachmentReadEXT")]
-    NonCoherentColorAttachmentReadExt = 4169,
+    NonCoherentColorAttachmentReadEXT = 4169,
 
     [NativeName("SpvExecutionModeNonCoherentDepthAttachmentReadEXT")]
-    NonCoherentDepthAttachmentReadExt = 4170,
+    NonCoherentDepthAttachmentReadEXT = 4170,
 
     [NativeName("SpvExecutionModeNonCoherentStencilAttachmentReadEXT")]
-    NonCoherentStencilAttachmentReadExt = 4171,
+    NonCoherentStencilAttachmentReadEXT = 4171,
 
     [NativeName("SpvExecutionModeSubgroupUniformControlFlowKHR")]
-    SubgroupUniformControlFlowKhr = 4421,
+    SubgroupUniformControlFlowKHR = 4421,
 
     [NativeName("SpvExecutionModePostDepthCoverage")]
     PostDepthCoverage = 4446,
@@ -155,167 +155,167 @@ public enum ExecutionMode
     RoundingModeRtz = 4463,
 
     [NativeName("SpvExecutionModeNonCoherentTileAttachmentReadQCOM")]
-    NonCoherentTileAttachmentReadQcom = 4489,
+    NonCoherentTileAttachmentReadQCOM = 4489,
 
     [NativeName("SpvExecutionModeTileShadingRateQCOM")]
-    TileShadingRateQcom = 4490,
+    TileShadingRateQCOM = 4490,
 
     [NativeName("SpvExecutionModeEarlyAndLateFragmentTestsAMD")]
-    EarlyAndLateFragmentTestsAmd = 5017,
+    EarlyAndLateFragmentTestsAMD = 5017,
 
     [NativeName("SpvExecutionModeStencilRefReplacingEXT")]
-    StencilRefReplacingExt = 5027,
+    StencilRefReplacingEXT = 5027,
 
     [NativeName("SpvExecutionModeCoalescingAMDX")]
-    CoalescingAmdx = 5069,
+    CoalescingAMDX = 5069,
 
     [NativeName("SpvExecutionModeIsApiEntryAMDX")]
-    IsApiEntryAmdx = 5070,
+    IsApiEntryAMDX = 5070,
 
     [NativeName("SpvExecutionModeMaxNodeRecursionAMDX")]
-    MaxNodeRecursionAmdx = 5071,
+    MaxNodeRecursionAMDX = 5071,
 
     [NativeName("SpvExecutionModeStaticNumWorkgroupsAMDX")]
-    StaticNumWorkgroupsAmdx = 5072,
+    StaticNumWorkgroupsAMDX = 5072,
 
     [NativeName("SpvExecutionModeShaderIndexAMDX")]
-    ShaderIndexAmdx = 5073,
+    ShaderIndexAMDX = 5073,
 
     [NativeName("SpvExecutionModeMaxNumWorkgroupsAMDX")]
-    MaxNumWorkgroupsAmdx = 5077,
+    MaxNumWorkgroupsAMDX = 5077,
 
     [NativeName("SpvExecutionModeStencilRefUnchangedFrontAMD")]
-    StencilRefUnchangedFrontAmd = 5079,
+    StencilRefUnchangedFrontAMD = 5079,
 
     [NativeName("SpvExecutionModeStencilRefGreaterFrontAMD")]
-    StencilRefGreaterFrontAmd = 5080,
+    StencilRefGreaterFrontAMD = 5080,
 
     [NativeName("SpvExecutionModeStencilRefLessFrontAMD")]
-    StencilRefLessFrontAmd = 5081,
+    StencilRefLessFrontAMD = 5081,
 
     [NativeName("SpvExecutionModeStencilRefUnchangedBackAMD")]
-    StencilRefUnchangedBackAmd = 5082,
+    StencilRefUnchangedBackAMD = 5082,
 
     [NativeName("SpvExecutionModeStencilRefGreaterBackAMD")]
-    StencilRefGreaterBackAmd = 5083,
+    StencilRefGreaterBackAMD = 5083,
 
     [NativeName("SpvExecutionModeStencilRefLessBackAMD")]
-    StencilRefLessBackAmd = 5084,
+    StencilRefLessBackAMD = 5084,
 
     [NativeName("SpvExecutionModeQuadDerivativesKHR")]
-    QuadDerivativesKhr = 5088,
+    QuadDerivativesKHR = 5088,
 
     [NativeName("SpvExecutionModeRequireFullQuadsKHR")]
-    RequireFullQuadsKhr = 5089,
+    RequireFullQuadsKHR = 5089,
 
     [NativeName("SpvExecutionModeSharesInputWithAMDX")]
-    SharesInputWithAmdx = 5102,
+    SharesInputWithAMDX = 5102,
 
     [NativeName("SpvExecutionModeArithmeticPoisonKHR")]
-    ArithmeticPoisonKhr = 5157,
+    ArithmeticPoisonKHR = 5157,
 
     [NativeName("SpvExecutionModeOutputLinesEXT")]
-    OutputLinesExt = 5269,
+    OutputLinesEXT = 5269,
 
     [NativeName("SpvExecutionModeOutputLinesNV")]
     OutputLinesNV = 5269,
 
     [NativeName("SpvExecutionModeOutputPrimitivesEXT")]
-    OutputPrimitivesExt = 5270,
+    OutputPrimitivesEXT = 5270,
 
     [NativeName("SpvExecutionModeOutputPrimitivesNV")]
     OutputPrimitivesNV = 5270,
 
     [NativeName("SpvExecutionModeDerivativeGroupQuadsKHR")]
-    DerivativeGroupQuadsKhr = 5289,
+    DerivativeGroupQuadsKHR = 5289,
 
     [NativeName("SpvExecutionModeDerivativeGroupQuadsNV")]
     DerivativeGroupQuadsNV = 5289,
 
     [NativeName("SpvExecutionModeDerivativeGroupLinearKHR")]
-    DerivativeGroupLinearKhr = 5290,
+    DerivativeGroupLinearKHR = 5290,
 
     [NativeName("SpvExecutionModeDerivativeGroupLinearNV")]
     DerivativeGroupLinearNV = 5290,
 
     [NativeName("SpvExecutionModeOutputTrianglesEXT")]
-    OutputTrianglesExt = 5298,
+    OutputTrianglesEXT = 5298,
 
     [NativeName("SpvExecutionModeOutputTrianglesNV")]
     OutputTrianglesNV = 5298,
 
     [NativeName("SpvExecutionModePixelInterlockOrderedEXT")]
-    PixelInterlockOrderedExt = 5366,
+    PixelInterlockOrderedEXT = 5366,
 
     [NativeName("SpvExecutionModePixelInterlockUnorderedEXT")]
-    PixelInterlockUnorderedExt = 5367,
+    PixelInterlockUnorderedEXT = 5367,
 
     [NativeName("SpvExecutionModeSampleInterlockOrderedEXT")]
-    SampleInterlockOrderedExt = 5368,
+    SampleInterlockOrderedEXT = 5368,
 
     [NativeName("SpvExecutionModeSampleInterlockUnorderedEXT")]
-    SampleInterlockUnorderedExt = 5369,
+    SampleInterlockUnorderedEXT = 5369,
 
     [NativeName("SpvExecutionModeShadingRateInterlockOrderedEXT")]
-    ShadingRateInterlockOrderedExt = 5370,
+    ShadingRateInterlockOrderedEXT = 5370,
 
     [NativeName("SpvExecutionModeShadingRateInterlockUnorderedEXT")]
-    ShadingRateInterlockUnorderedExt = 5371,
+    ShadingRateInterlockUnorderedEXT = 5371,
 
     [NativeName("SpvExecutionModeShader64BitIndexingEXT")]
-    Shader64BitIndexingExt = 5427,
+    Shader64BitIndexingEXT = 5427,
 
     [NativeName("SpvExecutionModeSharedLocalMemorySizeINTEL")]
-    SharedLocalMemorySizeIntel = 5618,
+    SharedLocalMemorySizeINTEL = 5618,
 
     [NativeName("SpvExecutionModeRoundingModeRTPINTEL")]
-    RoundingModeRtpintel = 5620,
+    RoundingModeRtpINTEL = 5620,
 
     [NativeName("SpvExecutionModeRoundingModeRTNINTEL")]
-    RoundingModeRtnintel = 5621,
+    RoundingModeRtnINTEL = 5621,
 
     [NativeName("SpvExecutionModeFloatingPointModeALTINTEL")]
-    FloatingPointModeAltintel = 5622,
+    FloatingPointModeAltINTEL = 5622,
 
     [NativeName("SpvExecutionModeFloatingPointModeIEEEINTEL")]
-    FloatingPointModeIeeeintel = 5623,
+    FloatingPointModeIeeeINTEL = 5623,
 
     [NativeName("SpvExecutionModeMaxWorkgroupSizeINTEL")]
-    MaxWorkgroupSizeIntel = 5893,
+    MaxWorkgroupSizeINTEL = 5893,
 
     [NativeName("SpvExecutionModeMaxWorkDimINTEL")]
-    MaxWorkDimIntel = 5894,
+    MaxWorkDimINTEL = 5894,
 
     [NativeName("SpvExecutionModeNoGlobalOffsetINTEL")]
-    NoGlobalOffsetIntel = 5895,
+    NoGlobalOffsetINTEL = 5895,
 
     [NativeName("SpvExecutionModeNumSIMDWorkitemsINTEL")]
-    NumSimdWorkitemsIntel = 5896,
+    NumSimdWorkitemsINTEL = 5896,
 
     [NativeName("SpvExecutionModeSchedulerTargetFmaxMhzINTEL")]
-    SchedulerTargetFmaxMhzIntel = 5903,
+    SchedulerTargetFmaxMhzINTEL = 5903,
 
     [NativeName("SpvExecutionModeMaximallyReconvergesKHR")]
-    MaximallyReconvergesKhr = 6023,
+    MaximallyReconvergesKHR = 6023,
 
     [NativeName("SpvExecutionModeFPFastMathDefault")]
     FPFastMathDefault = 6028,
 
     [NativeName("SpvExecutionModeStreamingInterfaceINTEL")]
-    StreamingInterfaceIntel = 6154,
+    StreamingInterfaceINTEL = 6154,
 
     [NativeName("SpvExecutionModeRegisterMapInterfaceINTEL")]
-    RegisterMapInterfaceIntel = 6160,
+    RegisterMapInterfaceINTEL = 6160,
 
     [NativeName("SpvExecutionModeNamedBarrierCountINTEL")]
-    NamedBarrierCountIntel = 6417,
+    NamedBarrierCountINTEL = 6417,
 
     [NativeName("SpvExecutionModeMaximumRegistersINTEL")]
-    MaximumRegistersIntel = 6461,
+    MaximumRegistersINTEL = 6461,
 
     [NativeName("SpvExecutionModeMaximumRegistersIdINTEL")]
-    MaximumRegistersIdIntel = 6462,
+    MaximumRegistersIdINTEL = 6462,
 
     [NativeName("SpvExecutionModeNamedMaximumRegistersINTEL")]
-    NamedMaximumRegistersIntel = 6463,
+    NamedMaximumRegistersINTEL = 6463,
 }

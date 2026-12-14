@@ -50,46 +50,46 @@ public enum StorageClass
     StorageBuffer = 12,
 
     [NativeName("SpvStorageClassTileImageEXT")]
-    TileImageExt = 4172,
+    TileImageEXT = 4172,
 
     [NativeName("SpvStorageClassTileAttachmentQCOM")]
-    TileAttachmentQcom = 4491,
+    TileAttachmentQCOM = 4491,
 
     [NativeName("SpvStorageClassNodePayloadAMDX")]
-    NodePayloadAmdx = 5068,
+    NodePayloadAMDX = 5068,
 
     [NativeName("SpvStorageClassCallableDataKHR")]
-    CallableDataKhr = 5328,
+    CallableDataKHR = 5328,
 
     [NativeName("SpvStorageClassCallableDataNV")]
     CallableDataNV = 5328,
 
     [NativeName("SpvStorageClassIncomingCallableDataKHR")]
-    IncomingCallableDataKhr = 5329,
+    IncomingCallableDataKHR = 5329,
 
     [NativeName("SpvStorageClassIncomingCallableDataNV")]
     IncomingCallableDataNV = 5329,
 
     [NativeName("SpvStorageClassRayPayloadKHR")]
-    RayPayloadKhr = 5338,
+    RayPayloadKHR = 5338,
 
     [NativeName("SpvStorageClassRayPayloadNV")]
     RayPayloadNV = 5338,
 
     [NativeName("SpvStorageClassHitAttributeKHR")]
-    HitAttributeKhr = 5339,
+    HitAttributeKHR = 5339,
 
     [NativeName("SpvStorageClassHitAttributeNV")]
     HitAttributeNV = 5339,
 
     [NativeName("SpvStorageClassIncomingRayPayloadKHR")]
-    IncomingRayPayloadKhr = 5342,
+    IncomingRayPayloadKHR = 5342,
 
     [NativeName("SpvStorageClassIncomingRayPayloadNV")]
     IncomingRayPayloadNV = 5342,
 
     [NativeName("SpvStorageClassShaderRecordBufferKHR")]
-    ShaderRecordBufferKhr = 5343,
+    ShaderRecordBufferKHR = 5343,
 
     [NativeName("SpvStorageClassShaderRecordBufferNV")]
     ShaderRecordBufferNV = 5343,
@@ -98,29 +98,29 @@ public enum StorageClass
     PhysicalStorageBuffer = 5349,
 
     [NativeName("SpvStorageClassPhysicalStorageBufferEXT")]
-    PhysicalStorageBufferExt = 5349,
+    PhysicalStorageBufferEXT = 5349,
 
     [NativeName("SpvStorageClassHitObjectAttributeNV")]
     HitObjectAttributeNV = 5385,
 
     [NativeName("SpvStorageClassTaskPayloadWorkgroupEXT")]
-    TaskPayloadWorkgroupExt = 5402,
+    TaskPayloadWorkgroupEXT = 5402,
 
     [NativeName("SpvStorageClassHitObjectAttributeEXT")]
-    HitObjectAttributeExt = 5411,
+    HitObjectAttributeEXT = 5411,
 
     [NativeName("SpvStorageClassCodeSectionINTEL")]
-    CodeSectionIntel = 5605,
+    CodeSectionINTEL = 5605,
 
     [NativeName("SpvStorageClassDeviceOnlyALTERA")]
-    DeviceOnlyAltera = 5936,
+    DeviceOnlyALTERA = 5936,
 
     [NativeName("SpvStorageClassDeviceOnlyINTEL")]
-    DeviceOnlyIntel = 5936,
+    DeviceOnlyINTEL = 5936,
 
     [NativeName("SpvStorageClassHostOnlyALTERA")]
-    HostOnlyAltera = 5937,
+    HostOnlyALTERA = 5937,
 
     [NativeName("SpvStorageClassHostOnlyINTEL")]
-    HostOnlyIntel = 5937,
+    HostOnlyINTEL = 5937,
 }

@@ -11,11 +11,11 @@ namespace Silk.NET.SPIRV;
 public enum FPEncoding
 {
     [NativeName("SpvFPEncodingBFloat16KHR")]
-    BFloat16Khr = 0,
+    BFloat16KHR = 0,
 
     [NativeName("SpvFPEncodingFloat8E4M3EXT")]
-    Float8E4M3Ext = 4214,
+    Float8E4M3EXT = 4214,
 
     [NativeName("SpvFPEncodingFloat8E5M2EXT")]
-    Float8E5M2Ext = 4215,
+    Float8E5M2EXT = 4215,
 }

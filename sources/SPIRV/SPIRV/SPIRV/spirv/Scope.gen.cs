@@ -29,8 +29,8 @@ public enum Scope
     QueueFamily = 5,
 
     [NativeName("SpvScopeQueueFamilyKHR")]
-    QueueFamilyKhr = 5,
+    QueueFamilyKHR = 5,
 
     [NativeName("SpvScopeShaderCallKHR")]
-    ShaderCallKhr = 6,
+    ShaderCallKHR = 6,
 }

@@ -1043,328 +1043,328 @@ public enum Op
     PtrDiff = 403,
 
     [NativeName("SpvOpColorAttachmentReadEXT")]
-    ColorAttachmentReadExt = 4160,
+    ColorAttachmentReadEXT = 4160,
 
     [NativeName("SpvOpDepthAttachmentReadEXT")]
-    DepthAttachmentReadExt = 4161,
+    DepthAttachmentReadEXT = 4161,
 
     [NativeName("SpvOpStencilAttachmentReadEXT")]
-    StencilAttachmentReadExt = 4162,
+    StencilAttachmentReadEXT = 4162,
 
     [NativeName("SpvOpTypeTensorARM")]
-    TypeTensorArm = 4163,
+    TypeTensorARM = 4163,
 
     [NativeName("SpvOpTensorReadARM")]
-    TensorReadArm = 4164,
+    TensorReadARM = 4164,
 
     [NativeName("SpvOpTensorWriteARM")]
-    TensorWriteArm = 4165,
+    TensorWriteARM = 4165,
 
     [NativeName("SpvOpTensorQuerySizeARM")]
-    TensorQuerySizeArm = 4166,
+    TensorQuerySizeARM = 4166,
 
     [NativeName("SpvOpGraphConstantARM")]
-    GraphConstantArm = 4181,
+    GraphConstantARM = 4181,
 
     [NativeName("SpvOpGraphEntryPointARM")]
-    GraphEntryPointArm = 4182,
+    GraphEntryPointARM = 4182,
 
     [NativeName("SpvOpGraphARM")]
-    GraphArm = 4183,
+    GraphARM = 4183,
 
     [NativeName("SpvOpGraphInputARM")]
-    GraphInputArm = 4184,
+    GraphInputARM = 4184,
 
     [NativeName("SpvOpGraphSetOutputARM")]
-    GraphSetOutputArm = 4185,
+    GraphSetOutputARM = 4185,
 
     [NativeName("SpvOpGraphEndARM")]
-    GraphEndArm = 4186,
+    GraphEndARM = 4186,
 
     [NativeName("SpvOpTypeGraphARM")]
-    TypeGraphArm = 4190,
+    TypeGraphARM = 4190,
 
     [NativeName("SpvOpTerminateInvocation")]
     TerminateInvocation = 4416,
 
     [NativeName("SpvOpTypeUntypedPointerKHR")]
-    TypeUntypedPointerKhr = 4417,
+    TypeUntypedPointerKHR = 4417,
 
     [NativeName("SpvOpUntypedVariableKHR")]
-    UntypedVariableKhr = 4418,
+    UntypedVariableKHR = 4418,
 
     [NativeName("SpvOpUntypedAccessChainKHR")]
-    UntypedAccessChainKhr = 4419,
+    UntypedAccessChainKHR = 4419,
 
     [NativeName("SpvOpUntypedInBoundsAccessChainKHR")]
-    UntypedInBoundsAccessChainKhr = 4420,
+    UntypedInBoundsAccessChainKHR = 4420,
 
     [NativeName("SpvOpSubgroupBallotKHR")]
-    SubgroupBallotKhr = 4421,
+    SubgroupBallotKHR = 4421,
 
     [NativeName("SpvOpSubgroupFirstInvocationKHR")]
-    SubgroupFirstInvocationKhr = 4422,
+    SubgroupFirstInvocationKHR = 4422,
 
     [NativeName("SpvOpUntypedPtrAccessChainKHR")]
-    UntypedPtrAccessChainKhr = 4423,
+    UntypedPtrAccessChainKHR = 4423,
 
     [NativeName("SpvOpUntypedInBoundsPtrAccessChainKHR")]
-    UntypedInBoundsPtrAccessChainKhr = 4424,
+    UntypedInBoundsPtrAccessChainKHR = 4424,
 
     [NativeName("SpvOpUntypedArrayLengthKHR")]
-    UntypedArrayLengthKhr = 4425,
+    UntypedArrayLengthKHR = 4425,
 
     [NativeName("SpvOpUntypedPrefetchKHR")]
-    UntypedPrefetchKhr = 4426,
+    UntypedPrefetchKHR = 4426,
 
     [NativeName("SpvOpFmaKHR")]
-    FmaKhr = 4427,
+    FmaKHR = 4427,
 
     [NativeName("SpvOpSubgroupAllKHR")]
-    SubgroupAllKhr = 4428,
+    SubgroupAllKHR = 4428,
 
     [NativeName("SpvOpSubgroupAnyKHR")]
-    SubgroupAnyKhr = 4429,
+    SubgroupAnyKHR = 4429,
 
     [NativeName("SpvOpSubgroupAllEqualKHR")]
-    SubgroupAllEqualKhr = 4430,
+    SubgroupAllEqualKHR = 4430,
 
     [NativeName("SpvOpGroupNonUniformRotateKHR")]
-    GroupNonUniformRotateKhr = 4431,
+    GroupNonUniformRotateKHR = 4431,
 
     [NativeName("SpvOpSubgroupReadInvocationKHR")]
-    SubgroupReadInvocationKhr = 4432,
+    SubgroupReadInvocationKHR = 4432,
 
     [NativeName("SpvOpExtInstWithForwardRefsKHR")]
-    ExtInstWithForwardRefsKhr = 4433,
+    ExtInstWithForwardRefsKHR = 4433,
 
     [NativeName("SpvOpUntypedGroupAsyncCopyKHR")]
-    UntypedGroupAsyncCopyKhr = 4434,
+    UntypedGroupAsyncCopyKHR = 4434,
 
     [NativeName("SpvOpTraceRayKHR")]
-    TraceRayKhr = 4445,
+    TraceRayKHR = 4445,
 
     [NativeName("SpvOpExecuteCallableKHR")]
-    ExecuteCallableKhr = 4446,
+    ExecuteCallableKHR = 4446,
 
     [NativeName("SpvOpConvertUToAccelerationStructureKHR")]
-    ConvertUToAccelerationStructureKhr = 4447,
+    ConvertUToAccelerationStructureKHR = 4447,
 
     [NativeName("SpvOpIgnoreIntersectionKHR")]
-    IgnoreIntersectionKhr = 4448,
+    IgnoreIntersectionKHR = 4448,
 
     [NativeName("SpvOpTerminateRayKHR")]
-    TerminateRayKhr = 4449,
+    TerminateRayKHR = 4449,
 
     [NativeName("SpvOpSDot")]
     SDot = 4450,
 
     [NativeName("SpvOpSDotKHR")]
-    SDotKhr = 4450,
+    SDotKHR = 4450,
 
     [NativeName("SpvOpUDot")]
     UDot = 4451,
 
     [NativeName("SpvOpUDotKHR")]
-    UDotKhr = 4451,
+    UDotKHR = 4451,
 
     [NativeName("SpvOpSUDot")]
     SUDot = 4452,
 
     [NativeName("SpvOpSUDotKHR")]
-    SUDotKhr = 4452,
+    SUDotKHR = 4452,
 
     [NativeName("SpvOpSDotAccSat")]
     SDotAccSat = 4453,
 
     [NativeName("SpvOpSDotAccSatKHR")]
-    SDotAccSatKhr = 4453,
+    SDotAccSatKHR = 4453,
 
     [NativeName("SpvOpUDotAccSat")]
     UDotAccSat = 4454,
 
     [NativeName("SpvOpUDotAccSatKHR")]
-    UDotAccSatKhr = 4454,
+    UDotAccSatKHR = 4454,
 
     [NativeName("SpvOpSUDotAccSat")]
     SUDotAccSat = 4455,
 
     [NativeName("SpvOpSUDotAccSatKHR")]
-    SUDotAccSatKhr = 4455,
+    SUDotAccSatKHR = 4455,
 
     [NativeName("SpvOpTypeCooperativeMatrixKHR")]
-    TypeCooperativeMatrixKhr = 4456,
+    TypeCooperativeMatrixKHR = 4456,
 
     [NativeName("SpvOpCooperativeMatrixLoadKHR")]
-    CooperativeMatrixLoadKhr = 4457,
+    CooperativeMatrixLoadKHR = 4457,
 
     [NativeName("SpvOpCooperativeMatrixStoreKHR")]
-    CooperativeMatrixStoreKhr = 4458,
+    CooperativeMatrixStoreKHR = 4458,
 
     [NativeName("SpvOpCooperativeMatrixMulAddKHR")]
-    CooperativeMatrixMulAddKhr = 4459,
+    CooperativeMatrixMulAddKHR = 4459,
 
     [NativeName("SpvOpCooperativeMatrixLengthKHR")]
-    CooperativeMatrixLengthKhr = 4460,
+    CooperativeMatrixLengthKHR = 4460,
 
     [NativeName("SpvOpConstantCompositeReplicateEXT")]
-    ConstantCompositeReplicateExt = 4461,
+    ConstantCompositeReplicateEXT = 4461,
 
     [NativeName("SpvOpSpecConstantCompositeReplicateEXT")]
-    SpecConstantCompositeReplicateExt = 4462,
+    SpecConstantCompositeReplicateEXT = 4462,
 
     [NativeName("SpvOpCompositeConstructReplicateEXT")]
-    CompositeConstructReplicateExt = 4463,
+    CompositeConstructReplicateEXT = 4463,
 
     [NativeName("SpvOpTypeRayQueryKHR")]
-    TypeRayQueryKhr = 4472,
+    TypeRayQueryKHR = 4472,
 
     [NativeName("SpvOpRayQueryInitializeKHR")]
-    RayQueryInitializeKhr = 4473,
+    RayQueryInitializeKHR = 4473,
 
     [NativeName("SpvOpRayQueryTerminateKHR")]
-    RayQueryTerminateKhr = 4474,
+    RayQueryTerminateKHR = 4474,
 
     [NativeName("SpvOpRayQueryGenerateIntersectionKHR")]
-    RayQueryGenerateIntersectionKhr = 4475,
+    RayQueryGenerateIntersectionKHR = 4475,
 
     [NativeName("SpvOpRayQueryConfirmIntersectionKHR")]
-    RayQueryConfirmIntersectionKhr = 4476,
+    RayQueryConfirmIntersectionKHR = 4476,
 
     [NativeName("SpvOpRayQueryProceedKHR")]
-    RayQueryProceedKhr = 4477,
+    RayQueryProceedKHR = 4477,
 
     [NativeName("SpvOpRayQueryGetIntersectionTypeKHR")]
-    RayQueryGetIntersectionTypeKhr = 4479,
+    RayQueryGetIntersectionTypeKHR = 4479,
 
     [NativeName("SpvOpImageSampleWeightedQCOM")]
-    ImageSampleWeightedQcom = 4480,
+    ImageSampleWeightedQCOM = 4480,
 
     [NativeName("SpvOpImageBoxFilterQCOM")]
-    ImageBoxFilterQcom = 4481,
+    ImageBoxFilterQCOM = 4481,
 
     [NativeName("SpvOpImageBlockMatchSSDQCOM")]
-    ImageBlockMatchSsdqcom = 4482,
+    ImageBlockMatchSsdQCOM = 4482,
 
     [NativeName("SpvOpImageBlockMatchSADQCOM")]
-    ImageBlockMatchSadqcom = 4483,
+    ImageBlockMatchSadQCOM = 4483,
 
     [NativeName("SpvOpBitCastArrayQCOM")]
-    BitCastArrayQcom = 4497,
+    BitCastArrayQCOM = 4497,
 
     [NativeName("SpvOpImageBlockMatchWindowSSDQCOM")]
-    ImageBlockMatchWindowSsdqcom = 4500,
+    ImageBlockMatchWindowSsdQCOM = 4500,
 
     [NativeName("SpvOpImageBlockMatchWindowSADQCOM")]
-    ImageBlockMatchWindowSadqcom = 4501,
+    ImageBlockMatchWindowSadQCOM = 4501,
 
     [NativeName("SpvOpImageBlockMatchGatherSSDQCOM")]
-    ImageBlockMatchGatherSsdqcom = 4502,
+    ImageBlockMatchGatherSsdQCOM = 4502,
 
     [NativeName("SpvOpImageBlockMatchGatherSADQCOM")]
-    ImageBlockMatchGatherSadqcom = 4503,
+    ImageBlockMatchGatherSadQCOM = 4503,
 
     [NativeName("SpvOpCompositeConstructCoopMatQCOM")]
-    CompositeConstructCoopMatQcom = 4540,
+    CompositeConstructCoopMatQCOM = 4540,
 
     [NativeName("SpvOpCompositeExtractCoopMatQCOM")]
-    CompositeExtractCoopMatQcom = 4541,
+    CompositeExtractCoopMatQCOM = 4541,
 
     [NativeName("SpvOpExtractSubArrayQCOM")]
-    ExtractSubArrayQcom = 4542,
+    ExtractSubArrayQCOM = 4542,
 
     [NativeName("SpvOpGroupIAddNonUniformAMD")]
-    GroupIAddNonUniformAmd = 5000,
+    GroupIAddNonUniformAMD = 5000,
 
     [NativeName("SpvOpGroupFAddNonUniformAMD")]
-    GroupFAddNonUniformAmd = 5001,
+    GroupFAddNonUniformAMD = 5001,
 
     [NativeName("SpvOpGroupFMinNonUniformAMD")]
-    GroupFMinNonUniformAmd = 5002,
+    GroupFMinNonUniformAMD = 5002,
 
     [NativeName("SpvOpGroupUMinNonUniformAMD")]
-    GroupUMinNonUniformAmd = 5003,
+    GroupUMinNonUniformAMD = 5003,
 
     [NativeName("SpvOpGroupSMinNonUniformAMD")]
-    GroupSMinNonUniformAmd = 5004,
+    GroupSMinNonUniformAMD = 5004,
 
     [NativeName("SpvOpGroupFMaxNonUniformAMD")]
-    GroupFMaxNonUniformAmd = 5005,
+    GroupFMaxNonUniformAMD = 5005,
 
     [NativeName("SpvOpGroupUMaxNonUniformAMD")]
-    GroupUMaxNonUniformAmd = 5006,
+    GroupUMaxNonUniformAMD = 5006,
 
     [NativeName("SpvOpGroupSMaxNonUniformAMD")]
-    GroupSMaxNonUniformAmd = 5007,
+    GroupSMaxNonUniformAMD = 5007,
 
     [NativeName("SpvOpFragmentMaskFetchAMD")]
-    FragmentMaskFetchAmd = 5011,
+    FragmentMaskFetchAMD = 5011,
 
     [NativeName("SpvOpFragmentFetchAMD")]
-    FragmentFetchAmd = 5012,
+    FragmentFetchAMD = 5012,
 
     [NativeName("SpvOpReadClockKHR")]
-    ReadClockKhr = 5056,
+    ReadClockKHR = 5056,
 
     [NativeName("SpvOpAllocateNodePayloadsAMDX")]
-    AllocateNodePayloadsAmdx = 5074,
+    AllocateNodePayloadsAMDX = 5074,
 
     [NativeName("SpvOpEnqueueNodePayloadsAMDX")]
-    EnqueueNodePayloadsAmdx = 5075,
+    EnqueueNodePayloadsAMDX = 5075,
 
     [NativeName("SpvOpTypeNodePayloadArrayAMDX")]
-    TypeNodePayloadArrayAmdx = 5076,
+    TypeNodePayloadArrayAMDX = 5076,
 
     [NativeName("SpvOpFinishWritingNodePayloadAMDX")]
-    FinishWritingNodePayloadAmdx = 5078,
+    FinishWritingNodePayloadAMDX = 5078,
 
     [NativeName("SpvOpNodePayloadArrayLengthAMDX")]
-    NodePayloadArrayLengthAmdx = 5090,
+    NodePayloadArrayLengthAMDX = 5090,
 
     [NativeName("SpvOpIsNodePayloadValidAMDX")]
-    IsNodePayloadValidAmdx = 5101,
+    IsNodePayloadValidAMDX = 5101,
 
     [NativeName("SpvOpConstantStringAMDX")]
-    ConstantStringAmdx = 5103,
+    ConstantStringAMDX = 5103,
 
     [NativeName("SpvOpSpecConstantStringAMDX")]
-    SpecConstantStringAmdx = 5104,
+    SpecConstantStringAMDX = 5104,
 
     [NativeName("SpvOpGroupNonUniformQuadAllKHR")]
-    GroupNonUniformQuadAllKhr = 5110,
+    GroupNonUniformQuadAllKHR = 5110,
 
     [NativeName("SpvOpGroupNonUniformQuadAnyKHR")]
-    GroupNonUniformQuadAnyKhr = 5111,
+    GroupNonUniformQuadAnyKHR = 5111,
 
     [NativeName("SpvOpTypeBufferEXT")]
-    TypeBufferExt = 5115,
+    TypeBufferEXT = 5115,
 
     [NativeName("SpvOpBufferPointerEXT")]
-    BufferPointerExt = 5119,
+    BufferPointerEXT = 5119,
 
     [NativeName("SpvOpAbortKHR")]
-    AbortKhr = 5121,
+    AbortKHR = 5121,
 
     [NativeName("SpvOpUntypedImageTexelPointerEXT")]
-    UntypedImageTexelPointerExt = 5126,
+    UntypedImageTexelPointerEXT = 5126,
 
     [NativeName("SpvOpMemberDecorateIdEXT")]
-    MemberDecorateIdExt = 5127,
+    MemberDecorateIdEXT = 5127,
 
     [NativeName("SpvOpConstantSizeOfEXT")]
-    ConstantSizeOfExt = 5129,
+    ConstantSizeOfEXT = 5129,
 
     [NativeName("SpvOpConstantDataKHR")]
-    ConstantDataKhr = 5147,
+    ConstantDataKHR = 5147,
 
     [NativeName("SpvOpSpecConstantDataKHR")]
-    SpecConstantDataKhr = 5148,
+    SpecConstantDataKHR = 5148,
 
     [NativeName("SpvOpPoisonKHR")]
-    PoisonKhr = 5158,
+    PoisonKHR = 5158,
 
     [NativeName("SpvOpFreezeKHR")]
-    FreezeKhr = 5159,
+    FreezeKHR = 5159,
 
     [NativeName("SpvOpHitObjectRecordHitMotionNV")]
     HitObjectRecordHitMotionNV = 5249,
@@ -1472,7 +1472,7 @@ public enum Op
     TypeCooperativeVectorNV = 5288,
 
     [NativeName("SpvOpTypeVectorIdEXT")]
-    TypeVectorIdExt = 5288,
+    TypeVectorIdEXT = 5288,
 
     [NativeName("SpvOpCooperativeVectorMatrixMulNV")]
     CooperativeVectorMatrixMulNV = 5289,
@@ -1490,13 +1490,13 @@ public enum Op
     CooperativeMatrixConvertNV = 5293,
 
     [NativeName("SpvOpEmitMeshTasksEXT")]
-    EmitMeshTasksExt = 5294,
+    EmitMeshTasksEXT = 5294,
 
     [NativeName("SpvOpSetMeshOutputsEXT")]
-    SetMeshOutputsExt = 5295,
+    SetMeshOutputsEXT = 5295,
 
     [NativeName("SpvOpGroupNonUniformPartitionEXT")]
-    GroupNonUniformPartitionExt = 5296,
+    GroupNonUniformPartitionEXT = 5296,
 
     [NativeName("SpvOpGroupNonUniformPartitionNV")]
     GroupNonUniformPartitionNV = 5296,
@@ -1517,97 +1517,97 @@ public enum Op
     CooperativeVectorStoreNV = 5303,
 
     [NativeName("SpvOpHitObjectRecordFromQueryEXT")]
-    HitObjectRecordFromQueryExt = 5304,
+    HitObjectRecordFromQueryEXT = 5304,
 
     [NativeName("SpvOpHitObjectRecordMissEXT")]
-    HitObjectRecordMissExt = 5305,
+    HitObjectRecordMissEXT = 5305,
 
     [NativeName("SpvOpHitObjectRecordMissMotionEXT")]
-    HitObjectRecordMissMotionExt = 5306,
+    HitObjectRecordMissMotionEXT = 5306,
 
     [NativeName("SpvOpHitObjectGetIntersectionTriangleVertexPositionsEXT")]
-    HitObjectGetIntersectionTriangleVertexPositionsExt = 5307,
+    HitObjectGetIntersectionTriangleVertexPositionsEXT = 5307,
 
     [NativeName("SpvOpHitObjectGetRayFlagsEXT")]
-    HitObjectGetRayFlagsExt = 5308,
+    HitObjectGetRayFlagsEXT = 5308,
 
     [NativeName("SpvOpHitObjectSetShaderBindingTableRecordIndexEXT")]
-    HitObjectSetShaderBindingTableRecordIndexExt = 5309,
+    HitObjectSetShaderBindingTableRecordIndexEXT = 5309,
 
     [NativeName("SpvOpHitObjectReorderExecuteShaderEXT")]
-    HitObjectReorderExecuteShaderExt = 5310,
+    HitObjectReorderExecuteShaderEXT = 5310,
 
     [NativeName("SpvOpHitObjectTraceReorderExecuteEXT")]
-    HitObjectTraceReorderExecuteExt = 5311,
+    HitObjectTraceReorderExecuteEXT = 5311,
 
     [NativeName("SpvOpHitObjectTraceMotionReorderExecuteEXT")]
-    HitObjectTraceMotionReorderExecuteExt = 5312,
+    HitObjectTraceMotionReorderExecuteEXT = 5312,
 
     [NativeName("SpvOpTypeHitObjectEXT")]
-    TypeHitObjectExt = 5313,
+    TypeHitObjectEXT = 5313,
 
     [NativeName("SpvOpReorderThreadWithHintEXT")]
-    ReorderThreadWithHintExt = 5314,
+    ReorderThreadWithHintEXT = 5314,
 
     [NativeName("SpvOpReorderThreadWithHitObjectEXT")]
-    ReorderThreadWithHitObjectExt = 5315,
+    ReorderThreadWithHitObjectEXT = 5315,
 
     [NativeName("SpvOpHitObjectTraceRayEXT")]
-    HitObjectTraceRayExt = 5316,
+    HitObjectTraceRayEXT = 5316,
 
     [NativeName("SpvOpHitObjectTraceRayMotionEXT")]
-    HitObjectTraceRayMotionExt = 5317,
+    HitObjectTraceRayMotionEXT = 5317,
 
     [NativeName("SpvOpHitObjectRecordEmptyEXT")]
-    HitObjectRecordEmptyExt = 5318,
+    HitObjectRecordEmptyEXT = 5318,
 
     [NativeName("SpvOpHitObjectExecuteShaderEXT")]
-    HitObjectExecuteShaderExt = 5319,
+    HitObjectExecuteShaderEXT = 5319,
 
     [NativeName("SpvOpHitObjectGetCurrentTimeEXT")]
-    HitObjectGetCurrentTimeExt = 5320,
+    HitObjectGetCurrentTimeEXT = 5320,
 
     [NativeName("SpvOpHitObjectGetAttributesEXT")]
-    HitObjectGetAttributesExt = 5321,
+    HitObjectGetAttributesEXT = 5321,
 
     [NativeName("SpvOpHitObjectGetHitKindEXT")]
-    HitObjectGetHitKindExt = 5322,
+    HitObjectGetHitKindEXT = 5322,
 
     [NativeName("SpvOpHitObjectGetPrimitiveIndexEXT")]
-    HitObjectGetPrimitiveIndexExt = 5323,
+    HitObjectGetPrimitiveIndexEXT = 5323,
 
     [NativeName("SpvOpHitObjectGetGeometryIndexEXT")]
-    HitObjectGetGeometryIndexExt = 5324,
+    HitObjectGetGeometryIndexEXT = 5324,
 
     [NativeName("SpvOpHitObjectGetInstanceIdEXT")]
-    HitObjectGetInstanceIdExt = 5325,
+    HitObjectGetInstanceIdEXT = 5325,
 
     [NativeName("SpvOpHitObjectGetInstanceCustomIndexEXT")]
-    HitObjectGetInstanceCustomIndexExt = 5326,
+    HitObjectGetInstanceCustomIndexEXT = 5326,
 
     [NativeName("SpvOpHitObjectGetObjectRayOriginEXT")]
-    HitObjectGetObjectRayOriginExt = 5327,
+    HitObjectGetObjectRayOriginEXT = 5327,
 
     [NativeName("SpvOpHitObjectGetObjectRayDirectionEXT")]
-    HitObjectGetObjectRayDirectionExt = 5328,
+    HitObjectGetObjectRayDirectionEXT = 5328,
 
     [NativeName("SpvOpHitObjectGetWorldRayDirectionEXT")]
-    HitObjectGetWorldRayDirectionExt = 5329,
+    HitObjectGetWorldRayDirectionEXT = 5329,
 
     [NativeName("SpvOpHitObjectGetWorldRayOriginEXT")]
-    HitObjectGetWorldRayOriginExt = 5330,
+    HitObjectGetWorldRayOriginEXT = 5330,
 
     [NativeName("SpvOpHitObjectGetObjectToWorldEXT")]
-    HitObjectGetObjectToWorldExt = 5331,
+    HitObjectGetObjectToWorldEXT = 5331,
 
     [NativeName("SpvOpHitObjectGetWorldToObjectEXT")]
-    HitObjectGetWorldToObjectExt = 5332,
+    HitObjectGetWorldToObjectEXT = 5332,
 
     [NativeName("SpvOpHitObjectGetRayTMaxEXT")]
-    HitObjectGetRayTMaxExt = 5333,
+    HitObjectGetRayTMaxEXT = 5333,
 
     [NativeName("SpvOpReportIntersectionKHR")]
-    ReportIntersectionKhr = 5334,
+    ReportIntersectionKHR = 5334,
 
     [NativeName("SpvOpReportIntersectionNV")]
     ReportIntersectionNV = 5334,
@@ -1628,10 +1628,10 @@ public enum Op
     TraceRayMotionNV = 5339,
 
     [NativeName("SpvOpRayQueryGetIntersectionTriangleVertexPositionsKHR")]
-    RayQueryGetIntersectionTriangleVertexPositionsKhr = 5340,
+    RayQueryGetIntersectionTriangleVertexPositionsKHR = 5340,
 
     [NativeName("SpvOpTypeAccelerationStructureKHR")]
-    TypeAccelerationStructureKhr = 5341,
+    TypeAccelerationStructureKHR = 5341,
 
     [NativeName("SpvOpTypeAccelerationStructureNV")]
     TypeAccelerationStructureNV = 5341,
@@ -1649,22 +1649,22 @@ public enum Op
     HitObjectGetClusterIdNV = 5346,
 
     [NativeName("SpvOpHitObjectGetRayTMinEXT")]
-    HitObjectGetRayTMinExt = 5347,
+    HitObjectGetRayTMinEXT = 5347,
 
     [NativeName("SpvOpHitObjectGetShaderBindingTableRecordIndexEXT")]
-    HitObjectGetShaderBindingTableRecordIndexExt = 5348,
+    HitObjectGetShaderBindingTableRecordIndexEXT = 5348,
 
     [NativeName("SpvOpHitObjectGetShaderRecordBufferHandleEXT")]
-    HitObjectGetShaderRecordBufferHandleExt = 5349,
+    HitObjectGetShaderRecordBufferHandleEXT = 5349,
 
     [NativeName("SpvOpHitObjectIsEmptyEXT")]
-    HitObjectIsEmptyExt = 5350,
+    HitObjectIsEmptyEXT = 5350,
 
     [NativeName("SpvOpHitObjectIsHitEXT")]
-    HitObjectIsHitExt = 5351,
+    HitObjectIsHitEXT = 5351,
 
     [NativeName("SpvOpHitObjectIsMissEXT")]
-    HitObjectIsMissExt = 5352,
+    HitObjectIsMissEXT = 5352,
 
     [NativeName("SpvOpTypeCooperativeMatrixNV")]
     TypeCooperativeMatrixNV = 5358,
@@ -1682,10 +1682,10 @@ public enum Op
     CooperativeMatrixLengthNV = 5362,
 
     [NativeName("SpvOpBeginInvocationInterlockEXT")]
-    BeginInvocationInterlockExt = 5364,
+    BeginInvocationInterlockEXT = 5364,
 
     [NativeName("SpvOpEndInvocationInterlockEXT")]
-    EndInvocationInterlockExt = 5365,
+    EndInvocationInterlockEXT = 5365,
 
     [NativeName("SpvOpCooperativeMatrixReduceNV")]
     CooperativeMatrixReduceNV = 5366,
@@ -1733,10 +1733,10 @@ public enum Op
     DemoteToHelperInvocation = 5380,
 
     [NativeName("SpvOpDemoteToHelperInvocationEXT")]
-    DemoteToHelperInvocationExt = 5380,
+    DemoteToHelperInvocationEXT = 5380,
 
     [NativeName("SpvOpIsHelperInvocationEXT")]
-    IsHelperInvocationExt = 5381,
+    IsHelperInvocationEXT = 5381,
 
     [NativeName("SpvOpTensorViewSetClipNV")]
     TensorViewSetClipNV = 5382,
@@ -1754,16 +1754,16 @@ public enum Op
     ConvertUToSamplerNV = 5392,
 
     [NativeName("SpvOpConvertImageToUNV")]
-    ConvertImageToUnv = 5393,
+    ConvertImageToUNV = 5393,
 
     [NativeName("SpvOpConvertSamplerToUNV")]
-    ConvertSamplerToUnv = 5394,
+    ConvertSamplerToUNV = 5394,
 
     [NativeName("SpvOpConvertUToSampledImageNV")]
     ConvertUToSampledImageNV = 5395,
 
     [NativeName("SpvOpConvertSampledImageToUNV")]
-    ConvertSampledImageToUnv = 5396,
+    ConvertSampledImageToUNV = 5396,
 
     [NativeName("SpvOpSamplerImageAddressingModeNV")]
     SamplerImageAddressingModeNV = 5397,
@@ -1811,974 +1811,974 @@ public enum Op
     RayQueryIsLssHitNV = 5439,
 
     [NativeName("SpvOpSubgroupShuffleINTEL")]
-    SubgroupShuffleIntel = 5571,
+    SubgroupShuffleINTEL = 5571,
 
     [NativeName("SpvOpSubgroupShuffleDownINTEL")]
-    SubgroupShuffleDownIntel = 5572,
+    SubgroupShuffleDownINTEL = 5572,
 
     [NativeName("SpvOpSubgroupShuffleUpINTEL")]
-    SubgroupShuffleUpIntel = 5573,
+    SubgroupShuffleUpINTEL = 5573,
 
     [NativeName("SpvOpSubgroupShuffleXorINTEL")]
-    SubgroupShuffleXorIntel = 5574,
+    SubgroupShuffleXorINTEL = 5574,
 
     [NativeName("SpvOpSubgroupBlockReadINTEL")]
-    SubgroupBlockReadIntel = 5575,
+    SubgroupBlockReadINTEL = 5575,
 
     [NativeName("SpvOpSubgroupBlockWriteINTEL")]
-    SubgroupBlockWriteIntel = 5576,
+    SubgroupBlockWriteINTEL = 5576,
 
     [NativeName("SpvOpSubgroupImageBlockReadINTEL")]
-    SubgroupImageBlockReadIntel = 5577,
+    SubgroupImageBlockReadINTEL = 5577,
 
     [NativeName("SpvOpSubgroupImageBlockWriteINTEL")]
-    SubgroupImageBlockWriteIntel = 5578,
+    SubgroupImageBlockWriteINTEL = 5578,
 
     [NativeName("SpvOpSubgroupImageMediaBlockReadINTEL")]
-    SubgroupImageMediaBlockReadIntel = 5580,
+    SubgroupImageMediaBlockReadINTEL = 5580,
 
     [NativeName("SpvOpSubgroupImageMediaBlockWriteINTEL")]
-    SubgroupImageMediaBlockWriteIntel = 5581,
+    SubgroupImageMediaBlockWriteINTEL = 5581,
 
     [NativeName("SpvOpUCountLeadingZerosINTEL")]
-    UCountLeadingZerosIntel = 5585,
+    UCountLeadingZerosINTEL = 5585,
 
     [NativeName("SpvOpUCountTrailingZerosINTEL")]
-    UCountTrailingZerosIntel = 5586,
+    UCountTrailingZerosINTEL = 5586,
 
     [NativeName("SpvOpAbsISubINTEL")]
-    AbsISubIntel = 5587,
+    AbsISubINTEL = 5587,
 
     [NativeName("SpvOpAbsUSubINTEL")]
-    AbsUSubIntel = 5588,
+    AbsUSubINTEL = 5588,
 
     [NativeName("SpvOpIAddSatINTEL")]
-    IAddSatIntel = 5589,
+    IAddSatINTEL = 5589,
 
     [NativeName("SpvOpUAddSatINTEL")]
-    UAddSatIntel = 5590,
+    UAddSatINTEL = 5590,
 
     [NativeName("SpvOpIAverageINTEL")]
-    IAverageIntel = 5591,
+    IAverageINTEL = 5591,
 
     [NativeName("SpvOpUAverageINTEL")]
-    UAverageIntel = 5592,
+    UAverageINTEL = 5592,
 
     [NativeName("SpvOpIAverageRoundedINTEL")]
-    IAverageRoundedIntel = 5593,
+    IAverageRoundedINTEL = 5593,
 
     [NativeName("SpvOpUAverageRoundedINTEL")]
-    UAverageRoundedIntel = 5594,
+    UAverageRoundedINTEL = 5594,
 
     [NativeName("SpvOpISubSatINTEL")]
-    ISubSatIntel = 5595,
+    ISubSatINTEL = 5595,
 
     [NativeName("SpvOpUSubSatINTEL")]
-    USubSatIntel = 5596,
+    USubSatINTEL = 5596,
 
     [NativeName("SpvOpIMul32x16INTEL")]
-    IMul32x16Intel = 5597,
+    IMul32x16INTEL = 5597,
 
     [NativeName("SpvOpUMul32x16INTEL")]
-    UMul32x16Intel = 5598,
+    UMul32x16INTEL = 5598,
 
     [NativeName("SpvOpConstantFunctionPointerINTEL")]
-    ConstantFunctionPointerIntel = 5600,
+    ConstantFunctionPointerINTEL = 5600,
 
     [NativeName("SpvOpFunctionPointerCallINTEL")]
-    FunctionPointerCallIntel = 5601,
+    FunctionPointerCallINTEL = 5601,
 
     [NativeName("SpvOpAsmTargetINTEL")]
-    AsmTargetIntel = 5609,
+    AsmTargetINTEL = 5609,
 
     [NativeName("SpvOpAsmINTEL")]
-    AsmIntel = 5610,
+    AsmINTEL = 5610,
 
     [NativeName("SpvOpAsmCallINTEL")]
-    AsmCallIntel = 5611,
+    AsmCallINTEL = 5611,
 
     [NativeName("SpvOpAtomicFMinEXT")]
-    AtomicFMinExt = 5614,
+    AtomicFMinEXT = 5614,
 
     [NativeName("SpvOpAtomicFMaxEXT")]
-    AtomicFMaxExt = 5615,
+    AtomicFMaxEXT = 5615,
 
     [NativeName("SpvOpAssumeTrueKHR")]
-    AssumeTrueKhr = 5630,
+    AssumeTrueKHR = 5630,
 
     [NativeName("SpvOpExpectKHR")]
-    ExpectKhr = 5631,
+    ExpectKHR = 5631,
 
     [NativeName("SpvOpDecorateString")]
     DecorateString = 5632,
 
     [NativeName("SpvOpDecorateStringGOOGLE")]
-    DecorateStringGoogle = 5632,
+    DecorateStringGOOGLE = 5632,
 
     [NativeName("SpvOpMemberDecorateString")]
     MemberDecorateString = 5633,
 
     [NativeName("SpvOpMemberDecorateStringGOOGLE")]
-    MemberDecorateStringGoogle = 5633,
+    MemberDecorateStringGOOGLE = 5633,
 
     [NativeName("SpvOpVmeImageINTEL")]
-    VmeImageIntel = 5699,
+    VmeImageINTEL = 5699,
 
     [NativeName("SpvOpTypeVmeImageINTEL")]
-    TypeVmeImageIntel = 5700,
+    TypeVmeImageINTEL = 5700,
 
     [NativeName("SpvOpTypeAvcImePayloadINTEL")]
-    TypeAvcImePayloadIntel = 5701,
+    TypeAvcImePayloadINTEL = 5701,
 
     [NativeName("SpvOpTypeAvcRefPayloadINTEL")]
-    TypeAvcRefPayloadIntel = 5702,
+    TypeAvcRefPayloadINTEL = 5702,
 
     [NativeName("SpvOpTypeAvcSicPayloadINTEL")]
-    TypeAvcSicPayloadIntel = 5703,
+    TypeAvcSicPayloadINTEL = 5703,
 
     [NativeName("SpvOpTypeAvcMcePayloadINTEL")]
-    TypeAvcMcePayloadIntel = 5704,
+    TypeAvcMcePayloadINTEL = 5704,
 
     [NativeName("SpvOpTypeAvcMceResultINTEL")]
-    TypeAvcMceResultIntel = 5705,
+    TypeAvcMceResultINTEL = 5705,
 
     [NativeName("SpvOpTypeAvcImeResultINTEL")]
-    TypeAvcImeResultIntel = 5706,
+    TypeAvcImeResultINTEL = 5706,
 
     [NativeName("SpvOpTypeAvcImeResultSingleReferenceStreamoutINTEL")]
-    TypeAvcImeResultSingleReferenceStreamoutIntel = 5707,
+    TypeAvcImeResultSingleReferenceStreamoutINTEL = 5707,
 
     [NativeName("SpvOpTypeAvcImeResultDualReferenceStreamoutINTEL")]
-    TypeAvcImeResultDualReferenceStreamoutIntel = 5708,
+    TypeAvcImeResultDualReferenceStreamoutINTEL = 5708,
 
     [NativeName("SpvOpTypeAvcImeSingleReferenceStreaminINTEL")]
-    TypeAvcImeSingleReferenceStreaminIntel = 5709,
+    TypeAvcImeSingleReferenceStreaminINTEL = 5709,
 
     [NativeName("SpvOpTypeAvcImeDualReferenceStreaminINTEL")]
-    TypeAvcImeDualReferenceStreaminIntel = 5710,
+    TypeAvcImeDualReferenceStreaminINTEL = 5710,
 
     [NativeName("SpvOpTypeAvcRefResultINTEL")]
-    TypeAvcRefResultIntel = 5711,
+    TypeAvcRefResultINTEL = 5711,
 
     [NativeName("SpvOpTypeAvcSicResultINTEL")]
-    TypeAvcSicResultIntel = 5712,
+    TypeAvcSicResultINTEL = 5712,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultInterBaseMultiReferencePenaltyINTEL")]
-    SubgroupAvcMceGetDefaultInterBaseMultiReferencePenaltyIntel = 5713,
+    SubgroupAvcMceGetDefaultInterBaseMultiReferencePenaltyINTEL = 5713,
 
     [NativeName("SpvOpSubgroupAvcMceSetInterBaseMultiReferencePenaltyINTEL")]
-    SubgroupAvcMceSetInterBaseMultiReferencePenaltyIntel = 5714,
+    SubgroupAvcMceSetInterBaseMultiReferencePenaltyINTEL = 5714,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultInterShapePenaltyINTEL")]
-    SubgroupAvcMceGetDefaultInterShapePenaltyIntel = 5715,
+    SubgroupAvcMceGetDefaultInterShapePenaltyINTEL = 5715,
 
     [NativeName("SpvOpSubgroupAvcMceSetInterShapePenaltyINTEL")]
-    SubgroupAvcMceSetInterShapePenaltyIntel = 5716,
+    SubgroupAvcMceSetInterShapePenaltyINTEL = 5716,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultInterDirectionPenaltyINTEL")]
-    SubgroupAvcMceGetDefaultInterDirectionPenaltyIntel = 5717,
+    SubgroupAvcMceGetDefaultInterDirectionPenaltyINTEL = 5717,
 
     [NativeName("SpvOpSubgroupAvcMceSetInterDirectionPenaltyINTEL")]
-    SubgroupAvcMceSetInterDirectionPenaltyIntel = 5718,
+    SubgroupAvcMceSetInterDirectionPenaltyINTEL = 5718,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultIntraLumaShapePenaltyINTEL")]
-    SubgroupAvcMceGetDefaultIntraLumaShapePenaltyIntel = 5719,
+    SubgroupAvcMceGetDefaultIntraLumaShapePenaltyINTEL = 5719,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultInterMotionVectorCostTableINTEL")]
-    SubgroupAvcMceGetDefaultInterMotionVectorCostTableIntel = 5720,
+    SubgroupAvcMceGetDefaultInterMotionVectorCostTableINTEL = 5720,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultHighPenaltyCostTableINTEL")]
-    SubgroupAvcMceGetDefaultHighPenaltyCostTableIntel = 5721,
+    SubgroupAvcMceGetDefaultHighPenaltyCostTableINTEL = 5721,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultMediumPenaltyCostTableINTEL")]
-    SubgroupAvcMceGetDefaultMediumPenaltyCostTableIntel = 5722,
+    SubgroupAvcMceGetDefaultMediumPenaltyCostTableINTEL = 5722,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultLowPenaltyCostTableINTEL")]
-    SubgroupAvcMceGetDefaultLowPenaltyCostTableIntel = 5723,
+    SubgroupAvcMceGetDefaultLowPenaltyCostTableINTEL = 5723,
 
     [NativeName("SpvOpSubgroupAvcMceSetMotionVectorCostFunctionINTEL")]
-    SubgroupAvcMceSetMotionVectorCostFunctionIntel = 5724,
+    SubgroupAvcMceSetMotionVectorCostFunctionINTEL = 5724,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultIntraLumaModePenaltyINTEL")]
-    SubgroupAvcMceGetDefaultIntraLumaModePenaltyIntel = 5725,
+    SubgroupAvcMceGetDefaultIntraLumaModePenaltyINTEL = 5725,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultNonDcLumaIntraPenaltyINTEL")]
-    SubgroupAvcMceGetDefaultNonDcLumaIntraPenaltyIntel = 5726,
+    SubgroupAvcMceGetDefaultNonDcLumaIntraPenaltyINTEL = 5726,
 
     [NativeName("SpvOpSubgroupAvcMceGetDefaultIntraChromaModeBasePenaltyINTEL")]
-    SubgroupAvcMceGetDefaultIntraChromaModeBasePenaltyIntel = 5727,
+    SubgroupAvcMceGetDefaultIntraChromaModeBasePenaltyINTEL = 5727,
 
     [NativeName("SpvOpSubgroupAvcMceSetAcOnlyHaarINTEL")]
-    SubgroupAvcMceSetAcOnlyHaarIntel = 5728,
+    SubgroupAvcMceSetAcOnlyHaarINTEL = 5728,
 
     [NativeName("SpvOpSubgroupAvcMceSetSourceInterlacedFieldPolarityINTEL")]
-    SubgroupAvcMceSetSourceInterlacedFieldPolarityIntel = 5729,
+    SubgroupAvcMceSetSourceInterlacedFieldPolarityINTEL = 5729,
 
     [NativeName("SpvOpSubgroupAvcMceSetSingleReferenceInterlacedFieldPolarityINTEL")]
-    SubgroupAvcMceSetSingleReferenceInterlacedFieldPolarityIntel = 5730,
+    SubgroupAvcMceSetSingleReferenceInterlacedFieldPolarityINTEL = 5730,
 
     [NativeName("SpvOpSubgroupAvcMceSetDualReferenceInterlacedFieldPolaritiesINTEL")]
-    SubgroupAvcMceSetDualReferenceInterlacedFieldPolaritiesIntel = 5731,
+    SubgroupAvcMceSetDualReferenceInterlacedFieldPolaritiesINTEL = 5731,
 
     [NativeName("SpvOpSubgroupAvcMceConvertToImePayloadINTEL")]
-    SubgroupAvcMceConvertToImePayloadIntel = 5732,
+    SubgroupAvcMceConvertToImePayloadINTEL = 5732,
 
     [NativeName("SpvOpSubgroupAvcMceConvertToImeResultINTEL")]
-    SubgroupAvcMceConvertToImeResultIntel = 5733,
+    SubgroupAvcMceConvertToImeResultINTEL = 5733,
 
     [NativeName("SpvOpSubgroupAvcMceConvertToRefPayloadINTEL")]
-    SubgroupAvcMceConvertToRefPayloadIntel = 5734,
+    SubgroupAvcMceConvertToRefPayloadINTEL = 5734,
 
     [NativeName("SpvOpSubgroupAvcMceConvertToRefResultINTEL")]
-    SubgroupAvcMceConvertToRefResultIntel = 5735,
+    SubgroupAvcMceConvertToRefResultINTEL = 5735,
 
     [NativeName("SpvOpSubgroupAvcMceConvertToSicPayloadINTEL")]
-    SubgroupAvcMceConvertToSicPayloadIntel = 5736,
+    SubgroupAvcMceConvertToSicPayloadINTEL = 5736,
 
     [NativeName("SpvOpSubgroupAvcMceConvertToSicResultINTEL")]
-    SubgroupAvcMceConvertToSicResultIntel = 5737,
+    SubgroupAvcMceConvertToSicResultINTEL = 5737,
 
     [NativeName("SpvOpSubgroupAvcMceGetMotionVectorsINTEL")]
-    SubgroupAvcMceGetMotionVectorsIntel = 5738,
+    SubgroupAvcMceGetMotionVectorsINTEL = 5738,
 
     [NativeName("SpvOpSubgroupAvcMceGetInterDistortionsINTEL")]
-    SubgroupAvcMceGetInterDistortionsIntel = 5739,
+    SubgroupAvcMceGetInterDistortionsINTEL = 5739,
 
     [NativeName("SpvOpSubgroupAvcMceGetBestInterDistortionsINTEL")]
-    SubgroupAvcMceGetBestInterDistortionsIntel = 5740,
+    SubgroupAvcMceGetBestInterDistortionsINTEL = 5740,
 
     [NativeName("SpvOpSubgroupAvcMceGetInterMajorShapeINTEL")]
-    SubgroupAvcMceGetInterMajorShapeIntel = 5741,
+    SubgroupAvcMceGetInterMajorShapeINTEL = 5741,
 
     [NativeName("SpvOpSubgroupAvcMceGetInterMinorShapeINTEL")]
-    SubgroupAvcMceGetInterMinorShapeIntel = 5742,
+    SubgroupAvcMceGetInterMinorShapeINTEL = 5742,
 
     [NativeName("SpvOpSubgroupAvcMceGetInterDirectionsINTEL")]
-    SubgroupAvcMceGetInterDirectionsIntel = 5743,
+    SubgroupAvcMceGetInterDirectionsINTEL = 5743,
 
     [NativeName("SpvOpSubgroupAvcMceGetInterMotionVectorCountINTEL")]
-    SubgroupAvcMceGetInterMotionVectorCountIntel = 5744,
+    SubgroupAvcMceGetInterMotionVectorCountINTEL = 5744,
 
     [NativeName("SpvOpSubgroupAvcMceGetInterReferenceIdsINTEL")]
-    SubgroupAvcMceGetInterReferenceIdsIntel = 5745,
+    SubgroupAvcMceGetInterReferenceIdsINTEL = 5745,
 
     [NativeName("SpvOpSubgroupAvcMceGetInterReferenceInterlacedFieldPolaritiesINTEL")]
-    SubgroupAvcMceGetInterReferenceInterlacedFieldPolaritiesIntel = 5746,
+    SubgroupAvcMceGetInterReferenceInterlacedFieldPolaritiesINTEL = 5746,
 
     [NativeName("SpvOpSubgroupAvcImeInitializeINTEL")]
-    SubgroupAvcImeInitializeIntel = 5747,
+    SubgroupAvcImeInitializeINTEL = 5747,
 
     [NativeName("SpvOpSubgroupAvcImeSetSingleReferenceINTEL")]
-    SubgroupAvcImeSetSingleReferenceIntel = 5748,
+    SubgroupAvcImeSetSingleReferenceINTEL = 5748,
 
     [NativeName("SpvOpSubgroupAvcImeSetDualReferenceINTEL")]
-    SubgroupAvcImeSetDualReferenceIntel = 5749,
+    SubgroupAvcImeSetDualReferenceINTEL = 5749,
 
     [NativeName("SpvOpSubgroupAvcImeRefWindowSizeINTEL")]
-    SubgroupAvcImeRefWindowSizeIntel = 5750,
+    SubgroupAvcImeRefWindowSizeINTEL = 5750,
 
     [NativeName("SpvOpSubgroupAvcImeAdjustRefOffsetINTEL")]
-    SubgroupAvcImeAdjustRefOffsetIntel = 5751,
+    SubgroupAvcImeAdjustRefOffsetINTEL = 5751,
 
     [NativeName("SpvOpSubgroupAvcImeConvertToMcePayloadINTEL")]
-    SubgroupAvcImeConvertToMcePayloadIntel = 5752,
+    SubgroupAvcImeConvertToMcePayloadINTEL = 5752,
 
     [NativeName("SpvOpSubgroupAvcImeSetMaxMotionVectorCountINTEL")]
-    SubgroupAvcImeSetMaxMotionVectorCountIntel = 5753,
+    SubgroupAvcImeSetMaxMotionVectorCountINTEL = 5753,
 
     [NativeName("SpvOpSubgroupAvcImeSetUnidirectionalMixDisableINTEL")]
-    SubgroupAvcImeSetUnidirectionalMixDisableIntel = 5754,
+    SubgroupAvcImeSetUnidirectionalMixDisableINTEL = 5754,
 
     [NativeName("SpvOpSubgroupAvcImeSetEarlySearchTerminationThresholdINTEL")]
-    SubgroupAvcImeSetEarlySearchTerminationThresholdIntel = 5755,
+    SubgroupAvcImeSetEarlySearchTerminationThresholdINTEL = 5755,
 
     [NativeName("SpvOpSubgroupAvcImeSetWeightedSadINTEL")]
-    SubgroupAvcImeSetWeightedSadIntel = 5756,
+    SubgroupAvcImeSetWeightedSadINTEL = 5756,
 
     [NativeName("SpvOpSubgroupAvcImeEvaluateWithSingleReferenceINTEL")]
-    SubgroupAvcImeEvaluateWithSingleReferenceIntel = 5757,
+    SubgroupAvcImeEvaluateWithSingleReferenceINTEL = 5757,
 
     [NativeName("SpvOpSubgroupAvcImeEvaluateWithDualReferenceINTEL")]
-    SubgroupAvcImeEvaluateWithDualReferenceIntel = 5758,
+    SubgroupAvcImeEvaluateWithDualReferenceINTEL = 5758,
 
     [NativeName("SpvOpSubgroupAvcImeEvaluateWithSingleReferenceStreaminINTEL")]
-    SubgroupAvcImeEvaluateWithSingleReferenceStreaminIntel = 5759,
+    SubgroupAvcImeEvaluateWithSingleReferenceStreaminINTEL = 5759,
 
     [NativeName("SpvOpSubgroupAvcImeEvaluateWithDualReferenceStreaminINTEL")]
-    SubgroupAvcImeEvaluateWithDualReferenceStreaminIntel = 5760,
+    SubgroupAvcImeEvaluateWithDualReferenceStreaminINTEL = 5760,
 
     [NativeName("SpvOpSubgroupAvcImeEvaluateWithSingleReferenceStreamoutINTEL")]
-    SubgroupAvcImeEvaluateWithSingleReferenceStreamoutIntel = 5761,
+    SubgroupAvcImeEvaluateWithSingleReferenceStreamoutINTEL = 5761,
 
     [NativeName("SpvOpSubgroupAvcImeEvaluateWithDualReferenceStreamoutINTEL")]
-    SubgroupAvcImeEvaluateWithDualReferenceStreamoutIntel = 5762,
+    SubgroupAvcImeEvaluateWithDualReferenceStreamoutINTEL = 5762,
 
     [NativeName("SpvOpSubgroupAvcImeEvaluateWithSingleReferenceStreaminoutINTEL")]
-    SubgroupAvcImeEvaluateWithSingleReferenceStreaminoutIntel = 5763,
+    SubgroupAvcImeEvaluateWithSingleReferenceStreaminoutINTEL = 5763,
 
     [NativeName("SpvOpSubgroupAvcImeEvaluateWithDualReferenceStreaminoutINTEL")]
-    SubgroupAvcImeEvaluateWithDualReferenceStreaminoutIntel = 5764,
+    SubgroupAvcImeEvaluateWithDualReferenceStreaminoutINTEL = 5764,
 
     [NativeName("SpvOpSubgroupAvcImeConvertToMceResultINTEL")]
-    SubgroupAvcImeConvertToMceResultIntel = 5765,
+    SubgroupAvcImeConvertToMceResultINTEL = 5765,
 
     [NativeName("SpvOpSubgroupAvcImeGetSingleReferenceStreaminINTEL")]
-    SubgroupAvcImeGetSingleReferenceStreaminIntel = 5766,
+    SubgroupAvcImeGetSingleReferenceStreaminINTEL = 5766,
 
     [NativeName("SpvOpSubgroupAvcImeGetDualReferenceStreaminINTEL")]
-    SubgroupAvcImeGetDualReferenceStreaminIntel = 5767,
+    SubgroupAvcImeGetDualReferenceStreaminINTEL = 5767,
 
     [NativeName("SpvOpSubgroupAvcImeStripSingleReferenceStreamoutINTEL")]
-    SubgroupAvcImeStripSingleReferenceStreamoutIntel = 5768,
+    SubgroupAvcImeStripSingleReferenceStreamoutINTEL = 5768,
 
     [NativeName("SpvOpSubgroupAvcImeStripDualReferenceStreamoutINTEL")]
-    SubgroupAvcImeStripDualReferenceStreamoutIntel = 5769,
+    SubgroupAvcImeStripDualReferenceStreamoutINTEL = 5769,
 
     [NativeName("SpvOpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeMotionVectorsINTEL")]
-    SubgroupAvcImeGetStreamoutSingleReferenceMajorShapeMotionVectorsIntel = 5770,
+    SubgroupAvcImeGetStreamoutSingleReferenceMajorShapeMotionVectorsINTEL = 5770,
 
     [NativeName("SpvOpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeDistortionsINTEL")]
-    SubgroupAvcImeGetStreamoutSingleReferenceMajorShapeDistortionsIntel = 5771,
+    SubgroupAvcImeGetStreamoutSingleReferenceMajorShapeDistortionsINTEL = 5771,
 
     [NativeName("SpvOpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeReferenceIdsINTEL")]
-    SubgroupAvcImeGetStreamoutSingleReferenceMajorShapeReferenceIdsIntel = 5772,
+    SubgroupAvcImeGetStreamoutSingleReferenceMajorShapeReferenceIdsINTEL = 5772,
 
     [NativeName("SpvOpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeMotionVectorsINTEL")]
-    SubgroupAvcImeGetStreamoutDualReferenceMajorShapeMotionVectorsIntel = 5773,
+    SubgroupAvcImeGetStreamoutDualReferenceMajorShapeMotionVectorsINTEL = 5773,
 
     [NativeName("SpvOpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeDistortionsINTEL")]
-    SubgroupAvcImeGetStreamoutDualReferenceMajorShapeDistortionsIntel = 5774,
+    SubgroupAvcImeGetStreamoutDualReferenceMajorShapeDistortionsINTEL = 5774,
 
     [NativeName("SpvOpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeReferenceIdsINTEL")]
-    SubgroupAvcImeGetStreamoutDualReferenceMajorShapeReferenceIdsIntel = 5775,
+    SubgroupAvcImeGetStreamoutDualReferenceMajorShapeReferenceIdsINTEL = 5775,
 
     [NativeName("SpvOpSubgroupAvcImeGetBorderReachedINTEL")]
-    SubgroupAvcImeGetBorderReachedIntel = 5776,
+    SubgroupAvcImeGetBorderReachedINTEL = 5776,
 
     [NativeName("SpvOpSubgroupAvcImeGetTruncatedSearchIndicationINTEL")]
-    SubgroupAvcImeGetTruncatedSearchIndicationIntel = 5777,
+    SubgroupAvcImeGetTruncatedSearchIndicationINTEL = 5777,
 
     [NativeName("SpvOpSubgroupAvcImeGetUnidirectionalEarlySearchTerminationINTEL")]
-    SubgroupAvcImeGetUnidirectionalEarlySearchTerminationIntel = 5778,
+    SubgroupAvcImeGetUnidirectionalEarlySearchTerminationINTEL = 5778,
 
     [NativeName("SpvOpSubgroupAvcImeGetWeightingPatternMinimumMotionVectorINTEL")]
-    SubgroupAvcImeGetWeightingPatternMinimumMotionVectorIntel = 5779,
+    SubgroupAvcImeGetWeightingPatternMinimumMotionVectorINTEL = 5779,
 
     [NativeName("SpvOpSubgroupAvcImeGetWeightingPatternMinimumDistortionINTEL")]
-    SubgroupAvcImeGetWeightingPatternMinimumDistortionIntel = 5780,
+    SubgroupAvcImeGetWeightingPatternMinimumDistortionINTEL = 5780,
 
     [NativeName("SpvOpSubgroupAvcFmeInitializeINTEL")]
-    SubgroupAvcFmeInitializeIntel = 5781,
+    SubgroupAvcFmeInitializeINTEL = 5781,
 
     [NativeName("SpvOpSubgroupAvcBmeInitializeINTEL")]
-    SubgroupAvcBmeInitializeIntel = 5782,
+    SubgroupAvcBmeInitializeINTEL = 5782,
 
     [NativeName("SpvOpSubgroupAvcRefConvertToMcePayloadINTEL")]
-    SubgroupAvcRefConvertToMcePayloadIntel = 5783,
+    SubgroupAvcRefConvertToMcePayloadINTEL = 5783,
 
     [NativeName("SpvOpSubgroupAvcRefSetBidirectionalMixDisableINTEL")]
-    SubgroupAvcRefSetBidirectionalMixDisableIntel = 5784,
+    SubgroupAvcRefSetBidirectionalMixDisableINTEL = 5784,
 
     [NativeName("SpvOpSubgroupAvcRefSetBilinearFilterEnableINTEL")]
-    SubgroupAvcRefSetBilinearFilterEnableIntel = 5785,
+    SubgroupAvcRefSetBilinearFilterEnableINTEL = 5785,
 
     [NativeName("SpvOpSubgroupAvcRefEvaluateWithSingleReferenceINTEL")]
-    SubgroupAvcRefEvaluateWithSingleReferenceIntel = 5786,
+    SubgroupAvcRefEvaluateWithSingleReferenceINTEL = 5786,
 
     [NativeName("SpvOpSubgroupAvcRefEvaluateWithDualReferenceINTEL")]
-    SubgroupAvcRefEvaluateWithDualReferenceIntel = 5787,
+    SubgroupAvcRefEvaluateWithDualReferenceINTEL = 5787,
 
     [NativeName("SpvOpSubgroupAvcRefEvaluateWithMultiReferenceINTEL")]
-    SubgroupAvcRefEvaluateWithMultiReferenceIntel = 5788,
+    SubgroupAvcRefEvaluateWithMultiReferenceINTEL = 5788,
 
     [NativeName("SpvOpSubgroupAvcRefEvaluateWithMultiReferenceInterlacedINTEL")]
-    SubgroupAvcRefEvaluateWithMultiReferenceInterlacedIntel = 5789,
+    SubgroupAvcRefEvaluateWithMultiReferenceInterlacedINTEL = 5789,
 
     [NativeName("SpvOpSubgroupAvcRefConvertToMceResultINTEL")]
-    SubgroupAvcRefConvertToMceResultIntel = 5790,
+    SubgroupAvcRefConvertToMceResultINTEL = 5790,
 
     [NativeName("SpvOpSubgroupAvcSicInitializeINTEL")]
-    SubgroupAvcSicInitializeIntel = 5791,
+    SubgroupAvcSicInitializeINTEL = 5791,
 
     [NativeName("SpvOpSubgroupAvcSicConfigureSkcINTEL")]
-    SubgroupAvcSicConfigureSkcIntel = 5792,
+    SubgroupAvcSicConfigureSkcINTEL = 5792,
 
     [NativeName("SpvOpSubgroupAvcSicConfigureIpeLumaINTEL")]
-    SubgroupAvcSicConfigureIpeLumaIntel = 5793,
+    SubgroupAvcSicConfigureIpeLumaINTEL = 5793,
 
     [NativeName("SpvOpSubgroupAvcSicConfigureIpeLumaChromaINTEL")]
-    SubgroupAvcSicConfigureIpeLumaChromaIntel = 5794,
+    SubgroupAvcSicConfigureIpeLumaChromaINTEL = 5794,
 
     [NativeName("SpvOpSubgroupAvcSicGetMotionVectorMaskINTEL")]
-    SubgroupAvcSicGetMotionVectorMaskIntel = 5795,
+    SubgroupAvcSicGetMotionVectorMaskINTEL = 5795,
 
     [NativeName("SpvOpSubgroupAvcSicConvertToMcePayloadINTEL")]
-    SubgroupAvcSicConvertToMcePayloadIntel = 5796,
+    SubgroupAvcSicConvertToMcePayloadINTEL = 5796,
 
     [NativeName("SpvOpSubgroupAvcSicSetIntraLumaShapePenaltyINTEL")]
-    SubgroupAvcSicSetIntraLumaShapePenaltyIntel = 5797,
+    SubgroupAvcSicSetIntraLumaShapePenaltyINTEL = 5797,
 
     [NativeName("SpvOpSubgroupAvcSicSetIntraLumaModeCostFunctionINTEL")]
-    SubgroupAvcSicSetIntraLumaModeCostFunctionIntel = 5798,
+    SubgroupAvcSicSetIntraLumaModeCostFunctionINTEL = 5798,
 
     [NativeName("SpvOpSubgroupAvcSicSetIntraChromaModeCostFunctionINTEL")]
-    SubgroupAvcSicSetIntraChromaModeCostFunctionIntel = 5799,
+    SubgroupAvcSicSetIntraChromaModeCostFunctionINTEL = 5799,
 
     [NativeName("SpvOpSubgroupAvcSicSetBilinearFilterEnableINTEL")]
-    SubgroupAvcSicSetBilinearFilterEnableIntel = 5800,
+    SubgroupAvcSicSetBilinearFilterEnableINTEL = 5800,
 
     [NativeName("SpvOpSubgroupAvcSicSetSkcForwardTransformEnableINTEL")]
-    SubgroupAvcSicSetSkcForwardTransformEnableIntel = 5801,
+    SubgroupAvcSicSetSkcForwardTransformEnableINTEL = 5801,
 
     [NativeName("SpvOpSubgroupAvcSicSetBlockBasedRawSkipSadINTEL")]
-    SubgroupAvcSicSetBlockBasedRawSkipSadIntel = 5802,
+    SubgroupAvcSicSetBlockBasedRawSkipSadINTEL = 5802,
 
     [NativeName("SpvOpSubgroupAvcSicEvaluateIpeINTEL")]
-    SubgroupAvcSicEvaluateIpeIntel = 5803,
+    SubgroupAvcSicEvaluateIpeINTEL = 5803,
 
     [NativeName("SpvOpSubgroupAvcSicEvaluateWithSingleReferenceINTEL")]
-    SubgroupAvcSicEvaluateWithSingleReferenceIntel = 5804,
+    SubgroupAvcSicEvaluateWithSingleReferenceINTEL = 5804,
 
     [NativeName("SpvOpSubgroupAvcSicEvaluateWithDualReferenceINTEL")]
-    SubgroupAvcSicEvaluateWithDualReferenceIntel = 5805,
+    SubgroupAvcSicEvaluateWithDualReferenceINTEL = 5805,
 
     [NativeName("SpvOpSubgroupAvcSicEvaluateWithMultiReferenceINTEL")]
-    SubgroupAvcSicEvaluateWithMultiReferenceIntel = 5806,
+    SubgroupAvcSicEvaluateWithMultiReferenceINTEL = 5806,
 
     [NativeName("SpvOpSubgroupAvcSicEvaluateWithMultiReferenceInterlacedINTEL")]
-    SubgroupAvcSicEvaluateWithMultiReferenceInterlacedIntel = 5807,
+    SubgroupAvcSicEvaluateWithMultiReferenceInterlacedINTEL = 5807,
 
     [NativeName("SpvOpSubgroupAvcSicConvertToMceResultINTEL")]
-    SubgroupAvcSicConvertToMceResultIntel = 5808,
+    SubgroupAvcSicConvertToMceResultINTEL = 5808,
 
     [NativeName("SpvOpSubgroupAvcSicGetIpeLumaShapeINTEL")]
-    SubgroupAvcSicGetIpeLumaShapeIntel = 5809,
+    SubgroupAvcSicGetIpeLumaShapeINTEL = 5809,
 
     [NativeName("SpvOpSubgroupAvcSicGetBestIpeLumaDistortionINTEL")]
-    SubgroupAvcSicGetBestIpeLumaDistortionIntel = 5810,
+    SubgroupAvcSicGetBestIpeLumaDistortionINTEL = 5810,
 
     [NativeName("SpvOpSubgroupAvcSicGetBestIpeChromaDistortionINTEL")]
-    SubgroupAvcSicGetBestIpeChromaDistortionIntel = 5811,
+    SubgroupAvcSicGetBestIpeChromaDistortionINTEL = 5811,
 
     [NativeName("SpvOpSubgroupAvcSicGetPackedIpeLumaModesINTEL")]
-    SubgroupAvcSicGetPackedIpeLumaModesIntel = 5812,
+    SubgroupAvcSicGetPackedIpeLumaModesINTEL = 5812,
 
     [NativeName("SpvOpSubgroupAvcSicGetIpeChromaModeINTEL")]
-    SubgroupAvcSicGetIpeChromaModeIntel = 5813,
+    SubgroupAvcSicGetIpeChromaModeINTEL = 5813,
 
     [NativeName("SpvOpSubgroupAvcSicGetPackedSkcLumaCountThresholdINTEL")]
-    SubgroupAvcSicGetPackedSkcLumaCountThresholdIntel = 5814,
+    SubgroupAvcSicGetPackedSkcLumaCountThresholdINTEL = 5814,
 
     [NativeName("SpvOpSubgroupAvcSicGetPackedSkcLumaSumThresholdINTEL")]
-    SubgroupAvcSicGetPackedSkcLumaSumThresholdIntel = 5815,
+    SubgroupAvcSicGetPackedSkcLumaSumThresholdINTEL = 5815,
 
     [NativeName("SpvOpSubgroupAvcSicGetInterRawSadsINTEL")]
-    SubgroupAvcSicGetInterRawSadsIntel = 5816,
+    SubgroupAvcSicGetInterRawSadsINTEL = 5816,
 
     [NativeName("SpvOpVariableLengthArrayINTEL")]
-    VariableLengthArrayIntel = 5818,
+    VariableLengthArrayINTEL = 5818,
 
     [NativeName("SpvOpSaveMemoryINTEL")]
-    SaveMemoryIntel = 5819,
+    SaveMemoryINTEL = 5819,
 
     [NativeName("SpvOpRestoreMemoryINTEL")]
-    RestoreMemoryIntel = 5820,
+    RestoreMemoryINTEL = 5820,
 
     [NativeName("SpvOpArbitraryFloatSinCosPiALTERA")]
-    ArbitraryFloatSinCosPiAltera = 5840,
+    ArbitraryFloatSinCosPiALTERA = 5840,
 
     [NativeName("SpvOpArbitraryFloatSinCosPiINTEL")]
-    ArbitraryFloatSinCosPiIntel = 5840,
+    ArbitraryFloatSinCosPiINTEL = 5840,
 
     [NativeName("SpvOpArbitraryFloatCastALTERA")]
-    ArbitraryFloatCastAltera = 5841,
+    ArbitraryFloatCastALTERA = 5841,
 
     [NativeName("SpvOpArbitraryFloatCastINTEL")]
-    ArbitraryFloatCastIntel = 5841,
+    ArbitraryFloatCastINTEL = 5841,
 
     [NativeName("SpvOpArbitraryFloatCastFromIntALTERA")]
-    ArbitraryFloatCastFromIntAltera = 5842,
+    ArbitraryFloatCastFromIntALTERA = 5842,
 
     [NativeName("SpvOpArbitraryFloatCastFromIntINTEL")]
-    ArbitraryFloatCastFromIntIntel = 5842,
+    ArbitraryFloatCastFromIntINTEL = 5842,
 
     [NativeName("SpvOpArbitraryFloatCastToIntALTERA")]
-    ArbitraryFloatCastToIntAltera = 5843,
+    ArbitraryFloatCastToIntALTERA = 5843,
 
     [NativeName("SpvOpArbitraryFloatCastToIntINTEL")]
-    ArbitraryFloatCastToIntIntel = 5843,
+    ArbitraryFloatCastToIntINTEL = 5843,
 
     [NativeName("SpvOpArbitraryFloatAddALTERA")]
-    ArbitraryFloatAddAltera = 5846,
+    ArbitraryFloatAddALTERA = 5846,
 
     [NativeName("SpvOpArbitraryFloatAddINTEL")]
-    ArbitraryFloatAddIntel = 5846,
+    ArbitraryFloatAddINTEL = 5846,
 
     [NativeName("SpvOpArbitraryFloatSubALTERA")]
-    ArbitraryFloatSubAltera = 5847,
+    ArbitraryFloatSubALTERA = 5847,
 
     [NativeName("SpvOpArbitraryFloatSubINTEL")]
-    ArbitraryFloatSubIntel = 5847,
+    ArbitraryFloatSubINTEL = 5847,
 
     [NativeName("SpvOpArbitraryFloatMulALTERA")]
-    ArbitraryFloatMulAltera = 5848,
+    ArbitraryFloatMulALTERA = 5848,
 
     [NativeName("SpvOpArbitraryFloatMulINTEL")]
-    ArbitraryFloatMulIntel = 5848,
+    ArbitraryFloatMulINTEL = 5848,
 
     [NativeName("SpvOpArbitraryFloatDivALTERA")]
-    ArbitraryFloatDivAltera = 5849,
+    ArbitraryFloatDivALTERA = 5849,
 
     [NativeName("SpvOpArbitraryFloatDivINTEL")]
-    ArbitraryFloatDivIntel = 5849,
+    ArbitraryFloatDivINTEL = 5849,
 
     [NativeName("SpvOpArbitraryFloatGTALTERA")]
-    ArbitraryFloatGtaltera = 5850,
+    ArbitraryFloatGTALTERA = 5850,
 
     [NativeName("SpvOpArbitraryFloatGTINTEL")]
-    ArbitraryFloatGtintel = 5850,
+    ArbitraryFloatGTINTEL = 5850,
 
     [NativeName("SpvOpArbitraryFloatGEALTERA")]
-    ArbitraryFloatGealtera = 5851,
+    ArbitraryFloatGEALTERA = 5851,
 
     [NativeName("SpvOpArbitraryFloatGEINTEL")]
-    ArbitraryFloatGeintel = 5851,
+    ArbitraryFloatGEINTEL = 5851,
 
     [NativeName("SpvOpArbitraryFloatLTALTERA")]
-    ArbitraryFloatLtaltera = 5852,
+    ArbitraryFloatLTALTERA = 5852,
 
     [NativeName("SpvOpArbitraryFloatLTINTEL")]
-    ArbitraryFloatLtintel = 5852,
+    ArbitraryFloatLTINTEL = 5852,
 
     [NativeName("SpvOpArbitraryFloatLEALTERA")]
-    ArbitraryFloatLealtera = 5853,
+    ArbitraryFloatLEALTERA = 5853,
 
     [NativeName("SpvOpArbitraryFloatLEINTEL")]
-    ArbitraryFloatLeintel = 5853,
+    ArbitraryFloatLEINTEL = 5853,
 
     [NativeName("SpvOpArbitraryFloatEQALTERA")]
-    ArbitraryFloatEqaltera = 5854,
+    ArbitraryFloatEQALTERA = 5854,
 
     [NativeName("SpvOpArbitraryFloatEQINTEL")]
-    ArbitraryFloatEqintel = 5854,
+    ArbitraryFloatEQINTEL = 5854,
 
     [NativeName("SpvOpArbitraryFloatRecipALTERA")]
-    ArbitraryFloatRecipAltera = 5855,
+    ArbitraryFloatRecipALTERA = 5855,
 
     [NativeName("SpvOpArbitraryFloatRecipINTEL")]
-    ArbitraryFloatRecipIntel = 5855,
+    ArbitraryFloatRecipINTEL = 5855,
 
     [NativeName("SpvOpArbitraryFloatRSqrtALTERA")]
-    ArbitraryFloatRSqrtAltera = 5856,
+    ArbitraryFloatRSqrtALTERA = 5856,
 
     [NativeName("SpvOpArbitraryFloatRSqrtINTEL")]
-    ArbitraryFloatRSqrtIntel = 5856,
+    ArbitraryFloatRSqrtINTEL = 5856,
 
     [NativeName("SpvOpArbitraryFloatCbrtALTERA")]
-    ArbitraryFloatCbrtAltera = 5857,
+    ArbitraryFloatCbrtALTERA = 5857,
 
     [NativeName("SpvOpArbitraryFloatCbrtINTEL")]
-    ArbitraryFloatCbrtIntel = 5857,
+    ArbitraryFloatCbrtINTEL = 5857,
 
     [NativeName("SpvOpArbitraryFloatHypotALTERA")]
-    ArbitraryFloatHypotAltera = 5858,
+    ArbitraryFloatHypotALTERA = 5858,
 
     [NativeName("SpvOpArbitraryFloatHypotINTEL")]
-    ArbitraryFloatHypotIntel = 5858,
+    ArbitraryFloatHypotINTEL = 5858,
 
     [NativeName("SpvOpArbitraryFloatSqrtALTERA")]
-    ArbitraryFloatSqrtAltera = 5859,
+    ArbitraryFloatSqrtALTERA = 5859,
 
     [NativeName("SpvOpArbitraryFloatSqrtINTEL")]
-    ArbitraryFloatSqrtIntel = 5859,
+    ArbitraryFloatSqrtINTEL = 5859,
 
     [NativeName("SpvOpArbitraryFloatLogINTEL")]
-    ArbitraryFloatLogIntel = 5860,
+    ArbitraryFloatLogINTEL = 5860,
 
     [NativeName("SpvOpArbitraryFloatLog2INTEL")]
-    ArbitraryFloatLog2Intel = 5861,
+    ArbitraryFloatLog2INTEL = 5861,
 
     [NativeName("SpvOpArbitraryFloatLog10INTEL")]
-    ArbitraryFloatLog10Intel = 5862,
+    ArbitraryFloatLog10INTEL = 5862,
 
     [NativeName("SpvOpArbitraryFloatLog1pINTEL")]
-    ArbitraryFloatLog1PIntel = 5863,
+    ArbitraryFloatLog1PINTEL = 5863,
 
     [NativeName("SpvOpArbitraryFloatExpINTEL")]
-    ArbitraryFloatExpIntel = 5864,
+    ArbitraryFloatExpINTEL = 5864,
 
     [NativeName("SpvOpArbitraryFloatExp2INTEL")]
-    ArbitraryFloatExp2Intel = 5865,
+    ArbitraryFloatExp2INTEL = 5865,
 
     [NativeName("SpvOpArbitraryFloatExp10INTEL")]
-    ArbitraryFloatExp10Intel = 5866,
+    ArbitraryFloatExp10INTEL = 5866,
 
     [NativeName("SpvOpArbitraryFloatExpm1INTEL")]
-    ArbitraryFloatExpm1Intel = 5867,
+    ArbitraryFloatExpm1INTEL = 5867,
 
     [NativeName("SpvOpArbitraryFloatSinINTEL")]
-    ArbitraryFloatSinIntel = 5868,
+    ArbitraryFloatSinINTEL = 5868,
 
     [NativeName("SpvOpArbitraryFloatCosINTEL")]
-    ArbitraryFloatCosIntel = 5869,
+    ArbitraryFloatCosINTEL = 5869,
 
     [NativeName("SpvOpArbitraryFloatSinCosINTEL")]
-    ArbitraryFloatSinCosIntel = 5870,
+    ArbitraryFloatSinCosINTEL = 5870,
 
     [NativeName("SpvOpArbitraryFloatSinPiINTEL")]
-    ArbitraryFloatSinPiIntel = 5871,
+    ArbitraryFloatSinPiINTEL = 5871,
 
     [NativeName("SpvOpArbitraryFloatCosPiINTEL")]
-    ArbitraryFloatCosPiIntel = 5872,
+    ArbitraryFloatCosPiINTEL = 5872,
 
     [NativeName("SpvOpArbitraryFloatASinINTEL")]
-    ArbitraryFloatASinIntel = 5873,
+    ArbitraryFloatASinINTEL = 5873,
 
     [NativeName("SpvOpArbitraryFloatASinPiINTEL")]
-    ArbitraryFloatASinPiIntel = 5874,
+    ArbitraryFloatASinPiINTEL = 5874,
 
     [NativeName("SpvOpArbitraryFloatACosINTEL")]
-    ArbitraryFloatACosIntel = 5875,
+    ArbitraryFloatACosINTEL = 5875,
 
     [NativeName("SpvOpArbitraryFloatACosPiINTEL")]
-    ArbitraryFloatACosPiIntel = 5876,
+    ArbitraryFloatACosPiINTEL = 5876,
 
     [NativeName("SpvOpArbitraryFloatATanINTEL")]
-    ArbitraryFloatATanIntel = 5877,
+    ArbitraryFloatATanINTEL = 5877,
 
     [NativeName("SpvOpArbitraryFloatATanPiINTEL")]
-    ArbitraryFloatATanPiIntel = 5878,
+    ArbitraryFloatATanPiINTEL = 5878,
 
     [NativeName("SpvOpArbitraryFloatATan2INTEL")]
-    ArbitraryFloatATan2Intel = 5879,
+    ArbitraryFloatATan2INTEL = 5879,
 
     [NativeName("SpvOpArbitraryFloatPowINTEL")]
-    ArbitraryFloatPowIntel = 5880,
+    ArbitraryFloatPowINTEL = 5880,
 
     [NativeName("SpvOpArbitraryFloatPowRINTEL")]
-    ArbitraryFloatPowRintel = 5881,
+    ArbitraryFloatPowRINTEL = 5881,
 
     [NativeName("SpvOpArbitraryFloatPowNINTEL")]
-    ArbitraryFloatPowNintel = 5882,
+    ArbitraryFloatPowNINTEL = 5882,
 
     [NativeName("SpvOpLoopControlINTEL")]
-    LoopControlIntel = 5887,
+    LoopControlINTEL = 5887,
 
     [NativeName("SpvOpAliasDomainDeclINTEL")]
-    AliasDomainDeclIntel = 5911,
+    AliasDomainDeclINTEL = 5911,
 
     [NativeName("SpvOpAliasScopeDeclINTEL")]
-    AliasScopeDeclIntel = 5912,
+    AliasScopeDeclINTEL = 5912,
 
     [NativeName("SpvOpAliasScopeListDeclINTEL")]
-    AliasScopeListDeclIntel = 5913,
+    AliasScopeListDeclINTEL = 5913,
 
     [NativeName("SpvOpFixedSqrtALTERA")]
-    FixedSqrtAltera = 5923,
+    FixedSqrtALTERA = 5923,
 
     [NativeName("SpvOpFixedSqrtINTEL")]
-    FixedSqrtIntel = 5923,
+    FixedSqrtINTEL = 5923,
 
     [NativeName("SpvOpFixedRecipALTERA")]
-    FixedRecipAltera = 5924,
+    FixedRecipALTERA = 5924,
 
     [NativeName("SpvOpFixedRecipINTEL")]
-    FixedRecipIntel = 5924,
+    FixedRecipINTEL = 5924,
 
     [NativeName("SpvOpFixedRsqrtALTERA")]
-    FixedRsqrtAltera = 5925,
+    FixedRsqrtALTERA = 5925,
 
     [NativeName("SpvOpFixedRsqrtINTEL")]
-    FixedRsqrtIntel = 5925,
+    FixedRsqrtINTEL = 5925,
 
     [NativeName("SpvOpFixedSinALTERA")]
-    FixedSinAltera = 5926,
+    FixedSinALTERA = 5926,
 
     [NativeName("SpvOpFixedSinINTEL")]
-    FixedSinIntel = 5926,
+    FixedSinINTEL = 5926,
 
     [NativeName("SpvOpFixedCosALTERA")]
-    FixedCosAltera = 5927,
+    FixedCosALTERA = 5927,
 
     [NativeName("SpvOpFixedCosINTEL")]
-    FixedCosIntel = 5927,
+    FixedCosINTEL = 5927,
 
     [NativeName("SpvOpFixedSinCosALTERA")]
-    FixedSinCosAltera = 5928,
+    FixedSinCosALTERA = 5928,
 
     [NativeName("SpvOpFixedSinCosINTEL")]
-    FixedSinCosIntel = 5928,
+    FixedSinCosINTEL = 5928,
 
     [NativeName("SpvOpFixedSinPiALTERA")]
-    FixedSinPiAltera = 5929,
+    FixedSinPiALTERA = 5929,
 
     [NativeName("SpvOpFixedSinPiINTEL")]
-    FixedSinPiIntel = 5929,
+    FixedSinPiINTEL = 5929,
 
     [NativeName("SpvOpFixedCosPiALTERA")]
-    FixedCosPiAltera = 5930,
+    FixedCosPiALTERA = 5930,
 
     [NativeName("SpvOpFixedCosPiINTEL")]
-    FixedCosPiIntel = 5930,
+    FixedCosPiINTEL = 5930,
 
     [NativeName("SpvOpFixedSinCosPiALTERA")]
-    FixedSinCosPiAltera = 5931,
+    FixedSinCosPiALTERA = 5931,
 
     [NativeName("SpvOpFixedSinCosPiINTEL")]
-    FixedSinCosPiIntel = 5931,
+    FixedSinCosPiINTEL = 5931,
 
     [NativeName("SpvOpFixedLogALTERA")]
-    FixedLogAltera = 5932,
+    FixedLogALTERA = 5932,
 
     [NativeName("SpvOpFixedLogINTEL")]
-    FixedLogIntel = 5932,
+    FixedLogINTEL = 5932,
 
     [NativeName("SpvOpFixedExpALTERA")]
-    FixedExpAltera = 5933,
+    FixedExpALTERA = 5933,
 
     [NativeName("SpvOpFixedExpINTEL")]
-    FixedExpIntel = 5933,
+    FixedExpINTEL = 5933,
 
     [NativeName("SpvOpPtrCastToCrossWorkgroupALTERA")]
-    PtrCastToCrossWorkgroupAltera = 5934,
+    PtrCastToCrossWorkgroupALTERA = 5934,
 
     [NativeName("SpvOpPtrCastToCrossWorkgroupINTEL")]
-    PtrCastToCrossWorkgroupIntel = 5934,
+    PtrCastToCrossWorkgroupINTEL = 5934,
 
     [NativeName("SpvOpCrossWorkgroupCastToPtrALTERA")]
-    CrossWorkgroupCastToPtrAltera = 5938,
+    CrossWorkgroupCastToPtrALTERA = 5938,
 
     [NativeName("SpvOpCrossWorkgroupCastToPtrINTEL")]
-    CrossWorkgroupCastToPtrIntel = 5938,
+    CrossWorkgroupCastToPtrINTEL = 5938,
 
     [NativeName("SpvOpReadPipeBlockingALTERA")]
-    ReadPipeBlockingAltera = 5946,
+    ReadPipeBlockingALTERA = 5946,
 
     [NativeName("SpvOpReadPipeBlockingINTEL")]
-    ReadPipeBlockingIntel = 5946,
+    ReadPipeBlockingINTEL = 5946,
 
     [NativeName("SpvOpWritePipeBlockingALTERA")]
-    WritePipeBlockingAltera = 5947,
+    WritePipeBlockingALTERA = 5947,
 
     [NativeName("SpvOpWritePipeBlockingINTEL")]
-    WritePipeBlockingIntel = 5947,
+    WritePipeBlockingINTEL = 5947,
 
     [NativeName("SpvOpFPGARegALTERA")]
-    FpgaRegAltera = 5949,
+    FpgaRegALTERA = 5949,
 
     [NativeName("SpvOpFPGARegINTEL")]
-    FpgaRegIntel = 5949,
+    FpgaRegINTEL = 5949,
 
     [NativeName("SpvOpRayQueryGetRayTMinKHR")]
-    RayQueryGetRayTMinKhr = 6016,
+    RayQueryGetRayTMinKHR = 6016,
 
     [NativeName("SpvOpRayQueryGetRayFlagsKHR")]
-    RayQueryGetRayFlagsKhr = 6017,
+    RayQueryGetRayFlagsKHR = 6017,
 
     [NativeName("SpvOpRayQueryGetIntersectionTKHR")]
-    RayQueryGetIntersectionTkhr = 6018,
+    RayQueryGetIntersectionTKHR = 6018,
 
     [NativeName("SpvOpRayQueryGetIntersectionInstanceCustomIndexKHR")]
-    RayQueryGetIntersectionInstanceCustomIndexKhr = 6019,
+    RayQueryGetIntersectionInstanceCustomIndexKHR = 6019,
 
     [NativeName("SpvOpRayQueryGetIntersectionInstanceIdKHR")]
-    RayQueryGetIntersectionInstanceIdKhr = 6020,
+    RayQueryGetIntersectionInstanceIdKHR = 6020,
 
     [NativeName("SpvOpRayQueryGetIntersectionInstanceShaderBindingTableRecordOffsetKHR")]
-    RayQueryGetIntersectionInstanceShaderBindingTableRecordOffsetKhr = 6021,
+    RayQueryGetIntersectionInstanceShaderBindingTableRecordOffsetKHR = 6021,
 
     [NativeName("SpvOpRayQueryGetIntersectionGeometryIndexKHR")]
-    RayQueryGetIntersectionGeometryIndexKhr = 6022,
+    RayQueryGetIntersectionGeometryIndexKHR = 6022,
 
     [NativeName("SpvOpRayQueryGetIntersectionPrimitiveIndexKHR")]
-    RayQueryGetIntersectionPrimitiveIndexKhr = 6023,
+    RayQueryGetIntersectionPrimitiveIndexKHR = 6023,
 
     [NativeName("SpvOpRayQueryGetIntersectionBarycentricsKHR")]
-    RayQueryGetIntersectionBarycentricsKhr = 6024,
+    RayQueryGetIntersectionBarycentricsKHR = 6024,
 
     [NativeName("SpvOpRayQueryGetIntersectionFrontFaceKHR")]
-    RayQueryGetIntersectionFrontFaceKhr = 6025,
+    RayQueryGetIntersectionFrontFaceKHR = 6025,
 
     [NativeName("SpvOpRayQueryGetIntersectionCandidateAABBOpaqueKHR")]
-    RayQueryGetIntersectionCandidateAabbOpaqueKhr = 6026,
+    RayQueryGetIntersectionCandidateAabbOpaqueKHR = 6026,
 
     [NativeName("SpvOpRayQueryGetIntersectionObjectRayDirectionKHR")]
-    RayQueryGetIntersectionObjectRayDirectionKhr = 6027,
+    RayQueryGetIntersectionObjectRayDirectionKHR = 6027,
 
     [NativeName("SpvOpRayQueryGetIntersectionObjectRayOriginKHR")]
-    RayQueryGetIntersectionObjectRayOriginKhr = 6028,
+    RayQueryGetIntersectionObjectRayOriginKHR = 6028,
 
     [NativeName("SpvOpRayQueryGetWorldRayDirectionKHR")]
-    RayQueryGetWorldRayDirectionKhr = 6029,
+    RayQueryGetWorldRayDirectionKHR = 6029,
 
     [NativeName("SpvOpRayQueryGetWorldRayOriginKHR")]
-    RayQueryGetWorldRayOriginKhr = 6030,
+    RayQueryGetWorldRayOriginKHR = 6030,
 
     [NativeName("SpvOpRayQueryGetIntersectionObjectToWorldKHR")]
-    RayQueryGetIntersectionObjectToWorldKhr = 6031,
+    RayQueryGetIntersectionObjectToWorldKHR = 6031,
 
     [NativeName("SpvOpRayQueryGetIntersectionWorldToObjectKHR")]
-    RayQueryGetIntersectionWorldToObjectKhr = 6032,
+    RayQueryGetIntersectionWorldToObjectKHR = 6032,
 
     [NativeName("SpvOpAtomicFAddEXT")]
-    AtomicFAddExt = 6035,
+    AtomicFAddEXT = 6035,
 
     [NativeName("SpvOpTypeBufferSurfaceINTEL")]
-    TypeBufferSurfaceIntel = 6086,
+    TypeBufferSurfaceINTEL = 6086,
 
     [NativeName("SpvOpTypeStructContinuedINTEL")]
-    TypeStructContinuedIntel = 6090,
+    TypeStructContinuedINTEL = 6090,
 
     [NativeName("SpvOpConstantCompositeContinuedINTEL")]
-    ConstantCompositeContinuedIntel = 6091,
+    ConstantCompositeContinuedINTEL = 6091,
 
     [NativeName("SpvOpSpecConstantCompositeContinuedINTEL")]
-    SpecConstantCompositeContinuedIntel = 6092,
+    SpecConstantCompositeContinuedINTEL = 6092,
 
     [NativeName("SpvOpCompositeConstructContinuedINTEL")]
-    CompositeConstructContinuedIntel = 6096,
+    CompositeConstructContinuedINTEL = 6096,
 
     [NativeName("SpvOpConvertFToBF16INTEL")]
-    ConvertFToBf16Intel = 6116,
+    ConvertFToBf16INTEL = 6116,
 
     [NativeName("SpvOpConvertBF16ToFINTEL")]
-    ConvertBf16ToFintel = 6117,
+    ConvertBf16ToFINTEL = 6117,
 
     [NativeName("SpvOpControlBarrierArriveINTEL")]
-    ControlBarrierArriveIntel = 6142,
+    ControlBarrierArriveINTEL = 6142,
 
     [NativeName("SpvOpControlBarrierWaitINTEL")]
-    ControlBarrierWaitIntel = 6143,
+    ControlBarrierWaitINTEL = 6143,
 
     [NativeName("SpvOpArithmeticFenceEXT")]
-    ArithmeticFenceExt = 6145,
+    ArithmeticFenceEXT = 6145,
 
     [NativeName("SpvOpTaskSequenceCreateALTERA")]
-    TaskSequenceCreateAltera = 6163,
+    TaskSequenceCreateALTERA = 6163,
 
     [NativeName("SpvOpTaskSequenceCreateINTEL")]
-    TaskSequenceCreateIntel = 6163,
+    TaskSequenceCreateINTEL = 6163,
 
     [NativeName("SpvOpTaskSequenceAsyncALTERA")]
-    TaskSequenceAsyncAltera = 6164,
+    TaskSequenceAsyncALTERA = 6164,
 
     [NativeName("SpvOpTaskSequenceAsyncINTEL")]
-    TaskSequenceAsyncIntel = 6164,
+    TaskSequenceAsyncINTEL = 6164,
 
     [NativeName("SpvOpTaskSequenceGetALTERA")]
-    TaskSequenceGetAltera = 6165,
+    TaskSequenceGetALTERA = 6165,
 
     [NativeName("SpvOpTaskSequenceGetINTEL")]
-    TaskSequenceGetIntel = 6165,
+    TaskSequenceGetINTEL = 6165,
 
     [NativeName("SpvOpTaskSequenceReleaseALTERA")]
-    TaskSequenceReleaseAltera = 6166,
+    TaskSequenceReleaseALTERA = 6166,
 
     [NativeName("SpvOpTaskSequenceReleaseINTEL")]
-    TaskSequenceReleaseIntel = 6166,
+    TaskSequenceReleaseINTEL = 6166,
 
     [NativeName("SpvOpTypeTaskSequenceALTERA")]
-    TypeTaskSequenceAltera = 6199,
+    TypeTaskSequenceALTERA = 6199,
 
     [NativeName("SpvOpTypeTaskSequenceINTEL")]
-    TypeTaskSequenceIntel = 6199,
+    TypeTaskSequenceINTEL = 6199,
 
     [NativeName("SpvOpSubgroupBlockPrefetchINTEL")]
-    SubgroupBlockPrefetchIntel = 6221,
+    SubgroupBlockPrefetchINTEL = 6221,
 
     [NativeName("SpvOpSubgroup2DBlockLoadINTEL")]
-    Subgroup2DBlockLoadIntel = 6231,
+    Subgroup2DBlockLoadINTEL = 6231,
 
     [NativeName("SpvOpSubgroup2DBlockLoadTransformINTEL")]
-    Subgroup2DBlockLoadTransformIntel = 6232,
+    Subgroup2DBlockLoadTransformINTEL = 6232,
 
     [NativeName("SpvOpSubgroup2DBlockLoadTransposeINTEL")]
-    Subgroup2DBlockLoadTransposeIntel = 6233,
+    Subgroup2DBlockLoadTransposeINTEL = 6233,
 
     [NativeName("SpvOpSubgroup2DBlockPrefetchINTEL")]
-    Subgroup2DBlockPrefetchIntel = 6234,
+    Subgroup2DBlockPrefetchINTEL = 6234,
 
     [NativeName("SpvOpSubgroup2DBlockStoreINTEL")]
-    Subgroup2DBlockStoreIntel = 6235,
+    Subgroup2DBlockStoreINTEL = 6235,
 
     [NativeName("SpvOpSubgroupMatrixMultiplyAccumulateINTEL")]
-    SubgroupMatrixMultiplyAccumulateIntel = 6237,
+    SubgroupMatrixMultiplyAccumulateINTEL = 6237,
 
     [NativeName("SpvOpBitwiseFunctionINTEL")]
-    BitwiseFunctionIntel = 6242,
+    BitwiseFunctionINTEL = 6242,
 
     [NativeName("SpvOpUntypedVariableLengthArrayINTEL")]
-    UntypedVariableLengthArrayIntel = 6244,
+    UntypedVariableLengthArrayINTEL = 6244,
 
     [NativeName("SpvOpConditionalExtensionINTEL")]
-    ConditionalExtensionIntel = 6248,
+    ConditionalExtensionINTEL = 6248,
 
     [NativeName("SpvOpConditionalEntryPointINTEL")]
-    ConditionalEntryPointIntel = 6249,
+    ConditionalEntryPointINTEL = 6249,
 
     [NativeName("SpvOpConditionalCapabilityINTEL")]
-    ConditionalCapabilityIntel = 6250,
+    ConditionalCapabilityINTEL = 6250,
 
     [NativeName("SpvOpSpecConstantTargetINTEL")]
-    SpecConstantTargetIntel = 6251,
+    SpecConstantTargetINTEL = 6251,
 
     [NativeName("SpvOpSpecConstantArchitectureINTEL")]
-    SpecConstantArchitectureIntel = 6252,
+    SpecConstantArchitectureINTEL = 6252,
 
     [NativeName("SpvOpSpecConstantCapabilitiesINTEL")]
-    SpecConstantCapabilitiesIntel = 6253,
+    SpecConstantCapabilitiesINTEL = 6253,
 
     [NativeName("SpvOpConditionalCopyObjectINTEL")]
-    ConditionalCopyObjectIntel = 6254,
+    ConditionalCopyObjectINTEL = 6254,
 
     [NativeName("SpvOpGroupIMulKHR")]
-    GroupIMulKhr = 6401,
+    GroupIMulKHR = 6401,
 
     [NativeName("SpvOpGroupFMulKHR")]
-    GroupFMulKhr = 6402,
+    GroupFMulKHR = 6402,
 
     [NativeName("SpvOpGroupBitwiseAndKHR")]
-    GroupBitwiseAndKhr = 6403,
+    GroupBitwiseAndKHR = 6403,
 
     [NativeName("SpvOpGroupBitwiseOrKHR")]
-    GroupBitwiseOrKhr = 6404,
+    GroupBitwiseOrKHR = 6404,
 
     [NativeName("SpvOpGroupBitwiseXorKHR")]
-    GroupBitwiseXorKhr = 6405,
+    GroupBitwiseXorKHR = 6405,
 
     [NativeName("SpvOpGroupLogicalAndKHR")]
-    GroupLogicalAndKhr = 6406,
+    GroupLogicalAndKHR = 6406,
 
     [NativeName("SpvOpGroupLogicalOrKHR")]
-    GroupLogicalOrKhr = 6407,
+    GroupLogicalOrKHR = 6407,
 
     [NativeName("SpvOpGroupLogicalXorKHR")]
-    GroupLogicalXorKhr = 6408,
+    GroupLogicalXorKHR = 6408,
 
     [NativeName("SpvOpRoundFToTF32INTEL")]
-    RoundFToTf32Intel = 6426,
+    RoundFToTf32INTEL = 6426,
 
     [NativeName("SpvOpMaskedGatherINTEL")]
-    MaskedGatherIntel = 6428,
+    MaskedGatherINTEL = 6428,
 
     [NativeName("SpvOpMaskedScatterINTEL")]
-    MaskedScatterIntel = 6429,
+    MaskedScatterINTEL = 6429,
 
     [NativeName("SpvOpConvertHandleToImageINTEL")]
-    ConvertHandleToImageIntel = 6529,
+    ConvertHandleToImageINTEL = 6529,
 
     [NativeName("SpvOpConvertHandleToSamplerINTEL")]
-    ConvertHandleToSamplerIntel = 6530,
+    ConvertHandleToSamplerINTEL = 6530,
 
     [NativeName("SpvOpConvertHandleToSampledImageINTEL")]
-    ConvertHandleToSampledImageIntel = 6531,
+    ConvertHandleToSampledImageINTEL = 6531,
 
     [NativeName("SpvOpFDot2MixAcc32VALVE")]
-    FDot2MixAcc32Valve = 6916,
+    FDot2MixAcc32VALVE = 6916,
 
     [NativeName("SpvOpFDot2MixAcc16VALVE")]
-    FDot2MixAcc16Valve = 6917,
+    FDot2MixAcc16VALVE = 6917,
 
     [NativeName("SpvOpFDot4MixAcc32VALVE")]
-    FDot4MixAcc32Valve = 6918,
+    FDot4MixAcc32VALVE = 6918,
 }

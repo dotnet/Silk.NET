@@ -1,6 +1,8 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
+using Silk.NET.SilkTouch.Naming;
+
 namespace Silk.NET.SilkTouch.Jobs;
 
 internal static partial class Jobs
@@ -48,6 +50,31 @@ internal static partial class Jobs
                             ],
                         }
                     )
+                    .IdentifyAffixes(
+                        new()
+                        {
+                            IdentifyAffixes = context =>
+                            {
+                                var name = context.UnaffixedName;
+                                var vendorSuffixesMatch = SpirvBindings
+                                    .VendorSuffixes()
+                                    .Match(name);
+                                if (
+                                    vendorSuffixesMatch.Success
+                                    && !SpirvBindings.NotVendorSuffixes().IsMatch(name)
+                                )
+                                {
+                                    name = name[..^vendorSuffixesMatch.Groups["Suffix"].Length];
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        NameAffixes.KhronosVendor,
+                                        vendorSuffixesMatch.Groups["Suffix"].Value
+                                    );
+                                }
+                            },
+                        }
+                    )
                     .IdentifySharedPrefixes(
                         new()
                         {
@@ -68,6 +95,7 @@ internal static partial class Jobs
                             },
                             Affixes = new()
                             {
+                                [NameAffixes.KhronosVendor] = new() { Order = -1 },
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
                             },
                         }

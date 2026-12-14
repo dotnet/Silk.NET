@@ -23,5 +23,5 @@ public enum AddressingModel
     PhysicalStorageBuffer64 = 5348,
 
     [NativeName("SpvAddressingModelPhysicalStorageBuffer64EXT")]
-    PhysicalStorageBuffer64Ext = 5348,
+    PhysicalStorageBuffer64EXT = 5348,
 }

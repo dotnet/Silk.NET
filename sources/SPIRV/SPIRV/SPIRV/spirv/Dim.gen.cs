@@ -32,5 +32,5 @@ public enum Dim
     DimSubpassData = 6,
 
     [NativeName("SpvDimTileImageDataEXT")]
-    DimTileImageDataExt = 4173,
+    DimTileImageDataEXT = 4173,
 }

@@ -221,58 +221,58 @@ public enum Capability
     UniformDecoration = 71,
 
     [NativeName("SpvCapabilityCoreBuiltinsARM")]
-    CoreBuiltinsArm = 4165,
+    CoreBuiltinsARM = 4165,
 
     [NativeName("SpvCapabilityTileImageColorReadAccessEXT")]
-    TileImageColorReadAccessExt = 4166,
+    TileImageColorReadAccessEXT = 4166,
 
     [NativeName("SpvCapabilityTileImageDepthReadAccessEXT")]
-    TileImageDepthReadAccessExt = 4167,
+    TileImageDepthReadAccessEXT = 4167,
 
     [NativeName("SpvCapabilityTileImageStencilReadAccessEXT")]
-    TileImageStencilReadAccessExt = 4168,
+    TileImageStencilReadAccessEXT = 4168,
 
     [NativeName("SpvCapabilityTensorsARM")]
-    TensorsArm = 4174,
+    TensorsARM = 4174,
 
     [NativeName("SpvCapabilityStorageTensorArrayDynamicIndexingARM")]
-    StorageTensorArrayDynamicIndexingArm = 4175,
+    StorageTensorArrayDynamicIndexingARM = 4175,
 
     [NativeName("SpvCapabilityStorageTensorArrayNonUniformIndexingARM")]
-    StorageTensorArrayNonUniformIndexingArm = 4176,
+    StorageTensorArrayNonUniformIndexingARM = 4176,
 
     [NativeName("SpvCapabilityGraphARM")]
-    GraphArm = 4191,
+    GraphARM = 4191,
 
     [NativeName("SpvCapabilityCooperativeMatrixLayoutsARM")]
-    CooperativeMatrixLayoutsArm = 4201,
+    CooperativeMatrixLayoutsARM = 4201,
 
     [NativeName("SpvCapabilityFloat8EXT")]
-    Float8Ext = 4212,
+    Float8EXT = 4212,
 
     [NativeName("SpvCapabilityFloat8CooperativeMatrixEXT")]
-    Float8CooperativeMatrixExt = 4213,
+    Float8CooperativeMatrixEXT = 4213,
 
     [NativeName("SpvCapabilityFragmentShadingRateKHR")]
-    FragmentShadingRateKhr = 4422,
+    FragmentShadingRateKHR = 4422,
 
     [NativeName("SpvCapabilitySubgroupBallotKHR")]
-    SubgroupBallotKhr = 4423,
+    SubgroupBallotKHR = 4423,
 
     [NativeName("SpvCapabilityDrawParameters")]
     DrawParameters = 4427,
 
     [NativeName("SpvCapabilityWorkgroupMemoryExplicitLayoutKHR")]
-    WorkgroupMemoryExplicitLayoutKhr = 4428,
+    WorkgroupMemoryExplicitLayoutKHR = 4428,
 
     [NativeName("SpvCapabilityWorkgroupMemoryExplicitLayout8BitAccessKHR")]
-    WorkgroupMemoryExplicitLayout8BitAccessKhr = 4429,
+    WorkgroupMemoryExplicitLayout8BitAccessKHR = 4429,
 
     [NativeName("SpvCapabilityWorkgroupMemoryExplicitLayout16BitAccessKHR")]
-    WorkgroupMemoryExplicitLayout16BitAccessKhr = 4430,
+    WorkgroupMemoryExplicitLayout16BitAccessKHR = 4430,
 
     [NativeName("SpvCapabilitySubgroupVoteKHR")]
-    SubgroupVoteKhr = 4431,
+    SubgroupVoteKHR = 4431,
 
     [NativeName("SpvCapabilityStorageBuffer16BitAccess")]
     StorageBuffer16BitAccess = 4433,
@@ -335,91 +335,91 @@ public enum Capability
     RoundingModeRtz = 4468,
 
     [NativeName("SpvCapabilityRayQueryProvisionalKHR")]
-    RayQueryProvisionalKhr = 4471,
+    RayQueryProvisionalKHR = 4471,
 
     [NativeName("SpvCapabilityRayQueryKHR")]
-    RayQueryKhr = 4472,
+    RayQueryKHR = 4472,
 
     [NativeName("SpvCapabilityUntypedPointersKHR")]
-    UntypedPointersKhr = 4473,
+    UntypedPointersKHR = 4473,
 
     [NativeName("SpvCapabilityRayTraversalPrimitiveCullingKHR")]
-    RayTraversalPrimitiveCullingKhr = 4478,
+    RayTraversalPrimitiveCullingKHR = 4478,
 
     [NativeName("SpvCapabilityRayTracingKHR")]
-    RayTracingKhr = 4479,
+    RayTracingKHR = 4479,
 
     [NativeName("SpvCapabilityTextureSampleWeightedQCOM")]
-    TextureSampleWeightedQcom = 4484,
+    TextureSampleWeightedQCOM = 4484,
 
     [NativeName("SpvCapabilityTextureBoxFilterQCOM")]
-    TextureBoxFilterQcom = 4485,
+    TextureBoxFilterQCOM = 4485,
 
     [NativeName("SpvCapabilityTextureBlockMatchQCOM")]
-    TextureBlockMatchQcom = 4486,
+    TextureBlockMatchQCOM = 4486,
 
     [NativeName("SpvCapabilityTileShadingQCOM")]
-    TileShadingQcom = 4495,
+    TileShadingQCOM = 4495,
 
     [NativeName("SpvCapabilityCooperativeMatrixConversionQCOM")]
-    CooperativeMatrixConversionQcom = 4496,
+    CooperativeMatrixConversionQCOM = 4496,
 
     [NativeName("SpvCapabilityTextureBlockMatch2QCOM")]
-    TextureBlockMatch2Qcom = 4498,
+    TextureBlockMatch2QCOM = 4498,
 
     [NativeName("SpvCapabilityFloat16ImageAMD")]
-    Float16ImageAmd = 5008,
+    Float16ImageAMD = 5008,
 
     [NativeName("SpvCapabilityImageGatherBiasLodAMD")]
-    ImageGatherBiasLodAmd = 5009,
+    ImageGatherBiasLodAMD = 5009,
 
     [NativeName("SpvCapabilityFragmentMaskAMD")]
-    FragmentMaskAmd = 5010,
+    FragmentMaskAMD = 5010,
 
     [NativeName("SpvCapabilityStencilExportEXT")]
-    StencilExportExt = 5013,
+    StencilExportEXT = 5013,
 
     [NativeName("SpvCapabilityImageReadWriteLodAMD")]
-    ImageReadWriteLodAmd = 5015,
+    ImageReadWriteLodAMD = 5015,
 
     [NativeName("SpvCapabilityInt64ImageEXT")]
-    Int64ImageExt = 5016,
+    Int64ImageEXT = 5016,
 
     [NativeName("SpvCapabilityShaderClockKHR")]
-    ShaderClockKhr = 5055,
+    ShaderClockKHR = 5055,
 
     [NativeName("SpvCapabilityShaderEnqueueAMDX")]
-    ShaderEnqueueAmdx = 5067,
+    ShaderEnqueueAMDX = 5067,
 
     [NativeName("SpvCapabilityQuadControlKHR")]
-    QuadControlKhr = 5087,
+    QuadControlKHR = 5087,
 
     [NativeName("SpvCapabilityInt4TypeINTEL")]
-    Int4TypeIntel = 5112,
+    Int4TypeINTEL = 5112,
 
     [NativeName("SpvCapabilityInt4CooperativeMatrixINTEL")]
-    Int4CooperativeMatrixIntel = 5114,
+    Int4CooperativeMatrixINTEL = 5114,
 
     [NativeName("SpvCapabilityBFloat16TypeKHR")]
-    BFloat16TypeKhr = 5116,
+    BFloat16TypeKHR = 5116,
 
     [NativeName("SpvCapabilityBFloat16DotProductKHR")]
-    BFloat16DotProductKhr = 5117,
+    BFloat16DotProductKHR = 5117,
 
     [NativeName("SpvCapabilityBFloat16CooperativeMatrixKHR")]
-    BFloat16CooperativeMatrixKhr = 5118,
+    BFloat16CooperativeMatrixKHR = 5118,
 
     [NativeName("SpvCapabilityAbortKHR")]
-    AbortKhr = 5120,
+    AbortKHR = 5120,
 
     [NativeName("SpvCapabilityDescriptorHeapEXT")]
-    DescriptorHeapExt = 5128,
+    DescriptorHeapEXT = 5128,
 
     [NativeName("SpvCapabilityConstantDataKHR")]
-    ConstantDataKhr = 5146,
+    ConstantDataKHR = 5146,
 
     [NativeName("SpvCapabilityPoisonFreezeKHR")]
-    PoisonFreezeKhr = 5156,
+    PoisonFreezeKHR = 5156,
 
     [NativeName("SpvCapabilitySampleMaskOverrideCoverageNV")]
     SampleMaskOverrideCoverageNV = 5249,
@@ -428,7 +428,7 @@ public enum Capability
     GeometryShaderPassthroughNV = 5251,
 
     [NativeName("SpvCapabilityShaderViewportIndexLayerEXT")]
-    ShaderViewportIndexLayerExt = 5254,
+    ShaderViewportIndexLayerEXT = 5254,
 
     [NativeName("SpvCapabilityShaderViewportIndexLayerNV")]
     ShaderViewportIndexLayerNV = 5254,
@@ -443,7 +443,7 @@ public enum Capability
     PerViewAttributesNV = 5260,
 
     [NativeName("SpvCapabilityFragmentFullyCoveredEXT")]
-    FragmentFullyCoveredExt = 5265,
+    FragmentFullyCoveredEXT = 5265,
 
     [NativeName("SpvCapabilityMeshShadingNV")]
     MeshShadingNV = 5266,
@@ -452,28 +452,28 @@ public enum Capability
     ImageFootprintNV = 5282,
 
     [NativeName("SpvCapabilityMeshShadingEXT")]
-    MeshShadingExt = 5283,
+    MeshShadingEXT = 5283,
 
     [NativeName("SpvCapabilityFragmentBarycentricKHR")]
-    FragmentBarycentricKhr = 5284,
+    FragmentBarycentricKHR = 5284,
 
     [NativeName("SpvCapabilityFragmentBarycentricNV")]
     FragmentBarycentricNV = 5284,
 
     [NativeName("SpvCapabilityComputeDerivativeGroupQuadsKHR")]
-    ComputeDerivativeGroupQuadsKhr = 5288,
+    ComputeDerivativeGroupQuadsKHR = 5288,
 
     [NativeName("SpvCapabilityComputeDerivativeGroupQuadsNV")]
     ComputeDerivativeGroupQuadsNV = 5288,
 
     [NativeName("SpvCapabilityFragmentDensityEXT")]
-    FragmentDensityExt = 5291,
+    FragmentDensityEXT = 5291,
 
     [NativeName("SpvCapabilityShadingRateNV")]
     ShadingRateNV = 5291,
 
     [NativeName("SpvCapabilityGroupNonUniformPartitionedEXT")]
-    GroupNonUniformPartitionedExt = 5297,
+    GroupNonUniformPartitionedEXT = 5297,
 
     [NativeName("SpvCapabilityGroupNonUniformPartitionedNV")]
     GroupNonUniformPartitionedNV = 5297,
@@ -482,76 +482,76 @@ public enum Capability
     ShaderNonUniform = 5301,
 
     [NativeName("SpvCapabilityShaderNonUniformEXT")]
-    ShaderNonUniformExt = 5301,
+    ShaderNonUniformEXT = 5301,
 
     [NativeName("SpvCapabilityRuntimeDescriptorArray")]
     RuntimeDescriptorArray = 5302,
 
     [NativeName("SpvCapabilityRuntimeDescriptorArrayEXT")]
-    RuntimeDescriptorArrayExt = 5302,
+    RuntimeDescriptorArrayEXT = 5302,
 
     [NativeName("SpvCapabilityInputAttachmentArrayDynamicIndexing")]
     InputAttachmentArrayDynamicIndexing = 5303,
 
     [NativeName("SpvCapabilityInputAttachmentArrayDynamicIndexingEXT")]
-    InputAttachmentArrayDynamicIndexingExt = 5303,
+    InputAttachmentArrayDynamicIndexingEXT = 5303,
 
     [NativeName("SpvCapabilityUniformTexelBufferArrayDynamicIndexing")]
     UniformTexelBufferArrayDynamicIndexing = 5304,
 
     [NativeName("SpvCapabilityUniformTexelBufferArrayDynamicIndexingEXT")]
-    UniformTexelBufferArrayDynamicIndexingExt = 5304,
+    UniformTexelBufferArrayDynamicIndexingEXT = 5304,
 
     [NativeName("SpvCapabilityStorageTexelBufferArrayDynamicIndexing")]
     StorageTexelBufferArrayDynamicIndexing = 5305,
 
     [NativeName("SpvCapabilityStorageTexelBufferArrayDynamicIndexingEXT")]
-    StorageTexelBufferArrayDynamicIndexingExt = 5305,
+    StorageTexelBufferArrayDynamicIndexingEXT = 5305,
 
     [NativeName("SpvCapabilityUniformBufferArrayNonUniformIndexing")]
     UniformBufferArrayNonUniformIndexing = 5306,
 
     [NativeName("SpvCapabilityUniformBufferArrayNonUniformIndexingEXT")]
-    UniformBufferArrayNonUniformIndexingExt = 5306,
+    UniformBufferArrayNonUniformIndexingEXT = 5306,
 
     [NativeName("SpvCapabilitySampledImageArrayNonUniformIndexing")]
     SampledImageArrayNonUniformIndexing = 5307,
 
     [NativeName("SpvCapabilitySampledImageArrayNonUniformIndexingEXT")]
-    SampledImageArrayNonUniformIndexingExt = 5307,
+    SampledImageArrayNonUniformIndexingEXT = 5307,
 
     [NativeName("SpvCapabilityStorageBufferArrayNonUniformIndexing")]
     StorageBufferArrayNonUniformIndexing = 5308,
 
     [NativeName("SpvCapabilityStorageBufferArrayNonUniformIndexingEXT")]
-    StorageBufferArrayNonUniformIndexingExt = 5308,
+    StorageBufferArrayNonUniformIndexingEXT = 5308,
 
     [NativeName("SpvCapabilityStorageImageArrayNonUniformIndexing")]
     StorageImageArrayNonUniformIndexing = 5309,
 
     [NativeName("SpvCapabilityStorageImageArrayNonUniformIndexingEXT")]
-    StorageImageArrayNonUniformIndexingExt = 5309,
+    StorageImageArrayNonUniformIndexingEXT = 5309,
 
     [NativeName("SpvCapabilityInputAttachmentArrayNonUniformIndexing")]
     InputAttachmentArrayNonUniformIndexing = 5310,
 
     [NativeName("SpvCapabilityInputAttachmentArrayNonUniformIndexingEXT")]
-    InputAttachmentArrayNonUniformIndexingExt = 5310,
+    InputAttachmentArrayNonUniformIndexingEXT = 5310,
 
     [NativeName("SpvCapabilityUniformTexelBufferArrayNonUniformIndexing")]
     UniformTexelBufferArrayNonUniformIndexing = 5311,
 
     [NativeName("SpvCapabilityUniformTexelBufferArrayNonUniformIndexingEXT")]
-    UniformTexelBufferArrayNonUniformIndexingExt = 5311,
+    UniformTexelBufferArrayNonUniformIndexingEXT = 5311,
 
     [NativeName("SpvCapabilityStorageTexelBufferArrayNonUniformIndexing")]
     StorageTexelBufferArrayNonUniformIndexing = 5312,
 
     [NativeName("SpvCapabilityStorageTexelBufferArrayNonUniformIndexingEXT")]
-    StorageTexelBufferArrayNonUniformIndexingExt = 5312,
+    StorageTexelBufferArrayNonUniformIndexingEXT = 5312,
 
     [NativeName("SpvCapabilityRayTracingPositionFetchKHR")]
-    RayTracingPositionFetchKhr = 5336,
+    RayTracingPositionFetchKHR = 5336,
 
     [NativeName("SpvCapabilityRayTracingNV")]
     RayTracingNV = 5340,
@@ -563,67 +563,67 @@ public enum Capability
     VulkanMemoryModel = 5345,
 
     [NativeName("SpvCapabilityVulkanMemoryModelKHR")]
-    VulkanMemoryModelKhr = 5345,
+    VulkanMemoryModelKHR = 5345,
 
     [NativeName("SpvCapabilityVulkanMemoryModelDeviceScope")]
     VulkanMemoryModelDeviceScope = 5346,
 
     [NativeName("SpvCapabilityVulkanMemoryModelDeviceScopeKHR")]
-    VulkanMemoryModelDeviceScopeKhr = 5346,
+    VulkanMemoryModelDeviceScopeKHR = 5346,
 
     [NativeName("SpvCapabilityPhysicalStorageBufferAddresses")]
     PhysicalStorageBufferAddresses = 5347,
 
     [NativeName("SpvCapabilityPhysicalStorageBufferAddressesEXT")]
-    PhysicalStorageBufferAddressesExt = 5347,
+    PhysicalStorageBufferAddressesEXT = 5347,
 
     [NativeName("SpvCapabilityComputeDerivativeGroupLinearKHR")]
-    ComputeDerivativeGroupLinearKhr = 5350,
+    ComputeDerivativeGroupLinearKHR = 5350,
 
     [NativeName("SpvCapabilityComputeDerivativeGroupLinearNV")]
     ComputeDerivativeGroupLinearNV = 5350,
 
     [NativeName("SpvCapabilityRayTracingProvisionalKHR")]
-    RayTracingProvisionalKhr = 5353,
+    RayTracingProvisionalKHR = 5353,
 
     [NativeName("SpvCapabilityCooperativeMatrixNV")]
     CooperativeMatrixNV = 5357,
 
     [NativeName("SpvCapabilityFragmentShaderSampleInterlockEXT")]
-    FragmentShaderSampleInterlockExt = 5363,
+    FragmentShaderSampleInterlockEXT = 5363,
 
     [NativeName("SpvCapabilityFragmentShaderShadingRateInterlockEXT")]
-    FragmentShaderShadingRateInterlockExt = 5372,
+    FragmentShaderShadingRateInterlockEXT = 5372,
 
     [NativeName("SpvCapabilityShaderSMBuiltinsNV")]
     ShaderSMBuiltinsNV = 5373,
 
     [NativeName("SpvCapabilityFragmentShaderPixelInterlockEXT")]
-    FragmentShaderPixelInterlockExt = 5378,
+    FragmentShaderPixelInterlockEXT = 5378,
 
     [NativeName("SpvCapabilityDemoteToHelperInvocation")]
     DemoteToHelperInvocation = 5379,
 
     [NativeName("SpvCapabilityDemoteToHelperInvocationEXT")]
-    DemoteToHelperInvocationExt = 5379,
+    DemoteToHelperInvocationEXT = 5379,
 
     [NativeName("SpvCapabilityDisplacementMicromapNV")]
     DisplacementMicromapNV = 5380,
 
     [NativeName("SpvCapabilityRayTracingOpacityMicromapEXT")]
-    RayTracingOpacityMicromapExt = 5381,
+    RayTracingOpacityMicromapEXT = 5381,
 
     [NativeName("SpvCapabilityShaderInvocationReorderNV")]
     ShaderInvocationReorderNV = 5383,
 
     [NativeName("SpvCapabilityShaderInvocationReorderEXT")]
-    ShaderInvocationReorderExt = 5388,
+    ShaderInvocationReorderEXT = 5388,
 
     [NativeName("SpvCapabilityBindlessTextureNV")]
     BindlessTextureNV = 5390,
 
     [NativeName("SpvCapabilityRayQueryPositionFetchKHR")]
-    RayQueryPositionFetchKhr = 5391,
+    RayQueryPositionFetchKHR = 5391,
 
     [NativeName("SpvCapabilityCooperativeVectorNV")]
     CooperativeVectorNV = 5394,
@@ -647,10 +647,10 @@ public enum Capability
     PushConstantBanksNV = 5423,
 
     [NativeName("SpvCapabilityLongVectorEXT")]
-    LongVectorExt = 5425,
+    LongVectorEXT = 5425,
 
     [NativeName("SpvCapabilityShader64BitIndexingEXT")]
-    Shader64BitIndexingExt = 5426,
+    Shader64BitIndexingEXT = 5426,
 
     [NativeName("SpvCapabilityCooperativeMatrixReductionsNV")]
     CooperativeMatrixReductionsNV = 5430,
@@ -677,347 +677,347 @@ public enum Capability
     TensorAddressingNV = 5439,
 
     [NativeName("SpvCapabilitySubgroupShuffleINTEL")]
-    SubgroupShuffleIntel = 5568,
+    SubgroupShuffleINTEL = 5568,
 
     [NativeName("SpvCapabilitySubgroupBufferBlockIOINTEL")]
-    SubgroupBufferBlockIointel = 5569,
+    SubgroupBufferBlockIOINTEL = 5569,
 
     [NativeName("SpvCapabilitySubgroupImageBlockIOINTEL")]
-    SubgroupImageBlockIointel = 5570,
+    SubgroupImageBlockIOINTEL = 5570,
 
     [NativeName("SpvCapabilitySubgroupImageMediaBlockIOINTEL")]
-    SubgroupImageMediaBlockIointel = 5579,
+    SubgroupImageMediaBlockIOINTEL = 5579,
 
     [NativeName("SpvCapabilityRoundToInfinityINTEL")]
-    RoundToInfinityIntel = 5582,
+    RoundToInfinityINTEL = 5582,
 
     [NativeName("SpvCapabilityFloatingPointModeINTEL")]
-    FloatingPointModeIntel = 5583,
+    FloatingPointModeINTEL = 5583,
 
     [NativeName("SpvCapabilityIntegerFunctions2INTEL")]
-    IntegerFunctions2Intel = 5584,
+    IntegerFunctions2INTEL = 5584,
 
     [NativeName("SpvCapabilityFunctionPointersINTEL")]
-    FunctionPointersIntel = 5603,
+    FunctionPointersINTEL = 5603,
 
     [NativeName("SpvCapabilityIndirectReferencesINTEL")]
-    IndirectReferencesIntel = 5604,
+    IndirectReferencesINTEL = 5604,
 
     [NativeName("SpvCapabilityAsmINTEL")]
-    AsmIntel = 5606,
+    AsmINTEL = 5606,
 
     [NativeName("SpvCapabilityAtomicFloat32MinMaxEXT")]
-    AtomicFloat32MinMaxExt = 5612,
+    AtomicFloat32MinMaxEXT = 5612,
 
     [NativeName("SpvCapabilityAtomicFloat64MinMaxEXT")]
-    AtomicFloat64MinMaxExt = 5613,
+    AtomicFloat64MinMaxEXT = 5613,
 
     [NativeName("SpvCapabilityAtomicFloat16MinMaxEXT")]
-    AtomicFloat16MinMaxExt = 5616,
+    AtomicFloat16MinMaxEXT = 5616,
 
     [NativeName("SpvCapabilityVectorComputeINTEL")]
-    VectorComputeIntel = 5617,
+    VectorComputeINTEL = 5617,
 
     [NativeName("SpvCapabilityVectorAnyINTEL")]
-    VectorAnyIntel = 5619,
+    VectorAnyINTEL = 5619,
 
     [NativeName("SpvCapabilityExpectAssumeKHR")]
-    ExpectAssumeKhr = 5629,
+    ExpectAssumeKHR = 5629,
 
     [NativeName("SpvCapabilitySubgroupAvcMotionEstimationINTEL")]
-    SubgroupAvcMotionEstimationIntel = 5696,
+    SubgroupAvcMotionEstimationINTEL = 5696,
 
     [NativeName("SpvCapabilitySubgroupAvcMotionEstimationIntraINTEL")]
-    SubgroupAvcMotionEstimationIntraIntel = 5697,
+    SubgroupAvcMotionEstimationIntraINTEL = 5697,
 
     [NativeName("SpvCapabilitySubgroupAvcMotionEstimationChromaINTEL")]
-    SubgroupAvcMotionEstimationChromaIntel = 5698,
+    SubgroupAvcMotionEstimationChromaINTEL = 5698,
 
     [NativeName("SpvCapabilityVariableLengthArrayINTEL")]
-    VariableLengthArrayIntel = 5817,
+    VariableLengthArrayINTEL = 5817,
 
     [NativeName("SpvCapabilityFunctionFloatControlINTEL")]
-    FunctionFloatControlIntel = 5821,
+    FunctionFloatControlINTEL = 5821,
 
     [NativeName("SpvCapabilityFPGAMemoryAttributesALTERA")]
-    FpgaMemoryAttributesAltera = 5824,
+    FpgaMemoryAttributesALTERA = 5824,
 
     [NativeName("SpvCapabilityFPGAMemoryAttributesINTEL")]
-    FpgaMemoryAttributesIntel = 5824,
+    FpgaMemoryAttributesINTEL = 5824,
 
     [NativeName("SpvCapabilityFPFastMathModeINTEL")]
-    FPFastMathModeIntel = 5837,
+    FPFastMathModeINTEL = 5837,
 
     [NativeName("SpvCapabilityArbitraryPrecisionIntegersALTERA")]
-    ArbitraryPrecisionIntegersAltera = 5844,
+    ArbitraryPrecisionIntegersALTERA = 5844,
 
     [NativeName("SpvCapabilityArbitraryPrecisionIntegersINTEL")]
-    ArbitraryPrecisionIntegersIntel = 5844,
+    ArbitraryPrecisionIntegersINTEL = 5844,
 
     [NativeName("SpvCapabilityArbitraryPrecisionFloatingPointALTERA")]
-    ArbitraryPrecisionFloatingPointAltera = 5845,
+    ArbitraryPrecisionFloatingPointALTERA = 5845,
 
     [NativeName("SpvCapabilityArbitraryPrecisionFloatingPointINTEL")]
-    ArbitraryPrecisionFloatingPointIntel = 5845,
+    ArbitraryPrecisionFloatingPointINTEL = 5845,
 
     [NativeName("SpvCapabilityUnstructuredLoopControlsINTEL")]
-    UnstructuredLoopControlsIntel = 5886,
+    UnstructuredLoopControlsINTEL = 5886,
 
     [NativeName("SpvCapabilityFPGALoopControlsALTERA")]
-    FpgaLoopControlsAltera = 5888,
+    FpgaLoopControlsALTERA = 5888,
 
     [NativeName("SpvCapabilityFPGALoopControlsINTEL")]
-    FpgaLoopControlsIntel = 5888,
+    FpgaLoopControlsINTEL = 5888,
 
     [NativeName("SpvCapabilityKernelAttributesINTEL")]
-    KernelAttributesIntel = 5892,
+    KernelAttributesINTEL = 5892,
 
     [NativeName("SpvCapabilityFPGAKernelAttributesINTEL")]
-    FpgaKernelAttributesIntel = 5897,
+    FpgaKernelAttributesINTEL = 5897,
 
     [NativeName("SpvCapabilityFPGAMemoryAccessesALTERA")]
-    FpgaMemoryAccessesAltera = 5898,
+    FpgaMemoryAccessesALTERA = 5898,
 
     [NativeName("SpvCapabilityFPGAMemoryAccessesINTEL")]
-    FpgaMemoryAccessesIntel = 5898,
+    FpgaMemoryAccessesINTEL = 5898,
 
     [NativeName("SpvCapabilityFPGAClusterAttributesALTERA")]
-    FpgaClusterAttributesAltera = 5904,
+    FpgaClusterAttributesALTERA = 5904,
 
     [NativeName("SpvCapabilityFPGAClusterAttributesINTEL")]
-    FpgaClusterAttributesIntel = 5904,
+    FpgaClusterAttributesINTEL = 5904,
 
     [NativeName("SpvCapabilityLoopFuseALTERA")]
-    LoopFuseAltera = 5906,
+    LoopFuseALTERA = 5906,
 
     [NativeName("SpvCapabilityLoopFuseINTEL")]
-    LoopFuseIntel = 5906,
+    LoopFuseINTEL = 5906,
 
     [NativeName("SpvCapabilityFPGADSPControlALTERA")]
-    FpgadspControlAltera = 5908,
+    FpgadspControlALTERA = 5908,
 
     [NativeName("SpvCapabilityFPGADSPControlINTEL")]
-    FpgadspControlIntel = 5908,
+    FpgadspControlINTEL = 5908,
 
     [NativeName("SpvCapabilityMemoryAccessAliasingINTEL")]
-    MemoryAccessAliasingIntel = 5910,
+    MemoryAccessAliasingINTEL = 5910,
 
     [NativeName("SpvCapabilityFPGAInvocationPipeliningAttributesALTERA")]
-    FpgaInvocationPipeliningAttributesAltera = 5916,
+    FpgaInvocationPipeliningAttributesALTERA = 5916,
 
     [NativeName("SpvCapabilityFPGAInvocationPipeliningAttributesINTEL")]
-    FpgaInvocationPipeliningAttributesIntel = 5916,
+    FpgaInvocationPipeliningAttributesINTEL = 5916,
 
     [NativeName("SpvCapabilityFPGABufferLocationALTERA")]
-    FpgaBufferLocationAltera = 5920,
+    FpgaBufferLocationALTERA = 5920,
 
     [NativeName("SpvCapabilityFPGABufferLocationINTEL")]
-    FpgaBufferLocationIntel = 5920,
+    FpgaBufferLocationINTEL = 5920,
 
     [NativeName("SpvCapabilityArbitraryPrecisionFixedPointALTERA")]
-    ArbitraryPrecisionFixedPointAltera = 5922,
+    ArbitraryPrecisionFixedPointALTERA = 5922,
 
     [NativeName("SpvCapabilityArbitraryPrecisionFixedPointINTEL")]
-    ArbitraryPrecisionFixedPointIntel = 5922,
+    ArbitraryPrecisionFixedPointINTEL = 5922,
 
     [NativeName("SpvCapabilityUSMStorageClassesALTERA")]
-    UsmStorageClassesAltera = 5935,
+    UsmStorageClassesALTERA = 5935,
 
     [NativeName("SpvCapabilityUSMStorageClassesINTEL")]
-    UsmStorageClassesIntel = 5935,
+    UsmStorageClassesINTEL = 5935,
 
     [NativeName("SpvCapabilityRuntimeAlignedAttributeALTERA")]
-    RuntimeAlignedAttributeAltera = 5939,
+    RuntimeAlignedAttributeALTERA = 5939,
 
     [NativeName("SpvCapabilityRuntimeAlignedAttributeINTEL")]
-    RuntimeAlignedAttributeIntel = 5939,
+    RuntimeAlignedAttributeINTEL = 5939,
 
     [NativeName("SpvCapabilityIOPipesALTERA")]
-    IOPipesAltera = 5943,
+    IOPipesALTERA = 5943,
 
     [NativeName("SpvCapabilityIOPipesINTEL")]
-    IOPipesIntel = 5943,
+    IOPipesINTEL = 5943,
 
     [NativeName("SpvCapabilityBlockingPipesALTERA")]
-    BlockingPipesAltera = 5945,
+    BlockingPipesALTERA = 5945,
 
     [NativeName("SpvCapabilityBlockingPipesINTEL")]
-    BlockingPipesIntel = 5945,
+    BlockingPipesINTEL = 5945,
 
     [NativeName("SpvCapabilityFPGARegALTERA")]
-    FpgaRegAltera = 5948,
+    FpgaRegALTERA = 5948,
 
     [NativeName("SpvCapabilityFPGARegINTEL")]
-    FpgaRegIntel = 5948,
+    FpgaRegINTEL = 5948,
 
     [NativeName("SpvCapabilityDotProductInputAll")]
     DotProductInputAll = 6016,
 
     [NativeName("SpvCapabilityDotProductInputAllKHR")]
-    DotProductInputAllKhr = 6016,
+    DotProductInputAllKHR = 6016,
 
     [NativeName("SpvCapabilityDotProductInput4x8Bit")]
     DotProductInput4x8Bit = 6017,
 
     [NativeName("SpvCapabilityDotProductInput4x8BitKHR")]
-    DotProductInput4x8BitKhr = 6017,
+    DotProductInput4x8BitKHR = 6017,
 
     [NativeName("SpvCapabilityDotProductInput4x8BitPacked")]
     DotProductInput4x8BitPacked = 6018,
 
     [NativeName("SpvCapabilityDotProductInput4x8BitPackedKHR")]
-    DotProductInput4x8BitPackedKhr = 6018,
+    DotProductInput4x8BitPackedKHR = 6018,
 
     [NativeName("SpvCapabilityDotProduct")]
     DotProduct = 6019,
 
     [NativeName("SpvCapabilityDotProductKHR")]
-    DotProductKhr = 6019,
+    DotProductKHR = 6019,
 
     [NativeName("SpvCapabilityRayCullMaskKHR")]
-    RayCullMaskKhr = 6020,
+    RayCullMaskKHR = 6020,
 
     [NativeName("SpvCapabilityCooperativeMatrixKHR")]
-    CooperativeMatrixKhr = 6022,
+    CooperativeMatrixKHR = 6022,
 
     [NativeName("SpvCapabilityReplicatedCompositesEXT")]
-    ReplicatedCompositesExt = 6024,
+    ReplicatedCompositesEXT = 6024,
 
     [NativeName("SpvCapabilityBitInstructions")]
     BitInstructions = 6025,
 
     [NativeName("SpvCapabilityGroupNonUniformRotateKHR")]
-    GroupNonUniformRotateKhr = 6026,
+    GroupNonUniformRotateKHR = 6026,
 
     [NativeName("SpvCapabilityFloatControls2")]
     FloatControls2 = 6029,
 
     [NativeName("SpvCapabilityFMAKHR")]
-    Fmakhr = 6030,
+    FmaKHR = 6030,
 
     [NativeName("SpvCapabilityAtomicFloat32AddEXT")]
-    AtomicFloat32AddExt = 6033,
+    AtomicFloat32AddEXT = 6033,
 
     [NativeName("SpvCapabilityAtomicFloat64AddEXT")]
-    AtomicFloat64AddExt = 6034,
+    AtomicFloat64AddEXT = 6034,
 
     [NativeName("SpvCapabilityLongCompositesINTEL")]
-    LongCompositesIntel = 6089,
+    LongCompositesINTEL = 6089,
 
     [NativeName("SpvCapabilityOptNoneEXT")]
-    OptNoneExt = 6094,
+    OptNoneEXT = 6094,
 
     [NativeName("SpvCapabilityOptNoneINTEL")]
-    OptNoneIntel = 6094,
+    OptNoneINTEL = 6094,
 
     [NativeName("SpvCapabilityAtomicFloat16AddEXT")]
-    AtomicFloat16AddExt = 6095,
+    AtomicFloat16AddEXT = 6095,
 
     [NativeName("SpvCapabilityDebugInfoModuleINTEL")]
-    DebugInfoModuleIntel = 6114,
+    DebugInfoModuleINTEL = 6114,
 
     [NativeName("SpvCapabilityBFloat16ConversionINTEL")]
-    BFloat16ConversionIntel = 6115,
+    BFloat16ConversionINTEL = 6115,
 
     [NativeName("SpvCapabilitySplitBarrierINTEL")]
-    SplitBarrierIntel = 6141,
+    SplitBarrierINTEL = 6141,
 
     [NativeName("SpvCapabilityArithmeticFenceEXT")]
-    ArithmeticFenceExt = 6144,
+    ArithmeticFenceEXT = 6144,
 
     [NativeName("SpvCapabilityFPGAClusterAttributesV2ALTERA")]
-    FpgaClusterAttributesV2Altera = 6150,
+    FpgaClusterAttributesV2ALTERA = 6150,
 
     [NativeName("SpvCapabilityFPGAClusterAttributesV2INTEL")]
-    FpgaClusterAttributesV2Intel = 6150,
+    FpgaClusterAttributesV2INTEL = 6150,
 
     [NativeName("SpvCapabilityFPGAKernelAttributesv2INTEL")]
-    FpgaKernelAttributesv2Intel = 6161,
+    FpgaKernelAttributesv2INTEL = 6161,
 
     [NativeName("SpvCapabilityTaskSequenceALTERA")]
-    TaskSequenceAltera = 6162,
+    TaskSequenceALTERA = 6162,
 
     [NativeName("SpvCapabilityTaskSequenceINTEL")]
-    TaskSequenceIntel = 6162,
+    TaskSequenceINTEL = 6162,
 
     [NativeName("SpvCapabilityFPMaxErrorINTEL")]
-    FPMaxErrorIntel = 6169,
+    FPMaxErrorINTEL = 6169,
 
     [NativeName("SpvCapabilityFPGALatencyControlALTERA")]
-    FpgaLatencyControlAltera = 6171,
+    FpgaLatencyControlALTERA = 6171,
 
     [NativeName("SpvCapabilityFPGALatencyControlINTEL")]
-    FpgaLatencyControlIntel = 6171,
+    FpgaLatencyControlINTEL = 6171,
 
     [NativeName("SpvCapabilityFPGAArgumentInterfacesALTERA")]
-    FpgaArgumentInterfacesAltera = 6174,
+    FpgaArgumentInterfacesALTERA = 6174,
 
     [NativeName("SpvCapabilityFPGAArgumentInterfacesINTEL")]
-    FpgaArgumentInterfacesIntel = 6174,
+    FpgaArgumentInterfacesINTEL = 6174,
 
     [NativeName("SpvCapabilityGlobalVariableHostAccessINTEL")]
-    GlobalVariableHostAccessIntel = 6187,
+    GlobalVariableHostAccessINTEL = 6187,
 
     [NativeName("SpvCapabilityGlobalVariableFPGADecorationsALTERA")]
-    GlobalVariableFpgaDecorationsAltera = 6189,
+    GlobalVariableFpgaDecorationsALTERA = 6189,
 
     [NativeName("SpvCapabilityGlobalVariableFPGADecorationsINTEL")]
-    GlobalVariableFpgaDecorationsIntel = 6189,
+    GlobalVariableFpgaDecorationsINTEL = 6189,
 
     [NativeName("SpvCapabilitySubgroupBufferPrefetchINTEL")]
-    SubgroupBufferPrefetchIntel = 6220,
+    SubgroupBufferPrefetchINTEL = 6220,
 
     [NativeName("SpvCapabilitySubgroup2DBlockIOINTEL")]
-    Subgroup2DBlockIointel = 6228,
+    Subgroup2DBlockIOINTEL = 6228,
 
     [NativeName("SpvCapabilitySubgroup2DBlockTransformINTEL")]
-    Subgroup2DBlockTransformIntel = 6229,
+    Subgroup2DBlockTransformINTEL = 6229,
 
     [NativeName("SpvCapabilitySubgroup2DBlockTransposeINTEL")]
-    Subgroup2DBlockTransposeIntel = 6230,
+    Subgroup2DBlockTransposeINTEL = 6230,
 
     [NativeName("SpvCapabilitySubgroupMatrixMultiplyAccumulateINTEL")]
-    SubgroupMatrixMultiplyAccumulateIntel = 6236,
+    SubgroupMatrixMultiplyAccumulateINTEL = 6236,
 
     [NativeName("SpvCapabilityTernaryBitwiseFunctionINTEL")]
-    TernaryBitwiseFunctionIntel = 6241,
+    TernaryBitwiseFunctionINTEL = 6241,
 
     [NativeName("SpvCapabilityUntypedVariableLengthArrayINTEL")]
-    UntypedVariableLengthArrayIntel = 6243,
+    UntypedVariableLengthArrayINTEL = 6243,
 
     [NativeName("SpvCapabilitySpecConditionalINTEL")]
-    SpecConditionalIntel = 6245,
+    SpecConditionalINTEL = 6245,
 
     [NativeName("SpvCapabilityFunctionVariantsINTEL")]
-    FunctionVariantsIntel = 6246,
+    FunctionVariantsINTEL = 6246,
 
     [NativeName("SpvCapabilityGroupUniformArithmeticKHR")]
-    GroupUniformArithmeticKhr = 6400,
+    GroupUniformArithmeticKHR = 6400,
 
     [NativeName("SpvCapabilityTensorFloat32RoundingINTEL")]
-    TensorFloat32RoundingIntel = 6425,
+    TensorFloat32RoundingINTEL = 6425,
 
     [NativeName("SpvCapabilityMaskedGatherScatterINTEL")]
-    MaskedGatherScatterIntel = 6427,
+    MaskedGatherScatterINTEL = 6427,
 
     [NativeName("SpvCapabilityCacheControlsINTEL")]
-    CacheControlsIntel = 6441,
+    CacheControlsINTEL = 6441,
 
     [NativeName("SpvCapabilityRegisterLimitsINTEL")]
-    RegisterLimitsIntel = 6460,
+    RegisterLimitsINTEL = 6460,
 
     [NativeName("SpvCapabilityBindlessImagesINTEL")]
-    BindlessImagesIntel = 6528,
+    BindlessImagesINTEL = 6528,
 
     [NativeName("SpvCapabilityDotProductFloat16AccFloat32VALVE")]
-    DotProductFloat16AccFloat32Valve = 6912,
+    DotProductFloat16AccFloat32VALVE = 6912,
 
     [NativeName("SpvCapabilityDotProductFloat16AccFloat16VALVE")]
-    DotProductFloat16AccFloat16Valve = 6913,
+    DotProductFloat16AccFloat16VALVE = 6913,
 
     [NativeName("SpvCapabilityDotProductBFloat16AccVALVE")]
-    DotProductBFloat16AccValve = 6914,
+    DotProductBFloat16AccVALVE = 6914,
 
     [NativeName("SpvCapabilityDotProductFloat8AccFloat32VALVE")]
-    DotProductFloat8AccFloat32Valve = 6915,
+    DotProductFloat8AccFloat32VALVE = 6915,
 }

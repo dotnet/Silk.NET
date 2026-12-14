@@ -11,11 +11,11 @@ namespace Silk.NET.SPIRV;
 public enum RayQueryCommittedIntersectionType
 {
     [NativeName("SpvRayQueryCommittedIntersectionTypeRayQueryCommittedIntersectionNoneKHR")]
-    NoneKhr = 0,
+    NoneKHR = 0,
 
     [NativeName("SpvRayQueryCommittedIntersectionTypeRayQueryCommittedIntersectionTriangleKHR")]
-    TriangleKhr = 1,
+    TriangleKHR = 1,
 
     [NativeName("SpvRayQueryCommittedIntersectionTypeRayQueryCommittedIntersectionGeneratedKHR")]
-    GeneratedKhr = 2,
+    GeneratedKHR = 2,
 }

@@ -35,8 +35,8 @@ public enum FunctionParameterAttribute
     NoReadWrite = 7,
 
     [NativeName("SpvFunctionParameterAttributeRuntimeAlignedALTERA")]
-    RuntimeAlignedAltera = 5940,
+    RuntimeAlignedALTERA = 5940,
 
     [NativeName("SpvFunctionParameterAttributeRuntimeAlignedINTEL")]
-    RuntimeAlignedIntel = 5940,
+    RuntimeAlignedINTEL = 5940,
 }

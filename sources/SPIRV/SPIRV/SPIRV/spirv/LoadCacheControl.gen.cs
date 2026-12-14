@@ -11,17 +11,17 @@ namespace Silk.NET.SPIRV;
 public enum LoadCacheControl
 {
     [NativeName("SpvLoadCacheControlUncachedINTEL")]
-    UncachedIntel = 0,
+    UncachedINTEL = 0,
 
     [NativeName("SpvLoadCacheControlCachedINTEL")]
-    CachedIntel = 1,
+    CachedINTEL = 1,
 
     [NativeName("SpvLoadCacheControlStreamingINTEL")]
-    StreamingIntel = 2,
+    StreamingINTEL = 2,
 
     [NativeName("SpvLoadCacheControlInvalidateAfterReadINTEL")]
-    InvalidateAfterReadIntel = 3,
+    InvalidateAfterReadINTEL = 3,
 
     [NativeName("SpvLoadCacheControlConstCachedINTEL")]
-    ConstCachedIntel = 4,
+    ConstCachedINTEL = 4,
 }

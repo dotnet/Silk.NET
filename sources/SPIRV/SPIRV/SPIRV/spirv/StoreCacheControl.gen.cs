@@ -11,14 +11,14 @@ namespace Silk.NET.SPIRV;
 public enum StoreCacheControl
 {
     [NativeName("SpvStoreCacheControlUncachedINTEL")]
-    UncachedIntel = 0,
+    UncachedINTEL = 0,
 
     [NativeName("SpvStoreCacheControlWriteThroughINTEL")]
-    WriteThroughIntel = 1,
+    WriteThroughINTEL = 1,
 
     [NativeName("SpvStoreCacheControlWriteBackINTEL")]
-    WriteBackIntel = 2,
+    WriteBackINTEL = 2,
 
     [NativeName("SpvStoreCacheControlStreamingINTEL")]
-    StreamingIntel = 3,
+    StreamingINTEL = 3,
 }
