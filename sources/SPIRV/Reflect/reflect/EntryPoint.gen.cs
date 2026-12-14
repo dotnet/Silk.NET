@@ -21,7 +21,7 @@ public unsafe partial struct EntryPoint
     public Silk.NET.SPIRV.ExecutionMode SpirvExecutionModel;
 
     [NativeName("shader_stage")]
-    public ShaderStageFlagBits ShaderStage;
+    public ShaderStageFlags ShaderStage;
 
     [NativeName("input_variable_count")]
     public uint InputVariableCount;

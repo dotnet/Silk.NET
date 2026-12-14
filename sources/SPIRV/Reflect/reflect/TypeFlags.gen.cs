@@ -10,7 +10,7 @@ namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectTypeFlagBits")]
 [Flags]
-public enum TypeFlagBits
+public enum TypeFlags
 {
     [NativeName("SPV_REFLECT_TYPE_FLAG_UNDEFINED")]
     Undefined = 0x0,

@@ -1,6 +1,8 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
+using Silk.NET.SilkTouch.Naming;
+
 namespace Silk.NET.SilkTouch.Jobs;
 
 internal static partial class Jobs
@@ -51,6 +53,30 @@ internal static partial class Jobs
                             ],
                         }
                     )
+                    .IdentifyAffixes(
+                        new()
+                        {
+                            IdentifyAffixes = context =>
+                            {
+                                if (context.UnaffixedName.EndsWith("FlagBits"))
+                                {
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        "KhronosFlagBits",
+                                        "FlagBits"
+                                    );
+
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        "KhronosFlags",
+                                        "Flags"
+                                    );
+                                }
+                            },
+                        }
+                    )
                     .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["spv", "SpvReflect"] })
                     .PrettifyNames(
                         new()
@@ -63,6 +89,7 @@ internal static partial class Jobs
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
+                                ["KhronosFlagBits"] = new() { Remove = true },
                             },
                         }
                     )

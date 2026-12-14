@@ -9,7 +9,7 @@ namespace Silk.NET.SPIRV.Cross;
 
 [NativeName("spvc_hlsl_binding_flag_bits")]
 [Flags]
-public enum HlslBindingFlagBits
+public enum HlslBindingFlags
 {
     [NativeName("SPVC_HLSL_BINDING_AUTO_NONE_BIT")]
     NoneBit = 0x0,

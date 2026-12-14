@@ -65,6 +65,23 @@ internal static partial class Jobs
                                         "_s"
                                     );
                                 }
+
+                                if (context.UnaffixedName.EndsWith("flag_bits"))
+                                {
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        "KhronosFlagBits",
+                                        "flag_bits"
+                                    );
+
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        "KhronosFlags",
+                                        "Flags"
+                                    );
+                                }
                             },
                         }
                     )
@@ -76,6 +93,7 @@ internal static partial class Jobs
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
                                 ["StructSuffix"] = new() { Remove = true },
+                                ["KhronosFlagBits"] = new() { Remove = true },
                             },
                         }
                     )

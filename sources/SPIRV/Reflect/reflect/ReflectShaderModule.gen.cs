@@ -48,7 +48,7 @@ public unsafe partial struct ReflectShaderModule
     public Silk.NET.SPIRV.ExecutionMode SpirvExecutionModel;
 
     [NativeName("shader_stage")]
-    public ShaderStageFlagBits ShaderStage;
+    public ShaderStageFlags ShaderStage;
 
     [NativeName("descriptor_binding_count")]
     public uint DescriptorBindingCount;

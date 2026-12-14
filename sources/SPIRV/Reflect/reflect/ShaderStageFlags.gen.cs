@@ -10,7 +10,7 @@ namespace Silk.NET.SPIRV.Reflect;
 
 [NativeName("SpvReflectShaderStageFlagBits")]
 [Flags]
-public enum ShaderStageFlagBits
+public enum ShaderStageFlags
 {
     None = 0x0,
 

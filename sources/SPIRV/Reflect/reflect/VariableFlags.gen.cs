@@ -8,13 +8,16 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV.Reflect;
 
-[NativeName("SpvReflectModuleFlagBits")]
+[NativeName("SpvReflectVariableFlagBits")]
 [Flags]
-public enum ModuleFlagBits
+public enum VariableFlags
 {
-    [NativeName("SPV_REFLECT_MODULE_FLAG_NONE")]
+    [NativeName("SPV_REFLECT_VARIABLE_FLAGS_NONE")]
     None = 0x0,
 
-    [NativeName("SPV_REFLECT_MODULE_FLAG_NO_COPY")]
-    NoCopy = 0x1,
+    [NativeName("SPV_REFLECT_VARIABLE_FLAGS_UNUSED")]
+    Unused = 0x1,
+
+    [NativeName("SPV_REFLECT_VARIABLE_FLAGS_PHYSICAL_POINTER_COPY")]
+    PhysicalPointerCopy = 0x2,
 }
