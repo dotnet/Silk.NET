@@ -96,7 +96,7 @@
         }
       },
       "SPIRV-Reflect": {
-        "path": "sources/SPIRV/Cross.Reflect",
+        "path": "sources/SPIRV/Reflect.Native",
         "submodules": [
           "eng/submodules/spirv-reflect"
         ],
