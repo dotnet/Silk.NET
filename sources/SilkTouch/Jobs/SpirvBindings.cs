@@ -10,7 +10,8 @@ namespace Silk.NET.SilkTouch.Jobs;
 /// </summary>
 internal static partial class SpirvBindings
 {
-    [GeneratedRegex("(?<Suffix>Mask|Shift)$")]
+    // SpvMemoryAccessAliasScopeINTELMaskMask seems like an oversight in SPIRV's own naming
+    [GeneratedRegex("(?<Suffix>Mask|Shift|MaskMask)$")]
     public static partial Regex MaskOrShift();
 
     [GeneratedRegex("(?<Suffix>KHR|EXT|ALTERA|AMD|AMDX|ARM|GOOGLE|INTEL|NV|QCOM|VALVE)$")]

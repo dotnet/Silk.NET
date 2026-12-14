@@ -42,8 +42,8 @@ public enum MemoryAccessMask
     NonPrivatePointerMaskKHR = 0x20,
 
     [NativeName("SpvMemoryAccessAliasScopeINTELMaskMask")]
-    AliasScopeIntelMaskMask = 0x10000,
+    AliasScopeMaskMaskINTEL = 0x10000,
 
     [NativeName("SpvMemoryAccessNoAliasINTELMaskMask")]
-    NoAliasIntelMaskMask = 0x20000,
+    NoAliasMaskMaskINTEL = 0x20000,
 }
