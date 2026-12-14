@@ -63,14 +63,14 @@ internal static partial class Jobs
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
-                                        "KhronosFlagBits",
+                                        "SpirvFlagBits",
                                         "FlagBits"
                                     );
 
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
-                                        "KhronosFlags",
+                                        "SpirvFlags",
                                         "Flags"
                                     );
                                 }
@@ -89,7 +89,7 @@ internal static partial class Jobs
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
-                                ["KhronosFlagBits"] = new() { Remove = true },
+                                ["SpirvFlagBits"] = new() { Remove = true },
                             },
                         }
                     )
