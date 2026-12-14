@@ -53,7 +53,7 @@ try {
     }
 
     $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/Assimp/Native/build.ps1"
+      Enter-SilkDebianContainer $runtime "sources/SPIRV/Reflect.Native/build.ps1"
 
       switch ($runtime) {
         "android-x86" {
