@@ -12,14 +12,14 @@ namespace Silk.NET.SPIRV;
 public enum CooperativeMatrixReduceMask
 {
     [NativeName("SpvCooperativeMatrixReduceMaskNone")]
-    ReduceMaskNone = 0x0,
+    ReduceNone = 0x0,
 
     [NativeName("SpvCooperativeMatrixReduceRowMask")]
-    ReduceRowMask = 0x1,
+    ReduceRow = 0x1,
 
     [NativeName("SpvCooperativeMatrixReduceColumnMask")]
-    ReduceColumnMask = 0x2,
+    ReduceColumn = 0x2,
 
     [NativeName("SpvCooperativeMatrixReduce2x2Mask")]
-    Reduce2x2Mask = 0x4,
+    Reduce2x2 = 0x4,
 }

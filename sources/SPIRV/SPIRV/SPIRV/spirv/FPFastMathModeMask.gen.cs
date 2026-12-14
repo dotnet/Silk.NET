@@ -12,35 +12,35 @@ namespace Silk.NET.SPIRV;
 public enum FPFastMathModeMask
 {
     [NativeName("SpvFPFastMathModeMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvFPFastMathModeNotNaNMask")]
-    NotNaNMask = 0x1,
+    NotNaN = 0x1,
 
     [NativeName("SpvFPFastMathModeNotInfMask")]
-    NotInfMask = 0x2,
+    NotInf = 0x2,
 
     [NativeName("SpvFPFastMathModeNSZMask")]
-    NszMask = 0x4,
+    Nsz = 0x4,
 
     [NativeName("SpvFPFastMathModeAllowRecipMask")]
-    AllowRecipMask = 0x8,
+    AllowRecip = 0x8,
 
     [NativeName("SpvFPFastMathModeFastMask")]
-    FastMask = 0x10,
+    Fast = 0x10,
 
     [NativeName("SpvFPFastMathModeAllowContractMask")]
-    AllowContractMask = 0x10000,
+    AllowContract = 0x10000,
 
     [NativeName("SpvFPFastMathModeAllowContractFastINTELMask")]
-    AllowContractFastMaskINTEL = 0x10000,
+    AllowContractFastINTEL = 0x10000,
 
     [NativeName("SpvFPFastMathModeAllowReassocMask")]
-    AllowReassocMask = 0x20000,
+    AllowReassoc = 0x20000,
 
     [NativeName("SpvFPFastMathModeAllowReassocINTELMask")]
-    AllowReassocMaskINTEL = 0x20000,
+    AllowReassocINTEL = 0x20000,
 
     [NativeName("SpvFPFastMathModeAllowTransformMask")]
-    AllowTransformMask = 0x40000,
+    AllowTransform = 0x40000,
 }

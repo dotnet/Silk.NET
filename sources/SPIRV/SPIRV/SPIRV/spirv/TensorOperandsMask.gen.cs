@@ -12,20 +12,20 @@ namespace Silk.NET.SPIRV;
 public enum TensorOperandsMask
 {
     [NativeName("SpvTensorOperandsMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvTensorOperandsNontemporalARMMask")]
-    NontemporalMaskARM = 0x1,
+    NontemporalARM = 0x1,
 
     [NativeName("SpvTensorOperandsOutOfBoundsValueARMMask")]
-    OutOfBoundsValueMaskARM = 0x2,
+    OutOfBoundsValueARM = 0x2,
 
     [NativeName("SpvTensorOperandsMakeElementAvailableARMMask")]
-    MakeElementAvailableMaskARM = 0x4,
+    MakeElementAvailableARM = 0x4,
 
     [NativeName("SpvTensorOperandsMakeElementVisibleARMMask")]
-    MakeElementVisibleMaskARM = 0x8,
+    MakeElementVisibleARM = 0x8,
 
     [NativeName("SpvTensorOperandsNonPrivateElementARMMask")]
-    NonPrivateElementMaskARM = 0x10,
+    NonPrivateElementARM = 0x10,
 }

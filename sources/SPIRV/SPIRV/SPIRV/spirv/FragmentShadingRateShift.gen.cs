@@ -11,14 +11,14 @@ namespace Silk.NET.SPIRV;
 public enum FragmentShadingRateShift
 {
     [NativeName("SpvFragmentShadingRateVertical2PixelsShift")]
-    Vertical2PixelsShift = 0,
+    Vertical2Pixels = 0,
 
     [NativeName("SpvFragmentShadingRateVertical4PixelsShift")]
-    Vertical4PixelsShift = 1,
+    Vertical4Pixels = 1,
 
     [NativeName("SpvFragmentShadingRateHorizontal2PixelsShift")]
-    Horizontal2PixelsShift = 2,
+    Horizontal2Pixels = 2,
 
     [NativeName("SpvFragmentShadingRateHorizontal4PixelsShift")]
-    Horizontal4PixelsShift = 3,
+    Horizontal4Pixels = 3,
 }

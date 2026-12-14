@@ -11,11 +11,11 @@ namespace Silk.NET.SPIRV;
 public enum TensorAddressingOperandsMask
 {
     [NativeName("SpvTensorAddressingOperandsMaskNone")]
-    MaskNone = 0,
+    None = 0,
 
     [NativeName("SpvTensorAddressingOperandsTensorViewMask")]
-    TensorViewMask = 1,
+    TensorView = 1,
 
     [NativeName("SpvTensorAddressingOperandsDecodeFuncMask")]
-    DecodeFuncMask = 2,
+    DecodeFunc = 2,
 }

@@ -12,32 +12,32 @@ namespace Silk.NET.SPIRV;
 public enum FPFastMathModeShift
 {
     [NativeName("SpvFPFastMathModeNotNaNShift")]
-    NotNaNShift = 0x0,
+    NotNaN = 0x0,
 
     [NativeName("SpvFPFastMathModeNotInfShift")]
-    NotInfShift = 0x1,
+    NotInf = 0x1,
 
     [NativeName("SpvFPFastMathModeNSZShift")]
-    NszShift = 0x2,
+    Nsz = 0x2,
 
     [NativeName("SpvFPFastMathModeAllowRecipShift")]
-    AllowRecipShift = 0x3,
+    AllowRecip = 0x3,
 
     [NativeName("SpvFPFastMathModeFastShift")]
-    FastShift = 0x4,
+    Fast = 0x4,
 
     [NativeName("SpvFPFastMathModeAllowContractShift")]
-    AllowContractShift = 0x10,
+    AllowContract = 0x10,
 
     [NativeName("SpvFPFastMathModeAllowContractFastINTELShift")]
-    AllowContractFastShiftINTEL = 0x10,
+    AllowContractFastINTEL = 0x10,
 
     [NativeName("SpvFPFastMathModeAllowReassocShift")]
-    AllowReassocShift = 0x11,
+    AllowReassoc = 0x11,
 
     [NativeName("SpvFPFastMathModeAllowReassocINTELShift")]
-    AllowReassocShiftINTEL = 0x11,
+    AllowReassocINTEL = 0x11,
 
     [NativeName("SpvFPFastMathModeAllowTransformShift")]
-    AllowTransformShift = 0x12,
+    AllowTransform = 0x12,
 }

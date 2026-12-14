@@ -11,62 +11,62 @@ namespace Silk.NET.SPIRV;
 public enum ImageOperandsShift
 {
     [NativeName("SpvImageOperandsBiasShift")]
-    BiasShift = 0,
+    Bias = 0,
 
     [NativeName("SpvImageOperandsLodShift")]
-    LodShift = 1,
+    Lod = 1,
 
     [NativeName("SpvImageOperandsGradShift")]
-    GradShift = 2,
+    Grad = 2,
 
     [NativeName("SpvImageOperandsConstOffsetShift")]
-    ConstOffsetShift = 3,
+    ConstOffset = 3,
 
     [NativeName("SpvImageOperandsOffsetShift")]
-    OffsetShift = 4,
+    Offset = 4,
 
     [NativeName("SpvImageOperandsConstOffsetsShift")]
-    ConstOffsetsShift = 5,
+    ConstOffsets = 5,
 
     [NativeName("SpvImageOperandsSampleShift")]
-    SampleShift = 6,
+    Sample = 6,
 
     [NativeName("SpvImageOperandsMinLodShift")]
-    MinLodShift = 7,
+    MinLod = 7,
 
     [NativeName("SpvImageOperandsMakeTexelAvailableShift")]
-    MakeTexelAvailableShift = 8,
+    MakeTexelAvailable = 8,
 
     [NativeName("SpvImageOperandsMakeTexelAvailableKHRShift")]
-    MakeTexelAvailableShiftKHR = 8,
+    MakeTexelAvailableKHR = 8,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleShift")]
-    MakeTexelVisibleShift = 9,
+    MakeTexelVisible = 9,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleKHRShift")]
-    MakeTexelVisibleShiftKHR = 9,
+    MakeTexelVisibleKHR = 9,
 
     [NativeName("SpvImageOperandsNonPrivateTexelShift")]
-    NonPrivateTexelShift = 10,
+    NonPrivateTexel = 10,
 
     [NativeName("SpvImageOperandsNonPrivateTexelKHRShift")]
-    NonPrivateTexelShiftKHR = 10,
+    NonPrivateTexelKHR = 10,
 
     [NativeName("SpvImageOperandsVolatileTexelShift")]
-    VolatileTexelShift = 11,
+    VolatileTexel = 11,
 
     [NativeName("SpvImageOperandsVolatileTexelKHRShift")]
-    VolatileTexelShiftKHR = 11,
+    VolatileTexelKHR = 11,
 
     [NativeName("SpvImageOperandsSignExtendShift")]
-    SignExtendShift = 12,
+    SignExtend = 12,
 
     [NativeName("SpvImageOperandsZeroExtendShift")]
-    ZeroExtendShift = 13,
+    ZeroExtend = 13,
 
     [NativeName("SpvImageOperandsNontemporalShift")]
-    NontemporalShift = 14,
+    Nontemporal = 14,
 
     [NativeName("SpvImageOperandsOffsetsShift")]
-    OffsetsShift = 16,
+    Offsets = 16,
 }

@@ -11,11 +11,11 @@ namespace Silk.NET.SPIRV;
 public enum CooperativeMatrixReduceShift
 {
     [NativeName("SpvCooperativeMatrixReduceRowShift")]
-    ReduceRowShift = 0,
+    ReduceRow = 0,
 
     [NativeName("SpvCooperativeMatrixReduceColumnShift")]
-    ReduceColumnShift = 1,
+    ReduceColumn = 1,
 
     [NativeName("SpvCooperativeMatrixReduce2x2Shift")]
-    Reduce2x2Shift = 2,
+    Reduce2x2 = 2,
 }

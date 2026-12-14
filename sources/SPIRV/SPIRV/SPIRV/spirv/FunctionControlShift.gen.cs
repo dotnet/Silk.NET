@@ -11,20 +11,20 @@ namespace Silk.NET.SPIRV;
 public enum FunctionControlShift
 {
     [NativeName("SpvFunctionControlInlineShift")]
-    InlineShift = 0,
+    Inline = 0,
 
     [NativeName("SpvFunctionControlDontInlineShift")]
-    DontInlineShift = 1,
+    DontInline = 1,
 
     [NativeName("SpvFunctionControlPureShift")]
-    PureShift = 2,
+    Pure = 2,
 
     [NativeName("SpvFunctionControlConstShift")]
-    ConstShift = 3,
+    Const = 3,
 
     [NativeName("SpvFunctionControlOptNoneEXTShift")]
-    OptNoneShiftEXT = 16,
+    OptNoneEXT = 16,
 
     [NativeName("SpvFunctionControlOptNoneINTELShift")]
-    OptNoneShiftINTEL = 16,
+    OptNoneINTEL = 16,
 }

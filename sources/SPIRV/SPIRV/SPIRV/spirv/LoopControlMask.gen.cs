@@ -12,92 +12,92 @@ namespace Silk.NET.SPIRV;
 public enum LoopControlMask
 {
     [NativeName("SpvLoopControlMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvLoopControlUnrollMask")]
-    UnrollMask = 0x1,
+    Unroll = 0x1,
 
     [NativeName("SpvLoopControlDontUnrollMask")]
-    DontUnrollMask = 0x2,
+    DontUnroll = 0x2,
 
     [NativeName("SpvLoopControlDependencyInfiniteMask")]
-    DependencyInfiniteMask = 0x4,
+    DependencyInfinite = 0x4,
 
     [NativeName("SpvLoopControlDependencyLengthMask")]
-    DependencyLengthMask = 0x8,
+    DependencyLength = 0x8,
 
     [NativeName("SpvLoopControlMinIterationsMask")]
-    MinIterationsMask = 0x10,
+    MinIterations = 0x10,
 
     [NativeName("SpvLoopControlMaxIterationsMask")]
-    MaxIterationsMask = 0x20,
+    MaxIterations = 0x20,
 
     [NativeName("SpvLoopControlIterationMultipleMask")]
-    IterationMultipleMask = 0x40,
+    IterationMultiple = 0x40,
 
     [NativeName("SpvLoopControlPeelCountMask")]
-    PeelCountMask = 0x80,
+    PeelCount = 0x80,
 
     [NativeName("SpvLoopControlPartialCountMask")]
-    PartialCountMask = 0x100,
+    PartialCount = 0x100,
 
     [NativeName("SpvLoopControlInitiationIntervalALTERAMask")]
-    InitiationIntervalMaskALTERA = 0x10000,
+    InitiationIntervalALTERA = 0x10000,
 
     [NativeName("SpvLoopControlInitiationIntervalINTELMask")]
-    InitiationIntervalMaskINTEL = 0x10000,
+    InitiationIntervalINTEL = 0x10000,
 
     [NativeName("SpvLoopControlMaxConcurrencyALTERAMask")]
-    MaxConcurrencyMaskALTERA = 0x20000,
+    MaxConcurrencyALTERA = 0x20000,
 
     [NativeName("SpvLoopControlMaxConcurrencyINTELMask")]
-    MaxConcurrencyMaskINTEL = 0x20000,
+    MaxConcurrencyINTEL = 0x20000,
 
     [NativeName("SpvLoopControlDependencyArrayALTERAMask")]
-    DependencyArrayMaskALTERA = 0x40000,
+    DependencyArrayALTERA = 0x40000,
 
     [NativeName("SpvLoopControlDependencyArrayINTELMask")]
-    DependencyArrayMaskINTEL = 0x40000,
+    DependencyArrayINTEL = 0x40000,
 
     [NativeName("SpvLoopControlPipelineEnableALTERAMask")]
-    PipelineEnableMaskALTERA = 0x80000,
+    PipelineEnableALTERA = 0x80000,
 
     [NativeName("SpvLoopControlPipelineEnableINTELMask")]
-    PipelineEnableMaskINTEL = 0x80000,
+    PipelineEnableINTEL = 0x80000,
 
     [NativeName("SpvLoopControlLoopCoalesceALTERAMask")]
-    LoopCoalesceMaskALTERA = 0x100000,
+    LoopCoalesceALTERA = 0x100000,
 
     [NativeName("SpvLoopControlLoopCoalesceINTELMask")]
-    LoopCoalesceMaskINTEL = 0x100000,
+    LoopCoalesceINTEL = 0x100000,
 
     [NativeName("SpvLoopControlMaxInterleavingALTERAMask")]
-    MaxInterleavingMaskALTERA = 0x200000,
+    MaxInterleavingALTERA = 0x200000,
 
     [NativeName("SpvLoopControlMaxInterleavingINTELMask")]
-    MaxInterleavingMaskINTEL = 0x200000,
+    MaxInterleavingINTEL = 0x200000,
 
     [NativeName("SpvLoopControlSpeculatedIterationsALTERAMask")]
-    SpeculatedIterationsMaskALTERA = 0x400000,
+    SpeculatedIterationsALTERA = 0x400000,
 
     [NativeName("SpvLoopControlSpeculatedIterationsINTELMask")]
-    SpeculatedIterationsMaskINTEL = 0x400000,
+    SpeculatedIterationsINTEL = 0x400000,
 
     [NativeName("SpvLoopControlNoFusionALTERAMask")]
-    NoFusionMaskALTERA = 0x800000,
+    NoFusionALTERA = 0x800000,
 
     [NativeName("SpvLoopControlNoFusionINTELMask")]
-    NoFusionMaskINTEL = 0x800000,
+    NoFusionINTEL = 0x800000,
 
     [NativeName("SpvLoopControlLoopCountALTERAMask")]
-    LoopCountMaskALTERA = 0x1000000,
+    LoopCountALTERA = 0x1000000,
 
     [NativeName("SpvLoopControlLoopCountINTELMask")]
-    LoopCountMaskINTEL = 0x1000000,
+    LoopCountINTEL = 0x1000000,
 
     [NativeName("SpvLoopControlMaxReinvocationDelayALTERAMask")]
-    MaxReinvocationDelayMaskALTERA = 0x2000000,
+    MaxReinvocationDelayALTERA = 0x2000000,
 
     [NativeName("SpvLoopControlMaxReinvocationDelayINTELMask")]
-    MaxReinvocationDelayMaskINTEL = 0x2000000,
+    MaxReinvocationDelayINTEL = 0x2000000,
 }

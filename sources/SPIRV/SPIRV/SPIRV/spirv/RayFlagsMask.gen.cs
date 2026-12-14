@@ -12,41 +12,41 @@ namespace Silk.NET.SPIRV;
 public enum RayFlagsMask
 {
     [NativeName("SpvRayFlagsMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvRayFlagsOpaqueKHRMask")]
-    OpaqueMaskKHR = 0x1,
+    OpaqueKHR = 0x1,
 
     [NativeName("SpvRayFlagsNoOpaqueKHRMask")]
-    NoOpaqueMaskKHR = 0x2,
+    NoOpaqueKHR = 0x2,
 
     [NativeName("SpvRayFlagsTerminateOnFirstHitKHRMask")]
-    TerminateOnFirstHitMaskKHR = 0x4,
+    TerminateOnFirstHitKHR = 0x4,
 
     [NativeName("SpvRayFlagsSkipClosestHitShaderKHRMask")]
-    SkipClosestHitShaderMaskKHR = 0x8,
+    SkipClosestHitShaderKHR = 0x8,
 
     [NativeName("SpvRayFlagsCullBackFacingTrianglesKHRMask")]
-    CullBackFacingTrianglesMaskKHR = 0x10,
+    CullBackFacingTrianglesKHR = 0x10,
 
     [NativeName("SpvRayFlagsCullFrontFacingTrianglesKHRMask")]
-    CullFrontFacingTrianglesMaskKHR = 0x20,
+    CullFrontFacingTrianglesKHR = 0x20,
 
     [NativeName("SpvRayFlagsCullOpaqueKHRMask")]
-    CullOpaqueMaskKHR = 0x40,
+    CullOpaqueKHR = 0x40,
 
     [NativeName("SpvRayFlagsCullNoOpaqueKHRMask")]
-    CullNoOpaqueMaskKHR = 0x80,
+    CullNoOpaqueKHR = 0x80,
 
     [NativeName("SpvRayFlagsSkipBuiltinPrimitivesNVMask")]
-    SkipBuiltinPrimitivesMaskNV = 0x100,
+    SkipBuiltinPrimitivesNV = 0x100,
 
     [NativeName("SpvRayFlagsSkipTrianglesKHRMask")]
-    SkipTrianglesMaskKHR = 0x100,
+    SkipTrianglesKHR = 0x100,
 
     [NativeName("SpvRayFlagsSkipAABBsKHRMask")]
-    SkipAabBsMaskKHR = 0x200,
+    SkipAabBsKHR = 0x200,
 
     [NativeName("SpvRayFlagsForceOpacityMicromap2StateEXTMask")]
-    ForceOpacityMicromap2StateMaskEXT = 0x400,
+    ForceOpacityMicromap2StateEXT = 0x400,
 }

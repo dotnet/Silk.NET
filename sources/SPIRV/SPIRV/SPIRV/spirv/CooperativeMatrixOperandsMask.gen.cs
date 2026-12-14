@@ -12,20 +12,20 @@ namespace Silk.NET.SPIRV;
 public enum CooperativeMatrixOperandsMask
 {
     [NativeName("SpvCooperativeMatrixOperandsMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixASignedComponentsKHRMask")]
-    MatrixASignedComponentsMaskKHR = 0x1,
+    MatrixASignedComponentsKHR = 0x1,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixBSignedComponentsKHRMask")]
-    MatrixBSignedComponentsMaskKHR = 0x2,
+    MatrixBSignedComponentsKHR = 0x2,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixCSignedComponentsKHRMask")]
-    MatrixCSignedComponentsMaskKHR = 0x4,
+    MatrixCSignedComponentsKHR = 0x4,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixResultSignedComponentsKHRMask")]
-    MatrixResultSignedComponentsMaskKHR = 0x8,
+    MatrixResultSignedComponentsKHR = 0x8,
 
     [NativeName("SpvCooperativeMatrixOperandsSaturatingAccumulationKHRMask")]
-    SaturatingAccumulationMaskKHR = 0x10,
+    SaturatingAccumulationKHR = 0x10,
 }

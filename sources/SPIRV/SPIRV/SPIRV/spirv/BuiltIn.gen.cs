@@ -68,7 +68,7 @@ public enum BuiltIn
     SamplePosition = 19,
 
     [NativeName("SpvBuiltInSampleMask")]
-    SampleMask = 20,
+    Sample = 20,
 
     [NativeName("SpvBuiltInFragDepth")]
     FragDepth = 22,
@@ -149,34 +149,34 @@ public enum BuiltIn
     WarpMaxIDARM = 4164,
 
     [NativeName("SpvBuiltInSubgroupEqMask")]
-    SubgroupEqMask = 4416,
+    SubgroupEq = 4416,
 
     [NativeName("SpvBuiltInSubgroupEqMaskKHR")]
-    SubgroupEqMaskKHR = 4416,
+    SubgroupEqKHR = 4416,
 
     [NativeName("SpvBuiltInSubgroupGeMask")]
-    SubgroupGeMask = 4417,
+    SubgroupGe = 4417,
 
     [NativeName("SpvBuiltInSubgroupGeMaskKHR")]
-    SubgroupGeMaskKHR = 4417,
+    SubgroupGeKHR = 4417,
 
     [NativeName("SpvBuiltInSubgroupGtMask")]
-    SubgroupGtMask = 4418,
+    SubgroupGt = 4418,
 
     [NativeName("SpvBuiltInSubgroupGtMaskKHR")]
-    SubgroupGtMaskKHR = 4418,
+    SubgroupGtKHR = 4418,
 
     [NativeName("SpvBuiltInSubgroupLeMask")]
-    SubgroupLeMask = 4419,
+    SubgroupLe = 4419,
 
     [NativeName("SpvBuiltInSubgroupLeMaskKHR")]
-    SubgroupLeMaskKHR = 4419,
+    SubgroupLeKHR = 4419,
 
     [NativeName("SpvBuiltInSubgroupLtMask")]
-    SubgroupLtMask = 4420,
+    SubgroupLt = 4420,
 
     [NativeName("SpvBuiltInSubgroupLtMaskKHR")]
-    SubgroupLtMaskKHR = 4420,
+    SubgroupLtKHR = 4420,
 
     [NativeName("SpvBuiltInBaseVertex")]
     BaseVertex = 4424,
@@ -245,13 +245,13 @@ public enum BuiltIn
     ResourceHeapEXT = 5123,
 
     [NativeName("SpvBuiltInViewportMaskNV")]
-    ViewportMaskNV = 5253,
+    ViewportNV = 5253,
 
     [NativeName("SpvBuiltInSecondaryPositionNV")]
     SecondaryPositionNV = 5257,
 
     [NativeName("SpvBuiltInSecondaryViewportMaskNV")]
-    SecondaryViewportMaskNV = 5258,
+    SecondaryViewportNV = 5258,
 
     [NativeName("SpvBuiltInPositionPerViewNV")]
     PositionPerViewNV = 5261,
@@ -458,5 +458,5 @@ public enum BuiltIn
     ClusterIDNV = 5436,
 
     [NativeName("SpvBuiltInCullMaskKHR")]
-    CullMaskKHR = 6021,
+    CullKHR = 6021,
 }

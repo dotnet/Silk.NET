@@ -1,6 +1,7 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Silk.NET.SilkTouch.Naming;
 
 namespace Silk.NET.SilkTouch.Jobs;
@@ -68,34 +69,53 @@ internal static partial class Jobs
                             {
                                 var name = context.UnaffixedName;
 
-                                var maskOrShiftMatch = SpirvBindings.MaskOrShift().Match(name);
-                                if (maskOrShiftMatch.Success)
+                                if (context.Node is EnumMemberDeclarationSyntax)
                                 {
-                                    name = name[..^maskOrShiftMatch.Groups["Suffix"].Length];
-                                    context.AddNameAffix(
-                                        NameAffixPosition.Inner,
-                                        NameAffixType.Suffix,
-                                        "SpirvMaskOrShift",
-                                        maskOrShiftMatch.Groups["Suffix"].Value
-                                    );
+                                    var maskNoneMatch = SpirvBindings
+                                        .MaskNoneEnumMember()
+                                        .Match(name);
+                                    if (maskNoneMatch.Success)
+                                    {
+                                        name = name[..^maskNoneMatch.Groups["Suffix"].Length];
+                                        context.AddNameAffix(
+                                            NameAffixPosition.Inner,
+                                            NameAffixType.Suffix,
+                                            "SpirvMaskNoneEnumMember",
+                                            maskNoneMatch.Groups["Suffix"].Value
+                                        );
+
+                                        context.AddNameAffix(
+                                            NameAffixPosition.Inner,
+                                            NameAffixType.Suffix,
+                                            "SpirvNoneEnumMember",
+                                            "None"
+                                        );
+                                    }
                                 }
 
-                                var vendorSuffixesMatch = SpirvBindings
-                                    .VendorSuffixes()
-                                    .Match(name);
-                                if (
-                                    vendorSuffixesMatch.Success
-                                    && !SpirvBindings.NotVendorSuffixes().IsMatch(name)
-                                )
+                                SpirvBindings.IdentifyVendorSuffix(context, ref name);
+
+                                if (context.Node is EnumMemberDeclarationSyntax)
                                 {
-                                    name = name[..^vendorSuffixesMatch.Groups["Suffix"].Length];
-                                    context.AddNameAffix(
-                                        NameAffixPosition.Inner,
-                                        NameAffixType.Suffix,
-                                        NameAffixes.KhronosVendor,
-                                        vendorSuffixesMatch.Groups["Suffix"].Value
-                                    );
+                                    var maskOrShiftMatch = SpirvBindings
+                                        .MaskOrShiftEnumMember()
+                                        .Match(name);
+                                    if (maskOrShiftMatch.Success)
+                                    {
+                                        name = name[..^maskOrShiftMatch.Groups["Suffix"].Length];
+                                        context.AddNameAffix(
+                                            NameAffixPosition.Inner,
+                                            NameAffixType.Suffix,
+                                            "SpirvMaskOrShiftEnumMember",
+                                            maskOrShiftMatch.Groups["Suffix"].Value
+                                        );
+                                    }
                                 }
+
+                                // Sometimes the vendor suffix is after the Mask/Shift
+                                // Eg: SpvOpSubgroupAvcSicGetMotionVectorMaskINTEL (rare case)
+                                // Eg: SpvCooperativeMatrixOperandsMatrixASignedComponentsKHRMask (usual case)
+                                SpirvBindings.IdentifyVendorSuffix(context, ref name);
                             },
                         }
                     )
@@ -110,7 +130,8 @@ internal static partial class Jobs
                             {
                                 [NameAffixes.KhronosVendor] = new() { Order = -1 },
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
-                                ["SpirvEnumMaskNoneMember"] = new() { Remove = true },
+                                ["SpirvMaskNoneEnumMember"] = new() { Remove = true },
+                                ["SpirvMaskOrShiftEnumMember"] = new() { Remove = true },
                             },
                         }
                     )

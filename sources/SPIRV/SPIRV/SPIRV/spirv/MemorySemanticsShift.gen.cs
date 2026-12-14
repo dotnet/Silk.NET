@@ -11,53 +11,53 @@ namespace Silk.NET.SPIRV;
 public enum MemorySemanticsShift
 {
     [NativeName("SpvMemorySemanticsAcquireShift")]
-    AcquireShift = 1,
+    Acquire = 1,
 
     [NativeName("SpvMemorySemanticsReleaseShift")]
-    ReleaseShift = 2,
+    Release = 2,
 
     [NativeName("SpvMemorySemanticsAcquireReleaseShift")]
-    AcquireReleaseShift = 3,
+    AcquireRelease = 3,
 
     [NativeName("SpvMemorySemanticsSequentiallyConsistentShift")]
-    SequentiallyConsistentShift = 4,
+    SequentiallyConsistent = 4,
 
     [NativeName("SpvMemorySemanticsUniformMemoryShift")]
-    UniformMemoryShift = 6,
+    UniformMemory = 6,
 
     [NativeName("SpvMemorySemanticsSubgroupMemoryShift")]
-    SubgroupMemoryShift = 7,
+    SubgroupMemory = 7,
 
     [NativeName("SpvMemorySemanticsWorkgroupMemoryShift")]
-    WorkgroupMemoryShift = 8,
+    WorkgroupMemory = 8,
 
     [NativeName("SpvMemorySemanticsCrossWorkgroupMemoryShift")]
-    CrossWorkgroupMemoryShift = 9,
+    CrossWorkgroupMemory = 9,
 
     [NativeName("SpvMemorySemanticsAtomicCounterMemoryShift")]
-    AtomicCounterMemoryShift = 10,
+    AtomicCounterMemory = 10,
 
     [NativeName("SpvMemorySemanticsImageMemoryShift")]
-    ImageMemoryShift = 11,
+    ImageMemory = 11,
 
     [NativeName("SpvMemorySemanticsOutputMemoryShift")]
-    OutputMemoryShift = 12,
+    OutputMemory = 12,
 
     [NativeName("SpvMemorySemanticsOutputMemoryKHRShift")]
-    OutputMemoryShiftKHR = 12,
+    OutputMemoryKHR = 12,
 
     [NativeName("SpvMemorySemanticsMakeAvailableShift")]
-    MakeAvailableShift = 13,
+    MakeAvailable = 13,
 
     [NativeName("SpvMemorySemanticsMakeAvailableKHRShift")]
-    MakeAvailableShiftKHR = 13,
+    MakeAvailableKHR = 13,
 
     [NativeName("SpvMemorySemanticsMakeVisibleShift")]
-    MakeVisibleShift = 14,
+    MakeVisible = 14,
 
     [NativeName("SpvMemorySemanticsMakeVisibleKHRShift")]
-    MakeVisibleShiftKHR = 14,
+    MakeVisibleKHR = 14,
 
     [NativeName("SpvMemorySemanticsVolatileShift")]
-    VolatileShift = 15,
+    Volatile = 15,
 }

@@ -11,11 +11,11 @@ namespace Silk.NET.SPIRV;
 public enum RawAccessChainOperandsMask
 {
     [NativeName("SpvRawAccessChainOperandsMaskNone")]
-    MaskNone = 0,
+    None = 0,
 
     [NativeName("SpvRawAccessChainOperandsRobustnessPerComponentNVMask")]
-    RobustnessPerComponentMaskNV = 1,
+    RobustnessPerComponentNV = 1,
 
     [NativeName("SpvRawAccessChainOperandsRobustnessPerElementNVMask")]
-    RobustnessPerElementMaskNV = 2,
+    RobustnessPerElementNV = 2,
 }

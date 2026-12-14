@@ -11,17 +11,17 @@ namespace Silk.NET.SPIRV;
 public enum CooperativeMatrixOperandsShift
 {
     [NativeName("SpvCooperativeMatrixOperandsMatrixASignedComponentsKHRShift")]
-    MatrixASignedComponentsShiftKHR = 0,
+    MatrixASignedComponentsKHR = 0,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixBSignedComponentsKHRShift")]
-    MatrixBSignedComponentsShiftKHR = 1,
+    MatrixBSignedComponentsKHR = 1,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixCSignedComponentsKHRShift")]
-    MatrixCSignedComponentsShiftKHR = 2,
+    MatrixCSignedComponentsKHR = 2,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixResultSignedComponentsKHRShift")]
-    MatrixResultSignedComponentsShiftKHR = 3,
+    MatrixResultSignedComponentsKHR = 3,
 
     [NativeName("SpvCooperativeMatrixOperandsSaturatingAccumulationKHRShift")]
-    SaturatingAccumulationShiftKHR = 4,
+    SaturatingAccumulationKHR = 4,
 }

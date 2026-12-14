@@ -2210,7 +2210,7 @@ public enum Op
     SubgroupAvcSicConfigureIpeLumaChromaINTEL = 5794,
 
     [NativeName("SpvOpSubgroupAvcSicGetMotionVectorMaskINTEL")]
-    SubgroupAvcSicGetMotionVectorMaskINTEL = 5795,
+    SubgroupAvcSicGetMotionVectorINTEL = 5795,
 
     [NativeName("SpvOpSubgroupAvcSicConvertToMcePayloadINTEL")]
     SubgroupAvcSicConvertToMcePayloadINTEL = 5796,

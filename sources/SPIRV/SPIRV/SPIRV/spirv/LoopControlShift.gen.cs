@@ -11,89 +11,89 @@ namespace Silk.NET.SPIRV;
 public enum LoopControlShift
 {
     [NativeName("SpvLoopControlUnrollShift")]
-    UnrollShift = 0,
+    Unroll = 0,
 
     [NativeName("SpvLoopControlDontUnrollShift")]
-    DontUnrollShift = 1,
+    DontUnroll = 1,
 
     [NativeName("SpvLoopControlDependencyInfiniteShift")]
-    DependencyInfiniteShift = 2,
+    DependencyInfinite = 2,
 
     [NativeName("SpvLoopControlDependencyLengthShift")]
-    DependencyLengthShift = 3,
+    DependencyLength = 3,
 
     [NativeName("SpvLoopControlMinIterationsShift")]
-    MinIterationsShift = 4,
+    MinIterations = 4,
 
     [NativeName("SpvLoopControlMaxIterationsShift")]
-    MaxIterationsShift = 5,
+    MaxIterations = 5,
 
     [NativeName("SpvLoopControlIterationMultipleShift")]
-    IterationMultipleShift = 6,
+    IterationMultiple = 6,
 
     [NativeName("SpvLoopControlPeelCountShift")]
-    PeelCountShift = 7,
+    PeelCount = 7,
 
     [NativeName("SpvLoopControlPartialCountShift")]
-    PartialCountShift = 8,
+    PartialCount = 8,
 
     [NativeName("SpvLoopControlInitiationIntervalALTERAShift")]
-    InitiationIntervalShiftALTERA = 16,
+    InitiationIntervalALTERA = 16,
 
     [NativeName("SpvLoopControlInitiationIntervalINTELShift")]
-    InitiationIntervalShiftINTEL = 16,
+    InitiationIntervalINTEL = 16,
 
     [NativeName("SpvLoopControlMaxConcurrencyALTERAShift")]
-    MaxConcurrencyShiftALTERA = 17,
+    MaxConcurrencyALTERA = 17,
 
     [NativeName("SpvLoopControlMaxConcurrencyINTELShift")]
-    MaxConcurrencyShiftINTEL = 17,
+    MaxConcurrencyINTEL = 17,
 
     [NativeName("SpvLoopControlDependencyArrayALTERAShift")]
-    DependencyArrayShiftALTERA = 18,
+    DependencyArrayALTERA = 18,
 
     [NativeName("SpvLoopControlDependencyArrayINTELShift")]
-    DependencyArrayShiftINTEL = 18,
+    DependencyArrayINTEL = 18,
 
     [NativeName("SpvLoopControlPipelineEnableALTERAShift")]
-    PipelineEnableShiftALTERA = 19,
+    PipelineEnableALTERA = 19,
 
     [NativeName("SpvLoopControlPipelineEnableINTELShift")]
-    PipelineEnableShiftINTEL = 19,
+    PipelineEnableINTEL = 19,
 
     [NativeName("SpvLoopControlLoopCoalesceALTERAShift")]
-    LoopCoalesceShiftALTERA = 20,
+    LoopCoalesceALTERA = 20,
 
     [NativeName("SpvLoopControlLoopCoalesceINTELShift")]
-    LoopCoalesceShiftINTEL = 20,
+    LoopCoalesceINTEL = 20,
 
     [NativeName("SpvLoopControlMaxInterleavingALTERAShift")]
-    MaxInterleavingShiftALTERA = 21,
+    MaxInterleavingALTERA = 21,
 
     [NativeName("SpvLoopControlMaxInterleavingINTELShift")]
-    MaxInterleavingShiftINTEL = 21,
+    MaxInterleavingINTEL = 21,
 
     [NativeName("SpvLoopControlSpeculatedIterationsALTERAShift")]
-    SpeculatedIterationsShiftALTERA = 22,
+    SpeculatedIterationsALTERA = 22,
 
     [NativeName("SpvLoopControlSpeculatedIterationsINTELShift")]
-    SpeculatedIterationsShiftINTEL = 22,
+    SpeculatedIterationsINTEL = 22,
 
     [NativeName("SpvLoopControlNoFusionALTERAShift")]
-    NoFusionShiftALTERA = 23,
+    NoFusionALTERA = 23,
 
     [NativeName("SpvLoopControlNoFusionINTELShift")]
-    NoFusionShiftINTEL = 23,
+    NoFusionINTEL = 23,
 
     [NativeName("SpvLoopControlLoopCountALTERAShift")]
-    LoopCountShiftALTERA = 24,
+    LoopCountALTERA = 24,
 
     [NativeName("SpvLoopControlLoopCountINTELShift")]
-    LoopCountShiftINTEL = 24,
+    LoopCountINTEL = 24,
 
     [NativeName("SpvLoopControlMaxReinvocationDelayALTERAShift")]
-    MaxReinvocationDelayShiftALTERA = 25,
+    MaxReinvocationDelayALTERA = 25,
 
     [NativeName("SpvLoopControlMaxReinvocationDelayINTELShift")]
-    MaxReinvocationDelayShiftINTEL = 25,
+    MaxReinvocationDelayINTEL = 25,
 }

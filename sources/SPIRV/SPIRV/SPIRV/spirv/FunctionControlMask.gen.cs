@@ -12,23 +12,23 @@ namespace Silk.NET.SPIRV;
 public enum FunctionControlMask
 {
     [NativeName("SpvFunctionControlMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvFunctionControlInlineMask")]
-    InlineMask = 0x1,
+    Inline = 0x1,
 
     [NativeName("SpvFunctionControlDontInlineMask")]
-    DontInlineMask = 0x2,
+    DontInline = 0x2,
 
     [NativeName("SpvFunctionControlPureMask")]
-    PureMask = 0x4,
+    Pure = 0x4,
 
     [NativeName("SpvFunctionControlConstMask")]
-    ConstMask = 0x8,
+    Const = 0x8,
 
     [NativeName("SpvFunctionControlOptNoneEXTMask")]
-    OptNoneMaskEXT = 0x10000,
+    OptNoneEXT = 0x10000,
 
     [NativeName("SpvFunctionControlOptNoneINTELMask")]
-    OptNoneMaskINTEL = 0x10000,
+    OptNoneINTEL = 0x10000,
 }

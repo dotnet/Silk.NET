@@ -11,8 +11,8 @@ namespace Silk.NET.SPIRV;
 public enum SelectionControlShift
 {
     [NativeName("SpvSelectionControlFlattenShift")]
-    FlattenShift = 0,
+    Flatten = 0,
 
     [NativeName("SpvSelectionControlDontFlattenShift")]
-    DontFlattenShift = 1,
+    DontFlatten = 1,
 }

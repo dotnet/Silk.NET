@@ -12,56 +12,56 @@ namespace Silk.NET.SPIRV;
 public enum MemorySemanticsMask
 {
     [NativeName("SpvMemorySemanticsMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvMemorySemanticsAcquireMask")]
-    AcquireMask = 0x2,
+    Acquire = 0x2,
 
     [NativeName("SpvMemorySemanticsReleaseMask")]
-    ReleaseMask = 0x4,
+    Release = 0x4,
 
     [NativeName("SpvMemorySemanticsAcquireReleaseMask")]
-    AcquireReleaseMask = 0x8,
+    AcquireRelease = 0x8,
 
     [NativeName("SpvMemorySemanticsSequentiallyConsistentMask")]
-    SequentiallyConsistentMask = 0x10,
+    SequentiallyConsistent = 0x10,
 
     [NativeName("SpvMemorySemanticsUniformMemoryMask")]
-    UniformMemoryMask = 0x40,
+    UniformMemory = 0x40,
 
     [NativeName("SpvMemorySemanticsSubgroupMemoryMask")]
-    SubgroupMemoryMask = 0x80,
+    SubgroupMemory = 0x80,
 
     [NativeName("SpvMemorySemanticsWorkgroupMemoryMask")]
-    WorkgroupMemoryMask = 0x100,
+    WorkgroupMemory = 0x100,
 
     [NativeName("SpvMemorySemanticsCrossWorkgroupMemoryMask")]
-    CrossWorkgroupMemoryMask = 0x200,
+    CrossWorkgroupMemory = 0x200,
 
     [NativeName("SpvMemorySemanticsAtomicCounterMemoryMask")]
-    AtomicCounterMemoryMask = 0x400,
+    AtomicCounterMemory = 0x400,
 
     [NativeName("SpvMemorySemanticsImageMemoryMask")]
-    ImageMemoryMask = 0x800,
+    ImageMemory = 0x800,
 
     [NativeName("SpvMemorySemanticsOutputMemoryMask")]
-    OutputMemoryMask = 0x1000,
+    OutputMemory = 0x1000,
 
     [NativeName("SpvMemorySemanticsOutputMemoryKHRMask")]
-    OutputMemoryMaskKHR = 0x1000,
+    OutputMemoryKHR = 0x1000,
 
     [NativeName("SpvMemorySemanticsMakeAvailableMask")]
-    MakeAvailableMask = 0x2000,
+    MakeAvailable = 0x2000,
 
     [NativeName("SpvMemorySemanticsMakeAvailableKHRMask")]
-    MakeAvailableMaskKHR = 0x2000,
+    MakeAvailableKHR = 0x2000,
 
     [NativeName("SpvMemorySemanticsMakeVisibleMask")]
-    MakeVisibleMask = 0x4000,
+    MakeVisible = 0x4000,
 
     [NativeName("SpvMemorySemanticsMakeVisibleKHRMask")]
-    MakeVisibleMaskKHR = 0x4000,
+    MakeVisibleKHR = 0x4000,
 
     [NativeName("SpvMemorySemanticsVolatileMask")]
-    VolatileMask = 0x8000,
+    Volatile = 0x8000,
 }

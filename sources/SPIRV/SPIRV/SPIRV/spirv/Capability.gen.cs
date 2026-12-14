@@ -374,7 +374,7 @@ public enum Capability
     ImageGatherBiasLodAMD = 5009,
 
     [NativeName("SpvCapabilityFragmentMaskAMD")]
-    FragmentMaskAMD = 5010,
+    FragmentAMD = 5010,
 
     [NativeName("SpvCapabilityStencilExportEXT")]
     StencilExportEXT = 5013,
@@ -434,7 +434,7 @@ public enum Capability
     ShaderViewportIndexLayerNV = 5254,
 
     [NativeName("SpvCapabilityShaderViewportMaskNV")]
-    ShaderViewportMaskNV = 5255,
+    ShaderViewportNV = 5255,
 
     [NativeName("SpvCapabilityShaderStereoViewNV")]
     ShaderStereoViewNV = 5259,
@@ -875,7 +875,7 @@ public enum Capability
     DotProductKHR = 6019,
 
     [NativeName("SpvCapabilityRayCullMaskKHR")]
-    RayCullMaskKHR = 6020,
+    RayCullKHR = 6020,
 
     [NativeName("SpvCapabilityCooperativeMatrixKHR")]
     CooperativeMatrixKHR = 6022,

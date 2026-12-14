@@ -11,5 +11,5 @@ namespace Silk.NET.SPIRV;
 public enum KernelProfilingInfoShift
 {
     [NativeName("SpvKernelProfilingInfoCmdExecTimeShift")]
-    CmdExecTimeShift = 0,
+    CmdExecTime = 0,
 }

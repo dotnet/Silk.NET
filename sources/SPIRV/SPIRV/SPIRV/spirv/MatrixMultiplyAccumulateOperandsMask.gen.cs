@@ -12,47 +12,47 @@ namespace Silk.NET.SPIRV;
 public enum MatrixMultiplyAccumulateOperandsMask
 {
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixASignedComponentsINTELMask")]
-    MatrixASignedComponentsMaskINTEL = 0x1,
+    MatrixASignedComponentsINTEL = 0x1,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBSignedComponentsINTELMask")]
-    MatrixBSignedComponentsMaskINTEL = 0x2,
+    MatrixBSignedComponentsINTEL = 0x2,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixCBFloat16INTELMask")]
-    MatrixCBFloat16MaskINTEL = 0x4,
+    MatrixCBFloat16INTEL = 0x4,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixResultBFloat16INTELMask")]
-    MatrixResultBFloat16MaskINTEL = 0x8,
+    MatrixResultBFloat16INTEL = 0x8,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedInt8INTELMask")]
-    MatrixAPackedInt8MaskINTEL = 0x10,
+    MatrixAPackedInt8INTEL = 0x10,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedInt8INTELMask")]
-    MatrixBPackedInt8MaskINTEL = 0x20,
+    MatrixBPackedInt8INTEL = 0x20,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedInt4INTELMask")]
-    MatrixAPackedInt4MaskINTEL = 0x40,
+    MatrixAPackedInt4INTEL = 0x40,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedInt4INTELMask")]
-    MatrixBPackedInt4MaskINTEL = 0x80,
+    MatrixBPackedInt4INTEL = 0x80,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixATF32INTELMask")]
-    MatrixAtf32MaskINTEL = 0x100,
+    MatrixAtf32INTEL = 0x100,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBTF32INTELMask")]
-    MatrixBtf32MaskINTEL = 0x200,
+    MatrixBtf32INTEL = 0x200,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedFloat16INTELMask")]
-    MatrixAPackedFloat16MaskINTEL = 0x400,
+    MatrixAPackedFloat16INTEL = 0x400,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedFloat16INTELMask")]
-    MatrixBPackedFloat16MaskINTEL = 0x800,
+    MatrixBPackedFloat16INTEL = 0x800,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedBFloat16INTELMask")]
-    MatrixAPackedBFloat16MaskINTEL = 0x1000,
+    MatrixAPackedBFloat16INTEL = 0x1000,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedBFloat16INTELMask")]
-    MatrixBPackedBFloat16MaskINTEL = 0x2000,
+    MatrixBPackedBFloat16INTEL = 0x2000,
 }

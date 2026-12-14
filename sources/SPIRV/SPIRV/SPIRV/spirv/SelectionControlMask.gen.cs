@@ -11,11 +11,11 @@ namespace Silk.NET.SPIRV;
 public enum SelectionControlMask
 {
     [NativeName("SpvSelectionControlMaskNone")]
-    MaskNone = 0,
+    None = 0,
 
     [NativeName("SpvSelectionControlFlattenMask")]
-    FlattenMask = 1,
+    Flatten = 1,
 
     [NativeName("SpvSelectionControlDontFlattenMask")]
-    DontFlattenMask = 2,
+    DontFlatten = 2,
 }

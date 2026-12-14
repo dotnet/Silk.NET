@@ -11,8 +11,8 @@ namespace Silk.NET.SPIRV;
 public enum KernelProfilingInfoMask
 {
     [NativeName("SpvKernelProfilingInfoMaskNone")]
-    MaskNone = 0,
+    None = 0,
 
     [NativeName("SpvKernelProfilingInfoCmdExecTimeMask")]
-    CmdExecTimeMask = 1,
+    CmdExecTime = 1,
 }

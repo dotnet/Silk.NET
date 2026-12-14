@@ -12,65 +12,65 @@ namespace Silk.NET.SPIRV;
 public enum ImageOperandsMask
 {
     [NativeName("SpvImageOperandsMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvImageOperandsBiasMask")]
-    BiasMask = 0x1,
+    Bias = 0x1,
 
     [NativeName("SpvImageOperandsLodMask")]
-    LodMask = 0x2,
+    Lod = 0x2,
 
     [NativeName("SpvImageOperandsGradMask")]
-    GradMask = 0x4,
+    Grad = 0x4,
 
     [NativeName("SpvImageOperandsConstOffsetMask")]
-    ConstOffsetMask = 0x8,
+    ConstOffset = 0x8,
 
     [NativeName("SpvImageOperandsOffsetMask")]
-    OffsetMask = 0x10,
+    Offset = 0x10,
 
     [NativeName("SpvImageOperandsConstOffsetsMask")]
-    ConstOffsetsMask = 0x20,
+    ConstOffsets = 0x20,
 
     [NativeName("SpvImageOperandsSampleMask")]
-    SampleMask = 0x40,
+    Sample = 0x40,
 
     [NativeName("SpvImageOperandsMinLodMask")]
-    MinLodMask = 0x80,
+    MinLod = 0x80,
 
     [NativeName("SpvImageOperandsMakeTexelAvailableMask")]
-    MakeTexelAvailableMask = 0x100,
+    MakeTexelAvailable = 0x100,
 
     [NativeName("SpvImageOperandsMakeTexelAvailableKHRMask")]
-    MakeTexelAvailableMaskKHR = 0x100,
+    MakeTexelAvailableKHR = 0x100,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleMask")]
-    MakeTexelVisibleMask = 0x200,
+    MakeTexelVisible = 0x200,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleKHRMask")]
-    MakeTexelVisibleMaskKHR = 0x200,
+    MakeTexelVisibleKHR = 0x200,
 
     [NativeName("SpvImageOperandsNonPrivateTexelMask")]
-    NonPrivateTexelMask = 0x400,
+    NonPrivateTexel = 0x400,
 
     [NativeName("SpvImageOperandsNonPrivateTexelKHRMask")]
-    NonPrivateTexelMaskKHR = 0x400,
+    NonPrivateTexelKHR = 0x400,
 
     [NativeName("SpvImageOperandsVolatileTexelMask")]
-    VolatileTexelMask = 0x800,
+    VolatileTexel = 0x800,
 
     [NativeName("SpvImageOperandsVolatileTexelKHRMask")]
-    VolatileTexelMaskKHR = 0x800,
+    VolatileTexelKHR = 0x800,
 
     [NativeName("SpvImageOperandsSignExtendMask")]
-    SignExtendMask = 0x1000,
+    SignExtend = 0x1000,
 
     [NativeName("SpvImageOperandsZeroExtendMask")]
-    ZeroExtendMask = 0x2000,
+    ZeroExtend = 0x2000,
 
     [NativeName("SpvImageOperandsNontemporalMask")]
-    NontemporalMask = 0x4000,
+    Nontemporal = 0x4000,
 
     [NativeName("SpvImageOperandsOffsetsMask")]
-    OffsetsMask = 0x10000,
+    Offsets = 0x10000,
 }

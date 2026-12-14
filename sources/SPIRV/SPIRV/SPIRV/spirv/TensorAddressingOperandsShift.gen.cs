@@ -11,8 +11,8 @@ namespace Silk.NET.SPIRV;
 public enum TensorAddressingOperandsShift
 {
     [NativeName("SpvTensorAddressingOperandsTensorViewShift")]
-    TensorViewShift = 0,
+    TensorView = 0,
 
     [NativeName("SpvTensorAddressingOperandsDecodeFuncShift")]
-    DecodeFuncShift = 1,
+    DecodeFunc = 1,
 }

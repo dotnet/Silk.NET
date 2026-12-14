@@ -12,17 +12,17 @@ namespace Silk.NET.SPIRV;
 public enum FragmentShadingRateMask
 {
     [NativeName("SpvFragmentShadingRateMaskNone")]
-    MaskNone = 0x0,
+    None = 0x0,
 
     [NativeName("SpvFragmentShadingRateVertical2PixelsMask")]
-    Vertical2PixelsMask = 0x1,
+    Vertical2Pixels = 0x1,
 
     [NativeName("SpvFragmentShadingRateVertical4PixelsMask")]
-    Vertical4PixelsMask = 0x2,
+    Vertical4Pixels = 0x2,
 
     [NativeName("SpvFragmentShadingRateHorizontal2PixelsMask")]
-    Horizontal2PixelsMask = 0x4,
+    Horizontal2Pixels = 0x4,
 
     [NativeName("SpvFragmentShadingRateHorizontal4PixelsMask")]
-    Horizontal4PixelsMask = 0x8,
+    Horizontal4Pixels = 0x8,
 }
