@@ -12,19 +12,11 @@ try {
     "win-arm64",
     "win-x64"
 
-    "android-arm64",
-    "android-arm",
-    "android-x64",
-    "android-x86",
     "linux-arm64",
     "linux-arm",
     "linux-x64",
 
-    "ios",
-    "iossimulator",
     "osx",
-    "tvos",
-    "tvossimulator"
   )
 
   # Imports
@@ -66,30 +58,6 @@ try {
       Enter-SilkDebianContainer $runtime "sources/Assimp/Native/build.ps1"
 
       switch ($runtime) {
-        "android-arm64" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-arm64-v8a.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-arm64/native
-          Copy-Item build/bin/libassimp.so runtimes/android-arm64/native
-        }
-
-        "android-arm" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-armeabi-v7a.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-arm/native
-          Copy-Item build/bin/libassimp.so runtimes/android-arm/native
-        }
-
-        "android-x64" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86_64.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-x64/native, android
-          Copy-Item build/bin/libassimp.so runtimes/android-x64/native
-        }
-
         "android-x86" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
@@ -123,39 +91,11 @@ try {
 
     $IsMacOS {
       switch ($runtime) {
-        "ios" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
-          New-Item -ItemType Directory -Force runtimes/ios/native
-          Copy-Item build/lib/libassimp.a runtimes/ios/native
-        }
-
-        "iossimulator" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
-          New-Item -ItemType Directory -Force runtimes/iossimulator/native
-          Copy-Item build/lib/libassimp.a runtimes/iossimulator/native
-        }
-
         "osx" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
           New-Item -ItemType Directory -Force runtimes/osx/native
           Copy-Item build/bin/libassimp.dylib runtimes/osx/native
-        }
-
-        "tvos" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
-          New-Item -ItemType Directory -Force runtimes/tvos/native
-          Copy-Item build/lib/libassimp.a runtimes/tvos/native
-        }
-
-        "tvossimulator" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
-          New-Item -ItemType Directory -Force runtimes/tvossimulator/native
-          Copy-Item build/lib/libassimp.a runtimes/tvossimulator/native
         }
       }
     }
