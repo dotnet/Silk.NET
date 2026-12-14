@@ -56,14 +56,6 @@ try {
       Enter-SilkDebianContainer $runtime "sources/SPIRV/Reflect.Native/build.ps1"
 
       switch ($runtime) {
-        "android-x86" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-x86/native
-          Copy-Item build/bin/libassimp.so runtimes/android-x86/native
-        }
-
         "linux-arm64" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-aarch64-linux-gnu.2.17.cmake"

@@ -27,7 +27,7 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON") }
+  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DSPIRV_CROSS_STATIC=OFF", "-DSPIRV_CROSS_SHARED=ON", "-DSPIRV_CROSS_CLI=OFF", "-DSPIRV_CROSS_ENABLE_TESTS=OFF") }
 
   switch ($true) {
     $IsWindows {
@@ -56,33 +56,25 @@ try {
       Enter-SilkDebianContainer $runtime "sources/SPIRV/Cross.Native/build.ps1"
 
       switch ($runtime) {
-        "android-x86" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-x86/native
-          Copy-Item build/bin/libassimp.so runtimes/android-x86/native
-        }
-
         "linux-arm64" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-aarch64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm64/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-arm64/native
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-arm64/native/libspirv-cross.dll
         }
 
         "linux-arm" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-arm/native
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-arm/native/libspirv-cross.dll
         }
 
         "linux-x64" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-x86_64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-x64/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-x64/native
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-x64/native/libspirv-cross.dll
         }
       }
     }
