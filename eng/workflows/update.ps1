@@ -9,8 +9,15 @@ $supportedDependencies = @(
   "all",
 
   "assimp",
+
   "openal-soft",
-  "sdl"
+
+  "sdl",
+
+  "spirv-cross",
+  "spirv-headers",
+  "spirv-reflect",
+  "spirv-tools"
 )
 
 Push-Location $repoRoot
@@ -132,6 +139,22 @@ try {
       Pop-Location
     }
     git add $submodulePath $versionFile
+  }
+
+  # SPIRV Cross
+  if ($dependency -in @("all", "spirv-cross")) {
+  }
+
+  # SPIRV Headers
+  if ($dependency -in @("all", "spirv-headers")) {
+  }
+
+  # SPIRV Reflect
+  if ($dependency -in @("all", "spirv-reflect")) {
+  }
+
+  # SPIRV Tools
+  if ($dependency -in @("all", "spirv-tools")) {
   }
 } finally {
   Pop-Location
