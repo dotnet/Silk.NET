@@ -44,19 +44,19 @@ public enum MemorySemanticsShift
     OutputMemoryShift = 12,
 
     [NativeName("SpvMemorySemanticsOutputMemoryKHRShift")]
-    OutputMemoryKhrShift = 12,
+    OutputMemoryShiftKHR = 12,
 
     [NativeName("SpvMemorySemanticsMakeAvailableShift")]
     MakeAvailableShift = 13,
 
     [NativeName("SpvMemorySemanticsMakeAvailableKHRShift")]
-    MakeAvailableKhrShift = 13,
+    MakeAvailableShiftKHR = 13,
 
     [NativeName("SpvMemorySemanticsMakeVisibleShift")]
     MakeVisibleShift = 14,
 
     [NativeName("SpvMemorySemanticsMakeVisibleKHRShift")]
-    MakeVisibleKhrShift = 14,
+    MakeVisibleShiftKHR = 14,
 
     [NativeName("SpvMemorySemanticsVolatileShift")]
     VolatileShift = 15,

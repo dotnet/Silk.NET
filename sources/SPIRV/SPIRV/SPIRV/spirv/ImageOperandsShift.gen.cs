@@ -38,25 +38,25 @@ public enum ImageOperandsShift
     MakeTexelAvailableShift = 8,
 
     [NativeName("SpvImageOperandsMakeTexelAvailableKHRShift")]
-    MakeTexelAvailableKhrShift = 8,
+    MakeTexelAvailableShiftKHR = 8,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleShift")]
     MakeTexelVisibleShift = 9,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleKHRShift")]
-    MakeTexelVisibleKhrShift = 9,
+    MakeTexelVisibleShiftKHR = 9,
 
     [NativeName("SpvImageOperandsNonPrivateTexelShift")]
     NonPrivateTexelShift = 10,
 
     [NativeName("SpvImageOperandsNonPrivateTexelKHRShift")]
-    NonPrivateTexelKhrShift = 10,
+    NonPrivateTexelShiftKHR = 10,
 
     [NativeName("SpvImageOperandsVolatileTexelShift")]
     VolatileTexelShift = 11,
 
     [NativeName("SpvImageOperandsVolatileTexelKHRShift")]
-    VolatileTexelKhrShift = 11,
+    VolatileTexelShiftKHR = 11,
 
     [NativeName("SpvImageOperandsSignExtendShift")]
     SignExtendShift = 12,

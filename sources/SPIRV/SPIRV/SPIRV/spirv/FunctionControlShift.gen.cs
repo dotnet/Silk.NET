@@ -23,8 +23,8 @@ public enum FunctionControlShift
     ConstShift = 3,
 
     [NativeName("SpvFunctionControlOptNoneEXTShift")]
-    OptNoneExtShift = 16,
+    OptNoneShiftEXT = 16,
 
     [NativeName("SpvFunctionControlOptNoneINTELShift")]
-    OptNoneIntelShift = 16,
+    OptNoneShiftINTEL = 16,
 }

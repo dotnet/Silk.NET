@@ -30,13 +30,13 @@ public enum FPFastMathModeShift
     AllowContractShift = 0x10,
 
     [NativeName("SpvFPFastMathModeAllowContractFastINTELShift")]
-    AllowContractFastIntelShift = 0x10,
+    AllowContractFastShiftINTEL = 0x10,
 
     [NativeName("SpvFPFastMathModeAllowReassocShift")]
     AllowReassocShift = 0x11,
 
     [NativeName("SpvFPFastMathModeAllowReassocINTELShift")]
-    AllowReassocIntelShift = 0x11,
+    AllowReassocShiftINTEL = 0x11,
 
     [NativeName("SpvFPFastMathModeAllowTransformShift")]
     AllowTransformShift = 0x12,

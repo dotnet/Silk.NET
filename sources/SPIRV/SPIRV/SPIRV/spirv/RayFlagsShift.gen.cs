@@ -11,38 +11,38 @@ namespace Silk.NET.SPIRV;
 public enum RayFlagsShift
 {
     [NativeName("SpvRayFlagsOpaqueKHRShift")]
-    OpaqueKhrShift = 0,
+    OpaqueShiftKHR = 0,
 
     [NativeName("SpvRayFlagsNoOpaqueKHRShift")]
-    NoOpaqueKhrShift = 1,
+    NoOpaqueShiftKHR = 1,
 
     [NativeName("SpvRayFlagsTerminateOnFirstHitKHRShift")]
-    TerminateOnFirstHitKhrShift = 2,
+    TerminateOnFirstHitShiftKHR = 2,
 
     [NativeName("SpvRayFlagsSkipClosestHitShaderKHRShift")]
-    SkipClosestHitShaderKhrShift = 3,
+    SkipClosestHitShaderShiftKHR = 3,
 
     [NativeName("SpvRayFlagsCullBackFacingTrianglesKHRShift")]
-    CullBackFacingTrianglesKhrShift = 4,
+    CullBackFacingTrianglesShiftKHR = 4,
 
     [NativeName("SpvRayFlagsCullFrontFacingTrianglesKHRShift")]
-    CullFrontFacingTrianglesKhrShift = 5,
+    CullFrontFacingTrianglesShiftKHR = 5,
 
     [NativeName("SpvRayFlagsCullOpaqueKHRShift")]
-    CullOpaqueKhrShift = 6,
+    CullOpaqueShiftKHR = 6,
 
     [NativeName("SpvRayFlagsCullNoOpaqueKHRShift")]
-    CullNoOpaqueKhrShift = 7,
+    CullNoOpaqueShiftKHR = 7,
 
     [NativeName("SpvRayFlagsSkipBuiltinPrimitivesNVShift")]
-    SkipBuiltinPrimitivesNVShift = 8,
+    SkipBuiltinPrimitivesShiftNV = 8,
 
     [NativeName("SpvRayFlagsSkipTrianglesKHRShift")]
-    SkipTrianglesKhrShift = 8,
+    SkipTrianglesShiftKHR = 8,
 
     [NativeName("SpvRayFlagsSkipAABBsKHRShift")]
-    SkipAabBsKhrShift = 9,
+    SkipAabBsShiftKHR = 9,
 
     [NativeName("SpvRayFlagsForceOpacityMicromap2StateEXTShift")]
-    ForceOpacityMicromap2StateExtShift = 10,
+    ForceOpacityMicromap2StateShiftEXT = 10,
 }

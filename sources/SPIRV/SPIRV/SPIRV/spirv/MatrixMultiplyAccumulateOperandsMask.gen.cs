@@ -15,44 +15,44 @@ public enum MatrixMultiplyAccumulateOperandsMask
     MaskNone = 0x0,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixASignedComponentsINTELMask")]
-    MatrixASignedComponentsIntelMask = 0x1,
+    MatrixASignedComponentsMaskINTEL = 0x1,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBSignedComponentsINTELMask")]
-    MatrixBSignedComponentsIntelMask = 0x2,
+    MatrixBSignedComponentsMaskINTEL = 0x2,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixCBFloat16INTELMask")]
-    MatrixCBFloat16IntelMask = 0x4,
+    MatrixCBFloat16MaskINTEL = 0x4,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixResultBFloat16INTELMask")]
-    MatrixResultBFloat16IntelMask = 0x8,
+    MatrixResultBFloat16MaskINTEL = 0x8,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedInt8INTELMask")]
-    MatrixAPackedInt8IntelMask = 0x10,
+    MatrixAPackedInt8MaskINTEL = 0x10,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedInt8INTELMask")]
-    MatrixBPackedInt8IntelMask = 0x20,
+    MatrixBPackedInt8MaskINTEL = 0x20,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedInt4INTELMask")]
-    MatrixAPackedInt4IntelMask = 0x40,
+    MatrixAPackedInt4MaskINTEL = 0x40,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedInt4INTELMask")]
-    MatrixBPackedInt4IntelMask = 0x80,
+    MatrixBPackedInt4MaskINTEL = 0x80,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixATF32INTELMask")]
-    MatrixAtf32IntelMask = 0x100,
+    MatrixAtf32MaskINTEL = 0x100,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBTF32INTELMask")]
-    MatrixBtf32IntelMask = 0x200,
+    MatrixBtf32MaskINTEL = 0x200,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedFloat16INTELMask")]
-    MatrixAPackedFloat16IntelMask = 0x400,
+    MatrixAPackedFloat16MaskINTEL = 0x400,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedFloat16INTELMask")]
-    MatrixBPackedFloat16IntelMask = 0x800,
+    MatrixBPackedFloat16MaskINTEL = 0x800,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedBFloat16INTELMask")]
-    MatrixAPackedBFloat16IntelMask = 0x1000,
+    MatrixAPackedBFloat16MaskINTEL = 0x1000,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedBFloat16INTELMask")]
-    MatrixBPackedBFloat16IntelMask = 0x2000,
+    MatrixBPackedBFloat16MaskINTEL = 0x2000,
 }

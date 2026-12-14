@@ -14,8 +14,8 @@ public enum RawAccessChainOperandsMask
     MaskNone = 0,
 
     [NativeName("SpvRawAccessChainOperandsRobustnessPerComponentNVMask")]
-    RobustnessPerComponentNVMask = 1,
+    RobustnessPerComponentMaskNV = 1,
 
     [NativeName("SpvRawAccessChainOperandsRobustnessPerElementNVMask")]
-    RobustnessPerElementNVMask = 2,
+    RobustnessPerElementMaskNV = 2,
 }

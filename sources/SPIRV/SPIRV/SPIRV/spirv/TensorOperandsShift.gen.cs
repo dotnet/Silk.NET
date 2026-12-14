@@ -11,17 +11,17 @@ namespace Silk.NET.SPIRV;
 public enum TensorOperandsShift
 {
     [NativeName("SpvTensorOperandsNontemporalARMShift")]
-    NontemporalArmShift = 0,
+    NontemporalShiftARM = 0,
 
     [NativeName("SpvTensorOperandsOutOfBoundsValueARMShift")]
-    OutOfBoundsValueArmShift = 1,
+    OutOfBoundsValueShiftARM = 1,
 
     [NativeName("SpvTensorOperandsMakeElementAvailableARMShift")]
-    MakeElementAvailableArmShift = 2,
+    MakeElementAvailableShiftARM = 2,
 
     [NativeName("SpvTensorOperandsMakeElementVisibleARMShift")]
-    MakeElementVisibleArmShift = 3,
+    MakeElementVisibleShiftARM = 3,
 
     [NativeName("SpvTensorOperandsNonPrivateElementARMShift")]
-    NonPrivateElementArmShift = 4,
+    NonPrivateElementShiftARM = 4,
 }

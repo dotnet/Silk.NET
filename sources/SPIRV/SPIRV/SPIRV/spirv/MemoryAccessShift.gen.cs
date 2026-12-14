@@ -24,19 +24,19 @@ public enum MemoryAccessShift
     MakePointerAvailableShift = 0x3,
 
     [NativeName("SpvMemoryAccessMakePointerAvailableKHRShift")]
-    MakePointerAvailableKhrShift = 0x3,
+    MakePointerAvailableShiftKHR = 0x3,
 
     [NativeName("SpvMemoryAccessMakePointerVisibleShift")]
     MakePointerVisibleShift = 0x4,
 
     [NativeName("SpvMemoryAccessMakePointerVisibleKHRShift")]
-    MakePointerVisibleKhrShift = 0x4,
+    MakePointerVisibleShiftKHR = 0x4,
 
     [NativeName("SpvMemoryAccessNonPrivatePointerShift")]
     NonPrivatePointerShift = 0x5,
 
     [NativeName("SpvMemoryAccessNonPrivatePointerKHRShift")]
-    NonPrivatePointerKhrShift = 0x5,
+    NonPrivatePointerShiftKHR = 0x5,
 
     [NativeName("SpvMemoryAccessAliasScopeINTELMaskShift")]
     AliasScopeIntelMaskShift = 0x10,

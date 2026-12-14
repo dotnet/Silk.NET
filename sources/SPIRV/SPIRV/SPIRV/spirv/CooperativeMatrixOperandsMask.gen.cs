@@ -15,17 +15,17 @@ public enum CooperativeMatrixOperandsMask
     MaskNone = 0x0,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixASignedComponentsKHRMask")]
-    MatrixASignedComponentsKhrMask = 0x1,
+    MatrixASignedComponentsMaskKHR = 0x1,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixBSignedComponentsKHRMask")]
-    MatrixBSignedComponentsKhrMask = 0x2,
+    MatrixBSignedComponentsMaskKHR = 0x2,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixCSignedComponentsKHRMask")]
-    MatrixCSignedComponentsKhrMask = 0x4,
+    MatrixCSignedComponentsMaskKHR = 0x4,
 
     [NativeName("SpvCooperativeMatrixOperandsMatrixResultSignedComponentsKHRMask")]
-    MatrixResultSignedComponentsKhrMask = 0x8,
+    MatrixResultSignedComponentsMaskKHR = 0x8,
 
     [NativeName("SpvCooperativeMatrixOperandsSaturatingAccumulationKHRMask")]
-    SaturatingAccumulationKhrMask = 0x10,
+    SaturatingAccumulationMaskKHR = 0x10,
 }

@@ -56,6 +56,19 @@ internal static partial class Jobs
                             IdentifyAffixes = context =>
                             {
                                 var name = context.UnaffixedName;
+
+                                var maskOrShiftMatch = SpirvBindings.MaskOrShift().Match(name);
+                                if (maskOrShiftMatch.Success)
+                                {
+                                    name = name[..^maskOrShiftMatch.Groups["Suffix"].Length];
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        "SpirvMaskOrShift",
+                                        maskOrShiftMatch.Groups["Suffix"].Value
+                                    );
+                                }
+
                                 var vendorSuffixesMatch = SpirvBindings
                                     .VendorSuffixes()
                                     .Match(name);

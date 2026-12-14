@@ -27,19 +27,19 @@ public enum MemoryAccessMask
     MakePointerAvailableMask = 0x8,
 
     [NativeName("SpvMemoryAccessMakePointerAvailableKHRMask")]
-    MakePointerAvailableKhrMask = 0x8,
+    MakePointerAvailableMaskKHR = 0x8,
 
     [NativeName("SpvMemoryAccessMakePointerVisibleMask")]
     MakePointerVisibleMask = 0x10,
 
     [NativeName("SpvMemoryAccessMakePointerVisibleKHRMask")]
-    MakePointerVisibleKhrMask = 0x10,
+    MakePointerVisibleMaskKHR = 0x10,
 
     [NativeName("SpvMemoryAccessNonPrivatePointerMask")]
     NonPrivatePointerMask = 0x20,
 
     [NativeName("SpvMemoryAccessNonPrivatePointerKHRMask")]
-    NonPrivatePointerKhrMask = 0x20,
+    NonPrivatePointerMaskKHR = 0x20,
 
     [NativeName("SpvMemoryAccessAliasScopeINTELMaskMask")]
     AliasScopeIntelMaskMask = 0x10000,

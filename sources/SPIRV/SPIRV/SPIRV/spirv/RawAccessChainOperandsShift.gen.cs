@@ -11,8 +11,8 @@ namespace Silk.NET.SPIRV;
 public enum RawAccessChainOperandsShift
 {
     [NativeName("SpvRawAccessChainOperandsRobustnessPerComponentNVShift")]
-    PerComponentNVShift = 0,
+    PerComponentShiftNV = 0,
 
     [NativeName("SpvRawAccessChainOperandsRobustnessPerElementNVShift")]
-    PerElementNVShift = 1,
+    PerElementShiftNV = 1,
 }

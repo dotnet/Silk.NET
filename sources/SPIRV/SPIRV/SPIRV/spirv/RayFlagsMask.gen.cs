@@ -15,38 +15,38 @@ public enum RayFlagsMask
     MaskNone = 0x0,
 
     [NativeName("SpvRayFlagsOpaqueKHRMask")]
-    OpaqueKhrMask = 0x1,
+    OpaqueMaskKHR = 0x1,
 
     [NativeName("SpvRayFlagsNoOpaqueKHRMask")]
-    NoOpaqueKhrMask = 0x2,
+    NoOpaqueMaskKHR = 0x2,
 
     [NativeName("SpvRayFlagsTerminateOnFirstHitKHRMask")]
-    TerminateOnFirstHitKhrMask = 0x4,
+    TerminateOnFirstHitMaskKHR = 0x4,
 
     [NativeName("SpvRayFlagsSkipClosestHitShaderKHRMask")]
-    SkipClosestHitShaderKhrMask = 0x8,
+    SkipClosestHitShaderMaskKHR = 0x8,
 
     [NativeName("SpvRayFlagsCullBackFacingTrianglesKHRMask")]
-    CullBackFacingTrianglesKhrMask = 0x10,
+    CullBackFacingTrianglesMaskKHR = 0x10,
 
     [NativeName("SpvRayFlagsCullFrontFacingTrianglesKHRMask")]
-    CullFrontFacingTrianglesKhrMask = 0x20,
+    CullFrontFacingTrianglesMaskKHR = 0x20,
 
     [NativeName("SpvRayFlagsCullOpaqueKHRMask")]
-    CullOpaqueKhrMask = 0x40,
+    CullOpaqueMaskKHR = 0x40,
 
     [NativeName("SpvRayFlagsCullNoOpaqueKHRMask")]
-    CullNoOpaqueKhrMask = 0x80,
+    CullNoOpaqueMaskKHR = 0x80,
 
     [NativeName("SpvRayFlagsSkipBuiltinPrimitivesNVMask")]
-    SkipBuiltinPrimitivesNVMask = 0x100,
+    SkipBuiltinPrimitivesMaskNV = 0x100,
 
     [NativeName("SpvRayFlagsSkipTrianglesKHRMask")]
-    SkipTrianglesKhrMask = 0x100,
+    SkipTrianglesMaskKHR = 0x100,
 
     [NativeName("SpvRayFlagsSkipAABBsKHRMask")]
-    SkipAabBsKhrMask = 0x200,
+    SkipAabBsMaskKHR = 0x200,
 
     [NativeName("SpvRayFlagsForceOpacityMicromap2StateEXTMask")]
-    ForceOpacityMicromap2StateExtMask = 0x400,
+    ForceOpacityMicromap2StateMaskEXT = 0x400,
 }

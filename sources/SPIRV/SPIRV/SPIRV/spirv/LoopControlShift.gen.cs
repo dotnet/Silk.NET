@@ -38,62 +38,62 @@ public enum LoopControlShift
     PartialCountShift = 8,
 
     [NativeName("SpvLoopControlInitiationIntervalALTERAShift")]
-    InitiationIntervalAlteraShift = 16,
+    InitiationIntervalShiftALTERA = 16,
 
     [NativeName("SpvLoopControlInitiationIntervalINTELShift")]
-    InitiationIntervalIntelShift = 16,
+    InitiationIntervalShiftINTEL = 16,
 
     [NativeName("SpvLoopControlMaxConcurrencyALTERAShift")]
-    MaxConcurrencyAlteraShift = 17,
+    MaxConcurrencyShiftALTERA = 17,
 
     [NativeName("SpvLoopControlMaxConcurrencyINTELShift")]
-    MaxConcurrencyIntelShift = 17,
+    MaxConcurrencyShiftINTEL = 17,
 
     [NativeName("SpvLoopControlDependencyArrayALTERAShift")]
-    DependencyArrayAlteraShift = 18,
+    DependencyArrayShiftALTERA = 18,
 
     [NativeName("SpvLoopControlDependencyArrayINTELShift")]
-    DependencyArrayIntelShift = 18,
+    DependencyArrayShiftINTEL = 18,
 
     [NativeName("SpvLoopControlPipelineEnableALTERAShift")]
-    PipelineEnableAlteraShift = 19,
+    PipelineEnableShiftALTERA = 19,
 
     [NativeName("SpvLoopControlPipelineEnableINTELShift")]
-    PipelineEnableIntelShift = 19,
+    PipelineEnableShiftINTEL = 19,
 
     [NativeName("SpvLoopControlLoopCoalesceALTERAShift")]
-    LoopCoalesceAlteraShift = 20,
+    LoopCoalesceShiftALTERA = 20,
 
     [NativeName("SpvLoopControlLoopCoalesceINTELShift")]
-    LoopCoalesceIntelShift = 20,
+    LoopCoalesceShiftINTEL = 20,
 
     [NativeName("SpvLoopControlMaxInterleavingALTERAShift")]
-    MaxInterleavingAlteraShift = 21,
+    MaxInterleavingShiftALTERA = 21,
 
     [NativeName("SpvLoopControlMaxInterleavingINTELShift")]
-    MaxInterleavingIntelShift = 21,
+    MaxInterleavingShiftINTEL = 21,
 
     [NativeName("SpvLoopControlSpeculatedIterationsALTERAShift")]
-    SpeculatedIterationsAlteraShift = 22,
+    SpeculatedIterationsShiftALTERA = 22,
 
     [NativeName("SpvLoopControlSpeculatedIterationsINTELShift")]
-    SpeculatedIterationsIntelShift = 22,
+    SpeculatedIterationsShiftINTEL = 22,
 
     [NativeName("SpvLoopControlNoFusionALTERAShift")]
-    NoFusionAlteraShift = 23,
+    NoFusionShiftALTERA = 23,
 
     [NativeName("SpvLoopControlNoFusionINTELShift")]
-    NoFusionIntelShift = 23,
+    NoFusionShiftINTEL = 23,
 
     [NativeName("SpvLoopControlLoopCountALTERAShift")]
-    LoopCountAlteraShift = 24,
+    LoopCountShiftALTERA = 24,
 
     [NativeName("SpvLoopControlLoopCountINTELShift")]
-    LoopCountIntelShift = 24,
+    LoopCountShiftINTEL = 24,
 
     [NativeName("SpvLoopControlMaxReinvocationDelayALTERAShift")]
-    MaxReinvocationDelayAlteraShift = 25,
+    MaxReinvocationDelayShiftALTERA = 25,
 
     [NativeName("SpvLoopControlMaxReinvocationDelayINTELShift")]
-    MaxReinvocationDelayIntelShift = 25,
+    MaxReinvocationDelayShiftINTEL = 25,
 }

@@ -48,19 +48,19 @@ public enum MemorySemanticsMask
     OutputMemoryMask = 0x1000,
 
     [NativeName("SpvMemorySemanticsOutputMemoryKHRMask")]
-    OutputMemoryKhrMask = 0x1000,
+    OutputMemoryMaskKHR = 0x1000,
 
     [NativeName("SpvMemorySemanticsMakeAvailableMask")]
     MakeAvailableMask = 0x2000,
 
     [NativeName("SpvMemorySemanticsMakeAvailableKHRMask")]
-    MakeAvailableKhrMask = 0x2000,
+    MakeAvailableMaskKHR = 0x2000,
 
     [NativeName("SpvMemorySemanticsMakeVisibleMask")]
     MakeVisibleMask = 0x4000,
 
     [NativeName("SpvMemorySemanticsMakeVisibleKHRMask")]
-    MakeVisibleKhrMask = 0x4000,
+    MakeVisibleMaskKHR = 0x4000,
 
     [NativeName("SpvMemorySemanticsVolatileMask")]
     VolatileMask = 0x8000,

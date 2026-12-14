@@ -42,25 +42,25 @@ public enum ImageOperandsMask
     MakeTexelAvailableMask = 0x100,
 
     [NativeName("SpvImageOperandsMakeTexelAvailableKHRMask")]
-    MakeTexelAvailableKhrMask = 0x100,
+    MakeTexelAvailableMaskKHR = 0x100,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleMask")]
     MakeTexelVisibleMask = 0x200,
 
     [NativeName("SpvImageOperandsMakeTexelVisibleKHRMask")]
-    MakeTexelVisibleKhrMask = 0x200,
+    MakeTexelVisibleMaskKHR = 0x200,
 
     [NativeName("SpvImageOperandsNonPrivateTexelMask")]
     NonPrivateTexelMask = 0x400,
 
     [NativeName("SpvImageOperandsNonPrivateTexelKHRMask")]
-    NonPrivateTexelKhrMask = 0x400,
+    NonPrivateTexelMaskKHR = 0x400,
 
     [NativeName("SpvImageOperandsVolatileTexelMask")]
     VolatileTexelMask = 0x800,
 
     [NativeName("SpvImageOperandsVolatileTexelKHRMask")]
-    VolatileTexelKhrMask = 0x800,
+    VolatileTexelMaskKHR = 0x800,
 
     [NativeName("SpvImageOperandsSignExtendMask")]
     SignExtendMask = 0x1000,

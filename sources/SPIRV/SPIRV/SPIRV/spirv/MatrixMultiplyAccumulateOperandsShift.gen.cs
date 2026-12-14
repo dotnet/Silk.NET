@@ -11,44 +11,44 @@ namespace Silk.NET.SPIRV;
 public enum MatrixMultiplyAccumulateOperandsShift
 {
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixASignedComponentsINTELShift")]
-    ASignedComponentsIntelShift = 0,
+    ASignedComponentsShiftINTEL = 0,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBSignedComponentsINTELShift")]
-    BSignedComponentsIntelShift = 1,
+    BSignedComponentsShiftINTEL = 1,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixCBFloat16INTELShift")]
-    CBFloat16IntelShift = 2,
+    CBFloat16ShiftINTEL = 2,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixResultBFloat16INTELShift")]
-    ResultBFloat16IntelShift = 3,
+    ResultBFloat16ShiftINTEL = 3,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedInt8INTELShift")]
-    APackedInt8IntelShift = 4,
+    APackedInt8ShiftINTEL = 4,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedInt8INTELShift")]
-    BPackedInt8IntelShift = 5,
+    BPackedInt8ShiftINTEL = 5,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedInt4INTELShift")]
-    APackedInt4IntelShift = 6,
+    APackedInt4ShiftINTEL = 6,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedInt4INTELShift")]
-    BPackedInt4IntelShift = 7,
+    BPackedInt4ShiftINTEL = 7,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixATF32INTELShift")]
-    Atf32IntelShift = 8,
+    Atf32ShiftINTEL = 8,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBTF32INTELShift")]
-    Btf32IntelShift = 9,
+    Btf32ShiftINTEL = 9,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedFloat16INTELShift")]
-    APackedFloat16IntelShift = 10,
+    APackedFloat16ShiftINTEL = 10,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedFloat16INTELShift")]
-    BPackedFloat16IntelShift = 11,
+    BPackedFloat16ShiftINTEL = 11,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixAPackedBFloat16INTELShift")]
-    APackedBFloat16IntelShift = 12,
+    APackedBFloat16ShiftINTEL = 12,
 
     [NativeName("SpvMatrixMultiplyAccumulateOperandsMatrixBPackedBFloat16INTELShift")]
-    BPackedBFloat16IntelShift = 13,
+    BPackedBFloat16ShiftINTEL = 13,
 }

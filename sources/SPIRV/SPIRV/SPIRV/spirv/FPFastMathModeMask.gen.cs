@@ -33,13 +33,13 @@ public enum FPFastMathModeMask
     AllowContractMask = 0x10000,
 
     [NativeName("SpvFPFastMathModeAllowContractFastINTELMask")]
-    AllowContractFastIntelMask = 0x10000,
+    AllowContractFastMaskINTEL = 0x10000,
 
     [NativeName("SpvFPFastMathModeAllowReassocMask")]
     AllowReassocMask = 0x20000,
 
     [NativeName("SpvFPFastMathModeAllowReassocINTELMask")]
-    AllowReassocIntelMask = 0x20000,
+    AllowReassocMaskINTEL = 0x20000,
 
     [NativeName("SpvFPFastMathModeAllowTransformMask")]
     AllowTransformMask = 0x40000,

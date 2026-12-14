@@ -15,17 +15,17 @@ public enum TensorOperandsMask
     MaskNone = 0x0,
 
     [NativeName("SpvTensorOperandsNontemporalARMMask")]
-    NontemporalArmMask = 0x1,
+    NontemporalMaskARM = 0x1,
 
     [NativeName("SpvTensorOperandsOutOfBoundsValueARMMask")]
-    OutOfBoundsValueArmMask = 0x2,
+    OutOfBoundsValueMaskARM = 0x2,
 
     [NativeName("SpvTensorOperandsMakeElementAvailableARMMask")]
-    MakeElementAvailableArmMask = 0x4,
+    MakeElementAvailableMaskARM = 0x4,
 
     [NativeName("SpvTensorOperandsMakeElementVisibleARMMask")]
-    MakeElementVisibleArmMask = 0x8,
+    MakeElementVisibleMaskARM = 0x8,
 
     [NativeName("SpvTensorOperandsNonPrivateElementARMMask")]
-    NonPrivateElementArmMask = 0x10,
+    NonPrivateElementMaskARM = 0x10,
 }

@@ -27,8 +27,8 @@ public enum FunctionControlMask
     ConstMask = 0x8,
 
     [NativeName("SpvFunctionControlOptNoneEXTMask")]
-    OptNoneExtMask = 0x10000,
+    OptNoneMaskEXT = 0x10000,
 
     [NativeName("SpvFunctionControlOptNoneINTELMask")]
-    OptNoneIntelMask = 0x10000,
+    OptNoneMaskINTEL = 0x10000,
 }

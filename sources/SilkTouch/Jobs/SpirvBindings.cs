@@ -10,6 +10,9 @@ namespace Silk.NET.SilkTouch.Jobs;
 /// </summary>
 internal static partial class SpirvBindings
 {
+    [GeneratedRegex("(?<Suffix>Mask|Shift)$")]
+    public static partial Regex MaskOrShift();
+
     [GeneratedRegex("(?<Suffix>KHR|EXT|ALTERA|AMD|AMDX|ARM|GOOGLE|INTEL|NV|QCOM|VALVE)$")]
     public static partial Regex VendorSuffixes();
 
