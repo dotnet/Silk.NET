@@ -57,8 +57,10 @@ internal static partial class Jobs
                         {
                             IdentifyAffixes = context =>
                             {
-                                if (context.UnaffixedName.EndsWith("_s"))
+                                var name = context.UnaffixedName;
+                                if (name.EndsWith("_s"))
                                 {
+                                    name = name[.."_s".Length];
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
@@ -67,8 +69,9 @@ internal static partial class Jobs
                                     );
                                 }
 
-                                if (context.UnaffixedName.EndsWith("flag_bits"))
+                                if (name.EndsWith("flag_bits"))
                                 {
+                                    name = name[.."flag_bits".Length];
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,

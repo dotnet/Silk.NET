@@ -37,8 +37,10 @@ public class IdentifyAffixesTests
             {
                 IdentifyAffixes = context =>
                 {
-                    if (context.UnaffixedName.StartsWith('I'))
+                    var name = context.UnaffixedName;
+                    if (name.StartsWith("I"))
                     {
+                        name = name["I".Length..];
                         context.AddNameAffix(
                             NameAffixPosition.Inner,
                             NameAffixType.Suffix,
@@ -78,8 +80,10 @@ public class IdentifyAffixesTests
             {
                 IdentifyAffixes = context =>
                 {
-                    if (context.UnaffixedName.EndsWith("_T"))
+                    var name = context.UnaffixedName;
+                    if (name.EndsWith("_T"))
                     {
+                        name = name[.."_T".Length];
                         context.AddNameAffix(
                             NameAffixPosition.Inner,
                             NameAffixType.Prefix,
