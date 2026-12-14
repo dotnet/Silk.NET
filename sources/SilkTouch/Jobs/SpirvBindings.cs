@@ -12,6 +12,15 @@ namespace Silk.NET.SilkTouch.Jobs;
 /// </summary>
 internal static partial class SpirvBindings
 {
+    // Name affix categories
+    public const string SpirvTypeSuffix = nameof(SpirvTypeSuffix);
+    public const string SpirvStructSuffix = nameof(SpirvStructSuffix);
+    public const string SpirvMaskNoneEnumMember = nameof(SpirvMaskNoneEnumMember);
+    public const string SpirvMaskOrShiftEnumMember = nameof(SpirvMaskOrShiftEnumMember);
+    public const string SpirvNoneEnumMember = nameof(SpirvNoneEnumMember);
+    public const string SpirvFlagBits = nameof(SpirvFlagBits);
+    public const string SpirvFlags = nameof(SpirvFlags);
+
     [GeneratedRegex("(?<Suffix>MaskNone)$")]
     public static partial Regex MaskNoneEnumMember();
 

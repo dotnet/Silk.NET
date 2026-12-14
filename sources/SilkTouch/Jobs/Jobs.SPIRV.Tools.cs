@@ -64,7 +64,7 @@ internal static partial class Jobs
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
-                                        "TypeSuffix",
+                                        SpirvBindings.SpirvTypeSuffix,
                                         "_t"
                                     );
                                 }
@@ -77,7 +77,7 @@ internal static partial class Jobs
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
-                                ["TypeSuffix"] = new() { Remove = true },
+                                [SpirvBindings.SpirvTypeSuffix] = new() { Remove = true },
                             },
                         }
                     )

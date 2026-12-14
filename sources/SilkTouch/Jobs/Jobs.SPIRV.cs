@@ -80,14 +80,14 @@ internal static partial class Jobs
                                         context.AddNameAffix(
                                             NameAffixPosition.Inner,
                                             NameAffixType.Suffix,
-                                            "SpirvMaskNoneEnumMember",
+                                            SpirvBindings.SpirvMaskNoneEnumMember,
                                             maskNoneMatch.Groups["Suffix"].Value
                                         );
 
                                         context.AddNameAffix(
                                             NameAffixPosition.Inner,
                                             NameAffixType.Suffix,
-                                            "SpirvNoneEnumMember",
+                                            SpirvBindings.SpirvNoneEnumMember,
                                             "None"
                                         );
                                     }
@@ -106,7 +106,7 @@ internal static partial class Jobs
                                         context.AddNameAffix(
                                             NameAffixPosition.Inner,
                                             NameAffixType.Suffix,
-                                            "SpirvMaskOrShiftEnumMember",
+                                            SpirvBindings.SpirvMaskOrShiftEnumMember,
                                             maskOrShiftMatch.Groups["Suffix"].Value
                                         );
                                     }
@@ -130,8 +130,11 @@ internal static partial class Jobs
                             {
                                 [NameAffixes.KhronosVendor] = new() { Order = -1 },
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
-                                ["SpirvMaskNoneEnumMember"] = new() { Remove = true },
-                                ["SpirvMaskOrShiftEnumMember"] = new() { Remove = true },
+                                [SpirvBindings.SpirvMaskNoneEnumMember] = new() { Remove = true },
+                                [SpirvBindings.SpirvMaskOrShiftEnumMember] = new()
+                                {
+                                    Remove = true,
+                                },
                             },
                         }
                     )

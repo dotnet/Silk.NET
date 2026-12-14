@@ -64,7 +64,7 @@ internal static partial class Jobs
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
-                                        "StructSuffix",
+                                        SpirvBindings.SpirvStructSuffix,
                                         "_s"
                                     );
                                 }
@@ -75,14 +75,14 @@ internal static partial class Jobs
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
-                                        "SpirvFlagBits",
+                                        SpirvBindings.SpirvFlagBits,
                                         "flag_bits"
                                     );
 
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
-                                        "SpirvFlags",
+                                        SpirvBindings.SpirvFlags,
                                         "Flags"
                                     );
                                 }
@@ -95,8 +95,8 @@ internal static partial class Jobs
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
-                                ["StructSuffix"] = new() { Remove = true },
-                                ["SpirvFlagBits"] = new() { Remove = true },
+                                [SpirvBindings.SpirvStructSuffix] = new() { Remove = true },
+                                [SpirvBindings.SpirvFlagBits] = new() { Remove = true },
                             },
                         }
                     )
