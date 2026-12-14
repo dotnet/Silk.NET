@@ -114,7 +114,8 @@
       "SPIRV-Tools": {
         "path": "sources/SPIRV/Tools.Native",
         "submodules": [
-          "eng/submodules/spirv-tools"
+          "eng/submodules/spirv-tools",
+          "eng/submodules/spirv-headers"
         ],
         "builds": {
           "win-arm64": { "runner": "windows-latest" },
