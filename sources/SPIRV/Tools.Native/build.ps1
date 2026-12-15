@@ -7,7 +7,7 @@ Push-Location $PSScriptRoot
 try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
-  $headersSubmodulePath = Join-Path $repoRoot "eng/submodules/spirv-headers"
+  $headersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/") # SPIRV-Tools's CMakeLists parses this path and expects '/' separators
   $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-tools"
   $supportedRuntimes = @(
     "win-arm64",
@@ -28,7 +28,7 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DSPIRV_TOOLS_BUILD_STATIC=OFF", "-DSPIRV_SKIP_EXECUTABLES=ON", "-DSPIRV_SKIP_TESTS=ON", "-DSPIRV-Headers_SOURCE_DIR=`"$headersSubmodulePath`"") }
+  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DSPIRV_TOOLS_BUILD_STATIC=OFF", "-DSPIRV_SKIP_EXECUTABLES=ON", "-DSPIRV_SKIP_TESTS=ON", "-DSPIRV-Headers_SOURCE_DIR=$headersSubmodulePath") }
 
   switch ($true) {
     $IsWindows {
