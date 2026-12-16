@@ -69,6 +69,32 @@ function Update-TrackedCommit {
   }
 }
 
+function Update-Submodule {
+  # Config
+  $submodulePath = $args[0]
+  $versionFile = $args[1]
+  $defaultBranch = $args[2]
+  $channels = $args[3]
+
+  Push-Location $submodulePath
+  try {
+    # Submodule
+    Initialize-Submodule $submodulePath
+
+    # Get channel
+    $currentVersion = Get-Version $channels
+
+    # Update
+    Update-TrackedCommit $currentVersion.channel $defaultBranch
+
+    # Write version
+    $newVersion = Get-Version $channels
+    $newVersion.version > $versionFile
+  } finally {
+    Pop-Location
+  }
+}
+
 Push-Location $repoRoot
 try {
   # Inputs
@@ -185,27 +211,10 @@ try {
       "vulkan-sdk-(?<version>[0-9.]+)" = ""
     }
 
-    Push-Location $submodulePath
-    try {
-      # Submodule
-      Initialize-Submodule $submodulePath
-
-      # Get channel
-      $currentVersion = Get-Version $channels
-
-      # Update
-      Update-TrackedCommit $currentVersion.channel $defaultBranch
-
-      # Write version
-      $newVersion = Get-Version $channels
-      $newVersion.version > $versionFile
-    } finally {
-      Pop-Location
-    }
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
   }
 
   # SPIRV Headers
-  # TODO
   if ($dependency -in @("all", "spirv", "spirv-headers")) {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/spirv-headers"
