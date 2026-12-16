@@ -29,7 +29,7 @@ function Initialize-Submodule {
     git submodule update --init --recursive --depth 1 $submodulePath
   }
 
-  git fetch --all --tags
+  git fetch --all --tags --force
 }
 
 function Get-Version {
