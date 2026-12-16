@@ -246,7 +246,7 @@
           "eng/silktouch/spirv-cross/**"
         ]
       },
-      "SPIRV": {
+      "SPIRV-Headers": {
         "submodules": [
           "eng/submodules/spirv-headers"
         ],

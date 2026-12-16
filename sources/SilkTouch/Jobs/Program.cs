@@ -20,7 +20,7 @@ internal static class Program
             .DefineOpenXRJob()
             .DefineSDLJob()
             .DefineSpirvCrossJob()
-            .DefineSpirvJob()
+            .DefineSpirvHeadersJob()
             .DefineSpirvReflectJob()
             .DefineSpirvToolsJob()
             .DefineVulkanJob()

@@ -8,9 +8,9 @@ namespace Silk.NET.SilkTouch.Jobs;
 
 internal static partial class Jobs
 {
-    public static SilkTouchHost DefineSpirvJob(this SilkTouchHost host) =>
+    public static SilkTouchHost DefineSpirvHeadersJob(this SilkTouchHost host) =>
         host.DefineJob(
-            "SPIRV",
+            "SPIRV-Headers",
             new()
             {
                 Solution = "Silk.NET.slnx",
