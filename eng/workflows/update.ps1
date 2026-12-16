@@ -91,7 +91,7 @@ function Update-TrackedCommit {
   $defaultBranch = $args[2]
 
   if ($channel -eq $null) {
-    git checkout $(git rev-parse origin/$defaultBranch)
+    git checkout "$(git rev-parse "origin/$defaultBranch")"
   } else {
     $regex = $channels[$channel].regex
     $latest = (git for-each-ref --sort=-committerdate) | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/$regex$" } | ForEach-Object { $matches } | Select-Object -first 1
