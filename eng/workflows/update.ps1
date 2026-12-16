@@ -179,31 +179,14 @@ try {
     # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/sdl"
     $versionFile = Join-Path $repoRoot "sources/SDL/Native/version.txt"
-
-    # Submodule
-    Initialize-Submodule $submodulePath
-
-    # Update
-    Push-Location $submodulePath
-    try {
-      # Handles release and preview tags
-      $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/release-3*"))
-      if (($latest.Count -eq 0 -or -not $latest[0]) -and (git describe --tags --exact-match) -like "preview-*") {
-        $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/preview-3*"))
-      }
-
-      if ($latest.Count -gt 0 -and $latest[0]) {
-        git checkout $latest[0]
-        $tag = git describe --tags --exact-match
-        if ($tag -like "preview-*") {
-          "$($tag.Substring(8))-preview" > $versionFile
-        } else {
-          $tag.Substring(8) > $versionFile
-        }
-      }
-    } finally {
-      Pop-Location
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      "release-(?<version>[0-9.]+)" = ""
+      "prerelease-(?<version>[0-9.]+)" = "-prerelease"
+      "preview-(?<version>[0-9.]+)" = "-preview"
     }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
   }
 
   # SPIRV Cross
