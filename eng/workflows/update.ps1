@@ -28,9 +28,9 @@ function Initialize-Submodule {
   if (-not (Test-Path "$submodulePath/CMakeLists.txt")) {
     git submodule update --init --recursive --depth 1 $submodulePath
   }
-}
 
-# git for-each-ref --sort=-committerdate | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/vulkan-sdk-(?<version>.*)$" } | ForEach-Object { $matches } | Select-Object -first 1
+  git fetch --all --tags
+}
 
 function Get-Version {
   $channels = $args[0]
@@ -56,8 +56,17 @@ function Get-Version {
   }
 }
 
-function Get-Latest {
+function Update-TrackedCommit {
+  $channel = $args[0]
+  $defaultBranch = $args[1]
 
+  if ($channel -eq $null) {
+    git checkout $(git rev-parse origin/$defaultBranch)
+  } else {
+    $regex = $channel.Key
+    $latest = (git for-each-ref --sort=-committerdate) | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/$regex$" } | ForEach-Object { $matches } | Select-Object -first 1
+    git checkout $latest.commit
+  }
 }
 
 Push-Location $repoRoot
@@ -90,8 +99,6 @@ try {
     # Update
     Push-Location $submodulePath
     try {
-      git fetch --tags
-
       # Handles tagged releases and untagged commits
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/v[0-9]*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
@@ -106,7 +113,6 @@ try {
     } finally {
       Pop-Location
     }
-    git add $submodulePath $versionFile
   }
 
   # OpenAL-Soft
@@ -121,8 +127,6 @@ try {
     # Update
     Push-Location $submodulePath
     try {
-      git fetch --tags
-
       # Handles tagged releases and untagged commits
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/[0-9]*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
@@ -137,7 +141,6 @@ try {
     } finally {
       Pop-Location
     }
-    git add $submodulePath $versionFile
   }
 
   # SDL
@@ -152,8 +155,6 @@ try {
     # Update
     Push-Location $submodulePath
     try {
-      git fetch --tags
-
       # Handles release and preview tags
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/release-3*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (git describe --tags --exact-match) -like "preview-*") {
@@ -172,7 +173,6 @@ try {
     } finally {
       Pop-Location
     }
-    git add $submodulePath $versionFile
   }
 
   # SPIRV Cross
@@ -180,6 +180,7 @@ try {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/spirv-cross"
     $versionFile = "$repoRoot/sources/SPIRV/Cross.Native/version.txt"
+    $defaultBranch = "main"
     $channels = [ordered]@{
       "vulkan-sdk-(?<version>[0-9.]+)" = ""
     }
@@ -189,35 +190,18 @@ try {
       # Submodule
       Initialize-Submodule $submodulePath
 
-      # Update
-      git fetch --tags
+      # Get channel
       $currentVersion = Get-Version $channels
+
+      # Update
+      Update-TrackedCommit $currentVersion.channel $defaultBranch
+
+      # Write version
+      $newVersion = Get-Version $channels
+      $newVersion.version > $versionFile
     } finally {
       Pop-Location
     }
-
-#
-#
-#     # Update
-#     Push-Location $submodulePath
-#     try {
-#       git fetch --tags
-#
-#       # Handles tagged releases and untagged commits
-#       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
-#       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
-#         git fetch origin master
-#         $latest = @(-split "FETCH_HEAD")
-#       }
-#
-#       if ($latest.Count -gt 0 -and $latest[0]) {
-#         git checkout $latest[0]
-#         (git describe --tags --match "vulkan-sdk-[0-9]*").substring(11) -replace "-[0-9]+\-", "-" > $versionFile
-#       }
-#     } finally {
-#       Pop-Location
-#     }
-#     git add $submodulePath $versionFile
   }
 
   # SPIRV Headers
@@ -233,8 +217,6 @@ try {
     # Update
     Push-Location $submodulePath
     try {
-      git fetch --tags
-
       # Handles tagged releases and untagged commits
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
@@ -249,7 +231,6 @@ try {
     } finally {
       Pop-Location
     }
-    git add $submodulePath $versionFile
   }
 
   # SPIRV Reflect
@@ -264,8 +245,6 @@ try {
     # Update
     Push-Location $submodulePath
     try {
-      git fetch --tags
-
       # Handles tagged releases and untagged commits
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
@@ -280,7 +259,6 @@ try {
     } finally {
       Pop-Location
     }
-    git add $submodulePath $versionFile
   }
 
   # SPIRV Tools
@@ -295,8 +273,6 @@ try {
     # Update
     Push-Location $submodulePath
     try {
-      git fetch --tags
-
       # Handles tagged releases and untagged commits
       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
@@ -311,7 +287,6 @@ try {
     } finally {
       Pop-Location
     }
-    git add $submodulePath $versionFile
   }
 } finally {
   Pop-Location
