@@ -57,6 +57,7 @@
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.8.0" />
     <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="10.0.9" />
     <!-- Maths -->
-    <PackageVersion Include="Weave" Version="2.1.0" />
+    <PackageVersion Include="T4.BuildTools" Version="3.0.0" />
+    <PackageVersion Include="System.CodeDom" Version="10.0.0" />
   </ItemGroup>
 </Project>

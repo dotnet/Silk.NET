@@ -22,7 +22,9 @@ namespace Silk.NET.Maths
                 get
                 {
                     if (typeof(TSelf) == typeof(float))
-                        return Unsafe.BitCast<float, TSelf>(Unsafe.BitCast<Vector2D<TSelf>, Vector2>(vector).Length());
+                        return Unsafe.BitCast<float, TSelf>(
+                            Unsafe.BitCast<Vector2D<TSelf>, Vector2>(vector).Length()
+                        );
                     return TSelf.Sqrt(vector.LengthSquared);
                 }
             }
@@ -38,7 +40,9 @@ namespace Silk.NET.Maths
                 get
                 {
                     if (typeof(TSelf) == typeof(float))
-                        return Unsafe.BitCast<float, TSelf>(Unsafe.BitCast<Vector2D<TSelf>, Vector2>(vector).LengthSquared());
+                        return Unsafe.BitCast<float, TSelf>(
+                            Unsafe.BitCast<Vector2D<TSelf>, Vector2>(vector).LengthSquared()
+                        );
                     return Vector2D.Dot(vector, vector);
                 }
             }
@@ -65,8 +69,10 @@ namespace Silk.NET.Maths
 
             /// <inheritdoc cref="IBitwiseOperators{TSelf, TSelf, TSelf}.op_ExclusiveOr"/>
             /// <remarks>Applied component-wise to the vector.</remarks>
-            public static Vector2D<TSelf> ExclusiveOr(Vector2D<TSelf> left, Vector2D<TSelf> right) =>
-                new(left.X ^ right.X, left.Y ^ right.Y);
+            public static Vector2D<TSelf> ExclusiveOr(
+                Vector2D<TSelf> left,
+                Vector2D<TSelf> right
+            ) => new(left.X ^ right.X, left.Y ^ right.Y);
 
             /// <inheritdoc cref="IBitwiseOperators{TSelf, TSelf,TSelf}.op_BitwiseAnd"/>
             /// <remarks>Applied component-wise to the vector.</remarks>
@@ -176,7 +182,12 @@ namespace Silk.NET.Maths
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<float, T>(Vector2.Dot(Unsafe.BitCast<Vector2D<T>, Vector2>(left), Unsafe.BitCast<Vector2D<T>, Vector2>(right)));
+                return Unsafe.BitCast<float, T>(
+                    Vector2.Dot(
+                        Unsafe.BitCast<Vector2D<T>, Vector2>(left),
+                        Unsafe.BitCast<Vector2D<T>, Vector2>(right)
+                    )
+                );
             return left.X * right.X + left.Y * right.Y;
         }
 
@@ -185,7 +196,12 @@ namespace Silk.NET.Maths
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Vector2.Reflect(Unsafe.BitCast<Vector2D<T>, Vector2>(vector), Unsafe.BitCast<Vector2D<T>, Vector2>(normal)));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Vector2.Reflect(
+                        Unsafe.BitCast<Vector2D<T>, Vector2>(vector),
+                        Unsafe.BitCast<Vector2D<T>, Vector2>(normal)
+                    )
+                );
             T dot = Dot(vector, normal);
             return vector - (normal * (dot + dot));
         }
@@ -195,7 +211,9 @@ namespace Silk.NET.Maths
             where T : IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Vector2.Normalize(Unsafe.BitCast<Vector2D<T>, Vector2>(vector)));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Vector2.Normalize(Unsafe.BitCast<Vector2D<T>, Vector2>(vector))
+                );
             return vector / vector.Length;
         }
 
@@ -207,7 +225,12 @@ namespace Silk.NET.Maths
             where T : IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<float, T>(Vector2.Distance(Unsafe.BitCast<Vector2D<T>, Vector2>(start), Unsafe.BitCast<Vector2D<T>, Vector2>(end)));
+                return Unsafe.BitCast<float, T>(
+                    Vector2.Distance(
+                        Unsafe.BitCast<Vector2D<T>, Vector2>(start),
+                        Unsafe.BitCast<Vector2D<T>, Vector2>(end)
+                    )
+                );
             return T.Sqrt(DistanceSquared(start, end));
         }
 
@@ -219,30 +242,31 @@ namespace Silk.NET.Maths
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<float, T>(Vector2.DistanceSquared(Unsafe.BitCast<Vector2D<T>, Vector2>(start), Unsafe.BitCast<Vector2D<T>, Vector2>(end)));
+                return Unsafe.BitCast<float, T>(
+                    Vector2.DistanceSquared(
+                        Unsafe.BitCast<Vector2D<T>, Vector2>(start),
+                        Unsafe.BitCast<Vector2D<T>, Vector2>(end)
+                    )
+                );
             var difference = end - start;
             return Dot(difference, difference);
         }
 
         /// <summary>Applies <see cref="IFloatingPoint{TSelf}.Round(TSelf)"/> to each member of the vector and converts to integer.</summary>
         public static Vector2D<int> RoundToInt<T>(Vector2D<T> vector)
-            where T : IFloatingPoint<T> =>
-            Vector2D.Round(vector).AsChecked<int>();
+            where T : IFloatingPoint<T> => Vector2D.Round(vector).AsChecked<int>();
 
         /// <summary>Applies <see cref="IFloatingPoint{TSelf}.Floor(TSelf)"/> to each member of the vector and converts to integer.</summary>
         public static Vector2D<int> FloorToInt<T>(Vector2D<T> vector)
-            where T : IFloatingPoint<T> =>
-            Vector2D.Floor(vector).AsChecked<int>();
+            where T : IFloatingPoint<T> => Vector2D.Floor(vector).AsChecked<int>();
 
         /// <summary>Applies <see cref="IFloatingPoint{TSelf}.Ceiling(TSelf)"/> to each member of the vector and converts to integer.</summary>
         public static Vector2D<int> CeilingToInt<T>(Vector2D<T> vector)
-            where T : IFloatingPoint<T> =>
-            Vector2D.Ceiling(vector).AsChecked<int>();
+            where T : IFloatingPoint<T> => Vector2D.Ceiling(vector).AsChecked<int>();
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to <see cref="Vector2"/>.</summary>
         public static Vector2 ToNumerics<T>(this Vector2D<T> from)
-            where T : INumberBase<T> =>
-            (Vector2)from;
+            where T : INumberBase<T> => (Vector2)from;
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector64{T}"/>.</summary>
         public static Vector64<float> ToVector64(this Vector2D<float> vector) =>
@@ -254,11 +278,37 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector256{T}"/>.</summary>
         public static Vector256<float> ToVector256(this Vector2D<float> vector) =>
-            Vector256.Create(vector.X, vector.Y, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0);
+            Vector256.Create(
+                vector.X,
+                vector.Y,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<float> ToVector512(this Vector2D<float> vector) =>
-            Vector512.Create(vector.X, vector.Y, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0, (float)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0,
+                (float)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector128{T}"/>.</summary>
         public static Vector128<double> ToVector128(this Vector2D<double> vector) =>
@@ -270,23 +320,156 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<double> ToVector512(this Vector2D<double> vector) =>
-            Vector512.Create(vector.X, vector.Y, (double)0, (double)0, (double)0, (double)0, (double)0, (double)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (double)0,
+                (double)0,
+                (double)0,
+                (double)0,
+                (double)0,
+                (double)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector64{T}"/>.</summary>
         public static Vector64<byte> ToVector64(this Vector2D<byte> vector) =>
-            Vector64.Create(vector.X, vector.Y, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0);
+            Vector64.Create(
+                vector.X,
+                vector.Y,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector128{T}"/>.</summary>
         public static Vector128<byte> ToVector128(this Vector2D<byte> vector) =>
-            Vector128.Create(vector.X, vector.Y, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0);
+            Vector128.Create(
+                vector.X,
+                vector.Y,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector256{T}"/>.</summary>
         public static Vector256<byte> ToVector256(this Vector2D<byte> vector) =>
-            Vector256.Create(vector.X, vector.Y, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0);
+            Vector256.Create(
+                vector.X,
+                vector.Y,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<byte> ToVector512(this Vector2D<byte> vector) =>
-            Vector512.Create(vector.X, vector.Y, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0,
+                (byte)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector64{T}"/>.</summary>
         public static Vector64<short> ToVector64(this Vector2D<short> vector) =>
@@ -294,15 +477,74 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector128{T}"/>.</summary>
         public static Vector128<short> ToVector128(this Vector2D<short> vector) =>
-            Vector128.Create(vector.X, vector.Y, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0);
+            Vector128.Create(
+                vector.X,
+                vector.Y,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector256{T}"/>.</summary>
         public static Vector256<short> ToVector256(this Vector2D<short> vector) =>
-            Vector256.Create(vector.X, vector.Y, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0);
+            Vector256.Create(
+                vector.X,
+                vector.Y,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<short> ToVector512(this Vector2D<short> vector) =>
-            Vector512.Create(vector.X, vector.Y, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0, (short)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0,
+                (short)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector64{T}"/>.</summary>
         public static Vector64<int> ToVector64(this Vector2D<int> vector) =>
@@ -318,7 +560,24 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<int> ToVector512(this Vector2D<int> vector) =>
-            Vector512.Create(vector.X, vector.Y, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0, (int)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0,
+                (int)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector128{T}"/>.</summary>
         public static Vector128<long> ToVector128(this Vector2D<long> vector) =>
@@ -330,23 +589,156 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<long> ToVector512(this Vector2D<long> vector) =>
-            Vector512.Create(vector.X, vector.Y, (long)0, (long)0, (long)0, (long)0, (long)0, (long)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (long)0,
+                (long)0,
+                (long)0,
+                (long)0,
+                (long)0,
+                (long)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector64{T}"/>.</summary>
         public static Vector64<sbyte> ToVector64(this Vector2D<sbyte> vector) =>
-            Vector64.Create(vector.X, vector.Y, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0);
+            Vector64.Create(
+                vector.X,
+                vector.Y,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector128{T}"/>.</summary>
         public static Vector128<sbyte> ToVector128(this Vector2D<sbyte> vector) =>
-            Vector128.Create(vector.X, vector.Y, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0);
+            Vector128.Create(
+                vector.X,
+                vector.Y,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector256{T}"/>.</summary>
         public static Vector256<sbyte> ToVector256(this Vector2D<sbyte> vector) =>
-            Vector256.Create(vector.X, vector.Y, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0);
+            Vector256.Create(
+                vector.X,
+                vector.Y,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<sbyte> ToVector512(this Vector2D<sbyte> vector) =>
-            Vector512.Create(vector.X, vector.Y, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0, (sbyte)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0,
+                (sbyte)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector64{T}"/>.</summary>
         public static Vector64<ushort> ToVector64(this Vector2D<ushort> vector) =>
@@ -354,15 +746,74 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector128{T}"/>.</summary>
         public static Vector128<ushort> ToVector128(this Vector2D<ushort> vector) =>
-            Vector128.Create(vector.X, vector.Y, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0);
+            Vector128.Create(
+                vector.X,
+                vector.Y,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector256{T}"/>.</summary>
         public static Vector256<ushort> ToVector256(this Vector2D<ushort> vector) =>
-            Vector256.Create(vector.X, vector.Y, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0);
+            Vector256.Create(
+                vector.X,
+                vector.Y,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<ushort> ToVector512(this Vector2D<ushort> vector) =>
-            Vector512.Create(vector.X, vector.Y, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0, (ushort)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0,
+                (ushort)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector64{T}"/>.</summary>
         public static Vector64<uint> ToVector64(this Vector2D<uint> vector) =>
@@ -374,11 +825,37 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector256{T}"/>.</summary>
         public static Vector256<uint> ToVector256(this Vector2D<uint> vector) =>
-            Vector256.Create(vector.X, vector.Y, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0);
+            Vector256.Create(
+                vector.X,
+                vector.Y,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<uint> ToVector512(this Vector2D<uint> vector) =>
-            Vector512.Create(vector.X, vector.Y, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0,
+                (uint)0
+            );
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector128{T}"/>.</summary>
         public static Vector128<ulong> ToVector128(this Vector2D<ulong> vector) =>
@@ -390,7 +867,16 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector2D{T}"/> to a <see cref="Vector512{T}"/>.</summary>
         public static Vector512<ulong> ToVector512(this Vector2D<ulong> vector) =>
-            Vector512.Create(vector.X, vector.Y, (ulong)0, (ulong)0, (ulong)0, (ulong)0, (ulong)0, (ulong)0);
+            Vector512.Create(
+                vector.X,
+                vector.Y,
+                (ulong)0,
+                (ulong)0,
+                (ulong)0,
+                (ulong)0,
+                (ulong)0,
+                (ulong)0
+            );
 
         /// <summary>Linearly interpolates between two vectors using a scalar t-value (clamped between 0 and 1).</summary>
         public static Vector2D<T> LerpClamped<T>(Vector2D<T> value1, Vector2D<T> value2, T amount)
@@ -398,10 +884,16 @@ namespace Silk.NET.Maths
             Lerp(value1, value2, T.Clamp(amount, T.Zero, T.One));
 
         /// <summary>Linearly interpolates between two vectors using a vector t-value (clamped between 0 and 1).</summary>
-        public static Vector2D<T> LerpClamped<T>(Vector2D<T> value1, Vector2D<T> value2, Vector2D<T> amount)
+        public static Vector2D<T> LerpClamped<T>(
+            Vector2D<T> value1,
+            Vector2D<T> value2,
+            Vector2D<T> amount
+        )
             where T : IFloatingPointIeee754<T> =>
-            new(T.Lerp(value1.X, value2.X, T.Clamp(amount.X, T.Zero, T.One)),
-                T.Lerp(value1.Y, value2.Y, T.Clamp(amount.Y, T.Zero, T.One)));
+            new(
+                T.Lerp(value1.X, value2.X, T.Clamp(amount.X, T.Zero, T.One)),
+                T.Lerp(value1.Y, value2.Y, T.Clamp(amount.Y, T.Zero, T.One))
+            );
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.SinCos(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -418,7 +910,10 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="IBinaryInteger{TSelf}.DivRem(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A vector whose members will be provided for <parameref name="right"/>.</param>
-        public static (Vector2D<T> Quotient, Vector2D<T> Remainder) DivRem<T>(Vector2D<T> left, Vector2D<T> right)
+        public static (Vector2D<T> Quotient, Vector2D<T> Remainder) DivRem<T>(
+            Vector2D<T> left,
+            Vector2D<T> right
+        )
             where T : IBinaryInteger<T>
         {
             var (qX, rX) = T.DivRem(left.X, right.X);
@@ -431,36 +926,31 @@ namespace Silk.NET.Maths
         /// <param name="right">The scaling factor.</param>
         /// <returns>The scaled vector.</returns>
         public static Vector2D<T> Multiply<T>(Vector2D<T> left, T right)
-            where T : INumberBase<T> =>
-            left * right;
+            where T : INumberBase<T> => left * right;
 
         /// <summary>Multiplies a vector by a scalar value.</summary>
         /// <param name="left">The scaling factor.</param>
         /// <param name="right">The source vector.</param>
         /// <returns>The scaled vector.</returns>
         public static Vector2D<T> Multiply<T>(T left, Vector2D<T> right)
-            where T : INumberBase<T> =>
-            left * right;
+            where T : INumberBase<T> => left * right;
 
         /// <summary>Applies <see cref="INumber{TSelf}.Sign(TSelf)"/> to the provided arguments.</summary>
         /// <param name="value">A vector whose members will be provided for <parameref name="value"/>.</param>
         public static Vector2D<int> Sign<TSelf>(Vector2D<TSelf> value)
-            where TSelf : INumber<TSelf> =>
-            new(TSelf.Sign(value.X), TSelf.Sign(value.Y));
+            where TSelf : INumber<TSelf> => new(TSelf.Sign(value.X), TSelf.Sign(value.Y));
 
         /// <summary>Applies <see cref="INumber{TSelf}.Max(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A vector whose members will be provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> Max<TSelf>(Vector2D<TSelf> x, Vector2D<TSelf> y)
-            where TSelf : INumber<TSelf> =>
-            new(TSelf.Max(x.X, y.X), TSelf.Max(x.Y, y.Y));
+            where TSelf : INumber<TSelf> => new(TSelf.Max(x.X, y.X), TSelf.Max(x.Y, y.Y));
 
         /// <summary>Applies <see cref="INumber{TSelf}.Max(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A single value provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> Max<TSelf>(Vector2D<TSelf> x, TSelf y)
-            where TSelf : INumber<TSelf> =>
-            new(TSelf.Max(x.X, y), TSelf.Max(x.Y, y));
+            where TSelf : INumber<TSelf> => new(TSelf.Max(x.X, y), TSelf.Max(x.Y, y));
 
         /// <summary>Applies <see cref="INumber{TSelf}.MaxNumber(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -473,22 +963,19 @@ namespace Silk.NET.Maths
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A single value provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> MaxNumber<TSelf>(Vector2D<TSelf> x, TSelf y)
-            where TSelf : INumber<TSelf> =>
-            new(TSelf.MaxNumber(x.X, y), TSelf.MaxNumber(x.Y, y));
+            where TSelf : INumber<TSelf> => new(TSelf.MaxNumber(x.X, y), TSelf.MaxNumber(x.Y, y));
 
         /// <summary>Applies <see cref="INumber{TSelf}.Min(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A vector whose members will be provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> Min<TSelf>(Vector2D<TSelf> x, Vector2D<TSelf> y)
-            where TSelf : INumber<TSelf> =>
-            new(TSelf.Min(x.X, y.X), TSelf.Min(x.Y, y.Y));
+            where TSelf : INumber<TSelf> => new(TSelf.Min(x.X, y.X), TSelf.Min(x.Y, y.Y));
 
         /// <summary>Applies <see cref="INumber{TSelf}.Min(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A single value provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> Min<TSelf>(Vector2D<TSelf> x, TSelf y)
-            where TSelf : INumber<TSelf> =>
-            new(TSelf.Min(x.X, y), TSelf.Min(x.Y, y));
+            where TSelf : INumber<TSelf> => new(TSelf.Min(x.X, y), TSelf.Min(x.Y, y));
 
         /// <summary>Applies <see cref="INumber{TSelf}.MinNumber(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -501,14 +988,17 @@ namespace Silk.NET.Maths
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A single value provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> MinNumber<TSelf>(Vector2D<TSelf> x, TSelf y)
-            where TSelf : INumber<TSelf> =>
-            new(TSelf.MinNumber(x.X, y), TSelf.MinNumber(x.Y, y));
+            where TSelf : INumber<TSelf> => new(TSelf.MinNumber(x.X, y), TSelf.MinNumber(x.Y, y));
 
         /// <summary>Applies <see cref="INumber{TSelf}.Clamp(TSelf, TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="value">A vector whose members will be provided for <parameref name="value"/>.</param>
         /// <param name="min">A vector whose members will be provided for <parameref name="min"/>.</param>
         /// <param name="max">A vector whose members will be provided for <parameref name="max"/>.</param>
-        public static Vector2D<TSelf> Clamp<TSelf>(Vector2D<TSelf> value, Vector2D<TSelf> min, Vector2D<TSelf> max)
+        public static Vector2D<TSelf> Clamp<TSelf>(
+            Vector2D<TSelf> value,
+            Vector2D<TSelf> min,
+            Vector2D<TSelf> max
+        )
             where TSelf : INumber<TSelf> =>
             new(TSelf.Clamp(value.X, min.X, max.X), TSelf.Clamp(value.Y, min.Y, max.Y));
 
@@ -537,8 +1027,7 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="INumberBase{TSelf}.Abs(TSelf)"/> to the provided arguments.</summary>
         /// <param name="value">A vector whose members will be provided for <parameref name="value"/>.</param>
         public static Vector2D<TSelf> Abs<TSelf>(Vector2D<TSelf> value)
-            where TSelf : INumberBase<TSelf> =>
-            new(TSelf.Abs(value.X), TSelf.Abs(value.Y));
+            where TSelf : INumberBase<TSelf> => new(TSelf.Abs(value.X), TSelf.Abs(value.Y));
 
         /// <summary>Applies <see cref="INumberBase{TSelf}.MaxMagnitude(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -550,7 +1039,10 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="INumberBase{TSelf}.MaxMagnitudeNumber(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A vector whose members will be provided for <parameref name="y"/>.</param>
-        public static Vector2D<TSelf> MaxMagnitudeNumber<TSelf>(Vector2D<TSelf> x, Vector2D<TSelf> y)
+        public static Vector2D<TSelf> MaxMagnitudeNumber<TSelf>(
+            Vector2D<TSelf> x,
+            Vector2D<TSelf> y
+        )
             where TSelf : INumberBase<TSelf> =>
             new(TSelf.MaxMagnitudeNumber(x.X, y.X), TSelf.MaxMagnitudeNumber(x.Y, y.Y));
 
@@ -564,7 +1056,10 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="INumberBase{TSelf}.MinMagnitudeNumber(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A vector whose members will be provided for <parameref name="y"/>.</param>
-        public static Vector2D<TSelf> MinMagnitudeNumber<TSelf>(Vector2D<TSelf> x, Vector2D<TSelf> y)
+        public static Vector2D<TSelf> MinMagnitudeNumber<TSelf>(
+            Vector2D<TSelf> x,
+            Vector2D<TSelf> y
+        )
             where TSelf : INumberBase<TSelf> =>
             new(TSelf.MinMagnitudeNumber(x.X, y.X), TSelf.MinMagnitudeNumber(x.Y, y.Y));
 
@@ -572,33 +1067,61 @@ namespace Silk.NET.Maths
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A vector whose members will be provided for <parameref name="right"/>.</param>
         /// <param name="addend">A vector whose members will be provided for <parameref name="addend"/>.</param>
-        public static Vector2D<TSelf> MultiplyAddEstimate<TSelf>(Vector2D<TSelf> left, Vector2D<TSelf> right, Vector2D<TSelf> addend)
+        public static Vector2D<TSelf> MultiplyAddEstimate<TSelf>(
+            Vector2D<TSelf> left,
+            Vector2D<TSelf> right,
+            Vector2D<TSelf> addend
+        )
             where TSelf : INumberBase<TSelf> =>
-            new(TSelf.MultiplyAddEstimate(left.X, right.X, addend.X), TSelf.MultiplyAddEstimate(left.Y, right.Y, addend.Y));
+            new(
+                TSelf.MultiplyAddEstimate(left.X, right.X, addend.X),
+                TSelf.MultiplyAddEstimate(left.Y, right.Y, addend.Y)
+            );
 
         /// <summary>Applies <see cref="INumberBase{TSelf}.MultiplyAddEstimate(TSelf, TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A vector whose members will be provided for <parameref name="right"/>.</param>
         /// <param name="addend">A single value provided for <parameref name="addend"/>.</param>
-        public static Vector2D<TSelf> MultiplyAddEstimate<TSelf>(Vector2D<TSelf> left, Vector2D<TSelf> right, TSelf addend)
+        public static Vector2D<TSelf> MultiplyAddEstimate<TSelf>(
+            Vector2D<TSelf> left,
+            Vector2D<TSelf> right,
+            TSelf addend
+        )
             where TSelf : INumberBase<TSelf> =>
-            new(TSelf.MultiplyAddEstimate(left.X, right.X, addend), TSelf.MultiplyAddEstimate(left.Y, right.Y, addend));
+            new(
+                TSelf.MultiplyAddEstimate(left.X, right.X, addend),
+                TSelf.MultiplyAddEstimate(left.Y, right.Y, addend)
+            );
 
         /// <summary>Applies <see cref="INumberBase{TSelf}.MultiplyAddEstimate(TSelf, TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A single value provided for <parameref name="right"/>.</param>
         /// <param name="addend">A vector whose members will be provided for <parameref name="addend"/>.</param>
-        public static Vector2D<TSelf> MultiplyAddEstimate<TSelf>(Vector2D<TSelf> left, TSelf right, Vector2D<TSelf> addend)
+        public static Vector2D<TSelf> MultiplyAddEstimate<TSelf>(
+            Vector2D<TSelf> left,
+            TSelf right,
+            Vector2D<TSelf> addend
+        )
             where TSelf : INumberBase<TSelf> =>
-            new(TSelf.MultiplyAddEstimate(left.X, right, addend.X), TSelf.MultiplyAddEstimate(left.Y, right, addend.Y));
+            new(
+                TSelf.MultiplyAddEstimate(left.X, right, addend.X),
+                TSelf.MultiplyAddEstimate(left.Y, right, addend.Y)
+            );
 
         /// <summary>Applies <see cref="INumberBase{TSelf}.MultiplyAddEstimate(TSelf, TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A single value provided for <parameref name="right"/>.</param>
         /// <param name="addend">A single value provided for <parameref name="addend"/>.</param>
-        public static Vector2D<TSelf> MultiplyAddEstimate<TSelf>(Vector2D<TSelf> left, TSelf right, TSelf addend)
+        public static Vector2D<TSelf> MultiplyAddEstimate<TSelf>(
+            Vector2D<TSelf> left,
+            TSelf right,
+            TSelf addend
+        )
             where TSelf : INumberBase<TSelf> =>
-            new(TSelf.MultiplyAddEstimate(left.X, right, addend), TSelf.MultiplyAddEstimate(left.Y, right, addend));
+            new(
+                TSelf.MultiplyAddEstimate(left.X, right, addend),
+                TSelf.MultiplyAddEstimate(left.Y, right, addend)
+            );
 
         /// <summary>Applies <see cref="IBinaryInteger{TSelf}.PopCount(TSelf)"/> to the provided arguments.</summary>
         /// <param name="value">A vector whose members will be provided for <parameref name="value"/>.</param>
@@ -615,20 +1138,17 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="IFloatingPoint{TSelf}.Ceiling(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Ceiling<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IFloatingPoint<TSelf> =>
-            new(TSelf.Ceiling(x.X), TSelf.Ceiling(x.Y));
+            where TSelf : IFloatingPoint<TSelf> => new(TSelf.Ceiling(x.X), TSelf.Ceiling(x.Y));
 
         /// <summary>Applies <see cref="IFloatingPoint{TSelf}.Floor(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Floor<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IFloatingPoint<TSelf> =>
-            new(TSelf.Floor(x.X), TSelf.Floor(x.Y));
+            where TSelf : IFloatingPoint<TSelf> => new(TSelf.Floor(x.X), TSelf.Floor(x.Y));
 
         /// <summary>Applies <see cref="IFloatingPoint{TSelf}.Round(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Round<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IFloatingPoint<TSelf> =>
-            new(TSelf.Round(x.X), TSelf.Round(x.Y));
+            where TSelf : IFloatingPoint<TSelf> => new(TSelf.Round(x.X), TSelf.Round(x.Y));
 
         /// <summary>Applies <see cref="IFloatingPoint{TSelf}.Round(TSelf, int)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -648,15 +1168,18 @@ namespace Silk.NET.Maths
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="digits">A single value provided for <parameref name="digits"/>.</param>
         /// <param name="mode">A single value provided for <parameref name="mode"/>.</param>
-        public static Vector2D<TSelf> Round<TSelf>(Vector2D<TSelf> x, int digits, MidpointRounding mode)
+        public static Vector2D<TSelf> Round<TSelf>(
+            Vector2D<TSelf> x,
+            int digits,
+            MidpointRounding mode
+        )
             where TSelf : IFloatingPoint<TSelf> =>
             new(TSelf.Round(x.X, digits, mode), TSelf.Round(x.Y, digits, mode));
 
         /// <summary>Applies <see cref="IFloatingPoint{TSelf}.Truncate(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Truncate<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IFloatingPoint<TSelf> =>
-            new(TSelf.Truncate(x.X), TSelf.Truncate(x.Y));
+            where TSelf : IFloatingPoint<TSelf> => new(TSelf.Truncate(x.X), TSelf.Truncate(x.Y));
 
         /// <summary>Applies <see cref="IFloatingPointIeee754{TSelf}.Atan2(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="y">A vector whose members will be provided for <parameref name="y"/>.</param>
@@ -676,7 +1199,11 @@ namespace Silk.NET.Maths
         /// <param name="value1">A vector whose members will be provided for <parameref name="value1"/>.</param>
         /// <param name="value2">A vector whose members will be provided for <parameref name="value2"/>.</param>
         /// <param name="amount">A single value provided for <parameref name="amount"/>.</param>
-        public static Vector2D<TSelf> Lerp<TSelf>(Vector2D<TSelf> value1, Vector2D<TSelf> value2, TSelf amount)
+        public static Vector2D<TSelf> Lerp<TSelf>(
+            Vector2D<TSelf> value1,
+            Vector2D<TSelf> value2,
+            TSelf amount
+        )
             where TSelf : IFloatingPointIeee754<TSelf> =>
             new(TSelf.Lerp(value1.X, value2.X, amount), TSelf.Lerp(value1.Y, value2.Y, amount));
 
@@ -696,38 +1223,69 @@ namespace Silk.NET.Maths
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A vector whose members will be provided for <parameref name="right"/>.</param>
         /// <param name="addend">A vector whose members will be provided for <parameref name="addend"/>.</param>
-        public static Vector2D<TSelf> FusedMultiplyAdd<TSelf>(Vector2D<TSelf> left, Vector2D<TSelf> right, Vector2D<TSelf> addend)
+        public static Vector2D<TSelf> FusedMultiplyAdd<TSelf>(
+            Vector2D<TSelf> left,
+            Vector2D<TSelf> right,
+            Vector2D<TSelf> addend
+        )
             where TSelf : IFloatingPointIeee754<TSelf> =>
-            new(TSelf.FusedMultiplyAdd(left.X, right.X, addend.X), TSelf.FusedMultiplyAdd(left.Y, right.Y, addend.Y));
+            new(
+                TSelf.FusedMultiplyAdd(left.X, right.X, addend.X),
+                TSelf.FusedMultiplyAdd(left.Y, right.Y, addend.Y)
+            );
 
         /// <summary>Applies <see cref="IFloatingPointIeee754{TSelf}.FusedMultiplyAdd(TSelf, TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A vector whose members will be provided for <parameref name="right"/>.</param>
         /// <param name="addend">A single value provided for <parameref name="addend"/>.</param>
-        public static Vector2D<TSelf> FusedMultiplyAdd<TSelf>(Vector2D<TSelf> left, Vector2D<TSelf> right, TSelf addend)
+        public static Vector2D<TSelf> FusedMultiplyAdd<TSelf>(
+            Vector2D<TSelf> left,
+            Vector2D<TSelf> right,
+            TSelf addend
+        )
             where TSelf : IFloatingPointIeee754<TSelf> =>
-            new(TSelf.FusedMultiplyAdd(left.X, right.X, addend), TSelf.FusedMultiplyAdd(left.Y, right.Y, addend));
+            new(
+                TSelf.FusedMultiplyAdd(left.X, right.X, addend),
+                TSelf.FusedMultiplyAdd(left.Y, right.Y, addend)
+            );
 
         /// <summary>Applies <see cref="IFloatingPointIeee754{TSelf}.FusedMultiplyAdd(TSelf, TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A single value provided for <parameref name="right"/>.</param>
         /// <param name="addend">A vector whose members will be provided for <parameref name="addend"/>.</param>
-        public static Vector2D<TSelf> FusedMultiplyAdd<TSelf>(Vector2D<TSelf> left, TSelf right, Vector2D<TSelf> addend)
+        public static Vector2D<TSelf> FusedMultiplyAdd<TSelf>(
+            Vector2D<TSelf> left,
+            TSelf right,
+            Vector2D<TSelf> addend
+        )
             where TSelf : IFloatingPointIeee754<TSelf> =>
-            new(TSelf.FusedMultiplyAdd(left.X, right, addend.X), TSelf.FusedMultiplyAdd(left.Y, right, addend.Y));
+            new(
+                TSelf.FusedMultiplyAdd(left.X, right, addend.X),
+                TSelf.FusedMultiplyAdd(left.Y, right, addend.Y)
+            );
 
         /// <summary>Applies <see cref="IFloatingPointIeee754{TSelf}.FusedMultiplyAdd(TSelf, TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A single value provided for <parameref name="right"/>.</param>
         /// <param name="addend">A single value provided for <parameref name="addend"/>.</param>
-        public static Vector2D<TSelf> FusedMultiplyAdd<TSelf>(Vector2D<TSelf> left, TSelf right, TSelf addend)
+        public static Vector2D<TSelf> FusedMultiplyAdd<TSelf>(
+            Vector2D<TSelf> left,
+            TSelf right,
+            TSelf addend
+        )
             where TSelf : IFloatingPointIeee754<TSelf> =>
-            new(TSelf.FusedMultiplyAdd(left.X, right, addend), TSelf.FusedMultiplyAdd(left.Y, right, addend));
+            new(
+                TSelf.FusedMultiplyAdd(left.X, right, addend),
+                TSelf.FusedMultiplyAdd(left.Y, right, addend)
+            );
 
         /// <summary>Applies <see cref="IFloatingPointIeee754{TSelf}.Ieee754Remainder(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
         /// <param name="right">A vector whose members will be provided for <parameref name="right"/>.</param>
-        public static Vector2D<TSelf> Ieee754Remainder<TSelf>(Vector2D<TSelf> left, Vector2D<TSelf> right)
+        public static Vector2D<TSelf> Ieee754Remainder<TSelf>(
+            Vector2D<TSelf> left,
+            Vector2D<TSelf> right
+        )
             where TSelf : IFloatingPointIeee754<TSelf> =>
             new(TSelf.Ieee754Remainder(left.X, right.X), TSelf.Ieee754Remainder(left.Y, right.Y));
 
@@ -741,8 +1299,7 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="IFloatingPointIeee754{TSelf}.ILogB(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<int> ILogB<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IFloatingPointIeee754<TSelf> =>
-            new(TSelf.ILogB(x.X), TSelf.ILogB(x.Y));
+            where TSelf : IFloatingPointIeee754<TSelf> => new(TSelf.ILogB(x.X), TSelf.ILogB(x.Y));
 
         /// <summary>Applies <see cref="IFloatingPointIeee754{TSelf}.ReciprocalEstimate(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -774,34 +1331,29 @@ namespace Silk.NET.Maths
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A vector whose members will be provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> Pow<TSelf>(Vector2D<TSelf> x, Vector2D<TSelf> y)
-            where TSelf : IPowerFunctions<TSelf> =>
-            new(TSelf.Pow(x.X, y.X), TSelf.Pow(x.Y, y.Y));
+            where TSelf : IPowerFunctions<TSelf> => new(TSelf.Pow(x.X, y.X), TSelf.Pow(x.Y, y.Y));
 
         /// <summary>Applies <see cref="IPowerFunctions{TSelf}.Pow(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A single value provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> Pow<TSelf>(Vector2D<TSelf> x, TSelf y)
-            where TSelf : IPowerFunctions<TSelf> =>
-            new(TSelf.Pow(x.X, y), TSelf.Pow(x.Y, y));
+            where TSelf : IPowerFunctions<TSelf> => new(TSelf.Pow(x.X, y), TSelf.Pow(x.Y, y));
 
         /// <summary>Applies <see cref="IRootFunctions{TSelf}.Cbrt(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Cbrt<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IRootFunctions<TSelf> =>
-            new(TSelf.Cbrt(x.X), TSelf.Cbrt(x.Y));
+            where TSelf : IRootFunctions<TSelf> => new(TSelf.Cbrt(x.X), TSelf.Cbrt(x.Y));
 
         /// <summary>Applies <see cref="IRootFunctions{TSelf}.Sqrt(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Sqrt<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IRootFunctions<TSelf> =>
-            new(TSelf.Sqrt(x.X), TSelf.Sqrt(x.Y));
+            where TSelf : IRootFunctions<TSelf> => new(TSelf.Sqrt(x.X), TSelf.Sqrt(x.Y));
 
         /// <summary>Applies <see cref="IRootFunctions{TSelf}.RootN(TSelf, int)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="n">A single value provided for <parameref name="n"/>.</param>
         public static Vector2D<TSelf> RootN<TSelf>(Vector2D<TSelf> x, int n)
-            where TSelf : IRootFunctions<TSelf> =>
-            new(TSelf.RootN(x.X, n), TSelf.RootN(x.Y, n));
+            where TSelf : IRootFunctions<TSelf> => new(TSelf.RootN(x.X, n), TSelf.RootN(x.Y, n));
 
         /// <summary>Applies <see cref="IRootFunctions{TSelf}.RootN(TSelf, int)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -821,14 +1373,12 @@ namespace Silk.NET.Maths
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         /// <param name="y">A single value provided for <parameref name="y"/>.</param>
         public static Vector2D<TSelf> Hypot<TSelf>(Vector2D<TSelf> x, TSelf y)
-            where TSelf : IRootFunctions<TSelf> =>
-            new(TSelf.Hypot(x.X, y), TSelf.Hypot(x.Y, y));
+            where TSelf : IRootFunctions<TSelf> => new(TSelf.Hypot(x.X, y), TSelf.Hypot(x.Y, y));
 
         /// <summary>Applies <see cref="ILogarithmicFunctions{TSelf}.Log(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Log<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ILogarithmicFunctions<TSelf> =>
-            new(TSelf.Log(x.X), TSelf.Log(x.Y));
+            where TSelf : ILogarithmicFunctions<TSelf> => new(TSelf.Log(x.X), TSelf.Log(x.Y));
 
         /// <summary>Applies <see cref="ILogarithmicFunctions{TSelf}.Log(TSelf, TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -847,26 +1397,22 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="ILogarithmicFunctions{TSelf}.LogP1(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> LogP1<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ILogarithmicFunctions<TSelf> =>
-            new(TSelf.LogP1(x.X), TSelf.LogP1(x.Y));
+            where TSelf : ILogarithmicFunctions<TSelf> => new(TSelf.LogP1(x.X), TSelf.LogP1(x.Y));
 
         /// <summary>Applies <see cref="ILogarithmicFunctions{TSelf}.Log2(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Log2<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ILogarithmicFunctions<TSelf> =>
-            new(TSelf.Log2(x.X), TSelf.Log2(x.Y));
+            where TSelf : ILogarithmicFunctions<TSelf> => new(TSelf.Log2(x.X), TSelf.Log2(x.Y));
 
         /// <summary>Applies <see cref="ILogarithmicFunctions{TSelf}.Log2P1(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Log2P1<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ILogarithmicFunctions<TSelf> =>
-            new(TSelf.Log2P1(x.X), TSelf.Log2P1(x.Y));
+            where TSelf : ILogarithmicFunctions<TSelf> => new(TSelf.Log2P1(x.X), TSelf.Log2P1(x.Y));
 
         /// <summary>Applies <see cref="ILogarithmicFunctions{TSelf}.Log10(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Log10<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ILogarithmicFunctions<TSelf> =>
-            new(TSelf.Log10(x.X), TSelf.Log10(x.Y));
+            where TSelf : ILogarithmicFunctions<TSelf> => new(TSelf.Log10(x.X), TSelf.Log10(x.Y));
 
         /// <summary>Applies <see cref="ILogarithmicFunctions{TSelf}.Log10P1(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -877,32 +1423,27 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="IExponentialFunctions{TSelf}.Exp(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Exp<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IExponentialFunctions<TSelf> =>
-            new(TSelf.Exp(x.X), TSelf.Exp(x.Y));
+            where TSelf : IExponentialFunctions<TSelf> => new(TSelf.Exp(x.X), TSelf.Exp(x.Y));
 
         /// <summary>Applies <see cref="IExponentialFunctions{TSelf}.ExpM1(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> ExpM1<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IExponentialFunctions<TSelf> =>
-            new(TSelf.ExpM1(x.X), TSelf.ExpM1(x.Y));
+            where TSelf : IExponentialFunctions<TSelf> => new(TSelf.ExpM1(x.X), TSelf.ExpM1(x.Y));
 
         /// <summary>Applies <see cref="IExponentialFunctions{TSelf}.Exp2(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Exp2<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IExponentialFunctions<TSelf> =>
-            new(TSelf.Exp2(x.X), TSelf.Exp2(x.Y));
+            where TSelf : IExponentialFunctions<TSelf> => new(TSelf.Exp2(x.X), TSelf.Exp2(x.Y));
 
         /// <summary>Applies <see cref="IExponentialFunctions{TSelf}.Exp2M1(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Exp2M1<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IExponentialFunctions<TSelf> =>
-            new(TSelf.Exp2M1(x.X), TSelf.Exp2M1(x.Y));
+            where TSelf : IExponentialFunctions<TSelf> => new(TSelf.Exp2M1(x.X), TSelf.Exp2M1(x.Y));
 
         /// <summary>Applies <see cref="IExponentialFunctions{TSelf}.Exp10(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Exp10<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IExponentialFunctions<TSelf> =>
-            new(TSelf.Exp10(x.X), TSelf.Exp10(x.Y));
+            where TSelf : IExponentialFunctions<TSelf> => new(TSelf.Exp10(x.X), TSelf.Exp10(x.Y));
 
         /// <summary>Applies <see cref="IExponentialFunctions{TSelf}.Exp10M1(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -913,8 +1454,7 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.Acos(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Acos<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.Acos(x.X), TSelf.Acos(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.Acos(x.X), TSelf.Acos(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.AcosPi(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -925,8 +1465,7 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.Asin(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Asin<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.Asin(x.X), TSelf.Asin(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.Asin(x.X), TSelf.Asin(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.AsinPi(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -937,8 +1476,7 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.Atan(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Atan<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.Atan(x.X), TSelf.Atan(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.Atan(x.X), TSelf.Atan(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.AtanPi(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
@@ -949,38 +1487,32 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.Cos(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Cos<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.Cos(x.X), TSelf.Cos(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.Cos(x.X), TSelf.Cos(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.CosPi(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> CosPi<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.CosPi(x.X), TSelf.CosPi(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.CosPi(x.X), TSelf.CosPi(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.Sin(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Sin<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.Sin(x.X), TSelf.Sin(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.Sin(x.X), TSelf.Sin(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.SinPi(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> SinPi<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.SinPi(x.X), TSelf.SinPi(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.SinPi(x.X), TSelf.SinPi(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.Tan(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Tan<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.Tan(x.X), TSelf.Tan(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.Tan(x.X), TSelf.Tan(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.TanPi(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> TanPi<TSelf>(Vector2D<TSelf> x)
-            where TSelf : ITrigonometricFunctions<TSelf> =>
-            new(TSelf.TanPi(x.X), TSelf.TanPi(x.Y));
+            where TSelf : ITrigonometricFunctions<TSelf> => new(TSelf.TanPi(x.X), TSelf.TanPi(x.Y));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.DegreesToRadians(TSelf)"/> to the provided arguments.</summary>
         /// <param name="degrees">A vector whose members will be provided for <parameref name="degrees"/>.</param>
@@ -997,38 +1529,32 @@ namespace Silk.NET.Maths
         /// <summary>Applies <see cref="IHyperbolicFunctions{TSelf}.Acosh(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Acosh<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IHyperbolicFunctions<TSelf> =>
-            new(TSelf.Acosh(x.X), TSelf.Acosh(x.Y));
+            where TSelf : IHyperbolicFunctions<TSelf> => new(TSelf.Acosh(x.X), TSelf.Acosh(x.Y));
 
         /// <summary>Applies <see cref="IHyperbolicFunctions{TSelf}.Asinh(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Asinh<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IHyperbolicFunctions<TSelf> =>
-            new(TSelf.Asinh(x.X), TSelf.Asinh(x.Y));
+            where TSelf : IHyperbolicFunctions<TSelf> => new(TSelf.Asinh(x.X), TSelf.Asinh(x.Y));
 
         /// <summary>Applies <see cref="IHyperbolicFunctions{TSelf}.Atanh(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Atanh<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IHyperbolicFunctions<TSelf> =>
-            new(TSelf.Atanh(x.X), TSelf.Atanh(x.Y));
+            where TSelf : IHyperbolicFunctions<TSelf> => new(TSelf.Atanh(x.X), TSelf.Atanh(x.Y));
 
         /// <summary>Applies <see cref="IHyperbolicFunctions{TSelf}.Cosh(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Cosh<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IHyperbolicFunctions<TSelf> =>
-            new(TSelf.Cosh(x.X), TSelf.Cosh(x.Y));
+            where TSelf : IHyperbolicFunctions<TSelf> => new(TSelf.Cosh(x.X), TSelf.Cosh(x.Y));
 
         /// <summary>Applies <see cref="IHyperbolicFunctions{TSelf}.Sinh(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Sinh<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IHyperbolicFunctions<TSelf> =>
-            new(TSelf.Sinh(x.X), TSelf.Sinh(x.Y));
+            where TSelf : IHyperbolicFunctions<TSelf> => new(TSelf.Sinh(x.X), TSelf.Sinh(x.Y));
 
         /// <summary>Applies <see cref="IHyperbolicFunctions{TSelf}.Tanh(TSelf)"/> to the provided arguments.</summary>
         /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
         public static Vector2D<TSelf> Tanh<TSelf>(Vector2D<TSelf> x)
-            where TSelf : IHyperbolicFunctions<TSelf> =>
-            new(TSelf.Tanh(x.X), TSelf.Tanh(x.Y));
+            where TSelf : IHyperbolicFunctions<TSelf> => new(TSelf.Tanh(x.X), TSelf.Tanh(x.Y));
 
         /// <summary>Transforms the given vector by the specified Quaternion.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Quaternion<T> quaternion)
@@ -1050,7 +1576,8 @@ namespace Silk.NET.Maths
 
             return new(
                 (vector.X * (T.One - yy2 - zz2)) + (vector.Y * (xy2 - wz2)),
-                (vector.X * (xy2 + wz2)) + (vector.Y * (T.One - xx2 - zz2)));
+                (vector.X * (xy2 + wz2)) + (vector.Y * (T.One - xx2 - zz2))
+            );
         }
 
         /// <summary>Transforms the given vector by the specified Quaternion.</summary>
@@ -1073,125 +1600,160 @@ namespace Silk.NET.Maths
 
             return new(
                 (vector.X * (T.One - yy2 - zz2)) + (vector.Y * (xy2 - wz2)),
-                (vector.X * (xy2 + wz2)) + (vector.Y * (T.One - xx2 - zz2)));
+                (vector.X * (xy2 + wz2)) + (vector.Y * (T.One - xx2 - zz2))
+            );
         }
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix2X2<T> matrix)
-            where T : INumberBase<T> =>
-            vector * matrix;
+            where T : INumberBase<T> => vector * matrix;
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix2X3<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix2X4<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix3X2<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M31,
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M32);
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M31,
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M32
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix3X3<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M31,
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M32);
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M31,
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M32
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix3X4<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M31,
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M32);
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M31,
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M32
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix4X2<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M41,
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M42);
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M41,
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M42
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix4X3<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M41,
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M42);
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M41,
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M42
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix4X4<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M41,
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M42);
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M41,
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M42
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> Transform<T>(Vector2D<T> vector, Matrix5X4<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M51,
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M52);
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21) + matrix.M51,
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22) + matrix.M52
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix2X2<T> matrix)
-            where T : INumberBase<T> =>
-            vector * matrix;
+            where T : INumberBase<T> => vector * matrix;
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix2X3<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix2X4<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix3X2<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix3X3<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix3X4<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix4X2<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix4X3<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix4X4<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
 
         /// <summary>Transforms the given vector by the specified transformation Matrix.</summary>
         public static Vector2D<T> TransformNormal<T>(Vector2D<T> vector, Matrix5X4<T> matrix)
             where T : INumberBase<T> =>
-            new((vector.X * matrix.M11) + (vector.Y * matrix.M21),
-                (vector.X * matrix.M12) + (vector.Y * matrix.M22));
+            new(
+                (vector.X * matrix.M11) + (vector.Y * matrix.M21),
+                (vector.X * matrix.M12) + (vector.Y * matrix.M22)
+            );
     }
 }

@@ -11,15 +11,15 @@ namespace Silk.NET.Maths
     using System.Text;
 
     /// <summary>A structure encapsulating a 3D vector.</summary>
-    public partial struct Vector3D<T> :
-        IEquatable<Vector3D<T>>,
-        IReadOnlyList<T>,
-        IFormattable,
-        IParsable<Vector3D<T>>,
-        ISpanFormattable,
-        ISpanParsable<Vector3D<T>>,
-        IUtf8SpanFormattable,
-        IUtf8SpanParsable<Vector3D<T>>
+    public partial struct Vector3D<T>
+        : IEquatable<Vector3D<T>>,
+            IReadOnlyList<T>,
+            IFormattable,
+            IParsable<Vector3D<T>>,
+            ISpanFormattable,
+            ISpanParsable<Vector3D<T>>,
+            IUtf8SpanFormattable,
+            IUtf8SpanParsable<Vector3D<T>>
         where T : INumberBase<T>, IUtf8SpanFormattable
     {
         /// <summary>Gets a vector whose 3 elements are equal to one.</summary>
@@ -159,8 +159,7 @@ namespace Silk.NET.Maths
 
         /// <summary>Formats the vector as a string.</summary>
         /// <returns>The string representation.</returns>
-        public override string ToString() =>
-            $"<{X}, {Y}, {Z}>";
+        public override string ToString() => $"<{X}, {Y}, {Z}>";
 
         /// <summary>Formats the vector as a string using the specified format and format provider.</summary>
         /// <returns>The string representation.</returns>
@@ -168,7 +167,8 @@ namespace Silk.NET.Maths
             $"<{X.ToString(format, formatProvider)}, {Y.ToString(format, formatProvider)}, {Z.ToString(format, formatProvider)}>";
 
         /// <summary>Parses a string to a <see cref="Vector3D{T}"/> instance.</summary>
-        public static Vector3D<T> Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), provider);
+        public static Vector3D<T> Parse(string s, IFormatProvider? provider) =>
+            Parse(s.AsSpan(), provider);
 
         /// <summary>Parses a span to a <see cref="Vector3D{T}"/> instance.</summary>
         public static Vector3D<T> Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
@@ -180,7 +180,12 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Formats the vector as a UTF-8 string using the specified format and format provider.</summary>
-        public bool TryFormat(Span<byte> utf8Destination, out int bytesWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        public bool TryFormat(
+            Span<byte> utf8Destination,
+            out int bytesWritten,
+            ReadOnlySpan<char> format,
+            IFormatProvider? provider
+        )
         {
             ValueUtf8StringBuilder vsb = new ValueUtf8StringBuilder(provider, utf8Destination);
             if (!vsb.AppendLiteral("<"u8))
@@ -223,7 +228,12 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Formats the vector as a string using the specified format and format provider.</summary>
-        public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        public bool TryFormat(
+            Span<char> destination,
+            out int charsWritten,
+            ReadOnlySpan<char> format,
+            IFormatProvider? provider
+        )
         {
             ValueStringBuilder vsb = new ValueStringBuilder(provider, destination);
             if (!vsb.AppendLiteral("<"))
@@ -266,7 +276,11 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Tries to parse a span to a <see cref="Vector3D{T}"/> instance.</summary>
-        public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector3D<T> result)
+        public static bool TryParse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector3D<T> result
+        )
         {
             result = default;
 
@@ -290,9 +304,11 @@ namespace Silk.NET.Maths
             ReadOnlySpan<char> ySpan = s[(commaX + 1)..commaY].Trim();
             ReadOnlySpan<char> zSpan = s[(commaY + 1)..].Trim();
 
-            if (T.TryParse(xSpan, provider, out var x) &&
-                T.TryParse(ySpan, provider, out var y) &&
-                T.TryParse(zSpan, provider, out var z))
+            if (
+                T.TryParse(xSpan, provider, out var x)
+                && T.TryParse(ySpan, provider, out var y)
+                && T.TryParse(zSpan, provider, out var z)
+            )
             {
                 result = new Vector3D<T>(x, y, z);
                 return true;
@@ -305,66 +321,77 @@ namespace Silk.NET.Maths
         public static Vector3D<T> Parse(ReadOnlySpan<byte> utf8Text, IFormatProvider? provider)
         {
             int charCount = Encoding.UTF8.GetCharCount(utf8Text);
-            Span<char> charBuffer = charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
+            Span<char> charBuffer =
+                charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
             Encoding.UTF8.GetChars(utf8Text, charBuffer);
             return Parse(charBuffer, provider);
         }
 
         /// <summary>Tries to parse a UTF-8 span to a <see cref="Vector3D{T}"/> instance.</summary>
-        public static bool TryParse(ReadOnlySpan<byte> utf8Text, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector3D<T> result)
+        public static bool TryParse(
+            ReadOnlySpan<byte> utf8Text,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector3D<T> result
+        )
         {
             int charCount = Encoding.UTF8.GetCharCount(utf8Text);
-            Span<char> charBuffer = charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
+            Span<char> charBuffer =
+                charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
             Encoding.UTF8.GetChars(utf8Text, charBuffer);
             return TryParse(charBuffer, provider, out result);
         }
 
         /// <summary>Tries to parse a string to a <see cref="Vector3D{T}"/> instance.</summary>
-        public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector3D<T> result) =>
-            TryParse(s.AsSpan(), provider, out result);
+        public static bool TryParse(
+            [NotNullWhen(true)] string? s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector3D<T> result
+        ) => TryParse(s.AsSpan(), provider, out result);
 
         /// <summary>Parses a span to a <see cref="Vector3D{T}"/> instance.</summary>
-        static Vector3D<T> ISpanParsable<Vector3D<T>>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) =>
-            Parse(s, provider);
+        static Vector3D<T> ISpanParsable<Vector3D<T>>.Parse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider
+        ) => Parse(s, provider);
 
         /// <summary>Parses a string to a <see cref="Vector3D{T}"/> instance.</summary>
         static Vector3D<T> IParsable<Vector3D<T>>.Parse(string s, IFormatProvider? provider) =>
             Parse(s, provider);
 
         /// <summary>Tries to parse a span to a <see cref="Vector3D{T}"/> instance.</summary>
-        static bool ISpanParsable<Vector3D<T>>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector3D<T> result) =>
-            TryParse(s, provider, out result);
+        static bool ISpanParsable<Vector3D<T>>.TryParse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector3D<T> result
+        ) => TryParse(s, provider, out result);
 
         /// <summary>Tries to parse a string to a <see cref="Vector3D{T}"/> instance.</summary>
-        static bool IParsable<Vector3D<T>>.TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector3D<T> result) =>
-            TryParse(s, provider, out result);
+        static bool IParsable<Vector3D<T>>.TryParse(
+            [NotNullWhen(true)] string? s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector3D<T> result
+        ) => TryParse(s, provider, out result);
 
         /// <inheridoc/>
         public override bool Equals(object? obj) => obj is Vector3D<T> other && Equals(other);
 
         /// <inheridoc/>
         public bool Equals(Vector3D<T> other) =>
-            X.Equals(other.X) &&
-            Y.Equals(other.Y) &&
-            Z.Equals(other.Z);
+            X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z);
 
         /// <summary>Returns a boolean indicating whether the given two vectors are equal.</summary>
         /// <param name="left">The first vector to compare.</param>
         /// <param name="right">The second vector to compare.</param>
         /// <returns><c>true</c> if the given vectors are equal; <c>false</c> otherwise.</returns>
         public static bool operator ==(Vector3D<T> left, Vector3D<T> right) =>
-            left.X == right.X &&
-            left.Y == right.Y &&
-            left.Z == right.Z;
+            left.X == right.X && left.Y == right.Y && left.Z == right.Z;
 
         /// <summary>Returns a boolean indicating whether the given two vectors are not equal.</summary>
         /// <param name="left">The first vector to compare.</param>
         /// <param name="right">The second vector to compare.</param>
         /// <returns><c>true</c> if the given vectors are not equal; <c>false</c> otherwise.</returns>
         public static bool operator !=(Vector3D<T> left, Vector3D<T> right) =>
-            left.X != right.X ||
-            left.Y != right.Y ||
-            left.Z != right.Z;
+            left.X != right.X || left.Y != right.Y || left.Z != right.Z;
 
         /// <inheridoc/>
         public override int GetHashCode() => HashCode.Combine(X, Y, Z);
@@ -377,33 +404,37 @@ namespace Silk.NET.Maths
         /// <summary>Converts the components of this vector to another type.</summary>
         public static Vector3D<T> CreateSaturating<TOther>(Vector3D<TOther> source)
             where TOther : INumberBase<TOther> =>
-            new(T.CreateSaturating(source.X), T.CreateSaturating(source.Y), T.CreateSaturating(source.Z));
+            new(
+                T.CreateSaturating(source.X),
+                T.CreateSaturating(source.Y),
+                T.CreateSaturating(source.Z)
+            );
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public static Vector3D<T> CreateTruncating<TOther>(Vector3D<TOther> source)
             where TOther : INumberBase<TOther> =>
-            new(T.CreateTruncating(source.X), T.CreateTruncating(source.Y), T.CreateTruncating(source.Z));
+            new(
+                T.CreateTruncating(source.X),
+                T.CreateTruncating(source.Y),
+                T.CreateTruncating(source.Z)
+            );
 
         /// <summary>Converts the components of this vector to another type.</summary>
         [Obsolete("Use AsChecked, AsSaturating, or AsTruncating instead.", error: false)]
         public Vector3D<TOther> As<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector3D<TOther>.CreateTruncating(this);
+            where TOther : INumberBase<TOther> => Vector3D<TOther>.CreateTruncating(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector3D<TOther> AsChecked<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector3D<TOther>.CreateChecked(this);
+            where TOther : INumberBase<TOther> => Vector3D<TOther>.CreateChecked(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector3D<TOther> AsSaturating<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector3D<TOther>.CreateSaturating(this);
+            where TOther : INumberBase<TOther> => Vector3D<TOther>.CreateSaturating(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector3D<TOther> AsTruncating<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector3D<TOther>.CreateTruncating(this);
+            where TOther : INumberBase<TOther> => Vector3D<TOther>.CreateTruncating(this);
 
         /// <summary>Implicitly casts a <see cref="ValueTuple{T, T, T}"/> to a <see cref="Vector3D{T}"/>.</summary>
         public static implicit operator Vector3D<T>((T X, T Y, T Z) value) =>
@@ -414,8 +445,7 @@ namespace Silk.NET.Maths
             (value.X, value.Y, value.Z);
 
         /// <summary>Explicitly casts a <see cref="Vector3D{T}"/> to a <see cref="Vector2D{T}"/> .</summary>
-        public static explicit operator Vector2D<T>(Vector3D<T> value) =>
-            new(value.X, value.Y);
+        public static explicit operator Vector2D<T>(Vector3D<T> value) => new(value.X, value.Y);
 
         /// <summary>Explicitly casts a <see cref="Vector2D{T}"/> to a <see cref="Vector3D{T}"/>.</summary>
         public static explicit operator Vector3D<T>(Vector2D<T> value) =>
@@ -424,8 +454,7 @@ namespace Silk.NET.Maths
         /// <summary>Returns the given vector.</summary>
         /// <param name="vector">The source vector.</param>
         /// <returns>The source vector.</returns>
-        public static Vector3D<T> operator +(Vector3D<T> vector) =>
-            vector;
+        public static Vector3D<T> operator +(Vector3D<T> vector) => vector;
 
         /// <summary>Negates a given vector.</summary>
         /// <param name="vector">The source vector.</param>
@@ -433,7 +462,9 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator -(Vector3D<T> vector)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(-Unsafe.BitCast<Vector3D<T>, Vector3>(vector));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    -Unsafe.BitCast<Vector3D<T>, Vector3>(vector)
+                );
             return new(-vector.X, -vector.Y, -vector.Z);
         }
 
@@ -444,7 +475,10 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator +(Vector3D<T> left, Vector3D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<Vector3D<T>, Vector3>(left) + Unsafe.BitCast<Vector3D<T>, Vector3>(right));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<Vector3D<T>, Vector3>(left)
+                        + Unsafe.BitCast<Vector3D<T>, Vector3>(right)
+                );
             return new(left.X + right.X, left.Y + right.Y, left.Z + right.Z);
         }
 
@@ -455,7 +489,10 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator -(Vector3D<T> left, Vector3D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<Vector3D<T>, Vector3>(left) - Unsafe.BitCast<Vector3D<T>, Vector3>(right));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<Vector3D<T>, Vector3>(left)
+                        - Unsafe.BitCast<Vector3D<T>, Vector3>(right)
+                );
             return new(left.X - right.X, left.Y - right.Y, left.Z - right.Z);
         }
 
@@ -466,7 +503,10 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator *(Vector3D<T> left, Vector3D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<Vector3D<T>, Vector3>(left) * Unsafe.BitCast<Vector3D<T>, Vector3>(right));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<Vector3D<T>, Vector3>(left)
+                        * Unsafe.BitCast<Vector3D<T>, Vector3>(right)
+                );
             return new(left.X * right.X, left.Y * right.Y, left.Z * right.Z);
         }
 
@@ -477,7 +517,10 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator /(Vector3D<T> left, Vector3D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<Vector3D<T>, Vector3>(left) / Unsafe.BitCast<Vector3D<T>, Vector3>(right));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<Vector3D<T>, Vector3>(left)
+                        / Unsafe.BitCast<Vector3D<T>, Vector3>(right)
+                );
             return new(left.X / right.X, left.Y / right.Y, left.Z / right.Z);
         }
 
@@ -488,7 +531,10 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator +(Vector3D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<Vector3D<T>, Vector3>(vector) + new Vector3(Unsafe.BitCast<T, float>(scalar)));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<Vector3D<T>, Vector3>(vector)
+                        + new Vector3(Unsafe.BitCast<T, float>(scalar))
+                );
             return new(vector.X + scalar, vector.Y + scalar, vector.Z + scalar);
         }
 
@@ -499,7 +545,10 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator -(Vector3D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<Vector3D<T>, Vector3>(vector) - new Vector3(Unsafe.BitCast<T, float>(scalar)));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<Vector3D<T>, Vector3>(vector)
+                        - new Vector3(Unsafe.BitCast<T, float>(scalar))
+                );
             return new(vector.X - scalar, vector.Y - scalar, vector.Z - scalar);
         }
 
@@ -510,7 +559,9 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator *(Vector3D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<Vector3D<T>, Vector3>(vector) * Unsafe.BitCast<T, float>(scalar));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<Vector3D<T>, Vector3>(vector) * Unsafe.BitCast<T, float>(scalar)
+                );
             return new(vector.X * scalar, vector.Y * scalar, vector.Z * scalar);
         }
 
@@ -521,7 +572,9 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator *(T scalar, Vector3D<T> vector)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<T, float>(scalar) * Unsafe.BitCast<Vector3D<T>, Vector3>(vector));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<T, float>(scalar) * Unsafe.BitCast<Vector3D<T>, Vector3>(vector)
+                );
             return new(scalar * vector.X, scalar * vector.Y, scalar * vector.Z);
         }
 
@@ -532,7 +585,9 @@ namespace Silk.NET.Maths
         public static Vector3D<T> operator /(Vector3D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector3, Vector3D<T>>(Unsafe.BitCast<Vector3D<T>, Vector3>(vector) / Unsafe.BitCast<T, float>(scalar));
+                return Unsafe.BitCast<Vector3, Vector3D<T>>(
+                    Unsafe.BitCast<Vector3D<T>, Vector3>(vector) / Unsafe.BitCast<T, float>(scalar)
+                );
             return new(vector.X / scalar, vector.Y / scalar, vector.Z / scalar);
         }
 
@@ -546,11 +601,19 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts a <see cref="Vector3D{T}"/> to <see cref="Vector3"/>.</summary>
         public static explicit operator Vector3(Vector3D<T> from) =>
-            new(float.CreateTruncating(from.X), float.CreateTruncating(from.Y), float.CreateTruncating(from.Z));
+            new(
+                float.CreateTruncating(from.X),
+                float.CreateTruncating(from.Y),
+                float.CreateTruncating(from.Z)
+            );
 
         /// <summary>Converts a <see cref="Vector3D{T}"/> to <see cref="Vector3"/>.</summary>
         public static explicit operator checked Vector3(Vector3D<T> from) =>
-            new(float.CreateChecked(from.X), float.CreateChecked(from.Y), float.CreateChecked(from.Z));
+            new(
+                float.CreateChecked(from.X),
+                float.CreateChecked(from.Y),
+                float.CreateChecked(from.Z)
+            );
 
         /// <summary>
         /// Converts a vector of <typeparamref name="T"/> into one with an underlying type of <see cref="Half"/>.

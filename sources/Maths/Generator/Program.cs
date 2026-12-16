@@ -4,6 +4,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using CSharpier.Core.CSharp;
 using Silk.NET.Maths.Generator.Model;
 
 namespace Silk.NET.Maths.Generator;
@@ -105,7 +106,7 @@ internal class Program
 
         var matrixModels = (
             from d in dims
-            select new Matrix(
+            select new Model.Matrix(
                 d,
                 dims,
                 casts,
@@ -457,41 +458,38 @@ internal class Program
 
             foreach (var model in matrixModels)
             {
-                var name = Templates.Name(new { Name = "Matrix", model.Size });
-
-                {
-                    var path = Path.Combine(outputPath, $"{name}.gen.cs");
-                    using var writer = new StreamWriter(path);
-                    Templates.RenderMatrix(model, writer);
-                    Console.WriteLine($"Wrote {Path.GetFileName(path)}");
-                }
-
-                {
-                    var path = Path.Combine(outputPath, $"{name}.Ops.gen.cs");
-                    using var writer = new StreamWriter(path);
-                    Templates.RenderMatrixExt(model, writer);
-                    Console.WriteLine($"Wrote {Path.GetFileName(path)}");
-                }
+                var name = Templates.Name(("Matrix", model.Size));
+                Write(
+                    Path.Combine(outputPath, $"{name}.gen.cs"),
+                    new Matrix(model).TransformText()
+                );
+                Write(
+                    Path.Combine(outputPath, $"{name}.Ops.gen.cs"),
+                    new MatrixExt(model).TransformText()
+                );
             }
 
             foreach (var model in vectorModels)
             {
-                var name = Templates.Name(new { Name = "Vector", model.Size });
-
-                {
-                    var path = Path.Combine(outputPath, $"{name}.gen.cs");
-                    using var writer = new StreamWriter(path);
-                    Templates.RenderVector(model, writer);
-                    Console.WriteLine($"Wrote {Path.GetFileName(path)}");
-                }
-
-                {
-                    var path = Path.Combine(outputPath, $"{name}.Ops.gen.cs");
-                    using var writer = new StreamWriter(path);
-                    Templates.RenderVectorExt(model, writer);
-                    Console.WriteLine($"Wrote {Path.GetFileName(path)}");
-                }
+                var name = Templates.Name(("Vector", model.Size));
+                Write(
+                    Path.Combine(outputPath, $"{name}.gen.cs"),
+                    new Vector(model).TransformText()
+                );
+                Write(
+                    Path.Combine(outputPath, $"{name}.Ops.gen.cs"),
+                    new VectorExt(model).TransformText()
+                );
             }
         }
+    }
+
+    private static void Write(string path, string code)
+    {
+#pragma warning disable CS0162 // Unreachable code detected
+        const bool pretty = true;
+        File.WriteAllText(path, pretty ? CSharpFormatter.Format(code).Code : code);
+        Console.WriteLine($"Wrote {Path.GetFileName(path)}");
+#pragma warning restore CS0162 // Unreachable code detected
     }
 }

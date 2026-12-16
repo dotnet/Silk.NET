@@ -9,20 +9,23 @@
     <LangVersion>preview</LangVersion>
     <SilkDSLExempt>true</SilkDSLExempt>
     <IsPackable>false</IsPackable>
+    <!-- T4 -->
+    <WarningsNotAsErrors>CS1591</WarningsNotAsErrors>
+    <SilkTrimmingExempt>true</SilkTrimmingExempt>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
-    <PackageReference Include="Weave">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
+    <PackageReference Include="CSharpier.Core" />
+    <PackageReference Include="T4.BuildTools" PrivateAssets="all" />
+    <PackageReference Include="System.CodeDom" />
   </ItemGroup>
   <ItemGroup>
-    <WeaveTemplate Include="Templates\Matrix.weave" />
-    <WeaveTemplate Include="Templates\MatrixExt.weave" />
-    <WeaveTemplate Include="Templates\Name.weave" />
-    <WeaveTemplate Include="Templates\Vector.weave" />
-    <WeaveTemplate Include="Templates\VectorExt.weave" />
-    <None Remove="Matrix.weave" />
+    <T4Preprocess Include="Matrix.tt" />
+    <T4Preprocess Include="MatrixExt.tt" />
+    <T4Preprocess Include="Vector.tt" />
+    <T4Preprocess Include="VectorExt.tt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="VectorExt.tt" />
   </ItemGroup>
 </Project>

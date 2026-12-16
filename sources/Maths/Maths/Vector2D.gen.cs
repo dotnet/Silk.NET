@@ -11,15 +11,15 @@ namespace Silk.NET.Maths
     using System.Text;
 
     /// <summary>A structure encapsulating a 2D vector.</summary>
-    public partial struct Vector2D<T> :
-        IEquatable<Vector2D<T>>,
-        IReadOnlyList<T>,
-        IFormattable,
-        IParsable<Vector2D<T>>,
-        ISpanFormattable,
-        ISpanParsable<Vector2D<T>>,
-        IUtf8SpanFormattable,
-        IUtf8SpanParsable<Vector2D<T>>
+    public partial struct Vector2D<T>
+        : IEquatable<Vector2D<T>>,
+            IReadOnlyList<T>,
+            IFormattable,
+            IParsable<Vector2D<T>>,
+            ISpanFormattable,
+            ISpanParsable<Vector2D<T>>,
+            IUtf8SpanFormattable,
+            IUtf8SpanParsable<Vector2D<T>>
         where T : INumberBase<T>, IUtf8SpanFormattable
     {
         /// <summary>Gets a vector whose 2 elements are equal to one.</summary>
@@ -140,8 +140,7 @@ namespace Silk.NET.Maths
 
         /// <summary>Formats the vector as a string.</summary>
         /// <returns>The string representation.</returns>
-        public override string ToString() =>
-            $"<{X}, {Y}>";
+        public override string ToString() => $"<{X}, {Y}>";
 
         /// <summary>Formats the vector as a string using the specified format and format provider.</summary>
         /// <returns>The string representation.</returns>
@@ -149,7 +148,8 @@ namespace Silk.NET.Maths
             $"<{X.ToString(format, formatProvider)}, {Y.ToString(format, formatProvider)}>";
 
         /// <summary>Parses a string to a <see cref="Vector2D{T}"/> instance.</summary>
-        public static Vector2D<T> Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), provider);
+        public static Vector2D<T> Parse(string s, IFormatProvider? provider) =>
+            Parse(s.AsSpan(), provider);
 
         /// <summary>Parses a span to a <see cref="Vector2D{T}"/> instance.</summary>
         public static Vector2D<T> Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
@@ -161,7 +161,12 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Formats the vector as a UTF-8 string using the specified format and format provider.</summary>
-        public bool TryFormat(Span<byte> utf8Destination, out int bytesWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        public bool TryFormat(
+            Span<byte> utf8Destination,
+            out int bytesWritten,
+            ReadOnlySpan<char> format,
+            IFormatProvider? provider
+        )
         {
             ValueUtf8StringBuilder vsb = new ValueUtf8StringBuilder(provider, utf8Destination);
             if (!vsb.AppendLiteral("<"u8))
@@ -194,7 +199,12 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Formats the vector as a string using the specified format and format provider.</summary>
-        public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        public bool TryFormat(
+            Span<char> destination,
+            out int charsWritten,
+            ReadOnlySpan<char> format,
+            IFormatProvider? provider
+        )
         {
             ValueStringBuilder vsb = new ValueStringBuilder(provider, destination);
             if (!vsb.AppendLiteral("<"))
@@ -227,7 +237,11 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Tries to parse a span to a <see cref="Vector2D{T}"/> instance.</summary>
-        public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector2D<T> result)
+        public static bool TryParse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector2D<T> result
+        )
         {
             result = default;
 
@@ -244,8 +258,7 @@ namespace Silk.NET.Maths
             ReadOnlySpan<char> xSpan = s[..commaX].Trim();
             ReadOnlySpan<char> ySpan = s[(commaX + 1)..].Trim();
 
-            if (T.TryParse(xSpan, provider, out var x) &&
-                T.TryParse(ySpan, provider, out var y))
+            if (T.TryParse(xSpan, provider, out var x) && T.TryParse(ySpan, provider, out var y))
             {
                 result = new Vector2D<T>(x, y);
                 return true;
@@ -258,63 +271,76 @@ namespace Silk.NET.Maths
         public static Vector2D<T> Parse(ReadOnlySpan<byte> utf8Text, IFormatProvider? provider)
         {
             int charCount = Encoding.UTF8.GetCharCount(utf8Text);
-            Span<char> charBuffer = charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
+            Span<char> charBuffer =
+                charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
             Encoding.UTF8.GetChars(utf8Text, charBuffer);
             return Parse(charBuffer, provider);
         }
 
         /// <summary>Tries to parse a UTF-8 span to a <see cref="Vector2D{T}"/> instance.</summary>
-        public static bool TryParse(ReadOnlySpan<byte> utf8Text, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector2D<T> result)
+        public static bool TryParse(
+            ReadOnlySpan<byte> utf8Text,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector2D<T> result
+        )
         {
             int charCount = Encoding.UTF8.GetCharCount(utf8Text);
-            Span<char> charBuffer = charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
+            Span<char> charBuffer =
+                charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
             Encoding.UTF8.GetChars(utf8Text, charBuffer);
             return TryParse(charBuffer, provider, out result);
         }
 
         /// <summary>Tries to parse a string to a <see cref="Vector2D{T}"/> instance.</summary>
-        public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector2D<T> result) =>
-            TryParse(s.AsSpan(), provider, out result);
+        public static bool TryParse(
+            [NotNullWhen(true)] string? s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector2D<T> result
+        ) => TryParse(s.AsSpan(), provider, out result);
 
         /// <summary>Parses a span to a <see cref="Vector2D{T}"/> instance.</summary>
-        static Vector2D<T> ISpanParsable<Vector2D<T>>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) =>
-            Parse(s, provider);
+        static Vector2D<T> ISpanParsable<Vector2D<T>>.Parse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider
+        ) => Parse(s, provider);
 
         /// <summary>Parses a string to a <see cref="Vector2D{T}"/> instance.</summary>
         static Vector2D<T> IParsable<Vector2D<T>>.Parse(string s, IFormatProvider? provider) =>
             Parse(s, provider);
 
         /// <summary>Tries to parse a span to a <see cref="Vector2D{T}"/> instance.</summary>
-        static bool ISpanParsable<Vector2D<T>>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector2D<T> result) =>
-            TryParse(s, provider, out result);
+        static bool ISpanParsable<Vector2D<T>>.TryParse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector2D<T> result
+        ) => TryParse(s, provider, out result);
 
         /// <summary>Tries to parse a string to a <see cref="Vector2D{T}"/> instance.</summary>
-        static bool IParsable<Vector2D<T>>.TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector2D<T> result) =>
-            TryParse(s, provider, out result);
+        static bool IParsable<Vector2D<T>>.TryParse(
+            [NotNullWhen(true)] string? s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector2D<T> result
+        ) => TryParse(s, provider, out result);
 
         /// <inheridoc/>
         public override bool Equals(object? obj) => obj is Vector2D<T> other && Equals(other);
 
         /// <inheridoc/>
-        public bool Equals(Vector2D<T> other) =>
-            X.Equals(other.X) &&
-            Y.Equals(other.Y);
+        public bool Equals(Vector2D<T> other) => X.Equals(other.X) && Y.Equals(other.Y);
 
         /// <summary>Returns a boolean indicating whether the given two vectors are equal.</summary>
         /// <param name="left">The first vector to compare.</param>
         /// <param name="right">The second vector to compare.</param>
         /// <returns><c>true</c> if the given vectors are equal; <c>false</c> otherwise.</returns>
         public static bool operator ==(Vector2D<T> left, Vector2D<T> right) =>
-            left.X == right.X &&
-            left.Y == right.Y;
+            left.X == right.X && left.Y == right.Y;
 
         /// <summary>Returns a boolean indicating whether the given two vectors are not equal.</summary>
         /// <param name="left">The first vector to compare.</param>
         /// <param name="right">The second vector to compare.</param>
         /// <returns><c>true</c> if the given vectors are not equal; <c>false</c> otherwise.</returns>
         public static bool operator !=(Vector2D<T> left, Vector2D<T> right) =>
-            left.X != right.X ||
-            left.Y != right.Y;
+            left.X != right.X || left.Y != right.Y;
 
         /// <inheridoc/>
         public override int GetHashCode() => HashCode.Combine(X, Y);
@@ -337,37 +363,30 @@ namespace Silk.NET.Maths
         /// <summary>Converts the components of this vector to another type.</summary>
         [Obsolete("Use AsChecked, AsSaturating, or AsTruncating instead.", error: false)]
         public Vector2D<TOther> As<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector2D<TOther>.CreateTruncating(this);
+            where TOther : INumberBase<TOther> => Vector2D<TOther>.CreateTruncating(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector2D<TOther> AsChecked<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector2D<TOther>.CreateChecked(this);
+            where TOther : INumberBase<TOther> => Vector2D<TOther>.CreateChecked(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector2D<TOther> AsSaturating<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector2D<TOther>.CreateSaturating(this);
+            where TOther : INumberBase<TOther> => Vector2D<TOther>.CreateSaturating(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector2D<TOther> AsTruncating<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector2D<TOther>.CreateTruncating(this);
+            where TOther : INumberBase<TOther> => Vector2D<TOther>.CreateTruncating(this);
 
         /// <summary>Implicitly casts a <see cref="ValueTuple{T, T}"/> to a <see cref="Vector2D{T}"/>.</summary>
-        public static implicit operator Vector2D<T>((T X, T Y) value) =>
-            new(value.X, value.Y);
+        public static implicit operator Vector2D<T>((T X, T Y) value) => new(value.X, value.Y);
 
         /// <summary>Implicitly casts a <see cref="Vector2D{T}"/> to a <see cref="ValueTuple{T, T}"/>.</summary>
-        public static implicit operator (T X, T Y)(Vector2D<T> value) =>
-            (value.X, value.Y);
+        public static implicit operator (T X, T Y)(Vector2D<T> value) => (value.X, value.Y);
 
         /// <summary>Returns the given vector.</summary>
         /// <param name="vector">The source vector.</param>
         /// <returns>The source vector.</returns>
-        public static Vector2D<T> operator +(Vector2D<T> vector) =>
-            vector;
+        public static Vector2D<T> operator +(Vector2D<T> vector) => vector;
 
         /// <summary>Negates a given vector.</summary>
         /// <param name="vector">The source vector.</param>
@@ -375,7 +394,9 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator -(Vector2D<T> vector)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(-Unsafe.BitCast<Vector2D<T>, Vector2>(vector));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    -Unsafe.BitCast<Vector2D<T>, Vector2>(vector)
+                );
             return new(-vector.X, -vector.Y);
         }
 
@@ -386,7 +407,10 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator +(Vector2D<T> left, Vector2D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<Vector2D<T>, Vector2>(left) + Unsafe.BitCast<Vector2D<T>, Vector2>(right));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<Vector2D<T>, Vector2>(left)
+                        + Unsafe.BitCast<Vector2D<T>, Vector2>(right)
+                );
             return new(left.X + right.X, left.Y + right.Y);
         }
 
@@ -397,7 +421,10 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator -(Vector2D<T> left, Vector2D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<Vector2D<T>, Vector2>(left) - Unsafe.BitCast<Vector2D<T>, Vector2>(right));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<Vector2D<T>, Vector2>(left)
+                        - Unsafe.BitCast<Vector2D<T>, Vector2>(right)
+                );
             return new(left.X - right.X, left.Y - right.Y);
         }
 
@@ -408,7 +435,10 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator *(Vector2D<T> left, Vector2D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<Vector2D<T>, Vector2>(left) * Unsafe.BitCast<Vector2D<T>, Vector2>(right));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<Vector2D<T>, Vector2>(left)
+                        * Unsafe.BitCast<Vector2D<T>, Vector2>(right)
+                );
             return new(left.X * right.X, left.Y * right.Y);
         }
 
@@ -419,7 +449,10 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator /(Vector2D<T> left, Vector2D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<Vector2D<T>, Vector2>(left) / Unsafe.BitCast<Vector2D<T>, Vector2>(right));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<Vector2D<T>, Vector2>(left)
+                        / Unsafe.BitCast<Vector2D<T>, Vector2>(right)
+                );
             return new(left.X / right.X, left.Y / right.Y);
         }
 
@@ -430,7 +463,10 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator +(Vector2D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<Vector2D<T>, Vector2>(vector) + new Vector2(Unsafe.BitCast<T, float>(scalar)));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<Vector2D<T>, Vector2>(vector)
+                        + new Vector2(Unsafe.BitCast<T, float>(scalar))
+                );
             return new(vector.X + scalar, vector.Y + scalar);
         }
 
@@ -441,7 +477,10 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator -(Vector2D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<Vector2D<T>, Vector2>(vector) - new Vector2(Unsafe.BitCast<T, float>(scalar)));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<Vector2D<T>, Vector2>(vector)
+                        - new Vector2(Unsafe.BitCast<T, float>(scalar))
+                );
             return new(vector.X - scalar, vector.Y - scalar);
         }
 
@@ -452,7 +491,9 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator *(Vector2D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<Vector2D<T>, Vector2>(vector) * Unsafe.BitCast<T, float>(scalar));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<Vector2D<T>, Vector2>(vector) * Unsafe.BitCast<T, float>(scalar)
+                );
             return new(vector.X * scalar, vector.Y * scalar);
         }
 
@@ -463,7 +504,9 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator *(T scalar, Vector2D<T> vector)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<T, float>(scalar) * Unsafe.BitCast<Vector2D<T>, Vector2>(vector));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<T, float>(scalar) * Unsafe.BitCast<Vector2D<T>, Vector2>(vector)
+                );
             return new(scalar * vector.X, scalar * vector.Y);
         }
 
@@ -474,7 +517,9 @@ namespace Silk.NET.Maths
         public static Vector2D<T> operator /(Vector2D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector2, Vector2D<T>>(Unsafe.BitCast<Vector2D<T>, Vector2>(vector) / Unsafe.BitCast<T, float>(scalar));
+                return Unsafe.BitCast<Vector2, Vector2D<T>>(
+                    Unsafe.BitCast<Vector2D<T>, Vector2>(vector) / Unsafe.BitCast<T, float>(scalar)
+                );
             return new(vector.X / scalar, vector.Y / scalar);
         }
 

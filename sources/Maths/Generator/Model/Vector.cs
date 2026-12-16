@@ -38,10 +38,4 @@ public record class Vector(
     Type[] Intrinsics,
     IEnumerable<Extension> Extensions,
     IEnumerable<ExtensionProperty> ExtensionProperties
-)
-{
-    /// <summary>
-    /// The field names for each scalar within a vector.
-    /// </summary>
-    public static readonly ImmutableList<string> VectorFieldNames = ["X", "Y", "Z", "W"];
-}
+);

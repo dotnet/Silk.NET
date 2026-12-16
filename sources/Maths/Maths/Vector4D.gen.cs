@@ -11,15 +11,15 @@ namespace Silk.NET.Maths
     using System.Text;
 
     /// <summary>A structure encapsulating a 4D vector.</summary>
-    public partial struct Vector4D<T> :
-        IEquatable<Vector4D<T>>,
-        IReadOnlyList<T>,
-        IFormattable,
-        IParsable<Vector4D<T>>,
-        ISpanFormattable,
-        ISpanParsable<Vector4D<T>>,
-        IUtf8SpanFormattable,
-        IUtf8SpanParsable<Vector4D<T>>
+    public partial struct Vector4D<T>
+        : IEquatable<Vector4D<T>>,
+            IReadOnlyList<T>,
+            IFormattable,
+            IParsable<Vector4D<T>>,
+            ISpanFormattable,
+            ISpanParsable<Vector4D<T>>,
+            IUtf8SpanFormattable,
+            IUtf8SpanParsable<Vector4D<T>>
         where T : INumberBase<T>, IUtf8SpanFormattable
     {
         /// <summary>Gets a vector whose 4 elements are equal to one.</summary>
@@ -178,8 +178,7 @@ namespace Silk.NET.Maths
 
         /// <summary>Formats the vector as a string.</summary>
         /// <returns>The string representation.</returns>
-        public override string ToString() =>
-            $"<{X}, {Y}, {Z}, {W}>";
+        public override string ToString() => $"<{X}, {Y}, {Z}, {W}>";
 
         /// <summary>Formats the vector as a string using the specified format and format provider.</summary>
         /// <returns>The string representation.</returns>
@@ -187,7 +186,8 @@ namespace Silk.NET.Maths
             $"<{X.ToString(format, formatProvider)}, {Y.ToString(format, formatProvider)}, {Z.ToString(format, formatProvider)}, {W.ToString(format, formatProvider)}>";
 
         /// <summary>Parses a string to a <see cref="Vector4D{T}"/> instance.</summary>
-        public static Vector4D<T> Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), provider);
+        public static Vector4D<T> Parse(string s, IFormatProvider? provider) =>
+            Parse(s.AsSpan(), provider);
 
         /// <summary>Parses a span to a <see cref="Vector4D{T}"/> instance.</summary>
         public static Vector4D<T> Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
@@ -199,7 +199,12 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Formats the vector as a UTF-8 string using the specified format and format provider.</summary>
-        public bool TryFormat(Span<byte> utf8Destination, out int bytesWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        public bool TryFormat(
+            Span<byte> utf8Destination,
+            out int bytesWritten,
+            ReadOnlySpan<char> format,
+            IFormatProvider? provider
+        )
         {
             ValueUtf8StringBuilder vsb = new ValueUtf8StringBuilder(provider, utf8Destination);
             if (!vsb.AppendLiteral("<"u8))
@@ -252,7 +257,12 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Formats the vector as a string using the specified format and format provider.</summary>
-        public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+        public bool TryFormat(
+            Span<char> destination,
+            out int charsWritten,
+            ReadOnlySpan<char> format,
+            IFormatProvider? provider
+        )
         {
             ValueStringBuilder vsb = new ValueStringBuilder(provider, destination);
             if (!vsb.AppendLiteral("<"))
@@ -305,7 +315,11 @@ namespace Silk.NET.Maths
         }
 
         /// <summary>Tries to parse a span to a <see cref="Vector4D{T}"/> instance.</summary>
-        public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector4D<T> result)
+        public static bool TryParse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector4D<T> result
+        )
         {
             result = default;
 
@@ -336,10 +350,12 @@ namespace Silk.NET.Maths
             ReadOnlySpan<char> zSpan = s[(commaY + 1)..commaZ].Trim();
             ReadOnlySpan<char> wSpan = s[(commaZ + 1)..].Trim();
 
-            if (T.TryParse(xSpan, provider, out var x) &&
-                T.TryParse(ySpan, provider, out var y) &&
-                T.TryParse(zSpan, provider, out var z) &&
-                T.TryParse(wSpan, provider, out var w))
+            if (
+                T.TryParse(xSpan, provider, out var x)
+                && T.TryParse(ySpan, provider, out var y)
+                && T.TryParse(zSpan, provider, out var z)
+                && T.TryParse(wSpan, provider, out var w)
+            )
             {
                 result = new Vector4D<T>(x, y, z, w);
                 return true;
@@ -352,69 +368,77 @@ namespace Silk.NET.Maths
         public static Vector4D<T> Parse(ReadOnlySpan<byte> utf8Text, IFormatProvider? provider)
         {
             int charCount = Encoding.UTF8.GetCharCount(utf8Text);
-            Span<char> charBuffer = charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
+            Span<char> charBuffer =
+                charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
             Encoding.UTF8.GetChars(utf8Text, charBuffer);
             return Parse(charBuffer, provider);
         }
 
         /// <summary>Tries to parse a UTF-8 span to a <see cref="Vector4D{T}"/> instance.</summary>
-        public static bool TryParse(ReadOnlySpan<byte> utf8Text, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector4D<T> result)
+        public static bool TryParse(
+            ReadOnlySpan<byte> utf8Text,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector4D<T> result
+        )
         {
             int charCount = Encoding.UTF8.GetCharCount(utf8Text);
-            Span<char> charBuffer = charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
+            Span<char> charBuffer =
+                charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
             Encoding.UTF8.GetChars(utf8Text, charBuffer);
             return TryParse(charBuffer, provider, out result);
         }
 
         /// <summary>Tries to parse a string to a <see cref="Vector4D{T}"/> instance.</summary>
-        public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector4D<T> result) =>
-            TryParse(s.AsSpan(), provider, out result);
+        public static bool TryParse(
+            [NotNullWhen(true)] string? s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector4D<T> result
+        ) => TryParse(s.AsSpan(), provider, out result);
 
         /// <summary>Parses a span to a <see cref="Vector4D{T}"/> instance.</summary>
-        static Vector4D<T> ISpanParsable<Vector4D<T>>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) =>
-            Parse(s, provider);
+        static Vector4D<T> ISpanParsable<Vector4D<T>>.Parse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider
+        ) => Parse(s, provider);
 
         /// <summary>Parses a string to a <see cref="Vector4D{T}"/> instance.</summary>
         static Vector4D<T> IParsable<Vector4D<T>>.Parse(string s, IFormatProvider? provider) =>
             Parse(s, provider);
 
         /// <summary>Tries to parse a span to a <see cref="Vector4D{T}"/> instance.</summary>
-        static bool ISpanParsable<Vector4D<T>>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector4D<T> result) =>
-            TryParse(s, provider, out result);
+        static bool ISpanParsable<Vector4D<T>>.TryParse(
+            ReadOnlySpan<char> s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector4D<T> result
+        ) => TryParse(s, provider, out result);
 
         /// <summary>Tries to parse a string to a <see cref="Vector4D{T}"/> instance.</summary>
-        static bool IParsable<Vector4D<T>>.TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out Vector4D<T> result) =>
-            TryParse(s, provider, out result);
+        static bool IParsable<Vector4D<T>>.TryParse(
+            [NotNullWhen(true)] string? s,
+            IFormatProvider? provider,
+            [MaybeNullWhen(false)] out Vector4D<T> result
+        ) => TryParse(s, provider, out result);
 
         /// <inheridoc/>
         public override bool Equals(object? obj) => obj is Vector4D<T> other && Equals(other);
 
         /// <inheridoc/>
         public bool Equals(Vector4D<T> other) =>
-            X.Equals(other.X) &&
-            Y.Equals(other.Y) &&
-            Z.Equals(other.Z) &&
-            W.Equals(other.W);
+            X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z) && W.Equals(other.W);
 
         /// <summary>Returns a boolean indicating whether the given two vectors are equal.</summary>
         /// <param name="left">The first vector to compare.</param>
         /// <param name="right">The second vector to compare.</param>
         /// <returns><c>true</c> if the given vectors are equal; <c>false</c> otherwise.</returns>
         public static bool operator ==(Vector4D<T> left, Vector4D<T> right) =>
-            left.X == right.X &&
-            left.Y == right.Y &&
-            left.Z == right.Z &&
-            left.W == right.W;
+            left.X == right.X && left.Y == right.Y && left.Z == right.Z && left.W == right.W;
 
         /// <summary>Returns a boolean indicating whether the given two vectors are not equal.</summary>
         /// <param name="left">The first vector to compare.</param>
         /// <param name="right">The second vector to compare.</param>
         /// <returns><c>true</c> if the given vectors are not equal; <c>false</c> otherwise.</returns>
         public static bool operator !=(Vector4D<T> left, Vector4D<T> right) =>
-            left.X != right.X ||
-            left.Y != right.Y ||
-            left.Z != right.Z ||
-            left.W != right.W;
+            left.X != right.X || left.Y != right.Y || left.Z != right.Z || left.W != right.W;
 
         /// <inheridoc/>
         public override int GetHashCode() => HashCode.Combine(X, Y, Z, W);
@@ -422,38 +446,49 @@ namespace Silk.NET.Maths
         /// <summary>Converts the components of this vector to another type.</summary>
         public static Vector4D<T> CreateChecked<TOther>(Vector4D<TOther> source)
             where TOther : INumberBase<TOther> =>
-            new(T.CreateChecked(source.X), T.CreateChecked(source.Y), T.CreateChecked(source.Z), T.CreateChecked(source.W));
+            new(
+                T.CreateChecked(source.X),
+                T.CreateChecked(source.Y),
+                T.CreateChecked(source.Z),
+                T.CreateChecked(source.W)
+            );
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public static Vector4D<T> CreateSaturating<TOther>(Vector4D<TOther> source)
             where TOther : INumberBase<TOther> =>
-            new(T.CreateSaturating(source.X), T.CreateSaturating(source.Y), T.CreateSaturating(source.Z), T.CreateSaturating(source.W));
+            new(
+                T.CreateSaturating(source.X),
+                T.CreateSaturating(source.Y),
+                T.CreateSaturating(source.Z),
+                T.CreateSaturating(source.W)
+            );
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public static Vector4D<T> CreateTruncating<TOther>(Vector4D<TOther> source)
             where TOther : INumberBase<TOther> =>
-            new(T.CreateTruncating(source.X), T.CreateTruncating(source.Y), T.CreateTruncating(source.Z), T.CreateTruncating(source.W));
+            new(
+                T.CreateTruncating(source.X),
+                T.CreateTruncating(source.Y),
+                T.CreateTruncating(source.Z),
+                T.CreateTruncating(source.W)
+            );
 
         /// <summary>Converts the components of this vector to another type.</summary>
         [Obsolete("Use AsChecked, AsSaturating, or AsTruncating instead.", error: false)]
         public Vector4D<TOther> As<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector4D<TOther>.CreateTruncating(this);
+            where TOther : INumberBase<TOther> => Vector4D<TOther>.CreateTruncating(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector4D<TOther> AsChecked<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector4D<TOther>.CreateChecked(this);
+            where TOther : INumberBase<TOther> => Vector4D<TOther>.CreateChecked(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector4D<TOther> AsSaturating<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector4D<TOther>.CreateSaturating(this);
+            where TOther : INumberBase<TOther> => Vector4D<TOther>.CreateSaturating(this);
 
         /// <summary>Converts the components of this vector to another type.</summary>
         public Vector4D<TOther> AsTruncating<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Vector4D<TOther>.CreateTruncating(this);
+            where TOther : INumberBase<TOther> => Vector4D<TOther>.CreateTruncating(this);
 
         /// <summary>Implicitly casts a <see cref="ValueTuple{T, T, T, T}"/> to a <see cref="Vector4D{T}"/>.</summary>
         public static implicit operator Vector4D<T>((T X, T Y, T Z, T W) value) =>
@@ -464,8 +499,7 @@ namespace Silk.NET.Maths
             (value.X, value.Y, value.Z, value.W);
 
         /// <summary>Explicitly casts a <see cref="Vector4D{T}"/> to a <see cref="Vector2D{T}"/> .</summary>
-        public static explicit operator Vector2D<T>(Vector4D<T> value) =>
-            new(value.X, value.Y);
+        public static explicit operator Vector2D<T>(Vector4D<T> value) => new(value.X, value.Y);
 
         /// <summary>Explicitly casts a <see cref="Vector2D{T}"/> to a <see cref="Vector4D{T}"/>.</summary>
         public static explicit operator Vector4D<T>(Vector2D<T> value) =>
@@ -482,8 +516,7 @@ namespace Silk.NET.Maths
         /// <summary>Returns the given vector.</summary>
         /// <param name="vector">The source vector.</param>
         /// <returns>The source vector.</returns>
-        public static Vector4D<T> operator +(Vector4D<T> vector) =>
-            vector;
+        public static Vector4D<T> operator +(Vector4D<T> vector) => vector;
 
         /// <summary>Negates a given vector.</summary>
         /// <param name="vector">The source vector.</param>
@@ -491,7 +524,9 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator -(Vector4D<T> vector)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(-Unsafe.BitCast<Vector4D<T>, Vector4>(vector));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    -Unsafe.BitCast<Vector4D<T>, Vector4>(vector)
+                );
             return new(-vector.X, -vector.Y, -vector.Z, -vector.W);
         }
 
@@ -502,7 +537,10 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator +(Vector4D<T> left, Vector4D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<Vector4D<T>, Vector4>(left) + Unsafe.BitCast<Vector4D<T>, Vector4>(right));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<Vector4D<T>, Vector4>(left)
+                        + Unsafe.BitCast<Vector4D<T>, Vector4>(right)
+                );
             return new(left.X + right.X, left.Y + right.Y, left.Z + right.Z, left.W + right.W);
         }
 
@@ -513,7 +551,10 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator -(Vector4D<T> left, Vector4D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<Vector4D<T>, Vector4>(left) - Unsafe.BitCast<Vector4D<T>, Vector4>(right));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<Vector4D<T>, Vector4>(left)
+                        - Unsafe.BitCast<Vector4D<T>, Vector4>(right)
+                );
             return new(left.X - right.X, left.Y - right.Y, left.Z - right.Z, left.W - right.W);
         }
 
@@ -524,7 +565,10 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator *(Vector4D<T> left, Vector4D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<Vector4D<T>, Vector4>(left) * Unsafe.BitCast<Vector4D<T>, Vector4>(right));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<Vector4D<T>, Vector4>(left)
+                        * Unsafe.BitCast<Vector4D<T>, Vector4>(right)
+                );
             return new(left.X * right.X, left.Y * right.Y, left.Z * right.Z, left.W * right.W);
         }
 
@@ -535,7 +579,10 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator /(Vector4D<T> left, Vector4D<T> right)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<Vector4D<T>, Vector4>(left) / Unsafe.BitCast<Vector4D<T>, Vector4>(right));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<Vector4D<T>, Vector4>(left)
+                        / Unsafe.BitCast<Vector4D<T>, Vector4>(right)
+                );
             return new(left.X / right.X, left.Y / right.Y, left.Z / right.Z, left.W / right.W);
         }
 
@@ -546,7 +593,10 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator +(Vector4D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<Vector4D<T>, Vector4>(vector) + new Vector4(Unsafe.BitCast<T, float>(scalar)));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<Vector4D<T>, Vector4>(vector)
+                        + new Vector4(Unsafe.BitCast<T, float>(scalar))
+                );
             return new(vector.X + scalar, vector.Y + scalar, vector.Z + scalar, vector.W + scalar);
         }
 
@@ -557,7 +607,10 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator -(Vector4D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<Vector4D<T>, Vector4>(vector) - new Vector4(Unsafe.BitCast<T, float>(scalar)));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<Vector4D<T>, Vector4>(vector)
+                        - new Vector4(Unsafe.BitCast<T, float>(scalar))
+                );
             return new(vector.X - scalar, vector.Y - scalar, vector.Z - scalar, vector.W - scalar);
         }
 
@@ -568,7 +621,9 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator *(Vector4D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<Vector4D<T>, Vector4>(vector) * Unsafe.BitCast<T, float>(scalar));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<Vector4D<T>, Vector4>(vector) * Unsafe.BitCast<T, float>(scalar)
+                );
             return new(vector.X * scalar, vector.Y * scalar, vector.Z * scalar, vector.W * scalar);
         }
 
@@ -579,7 +634,9 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator *(T scalar, Vector4D<T> vector)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<T, float>(scalar) * Unsafe.BitCast<Vector4D<T>, Vector4>(vector));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<T, float>(scalar) * Unsafe.BitCast<Vector4D<T>, Vector4>(vector)
+                );
             return new(scalar * vector.X, scalar * vector.Y, scalar * vector.Z, scalar * vector.W);
         }
 
@@ -590,25 +647,47 @@ namespace Silk.NET.Maths
         public static Vector4D<T> operator /(Vector4D<T> vector, T scalar)
         {
             if (typeof(T) == typeof(float))
-                return Unsafe.BitCast<Vector4, Vector4D<T>>(Unsafe.BitCast<Vector4D<T>, Vector4>(vector) / Unsafe.BitCast<T, float>(scalar));
+                return Unsafe.BitCast<Vector4, Vector4D<T>>(
+                    Unsafe.BitCast<Vector4D<T>, Vector4>(vector) / Unsafe.BitCast<T, float>(scalar)
+                );
             return new(vector.X / scalar, vector.Y / scalar, vector.Z / scalar, vector.W / scalar);
         }
 
         /// <summary>Converts a <see cref="Vector4"/> to a <see cref="Vector4D{T}"/>.</summary>
         public static explicit operator Vector4D<T>(Vector4 from) =>
-            new(T.CreateTruncating(from.X), T.CreateTruncating(from.Y), T.CreateTruncating(from.Z), T.CreateTruncating(from.W));
+            new(
+                T.CreateTruncating(from.X),
+                T.CreateTruncating(from.Y),
+                T.CreateTruncating(from.Z),
+                T.CreateTruncating(from.W)
+            );
 
         /// <summary>Converts a <see cref="Vector4"/> to a <see cref="Vector4D{T}"/>.</summary>
         public static explicit operator checked Vector4D<T>(Vector4 from) =>
-            new(T.CreateChecked(from.X), T.CreateChecked(from.Y), T.CreateChecked(from.Z), T.CreateChecked(from.W));
+            new(
+                T.CreateChecked(from.X),
+                T.CreateChecked(from.Y),
+                T.CreateChecked(from.Z),
+                T.CreateChecked(from.W)
+            );
 
         /// <summary>Converts a <see cref="Vector4D{T}"/> to <see cref="Vector4"/>.</summary>
         public static explicit operator Vector4(Vector4D<T> from) =>
-            new(float.CreateTruncating(from.X), float.CreateTruncating(from.Y), float.CreateTruncating(from.Z), float.CreateTruncating(from.W));
+            new(
+                float.CreateTruncating(from.X),
+                float.CreateTruncating(from.Y),
+                float.CreateTruncating(from.Z),
+                float.CreateTruncating(from.W)
+            );
 
         /// <summary>Converts a <see cref="Vector4D{T}"/> to <see cref="Vector4"/>.</summary>
         public static explicit operator checked Vector4(Vector4D<T> from) =>
-            new(float.CreateChecked(from.X), float.CreateChecked(from.Y), float.CreateChecked(from.Z), float.CreateChecked(from.W));
+            new(
+                float.CreateChecked(from.X),
+                float.CreateChecked(from.Y),
+                float.CreateChecked(from.Z),
+                float.CreateChecked(from.W)
+            );
 
         /// <summary>
         /// Converts a vector of <typeparamref name="T"/> into one with an underlying type of <see cref="Half"/>.

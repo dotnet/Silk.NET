@@ -12,8 +12,7 @@ namespace Silk.NET.Maths
     /// <summary>A structure encapsulating a 4x3 matrix.</summary>
     [Serializable]
     [DataContract]
-    public partial struct Matrix4X3<T> :
-        IEquatable<Matrix4X3<T>>
+    public partial struct Matrix4X3<T> : IEquatable<Matrix4X3<T>>
         where T : INumberBase<T>
     {
         /// <summary>The 1st row of the matrix represented as a vector.</summary>
@@ -144,10 +143,19 @@ namespace Silk.NET.Maths
 
         /// <summary>Constructs a <see cref="Matrix4X3{T}"/> from the given components.</summary>
         public Matrix4X3(
-            T m11, T m12, T m13,
-            T m21, T m22, T m23,
-            T m31, T m32, T m33,
-            T m41, T m42, T m43)
+            T m11,
+            T m12,
+            T m13,
+            T m21,
+            T m22,
+            T m23,
+            T m31,
+            T m32,
+            T m33,
+            T m41,
+            T m42,
+            T m43
+        )
         {
             Row1 = new(m11, m12, m13);
             Row2 = new(m21, m22, m23);
@@ -159,20 +167,29 @@ namespace Silk.NET.Maths
         public override string ToString() =>
             string.Format(
                 "{{ {{M11:{0} M12:{1} M13:{2}}} {{M21:{3} M22:{4} M23:{5}}} {{M31:{6} M32:{7} M33:{8}}} {{M41:{9} M42:{10} M43:{11}}} }}",
-                Row1.X, Row1.Y, Row1.Z,
-                Row2.X, Row2.Y, Row2.Z,
-                Row3.X, Row3.Y, Row3.Z,
-                Row4.X, Row4.Y, Row4.Z);
+                Row1.X,
+                Row1.Y,
+                Row1.Z,
+                Row2.X,
+                Row2.Y,
+                Row2.Z,
+                Row3.X,
+                Row3.Y,
+                Row3.Z,
+                Row4.X,
+                Row4.Y,
+                Row4.Z
+            );
 
         /// <inheridoc/>
         public override bool Equals(object? obj) => obj is Matrix4X3<T> other && Equals(other);
 
         /// <inheridoc/>
         public bool Equals(Matrix4X3<T> other) =>
-            Row1.Equals(other.Row1) &&
-            Row2.Equals(other.Row2) &&
-            Row3.Equals(other.Row3) &&
-            Row4.Equals(other.Row4);
+            Row1.Equals(other.Row1)
+            && Row2.Equals(other.Row2)
+            && Row3.Equals(other.Row3)
+            && Row4.Equals(other.Row4);
 
         /// <inheridoc/>
         public override int GetHashCode() => HashCode.Combine(Row1, Row2, Row3, Row4);
@@ -180,17 +197,32 @@ namespace Silk.NET.Maths
         /// <summary>Converts the components of this matrix to another type.</summary>
         public static Matrix4X3<T> CreateChecked<TOther>(Matrix4X3<TOther> other)
             where TOther : INumberBase<TOther> =>
-            new(Vector3D<T>.CreateChecked(other.Row1), Vector3D<T>.CreateChecked(other.Row2), Vector3D<T>.CreateChecked(other.Row3), Vector3D<T>.CreateChecked(other.Row4));
+            new(
+                Vector3D<T>.CreateChecked(other.Row1),
+                Vector3D<T>.CreateChecked(other.Row2),
+                Vector3D<T>.CreateChecked(other.Row3),
+                Vector3D<T>.CreateChecked(other.Row4)
+            );
 
         /// <summary>Converts the components of this matrix to another type.</summary>
         public static Matrix4X3<T> CreateSaturating<TOther>(Matrix4X3<TOther> other)
             where TOther : INumberBase<TOther> =>
-            new(Vector3D<T>.CreateSaturating(other.Row1), Vector3D<T>.CreateSaturating(other.Row2), Vector3D<T>.CreateSaturating(other.Row3), Vector3D<T>.CreateSaturating(other.Row4));
+            new(
+                Vector3D<T>.CreateSaturating(other.Row1),
+                Vector3D<T>.CreateSaturating(other.Row2),
+                Vector3D<T>.CreateSaturating(other.Row3),
+                Vector3D<T>.CreateSaturating(other.Row4)
+            );
 
         /// <summary>Converts the components of this matrix to another type.</summary>
         public static Matrix4X3<T> CreateTruncating<TOther>(Matrix4X3<TOther> other)
             where TOther : INumberBase<TOther> =>
-            new(Vector3D<T>.CreateTruncating(other.Row1), Vector3D<T>.CreateTruncating(other.Row2), Vector3D<T>.CreateTruncating(other.Row3), Vector3D<T>.CreateTruncating(other.Row4));
+            new(
+                Vector3D<T>.CreateTruncating(other.Row1),
+                Vector3D<T>.CreateTruncating(other.Row2),
+                Vector3D<T>.CreateTruncating(other.Row3),
+                Vector3D<T>.CreateTruncating(other.Row4)
+            );
 
         /// <summary>Converts the components of this matrix to another type.</summary>
         [Obsolete("Use AsChecked, AsSaturating, or AsTruncating instead.", error: false)]
@@ -200,145 +232,153 @@ namespace Silk.NET.Maths
 
         /// <summary>Converts the components of this matrix to another type.</summary>
         public Matrix4X3<TOther> AsChecked<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Matrix4X3<TOther>.CreateChecked(this);
+            where TOther : INumberBase<TOther> => Matrix4X3<TOther>.CreateChecked(this);
 
         /// <summary>Converts the components of this matrix to another type.</summary>
         public Matrix4X3<TOther> AsSaturating<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Matrix4X3<TOther>.CreateSaturating(this);
+            where TOther : INumberBase<TOther> => Matrix4X3<TOther>.CreateSaturating(this);
 
         /// <summary>Converts the components of this matrix to another type.</summary>
         public Matrix4X3<TOther> AsTruncating<TOther>()
-            where TOther : INumberBase<TOther> =>
-            Matrix4X3<TOther>.CreateTruncating(this);
+            where TOther : INumberBase<TOther> => Matrix4X3<TOther>.CreateTruncating(this);
 
         /// <summary>Computes the transpose of the matrix.</summary>
-        public Matrix3X4<T> Transpose() =>
-            new(Column1,
-                Column2,
-                Column3);
+        public Matrix3X4<T> Transpose() => new(Column1, Column2, Column3);
 
         /// <summary>Returns a boolean indicating whether the given two matrices are equal.</summary>
         /// <param name="left">The first matrix to compare.</param>
         /// <param name="right">The second matrix to compare.</param>
         /// <returns><c>true</c> if the given matrices are equal; <c>false</c> otherwise.</returns>
         public static bool operator ==(Matrix4X3<T> left, Matrix4X3<T> right) =>
-            left.Row1 == right.Row1 &&
-            left.Row2 == right.Row2 &&
-            left.Row3 == right.Row3 &&
-            left.Row4 == right.Row4;
+            left.Row1 == right.Row1
+            && left.Row2 == right.Row2
+            && left.Row3 == right.Row3
+            && left.Row4 == right.Row4;
 
         /// <summary>Returns a boolean indicating whether the given two matrices are not equal.</summary>
         /// <param name="left">The first matrix to compare.</param>
         /// <param name="right">The second matrix to compare.</param>
         /// <returns><c>true</c> if the given matrices are not equal; <c>false</c> otherwise.</returns>
         public static bool operator !=(Matrix4X3<T> left, Matrix4X3<T> right) =>
-            left.Row1 != right.Row1 ||
-            left.Row2 != right.Row2 ||
-            left.Row3 != right.Row3 ||
-            left.Row4 != right.Row4;
+            left.Row1 != right.Row1
+            || left.Row2 != right.Row2
+            || left.Row3 != right.Row3
+            || left.Row4 != right.Row4;
 
         /// <summary>Adds two matrices together.</summary>
         /// <param name="left">The first source matrix.</param>
         /// <param name="right">The second source matrix.</param>
         /// <returns>The result of the addition.</returns>
         public static Matrix4X3<T> operator +(Matrix4X3<T> left, Matrix4X3<T> right) =>
-            new(left.Row1 + right.Row1,
+            new(
+                left.Row1 + right.Row1,
                 left.Row2 + right.Row2,
                 left.Row3 + right.Row3,
-                left.Row4 + right.Row4);
+                left.Row4 + right.Row4
+            );
 
         /// <summary>Subtracts the second matrix from the first.</summary>
         /// <param name="left">The first source matrix.</param>
         /// <param name="right">The second source matrix.</param>
         /// <returns>The result of the subtraction.</returns>
         public static Matrix4X3<T> operator -(Matrix4X3<T> left, Matrix4X3<T> right) =>
-            new(left.Row1 - right.Row1,
+            new(
+                left.Row1 - right.Row1,
                 left.Row2 - right.Row2,
                 left.Row3 - right.Row3,
-                left.Row4 - right.Row4);
+                left.Row4 - right.Row4
+            );
 
         /// <summary>Returns a new matrix with the negated elements of the given matrix.</summary>
         /// <param name="value">The source matrix.</param>
         /// <returns>The negated matrix.</returns>
         public static Matrix4X3<T> operator -(Matrix4X3<T> value) =>
-            new(-value.Row1,
-                -value.Row2,
-                -value.Row3,
-                -value.Row4);
+            new(-value.Row1, -value.Row2, -value.Row3, -value.Row4);
 
         /// <summary>Multiplies a matrix by a scalar value.</summary>
         /// <param name="left">The scaling factor.</param>
         /// <param name="right">The source matrix.</param>
         /// <returns>The scaled matrix.</returns>
         public static Matrix4X3<T> operator *(T left, Matrix4X3<T> right) =>
-            new(left * right.Row1,
-                left * right.Row2,
-                left * right.Row3,
-                left * right.Row4);
+            new(left * right.Row1, left * right.Row2, left * right.Row3, left * right.Row4);
 
         /// <summary>Multiplies a matrix by a scalar value.</summary>
         /// <param name="left">The source matrix.</param>
         /// <param name="right">The scaling factor.</param>
         /// <returns>The scaled matrix.</returns>
         public static Matrix4X3<T> operator *(Matrix4X3<T> left, T right) =>
-            new(left.Row1 * right,
-                left.Row2 * right,
-                left.Row3 * right,
-                left.Row4 * right);
+            new(left.Row1 * right, left.Row2 * right, left.Row3 * right, left.Row4 * right);
 
         /// <summary>Multiplies a matrix by another matrix.</summary>
         /// <param name="rowVector">The first source matrix, expressed as a row vector.</param>
         /// <param name="matrix">The second source matrix.</param>
         /// <returns>The result of the multiplication as a column vector.</returns>
         public static Vector3D<T> operator *(Vector4D<T> rowVector, Matrix4X3<T> matrix) =>
-            rowVector.X * matrix.Row1 + rowVector.Y * matrix.Row2 + rowVector.Z * matrix.Row3 + rowVector.W * matrix.Row4;
+            rowVector.X * matrix.Row1
+            + rowVector.Y * matrix.Row2
+            + rowVector.Z * matrix.Row3
+            + rowVector.W * matrix.Row4;
 
         /// <summary>Multiplies a matrix by another matrix.</summary>
         /// <param name="matrix">The first source matrix.</param>
         /// <param name="columnVector">The second source matrix, expressed as a column vector.</param>
         /// <returns>The result of the multiplication as a row vector.</returns>
         public static Vector4D<T> operator *(Matrix4X3<T> matrix, Vector3D<T> columnVector) =>
-             matrix.Column1 * columnVector.X +  matrix.Column2 * columnVector.Y +  matrix.Column3 * columnVector.Z;
+            matrix.Column1 * columnVector.X
+            + matrix.Column2 * columnVector.Y
+            + matrix.Column3 * columnVector.Z;
 
         /// <summary>Multiplies a matrix by another matrix.</summary>
         /// <param name="left">The first source matrix.</param>
         /// <param name="right">The second source matrix.</param>
         /// <returns>The result of the multiplication.</returns>
         public static Matrix2X3<T> operator *(Matrix2X4<T> left, Matrix4X3<T> right) =>
-            new(left.M11 * right.Row1 + left.M12 * right.Row2 + left.M13 * right.Row3 + left.M14 * right.Row4,
-                left.M21 * right.Row1 + left.M22 * right.Row2 + left.M23 * right.Row3 + left.M24 * right.Row4);
+            new(
+                left.M11 * right.Row1
+                    + left.M12 * right.Row2
+                    + left.M13 * right.Row3
+                    + left.M14 * right.Row4,
+                left.M21 * right.Row1
+                    + left.M22 * right.Row2
+                    + left.M23 * right.Row3
+                    + left.M24 * right.Row4
+            );
 
         /// <summary>Multiplies a matrix by another matrix.</summary>
         /// <param name="left">The first source matrix.</param>
         /// <param name="right">The second source matrix.</param>
         /// <returns>The result of the multiplication.</returns>
         public static Matrix4X2<T> operator *(Matrix4X3<T> left, Matrix3X2<T> right) =>
-            new(left.M11 * right.Row1 + left.M12 * right.Row2 + left.M13 * right.Row3,
+            new(
+                left.M11 * right.Row1 + left.M12 * right.Row2 + left.M13 * right.Row3,
                 left.M21 * right.Row1 + left.M22 * right.Row2 + left.M23 * right.Row3,
                 left.M31 * right.Row1 + left.M32 * right.Row2 + left.M33 * right.Row3,
-                left.M41 * right.Row1 + left.M42 * right.Row2 + left.M43 * right.Row3);
+                left.M41 * right.Row1 + left.M42 * right.Row2 + left.M43 * right.Row3
+            );
 
         /// <summary>Multiplies a matrix by another matrix.</summary>
         /// <param name="left">The first source matrix.</param>
         /// <param name="right">The second source matrix.</param>
         /// <returns>The result of the multiplication.</returns>
         public static Matrix4X3<T> operator *(Matrix4X3<T> left, Matrix3X3<T> right) =>
-            new(left.M11 * right.Row1 + left.M12 * right.Row2 + left.M13 * right.Row3,
+            new(
+                left.M11 * right.Row1 + left.M12 * right.Row2 + left.M13 * right.Row3,
                 left.M21 * right.Row1 + left.M22 * right.Row2 + left.M23 * right.Row3,
                 left.M31 * right.Row1 + left.M32 * right.Row2 + left.M33 * right.Row3,
-                left.M41 * right.Row1 + left.M42 * right.Row2 + left.M43 * right.Row3);
+                left.M41 * right.Row1 + left.M42 * right.Row2 + left.M43 * right.Row3
+            );
 
         /// <summary>Multiplies a matrix by another matrix.</summary>
         /// <param name="left">The first source matrix.</param>
         /// <param name="right">The second source matrix.</param>
         /// <returns>The result of the multiplication.</returns>
         public static Matrix4X4<T> operator *(Matrix4X3<T> left, Matrix3X4<T> right) =>
-            new(left.M11 * right.Row1 + left.M12 * right.Row2 + left.M13 * right.Row3,
+            new(
+                left.M11 * right.Row1 + left.M12 * right.Row2 + left.M13 * right.Row3,
                 left.M21 * right.Row1 + left.M22 * right.Row2 + left.M23 * right.Row3,
                 left.M31 * right.Row1 + left.M32 * right.Row2 + left.M33 * right.Row3,
-                left.M41 * right.Row1 + left.M42 * right.Row2 + left.M43 * right.Row3);
+                left.M41 * right.Row1 + left.M42 * right.Row2 + left.M43 * right.Row3
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="Half"/>.
@@ -346,10 +386,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="Half"/> matrix.</returns>
         public static explicit operator Matrix4X3<Half>(Matrix4X3<T> from) =>
-            new(Vector3D<Half>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<Half>.CreateTruncating(from.Row1),
                 Vector3D<Half>.CreateTruncating(from.Row2),
                 Vector3D<Half>.CreateTruncating(from.Row3),
-                Vector3D<Half>.CreateTruncating(from.Row4));
+                Vector3D<Half>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="Half"/>.
@@ -357,10 +399,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="Half"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<Half>(Matrix4X3<T> from) =>
-            new(Vector3D<Half>.CreateChecked(from.Row1),
+            new(
+                Vector3D<Half>.CreateChecked(from.Row1),
                 Vector3D<Half>.CreateChecked(from.Row2),
                 Vector3D<Half>.CreateChecked(from.Row3),
-                Vector3D<Half>.CreateChecked(from.Row4));
+                Vector3D<Half>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="float"/>.
@@ -368,10 +412,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="float"/> matrix.</returns>
         public static explicit operator Matrix4X3<float>(Matrix4X3<T> from) =>
-            new(Vector3D<float>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<float>.CreateTruncating(from.Row1),
                 Vector3D<float>.CreateTruncating(from.Row2),
                 Vector3D<float>.CreateTruncating(from.Row3),
-                Vector3D<float>.CreateTruncating(from.Row4));
+                Vector3D<float>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="float"/>.
@@ -379,10 +425,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="float"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<float>(Matrix4X3<T> from) =>
-            new(Vector3D<float>.CreateChecked(from.Row1),
+            new(
+                Vector3D<float>.CreateChecked(from.Row1),
                 Vector3D<float>.CreateChecked(from.Row2),
                 Vector3D<float>.CreateChecked(from.Row3),
-                Vector3D<float>.CreateChecked(from.Row4));
+                Vector3D<float>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="double"/>.
@@ -390,10 +438,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="double"/> matrix.</returns>
         public static explicit operator Matrix4X3<double>(Matrix4X3<T> from) =>
-            new(Vector3D<double>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<double>.CreateTruncating(from.Row1),
                 Vector3D<double>.CreateTruncating(from.Row2),
                 Vector3D<double>.CreateTruncating(from.Row3),
-                Vector3D<double>.CreateTruncating(from.Row4));
+                Vector3D<double>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="double"/>.
@@ -401,10 +451,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="double"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<double>(Matrix4X3<T> from) =>
-            new(Vector3D<double>.CreateChecked(from.Row1),
+            new(
+                Vector3D<double>.CreateChecked(from.Row1),
                 Vector3D<double>.CreateChecked(from.Row2),
                 Vector3D<double>.CreateChecked(from.Row3),
-                Vector3D<double>.CreateChecked(from.Row4));
+                Vector3D<double>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="decimal"/>.
@@ -412,10 +464,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="decimal"/> matrix.</returns>
         public static explicit operator Matrix4X3<decimal>(Matrix4X3<T> from) =>
-            new(Vector3D<decimal>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<decimal>.CreateTruncating(from.Row1),
                 Vector3D<decimal>.CreateTruncating(from.Row2),
                 Vector3D<decimal>.CreateTruncating(from.Row3),
-                Vector3D<decimal>.CreateTruncating(from.Row4));
+                Vector3D<decimal>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="decimal"/>.
@@ -423,10 +477,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="decimal"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<decimal>(Matrix4X3<T> from) =>
-            new(Vector3D<decimal>.CreateChecked(from.Row1),
+            new(
+                Vector3D<decimal>.CreateChecked(from.Row1),
                 Vector3D<decimal>.CreateChecked(from.Row2),
                 Vector3D<decimal>.CreateChecked(from.Row3),
-                Vector3D<decimal>.CreateChecked(from.Row4));
+                Vector3D<decimal>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="byte"/>.
@@ -434,10 +490,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="byte"/> matrix.</returns>
         public static explicit operator Matrix4X3<byte>(Matrix4X3<T> from) =>
-            new(Vector3D<byte>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<byte>.CreateTruncating(from.Row1),
                 Vector3D<byte>.CreateTruncating(from.Row2),
                 Vector3D<byte>.CreateTruncating(from.Row3),
-                Vector3D<byte>.CreateTruncating(from.Row4));
+                Vector3D<byte>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="byte"/>.
@@ -445,10 +503,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="byte"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<byte>(Matrix4X3<T> from) =>
-            new(Vector3D<byte>.CreateChecked(from.Row1),
+            new(
+                Vector3D<byte>.CreateChecked(from.Row1),
                 Vector3D<byte>.CreateChecked(from.Row2),
                 Vector3D<byte>.CreateChecked(from.Row3),
-                Vector3D<byte>.CreateChecked(from.Row4));
+                Vector3D<byte>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="short"/>.
@@ -456,10 +516,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="short"/> matrix.</returns>
         public static explicit operator Matrix4X3<short>(Matrix4X3<T> from) =>
-            new(Vector3D<short>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<short>.CreateTruncating(from.Row1),
                 Vector3D<short>.CreateTruncating(from.Row2),
                 Vector3D<short>.CreateTruncating(from.Row3),
-                Vector3D<short>.CreateTruncating(from.Row4));
+                Vector3D<short>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="short"/>.
@@ -467,10 +529,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="short"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<short>(Matrix4X3<T> from) =>
-            new(Vector3D<short>.CreateChecked(from.Row1),
+            new(
+                Vector3D<short>.CreateChecked(from.Row1),
                 Vector3D<short>.CreateChecked(from.Row2),
                 Vector3D<short>.CreateChecked(from.Row3),
-                Vector3D<short>.CreateChecked(from.Row4));
+                Vector3D<short>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="int"/>.
@@ -478,10 +542,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="int"/> matrix.</returns>
         public static explicit operator Matrix4X3<int>(Matrix4X3<T> from) =>
-            new(Vector3D<int>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<int>.CreateTruncating(from.Row1),
                 Vector3D<int>.CreateTruncating(from.Row2),
                 Vector3D<int>.CreateTruncating(from.Row3),
-                Vector3D<int>.CreateTruncating(from.Row4));
+                Vector3D<int>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="int"/>.
@@ -489,10 +555,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="int"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<int>(Matrix4X3<T> from) =>
-            new(Vector3D<int>.CreateChecked(from.Row1),
+            new(
+                Vector3D<int>.CreateChecked(from.Row1),
                 Vector3D<int>.CreateChecked(from.Row2),
                 Vector3D<int>.CreateChecked(from.Row3),
-                Vector3D<int>.CreateChecked(from.Row4));
+                Vector3D<int>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="long"/>.
@@ -500,10 +568,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="long"/> matrix.</returns>
         public static explicit operator Matrix4X3<long>(Matrix4X3<T> from) =>
-            new(Vector3D<long>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<long>.CreateTruncating(from.Row1),
                 Vector3D<long>.CreateTruncating(from.Row2),
                 Vector3D<long>.CreateTruncating(from.Row3),
-                Vector3D<long>.CreateTruncating(from.Row4));
+                Vector3D<long>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="long"/>.
@@ -511,10 +581,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="long"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<long>(Matrix4X3<T> from) =>
-            new(Vector3D<long>.CreateChecked(from.Row1),
+            new(
+                Vector3D<long>.CreateChecked(from.Row1),
                 Vector3D<long>.CreateChecked(from.Row2),
                 Vector3D<long>.CreateChecked(from.Row3),
-                Vector3D<long>.CreateChecked(from.Row4));
+                Vector3D<long>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="sbyte"/>.
@@ -522,10 +594,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="sbyte"/> matrix.</returns>
         public static explicit operator Matrix4X3<sbyte>(Matrix4X3<T> from) =>
-            new(Vector3D<sbyte>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<sbyte>.CreateTruncating(from.Row1),
                 Vector3D<sbyte>.CreateTruncating(from.Row2),
                 Vector3D<sbyte>.CreateTruncating(from.Row3),
-                Vector3D<sbyte>.CreateTruncating(from.Row4));
+                Vector3D<sbyte>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="sbyte"/>.
@@ -533,10 +607,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="sbyte"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<sbyte>(Matrix4X3<T> from) =>
-            new(Vector3D<sbyte>.CreateChecked(from.Row1),
+            new(
+                Vector3D<sbyte>.CreateChecked(from.Row1),
                 Vector3D<sbyte>.CreateChecked(from.Row2),
                 Vector3D<sbyte>.CreateChecked(from.Row3),
-                Vector3D<sbyte>.CreateChecked(from.Row4));
+                Vector3D<sbyte>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="ushort"/>.
@@ -544,10 +620,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="ushort"/> matrix.</returns>
         public static explicit operator Matrix4X3<ushort>(Matrix4X3<T> from) =>
-            new(Vector3D<ushort>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<ushort>.CreateTruncating(from.Row1),
                 Vector3D<ushort>.CreateTruncating(from.Row2),
                 Vector3D<ushort>.CreateTruncating(from.Row3),
-                Vector3D<ushort>.CreateTruncating(from.Row4));
+                Vector3D<ushort>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="ushort"/>.
@@ -555,10 +633,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="ushort"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<ushort>(Matrix4X3<T> from) =>
-            new(Vector3D<ushort>.CreateChecked(from.Row1),
+            new(
+                Vector3D<ushort>.CreateChecked(from.Row1),
                 Vector3D<ushort>.CreateChecked(from.Row2),
                 Vector3D<ushort>.CreateChecked(from.Row3),
-                Vector3D<ushort>.CreateChecked(from.Row4));
+                Vector3D<ushort>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="uint"/>.
@@ -566,10 +646,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="uint"/> matrix.</returns>
         public static explicit operator Matrix4X3<uint>(Matrix4X3<T> from) =>
-            new(Vector3D<uint>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<uint>.CreateTruncating(from.Row1),
                 Vector3D<uint>.CreateTruncating(from.Row2),
                 Vector3D<uint>.CreateTruncating(from.Row3),
-                Vector3D<uint>.CreateTruncating(from.Row4));
+                Vector3D<uint>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="uint"/>.
@@ -577,10 +659,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="uint"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<uint>(Matrix4X3<T> from) =>
-            new(Vector3D<uint>.CreateChecked(from.Row1),
+            new(
+                Vector3D<uint>.CreateChecked(from.Row1),
                 Vector3D<uint>.CreateChecked(from.Row2),
                 Vector3D<uint>.CreateChecked(from.Row3),
-                Vector3D<uint>.CreateChecked(from.Row4));
+                Vector3D<uint>.CreateChecked(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="ulong"/>.
@@ -588,10 +672,12 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="ulong"/> matrix.</returns>
         public static explicit operator Matrix4X3<ulong>(Matrix4X3<T> from) =>
-            new(Vector3D<ulong>.CreateTruncating(from.Row1),
+            new(
+                Vector3D<ulong>.CreateTruncating(from.Row1),
                 Vector3D<ulong>.CreateTruncating(from.Row2),
                 Vector3D<ulong>.CreateTruncating(from.Row3),
-                Vector3D<ulong>.CreateTruncating(from.Row4));
+                Vector3D<ulong>.CreateTruncating(from.Row4)
+            );
 
         /// <summary>
         /// Converts a matrix of <typeparamref name="T"/> into one with an underlying type of <see cref="ulong"/>.
@@ -599,9 +685,11 @@ namespace Silk.NET.Maths
         /// <param name="from">The source matrix.</param>
         /// <returns>The <see cref="ulong"/> matrix.</returns>
         public static explicit operator checked Matrix4X3<ulong>(Matrix4X3<T> from) =>
-            new(Vector3D<ulong>.CreateChecked(from.Row1),
+            new(
+                Vector3D<ulong>.CreateChecked(from.Row1),
                 Vector3D<ulong>.CreateChecked(from.Row2),
                 Vector3D<ulong>.CreateChecked(from.Row3),
-                Vector3D<ulong>.CreateChecked(from.Row4));
+                Vector3D<ulong>.CreateChecked(from.Row4)
+            );
     }
 }
