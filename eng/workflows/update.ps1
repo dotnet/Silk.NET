@@ -156,7 +156,6 @@ try {
 
   # Assimp
   if ($dependency -in @("all", "assimp")) {
-    # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/assimp"
     $versionFile = Join-Path $repoRoot "sources/Assimp/Native/version.txt"
     $defaultBranch = "main"
@@ -172,7 +171,6 @@ try {
 
   # OpenAL-Soft
   if ($dependency -in @("all", "openal-soft")) {
-    # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/openal-soft"
     $versionFile = Join-Path $repoRoot "sources/OpenAL/Soft.Native/version.txt"
     $defaultBranch = "master"
@@ -188,7 +186,6 @@ try {
 
   # SDL
   if ($dependency -in @("all", "sdl")) {
-    # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/sdl"
     $versionFile = Join-Path $repoRoot "sources/SDL/Native/version.txt"
     $defaultBranch = "main"
@@ -212,7 +209,6 @@ try {
 
   # SPIRV Cross
   if ($dependency -in @("all", "spirv", "spirv-cross")) {
-    # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-cross"
     $versionFile = Join-Path $repoRoot "sources/SPIRV/Cross.Native/version.txt"
     $defaultBranch = "main"
@@ -228,7 +224,6 @@ try {
 
   # SPIRV Headers
   if ($dependency -in @("all", "spirv", "spirv-headers")) {
-    # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-headers"
     $versionFile = $null
     $defaultBranch = "main"
@@ -244,7 +239,6 @@ try {
 
   # SPIRV Reflect
   if ($dependency -in @("all", "spirv", "spirv-reflect")) {
-    # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-reflect"
     $versionFile = Join-Path $repoRoot "sources/SPIRV/Reflect.Native/version.txt"
     $defaultBranch = "main"
@@ -260,7 +254,6 @@ try {
 
   # SPIRV Tools
   if ($dependency -in @("all", "spirv", "spirv-tools")) {
-    # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-tools"
     $versionFile = Join-Path $repoRoot "sources/SPIRV/Tools.Native/version.txt"
     $defaultBranch = "main"
