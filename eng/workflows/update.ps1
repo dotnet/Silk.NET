@@ -48,7 +48,7 @@ function Get-Version {
       Where-Object { $_ -match "^$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?$" } |
       ForEach-Object { @{
         match = $matches
-        commitDistance = git rev-list --count "$($matches.0)..HEAD"
+        commitDistance = [int](git rev-list --count "$($matches.0)..HEAD")
       } }
 
     $closestTag = $tags |
