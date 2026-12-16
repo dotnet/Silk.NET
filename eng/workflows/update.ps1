@@ -30,6 +30,34 @@ function Initialize-Submodule {
   }
 }
 
+# git for-each-ref --sort=-committerdate | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/vulkan-sdk-(?<version>.*)$" } | ForEach-Object { $matches } | Select-Object -first 1
+
+function Get-Version {
+  $submodulePath = $args[0]
+  $channels = $args[1]
+
+  foreach ($channel -in $channels) {
+
+  }
+
+  Push-Location $submodulePath
+  try {
+    $current = (git describe --tags) -match "vulkan-sdk-(?<version>[0-9.]+)(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?" | ForEach-Object { $matches } | Select-Object -first 1
+    $version = "$($current.version)"
+    if ("commit" -in $current.PSObject.Properties.Name) {
+      $version += "-$($current.commit)"
+    }
+
+    return $version
+  } finally {
+    Pop-Location
+  }
+}
+
+function Get-Latest {
+
+}
+
 Push-Location $repoRoot
 try {
   # Inputs
@@ -155,25 +183,30 @@ try {
     Initialize-Submodule $submodulePath
 
     # Update
-    Push-Location $submodulePath
-    try {
-      git fetch --tags
+    Get-Version $submodulePath @("") @("")
 
-      # Handles tagged releases and untagged commits
-      $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
-      if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
-        git fetch origin master
-        $latest = @(-split "FETCH_HEAD")
-      }
-
-      if ($latest.Count -gt 0 -and $latest[0]) {
-        git checkout $latest[0]
-        (git describe --tags --match "vulkan-sdk-[0-9]*").substring(11) -replace "-[0-9]+\-", "-" > $versionFile
-      }
-    } finally {
-      Pop-Location
-    }
-    git add $submodulePath $versionFile
+#
+#
+#     # Update
+#     Push-Location $submodulePath
+#     try {
+#       git fetch --tags
+#
+#       # Handles tagged releases and untagged commits
+#       $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
+#       if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
+#         git fetch origin master
+#         $latest = @(-split "FETCH_HEAD")
+#       }
+#
+#       if ($latest.Count -gt 0 -and $latest[0]) {
+#         git checkout $latest[0]
+#         (git describe --tags --match "vulkan-sdk-[0-9]*").substring(11) -replace "-[0-9]+\-", "-" > $versionFile
+#       }
+#     } finally {
+#       Pop-Location
+#     }
+#     git add $submodulePath $versionFile
   }
 
   # SPIRV Headers
