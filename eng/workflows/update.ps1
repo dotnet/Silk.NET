@@ -90,7 +90,7 @@ function Update-Submodule {
 
     # Write version
     $newVersion = Get-Version $channels
-    Write-Host "New version: $($previousVersion.version)"
+    Write-Host "New version: $($newVersion.version)"
     if ($versionFile) {
       $newVersion.version > $versionFile
     }
