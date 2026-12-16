@@ -65,7 +65,7 @@ function Get-Version {
       $version = "$($closestTag.match.version)"
       $isUntagged = -not ($closestTag.commitDistance -eq 0)
       if ($isUntagged) {
-        $version += "-$commit"
+        $version += ".$($closestTag.commitDistance)-$commit"
       }
       $version += $suffix
 
