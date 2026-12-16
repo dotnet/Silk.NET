@@ -1,8 +1,8 @@
-@namespace GenerateMatrixMath
+@namespace Silk.NET.Maths.Generator
 @encode Encode
 @using System.Reflection
 @using System.Runtime.InteropServices
-@using GenerateMatrixMath.Model
+@using Silk.NET.Maths.Generator.Model
 @model Vector
 {{
     var size = model.Size;
@@ -286,20 +286,20 @@ namespace Silk.NET.Maths
                 {{/each}});
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.SinCos(TSelf)"/> to the provided arguments.</summary>
-        /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
+        /// <param name="x">A vector whose members will be provided for <paramref name="x"/>.</param>
         public static ({{@Name thisType}}<T> Sin, {{@Name thisType}}<T> Cos) SinCos<T>({{@Name thisType}}<T> x)
             where T : ITrigonometricFunctions<T> =>
             (new({{each f in fields}}T.Sin(x.{{= f}}){{delimit}}, {{/each}}), new({{each f in fields}}T.Cos(x.{{= f}}){{delimit}}, {{/each}}));
 
         /// <summary>Applies <see cref="ITrigonometricFunctions{TSelf}.SinCosPi(TSelf)"/> to the provided arguments.</summary>
-        /// <param name="x">A vector whose members will be provided for <parameref name="x"/>.</param>
+        /// <param name="x">A vector whose members will be provided for <paramref name="x"/>.</param>
         public static ({{@Name thisType}}<T> SinPi, {{@Name thisType}}<T> CosPi) SinCosPi<T>({{@Name thisType}}<T> x)
             where T : ITrigonometricFunctions<T> =>
             (new({{each f in fields}}T.SinPi(x.{{= f}}){{delimit}}, {{/each}}), new({{each f in fields}}T.CosPi(x.{{= f}}){{delimit}}, {{/each}}));
 
         /// <summary>Applies <see cref="IBinaryInteger{TSelf}.DivRem(TSelf, TSelf)"/> to the provided arguments.</summary>
-        /// <param name="left">A vector whose members will be provided for <parameref name="left"/>.</param>
-        /// <param name="right">A vector whose members will be provided for <parameref name="right"/>.</param>
+        /// <param name="left">A vector whose members will be provided for <paramref name="left"/>.</param>
+        /// <param name="right">A vector whose members will be provided for <paramref name="right"/>.</param>
         public static ({{@Name thisType}}<T> Quotient, {{@Name thisType}}<T> Remainder) DivRem<T>({{@Name thisType}}<T> left, {{@Name thisType}}<T> right)
             where T : IBinaryInteger<T>
         {
@@ -357,9 +357,9 @@ namespace Silk.NET.Maths
                 /// <summary>Applies <see cref="{{= Encode(inter).Replace('<', '{').Replace('>', '}')}}.{{= name}}({{each a in arguments}}{{= Encode(a.Type).Replace('<', '{').Replace('>', '}')}}{{delimit}}, {{/each}})"/> to the provided arguments.</summary>
                 {{each a in arguments}}
                     {{if a.Memberwise}}
-                        /// <param name="{{= a.Name}}">A vector whose members will be provided for <parameref name="{{= a.Name}}"/>.</param>
+                        /// <param name="{{= a.Name}}">A vector whose members will be provided for <paramref name="{{= a.Name}}"/>.</param>
                     {{else}}
-                        /// <param name="{{= a.Name}}">A single value provided for <parameref name="{{= a.Name}}"/>.</param>
+                        /// <param name="{{= a.Name}}">A single value provided for <paramref name="{{= a.Name}}"/>.</param>
                     {{/if}}
                 {{/each}}
                 public static {{@Name thisType}}<{{: returnType}}> {{= name}}<{{= t}}>({{each a in arguments}}{{wrapif a.Memberwise}}{{@Name thisType}}<{{body}}{{: a.Type}}{{/body}}>{{/wrapif}} {{= a.Name}}{{delimit}}, {{/each}})

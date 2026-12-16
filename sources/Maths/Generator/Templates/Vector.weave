@@ -1,7 +1,7 @@
-@namespace GenerateMatrixMath
+@namespace Silk.NET.Maths.Generator
 @encode Encode
 @using System.Reflection
-@using GenerateMatrixMath.Model
+@using Silk.NET.Maths.Generator.Model
 @model Vector
 {{
     var size = model.Size;

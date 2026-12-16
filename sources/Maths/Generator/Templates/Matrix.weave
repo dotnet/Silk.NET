@@ -1,5 +1,5 @@
-@namespace GenerateMatrixMath
-@using GenerateMatrixMath.Model
+@namespace Silk.NET.Maths.Generator
+@using Silk.NET.Maths.Generator.Model
 @model Matrix
 {{
     var size = model.Size;
