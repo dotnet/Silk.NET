@@ -175,7 +175,7 @@ try {
     # Config
     $submodulePath = Join-Path $repoRoot "eng/submodules/openal-soft"
     $versionFile = Join-Path $repoRoot "sources/OpenAL/Soft.Native/version.txt"
-    $defaultBranch = "main"
+    $defaultBranch = "master"
     $channels = [ordered]@{
       release = @{
         regex = "(?<version>[0-9.]+)"
