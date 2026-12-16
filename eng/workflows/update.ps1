@@ -164,15 +164,15 @@ try {
     $defaultBranch = "main"
     $channels = [ordered]@{
       release = @{
-        regex = "release-(?<version>[0-9.]+)"
+        regex = "release-(?<version>3\.[0-9.]+)"
         suffix = ""
       }
       prerelease = @{
-        regex = "prerelease-(?<version>[0-9.]+)"
+        regex = "prerelease-(?<version>3\.[0-9.]+)"
         suffix = "-prerelease"
       }
       preview = @{
-        regex = "preview-(?<version>[0-9.]+)"
+        regex = "preview-(?<version>3\.[0-9.]+)"
         suffix = "-preview"
       }
     }
