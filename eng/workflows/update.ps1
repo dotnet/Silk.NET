@@ -4,7 +4,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 Set-StrictMode -Version Latest
 
 # Config
-$repoRoot = "$PSScriptRoot../../.."
+$repoRoot = Resolve-Path (Join-Path $PSScriptRoot "../..")
 $supportedDependencies = @(
   "all",
 
@@ -120,8 +120,8 @@ try {
   # Assimp
   if ($dependency -in @("all", "assimp")) {
     # Config
-    $submodulePath = "$repoRoot/eng/submodules/assimp"
-    $versionFile = "$repoRoot/sources/Assimp/Native/version.txt"
+    $submodulePath = Join-Path $repoRoot "eng/submodules/assimp"
+    $versionFile = Join-Path $repoRoot "sources/Assimp/Native/version.txt"
 
     # Submodule
     Initialize-Submodule $submodulePath
@@ -148,8 +148,8 @@ try {
   # OpenAL-Soft
   if ($dependency -in @("all", "openal-soft")) {
     # Config
-    $submodulePath = "$repoRoot/eng/submodules/openal-soft"
-    $versionFile = "$repoRoot/sources/OpenAL/Soft.Native/version.txt"
+    $submodulePath = Join-Path $repoRoot "eng/submodules/openal-soft"
+    $versionFile = Join-Path $repoRoot "sources/OpenAL/Soft.Native/version.txt"
 
     # Submodule
     Initialize-Submodule $submodulePath
@@ -176,8 +176,8 @@ try {
   # SDL
   if ($dependency -in @("all", "sdl")) {
     # Config
-    $submodulePath = "$repoRoot/eng/submodules/sdl"
-    $versionFile = "$repoRoot/sources/SDL/Native/version.txt"
+    $submodulePath = Join-Path $repoRoot "eng/submodules/sdl"
+    $versionFile = Join-Path $repoRoot "sources/SDL/Native/version.txt"
 
     # Submodule
     Initialize-Submodule $submodulePath
@@ -208,8 +208,8 @@ try {
   # SPIRV Cross
   if ($dependency -in @("all", "spirv", "spirv-cross")) {
     # Config
-    $submodulePath = "$repoRoot/eng/submodules/spirv-cross"
-    $versionFile = "$repoRoot/sources/SPIRV/Cross.Native/version.txt"
+    $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-cross"
+    $versionFile = Join-Path $repoRoot "sources/SPIRV/Cross.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
       "vulkan-sdk-(?<version>[0-9.]+)" = ""
@@ -221,7 +221,7 @@ try {
   # SPIRV Headers
   if ($dependency -in @("all", "spirv", "spirv-headers")) {
     # Config
-    $submodulePath = "$repoRoot/eng/submodules/spirv-headers"
+    $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-headers"
     $versionFile = $null
     $defaultBranch = "main"
     $channels = [ordered]@{
@@ -234,8 +234,8 @@ try {
   # SPIRV Reflect
   if ($dependency -in @("all", "spirv", "spirv-reflect")) {
     # Config
-    $submodulePath = "$repoRoot/eng/submodules/spirv-reflect"
-    $versionFile = "$repoRoot/sources/SPIRV/Reflect.Native/version.txt"
+    $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-reflect"
+    $versionFile = Join-Path $repoRoot "sources/SPIRV/Reflect.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
       "vulkan-sdk-(?<version>[0-9.]+)" = ""
@@ -247,8 +247,8 @@ try {
   # SPIRV Tools
   if ($dependency -in @("all", "spirv", "spirv-tools")) {
     # Config
-    $submodulePath = "$repoRoot/eng/submodules/spirv-tools"
-    $versionFile = "$repoRoot/sources/SPIRV/Tools.Native/version.txt"
+    $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-tools"
+    $versionFile = Join-Path $repoRoot "sources/SPIRV/Tools.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
       "vulkan-sdk-(?<version>[0-9.]+)" = ""
