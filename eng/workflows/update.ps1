@@ -36,8 +36,8 @@ function Get-Version {
   $channels = $args[0]
 
   foreach ($channel in $channels.GetEnumerator()) {
-    $regex = $channel.Key
-    $suffix = $channel.Value
+    $regex = $channel.Value.regex
+    $suffix = $channel.Value.suffix
 
     $current = (@(git describe --tags) + @(git tag --points-at HEAD)) | Where-Object { $_ -match "^$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?$" } | ForEach-Object { $matches } | Select-Object -first 1
     $version = "$($current.version)"
@@ -50,19 +50,20 @@ function Get-Version {
 
     return @{
       version = $version
-      channel = $isUntagged ? $null : $regex
+      channel = $isUntagged ? $null : $channel.Key
     }
   }
 }
 
 function Update-TrackedCommit {
-  $channel = $args[0]
-  $defaultBranch = $args[1]
+  $channels = $args[0]
+  $channel = $args[1]
+  $defaultBranch = $args[2]
 
   if ($channel -eq $null) {
     git checkout $(git rev-parse origin/$defaultBranch)
   } else {
-    $regex = $channel
+    $regex = $channels[$channel].regex
     $latest = (git for-each-ref --sort=-committerdate) | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/$regex$" } | ForEach-Object { $matches } | Select-Object -first 1
     git checkout $latest.commit
   }
@@ -84,10 +85,10 @@ function Update-Submodule {
     # Get channel
     $previousVersion = Get-Version $channels
     Write-Host "Previous version: $($previousVersion.version)"
-    Write-Host "Detected channel: $($previousVersion.channel)"
+    Write-Host "Detected channel: $($previousVersion.channel ? $previousVersion.channel : "<none>")"
 
     # Update
-    Update-TrackedCommit $previousVersion.channel $defaultBranch
+    Update-TrackedCommit $channels $previousVersion.channel $defaultBranch
 
     # Write version
     $newVersion = Get-Version $channels
@@ -130,7 +131,10 @@ try {
     $versionFile = Join-Path $repoRoot "sources/Assimp/Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
-      "v(?<version>[0-9.]+)" = ""
+      release = @{
+        regex = "v(?<version>[0-9.]+)"
+        suffix = ""
+      }
     }
 
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
@@ -143,7 +147,10 @@ try {
     $versionFile = Join-Path $repoRoot "sources/OpenAL/Soft.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
-      "(?<version>[0-9.]+)" = ""
+      release = @{
+        regex = "(?<version>[0-9.]+)"
+        suffix = ""
+      }
     }
 
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
@@ -156,9 +163,18 @@ try {
     $versionFile = Join-Path $repoRoot "sources/SDL/Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
-      "release-(?<version>[0-9.]+)" = ""
-      "prerelease-(?<version>[0-9.]+)" = "-prerelease"
-      "preview-(?<version>[0-9.]+)" = "-preview"
+      release = @{
+        regex = "release-(?<version>[0-9.]+)"
+        suffix = ""
+      }
+      prerelease = @{
+        regex = "prerelease-(?<version>[0-9.]+)"
+        suffix = "-prerelease"
+      }
+      preview = @{
+        regex = "preview-(?<version>[0-9.]+)"
+        suffix = "-preview"
+      }
     }
 
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
@@ -171,7 +187,10 @@ try {
     $versionFile = Join-Path $repoRoot "sources/SPIRV/Cross.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
-      "vulkan-sdk-(?<version>[0-9.]+)" = ""
+      release = @{
+        regex = "vulkan-sdk-(?<version>[0-9.]+)"
+        suffix = ""
+      }
     }
 
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
@@ -184,7 +203,10 @@ try {
     $versionFile = $null
     $defaultBranch = "main"
     $channels = [ordered]@{
-      "vulkan-sdk-(?<version>[0-9.]+)" = ""
+      release = @{
+        regex = "vulkan-sdk-(?<version>[0-9.]+)"
+        suffix = ""
+      }
     }
 
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
@@ -197,7 +219,10 @@ try {
     $versionFile = Join-Path $repoRoot "sources/SPIRV/Reflect.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
-      "vulkan-sdk-(?<version>[0-9.]+)" = ""
+      release = @{
+        regex = "vulkan-sdk-(?<version>[0-9.]+)"
+        suffix = ""
+      }
     }
 
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
@@ -210,7 +235,10 @@ try {
     $versionFile = Join-Path $repoRoot "sources/SPIRV/Tools.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
-      "vulkan-sdk-(?<version>[0-9.]+)" = ""
+      release = @{
+        regex = "vulkan-sdk-(?<version>[0-9.]+)"
+        suffix = ""
+      }
     }
 
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
