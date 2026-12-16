@@ -78,16 +78,19 @@ function Update-Submodule {
   Push-Location $submodulePath
   try {
     # Submodule
+    Write-Host "Updating submodule: $submodulePath"
     Initialize-Submodule $submodulePath
 
     # Get channel
     $currentVersion = Get-Version $channels
+    Write-Host "Current version: $($currentVersion.version)"
 
     # Update
     Update-TrackedCommit $currentVersion.channel $defaultBranch
 
     # Write version
     $newVersion = Get-Version $channels
+    Write-Host "New version: $($currentVersion.version)"
     if ($versionFile) {
       $newVersion.version > $versionFile
     }
