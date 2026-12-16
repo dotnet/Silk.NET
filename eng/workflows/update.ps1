@@ -33,27 +33,21 @@ function Initialize-Submodule {
 # git for-each-ref --sort=-committerdate | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/vulkan-sdk-(?<version>.*)$" } | ForEach-Object { $matches } | Select-Object -first 1
 
 function Get-Version {
-  $submodulePath = $args[0]
-  $channels = $args[1]
+  $channels = $args[0]
 
-  Push-Location $submodulePath
-  try {
-    $gitDescribe = (git describe --tags)
-    foreach ($channel in $channels.GetEnumerator()) {
-      $regex = $channel.Key
-      $suffix = $channel.Value
+  $gitDescribe = (git describe --tags)
+  foreach ($channel in $channels.GetEnumerator()) {
+    $regex = $channel.Key
+    $suffix = $channel.Value
 
-      $current = (git describe --tags) -match "$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?" | ForEach-Object { $matches } | Select-Object -first 1
-      $version = "$($current.version)"
-      if ("commit" -in $current.PSObject.Properties.Name) {
-        $version += "-$($current.commit)"
-      }
-      $version += $suffix
-
-      return $version
+    $current = (git describe --tags) -match "$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?" | ForEach-Object { $matches } | Select-Object -first 1
+    $version = "$($current.version)"
+    if ("commit" -in $current.PSObject.Properties.Name) {
+      $version += "-$($current.commit)"
     }
-  } finally {
-    Pop-Location
+    $version += $suffix
+
+    return $version
   }
 }
 
@@ -185,11 +179,17 @@ try {
       "vulkan-sdk-(?<version>[0-9.]+)" = ""
     }
 
-    # Submodule
-    Initialize-Submodule $submodulePath
+    Push-Location $submodulePath
+    try {
+      # Submodule
+      Initialize-Submodule $submodulePath
 
-    # Update
-    Get-Version $submodulePath $channels
+      # Update
+      git fetch --tags
+      $currentVersion = Get-Version $channels
+    } finally {
+      Pop-Location
+    }
 
 #
 #
