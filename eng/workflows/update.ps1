@@ -259,9 +259,3 @@ try {
 } finally {
   Pop-Location
 }
-
-# TODO: Probably add utility functions for:
-# 1. Getting the current version (from the tracked commit, not the version file since the version file doesn't always exist)
-#    - This should take a list of regexes to match on. The regex should have a (?<Version>) capture group.
-# 2. Updating to the next valid version
-# 3. Writing to the version file, if specified.
