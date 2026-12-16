@@ -98,6 +98,11 @@ function Update-Submodule {
   } finally {
     Pop-Location
   }
+
+  git add $submodulePath
+  if ($versionFile) {
+    git add $versionFile
+  }
 }
 
 Push-Location $repoRoot
