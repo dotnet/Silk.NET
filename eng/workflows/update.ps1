@@ -35,7 +35,6 @@ function Initialize-Submodule {
 function Get-Version {
   $channels = $args[0]
 
-  $gitDescribe = (git describe --tags)
   foreach ($channel in $channels.GetEnumerator()) {
     $regex = $channel.Key
     $suffix = $channel.Value
