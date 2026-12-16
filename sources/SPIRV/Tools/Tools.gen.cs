@@ -25,7 +25,7 @@ partial class Tools(INativeContext nativeContext) : IDisposable
         public static void MakeCurrent(ITools ctx) => Underlying.Value = ctx;
     }
 
-    private readonly unsafe void*[] _slots = new void*[67];
+    private readonly unsafe void*[] _slots = new void*[71];
     public static ITools Instance { get; } = new StaticWrapper<DllImport>();
 
     public static ITools Create() => Instance;

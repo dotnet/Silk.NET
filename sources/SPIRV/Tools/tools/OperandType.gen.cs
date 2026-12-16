@@ -331,6 +331,9 @@ public enum OperandType
     [NativeName("SPV_OPERAND_TYPE_VARIABLE_CAPABILITY")]
     VariableCapability = 106,
 
+    [NativeName("SPV_OPERAND_TYPE_GATHER_MODES")]
+    GatherModes = 107,
+
     [NativeName("SPV_OPERAND_TYPE_NUM_OPERAND_TYPES")]
-    NumOperandTypes = 107,
+    NumOperandTypes = 108,
 }

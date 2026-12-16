@@ -30,4 +30,19 @@ public enum FpEncoding
 
     [NativeName("SPV_FP_ENCODING_FLOAT8_E5M2")]
     Float8E5M2 = 6,
+
+    [NativeName("SPV_FP_ENCODING_FLOAT6_E2M3")]
+    Float6E2M3 = 7,
+
+    [NativeName("SPV_FP_ENCODING_FLOAT6_E3M2")]
+    Float6E3M2 = 8,
+
+    [NativeName("SPV_FP_ENCODING_FLOAT4_E2M1")]
+    Float4E2M1 = 9,
+
+    [NativeName("SPV_FP_ENCODING_FLOAT8_UNSIGNED_E8M0")]
+    Float8UnsignedE8M0 = 10,
+
+    [NativeName("SPV_FP_ENCODING_MXINT8")]
+    Mxint8 = 11,
 }

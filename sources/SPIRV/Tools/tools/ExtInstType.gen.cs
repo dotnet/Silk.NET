@@ -40,18 +40,27 @@ public enum ExtInstType
     [NativeName("SPV_EXT_INST_TYPE_NONSEMANTIC_CLSPVREFLECTION")]
     NonsemanticClspvreflection = 9,
 
+    [NativeName("SPV_EXT_INST_TYPE_NONSEMANTIC_GRAPH_DEBUGINFO")]
+    NonsemanticGraphDebuginfo = 10,
+
     [NativeName("SPV_EXT_INST_TYPE_NONSEMANTIC_SHADER_DEBUGINFO_100")]
-    NonsemanticShaderDebuginfo100 = 10,
+    NonsemanticShaderDebuginfo100 = 11,
 
     [NativeName("SPV_EXT_INST_TYPE_NONSEMANTIC_VKSPREFLECTION")]
-    NonsemanticVkspreflection = 11,
+    NonsemanticVkspreflection = 12,
 
     [NativeName("SPV_EXT_INST_TYPE_TOSA_001000_1")]
-    Tosa001000x1 = 12,
+    Tosa001000x1 = 13,
 
     [NativeName("SPV_EXT_INST_TYPE_ARM_MOTION_ENGINE_100")]
-    ArmMotionEngine100 = 13,
+    ArmMotionEngine100 = 14,
+
+    [NativeName("SPV_EXT_INST_TYPE_ARM_EXPERIMENTAL_ML_OPERATIONS")]
+    ArmExperimentalMlOperations = 15,
+
+    [NativeName("SPV_EXT_INST_TYPE_NONSEMANTIC_DEBUGPRINTF")]
+    NonsemanticDebugprintf = 16,
 
     [NativeName("SPV_EXT_INST_TYPE_NONSEMANTIC_UNKNOWN")]
-    NonsemanticUnknown = 14,
+    NonsemanticUnknown = 17,
 }

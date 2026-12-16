@@ -583,6 +583,14 @@ public unsafe partial interface ITools
             MaybeBool<byte> val
         );
 
+        [NativeName("spvValidatorOptionsSetBufferDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBufferDescriptorLayout")]
+        static abstract void ValidatorOptionsSetBufferDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        );
+
         [NativeName("spvValidatorOptionsSetFriendlyNames")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
         static abstract void ValidatorOptionsSetFriendlyNames(
@@ -595,6 +603,14 @@ public unsafe partial interface ITools
         static abstract void ValidatorOptionsSetFriendlyNames(
             ValidatorOptionsHandle options,
             MaybeBool<byte> val
+        );
+
+        [NativeName("spvValidatorOptionsSetImageDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetImageDescriptorLayout")]
+        static abstract void ValidatorOptionsSetImageDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
         );
 
         [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
@@ -639,6 +655,17 @@ public unsafe partial interface ITools
             MaybeBool<byte> val
         );
 
+        [NativeName("spvValidatorOptionsSetSamplerDescriptorLayout")]
+        [NativeFunction(
+            "spirv-tools",
+            EntryPoint = "spvValidatorOptionsSetSamplerDescriptorLayout"
+        )]
+        static abstract void ValidatorOptionsSetSamplerDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        );
+
         [NativeName("spvValidatorOptionsSetScalarBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
         static abstract void ValidatorOptionsSetScalarBlockLayout(
@@ -665,6 +692,14 @@ public unsafe partial interface ITools
         static abstract void ValidatorOptionsSetSkipBlockLayout(
             ValidatorOptionsHandle options,
             MaybeBool<byte> val
+        );
+
+        [NativeName("spvValidatorOptionsSetTensorDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetTensorDescriptorLayout")]
+        static abstract void ValidatorOptionsSetTensorDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
         );
 
         [NativeName("spvValidatorOptionsSetUniformBufferStandardLayout")]
@@ -1207,6 +1242,14 @@ public unsafe partial interface ITools
         MaybeBool<byte> val
     );
 
+    [NativeName("spvValidatorOptionsSetBufferDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBufferDescriptorLayout")]
+    void ValidatorOptionsSetBufferDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    );
+
     [NativeName("spvValidatorOptionsSetFriendlyNames")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
     void ValidatorOptionsSetFriendlyNames(ValidatorOptionsHandle options, byte val);
@@ -1214,6 +1257,14 @@ public unsafe partial interface ITools
     [NativeName("spvValidatorOptionsSetFriendlyNames")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
     void ValidatorOptionsSetFriendlyNames(ValidatorOptionsHandle options, MaybeBool<byte> val);
+
+    [NativeName("spvValidatorOptionsSetImageDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetImageDescriptorLayout")]
+    void ValidatorOptionsSetImageDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    );
 
     [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
@@ -1242,6 +1293,14 @@ public unsafe partial interface ITools
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxStoreStruct")]
     void ValidatorOptionsSetRelaxStoreStruct(ValidatorOptionsHandle options, MaybeBool<byte> val);
 
+    [NativeName("spvValidatorOptionsSetSamplerDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSamplerDescriptorLayout")]
+    void ValidatorOptionsSetSamplerDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    );
+
     [NativeName("spvValidatorOptionsSetScalarBlockLayout")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
     void ValidatorOptionsSetScalarBlockLayout(ValidatorOptionsHandle options, byte val);
@@ -1257,6 +1316,14 @@ public unsafe partial interface ITools
     [NativeName("spvValidatorOptionsSetSkipBlockLayout")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSkipBlockLayout")]
     void ValidatorOptionsSetSkipBlockLayout(ValidatorOptionsHandle options, MaybeBool<byte> val);
+
+    [NativeName("spvValidatorOptionsSetTensorDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetTensorDescriptorLayout")]
+    void ValidatorOptionsSetTensorDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    );
 
     [NativeName("spvValidatorOptionsSetUniformBufferStandardLayout")]
     [NativeFunction(

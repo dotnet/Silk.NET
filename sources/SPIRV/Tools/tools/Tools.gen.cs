@@ -920,6 +920,18 @@ public unsafe partial class Tools : ITools, ITools.Static
             MaybeBool<byte> val
         ) => ValidatorOptionsSetBeforeHlslLegalization(options, (byte)val);
 
+        [NativeName("spvValidatorOptionsSetBufferDescriptorLayout")]
+        [DllImport(
+            "spirv-tools",
+            ExactSpelling = true,
+            EntryPoint = "spvValidatorOptionsSetBufferDescriptorLayout"
+        )]
+        public static extern void ValidatorOptionsSetBufferDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        );
+
         [NativeName("spvValidatorOptionsSetFriendlyNames")]
         [DllImport(
             "spirv-tools",
@@ -937,6 +949,18 @@ public unsafe partial class Tools : ITools, ITools.Static
             ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetFriendlyNames(options, (byte)val);
+
+        [NativeName("spvValidatorOptionsSetImageDescriptorLayout")]
+        [DllImport(
+            "spirv-tools",
+            ExactSpelling = true,
+            EntryPoint = "spvValidatorOptionsSetImageDescriptorLayout"
+        )]
+        public static extern void ValidatorOptionsSetImageDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        );
 
         [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
         [DllImport(
@@ -992,6 +1016,18 @@ public unsafe partial class Tools : ITools, ITools.Static
             MaybeBool<byte> val
         ) => ValidatorOptionsSetRelaxStoreStruct(options, (byte)val);
 
+        [NativeName("spvValidatorOptionsSetSamplerDescriptorLayout")]
+        [DllImport(
+            "spirv-tools",
+            ExactSpelling = true,
+            EntryPoint = "spvValidatorOptionsSetSamplerDescriptorLayout"
+        )]
+        public static extern void ValidatorOptionsSetSamplerDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        );
+
         [NativeName("spvValidatorOptionsSetScalarBlockLayout")]
         [DllImport(
             "spirv-tools",
@@ -1027,6 +1063,18 @@ public unsafe partial class Tools : ITools, ITools.Static
             ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => ValidatorOptionsSetSkipBlockLayout(options, (byte)val);
+
+        [NativeName("spvValidatorOptionsSetTensorDescriptorLayout")]
+        [DllImport(
+            "spirv-tools",
+            ExactSpelling = true,
+            EntryPoint = "spvValidatorOptionsSetTensorDescriptorLayout"
+        )]
+        public static extern void ValidatorOptionsSetTensorDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        );
 
         [NativeName("spvValidatorOptionsSetUniformBufferStandardLayout")]
         [DllImport(
@@ -1956,6 +2004,17 @@ public unsafe partial class Tools : ITools, ITools.Static
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
+        [NativeName("spvValidatorOptionsSetBufferDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBufferDescriptorLayout")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void ValidatorOptionsSetBufferDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        ) => T.ValidatorOptionsSetBufferDescriptorLayout(options, size, alignment);
+
         [NativeName("spvValidatorOptionsSetFriendlyNames")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
         [MethodImpl(
@@ -1973,6 +2032,17 @@ public unsafe partial class Tools : ITools, ITools.Static
             ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetFriendlyNames(options, val);
+
+        [NativeName("spvValidatorOptionsSetImageDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetImageDescriptorLayout")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void ValidatorOptionsSetImageDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        ) => T.ValidatorOptionsSetImageDescriptorLayout(options, size, alignment);
 
         [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
@@ -2030,6 +2100,20 @@ public unsafe partial class Tools : ITools, ITools.Static
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
+        [NativeName("spvValidatorOptionsSetSamplerDescriptorLayout")]
+        [NativeFunction(
+            "spirv-tools",
+            EntryPoint = "spvValidatorOptionsSetSamplerDescriptorLayout"
+        )]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void ValidatorOptionsSetSamplerDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        ) => T.ValidatorOptionsSetSamplerDescriptorLayout(options, size, alignment);
+
         [NativeName("spvValidatorOptionsSetScalarBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
         [MethodImpl(
@@ -2067,6 +2151,17 @@ public unsafe partial class Tools : ITools, ITools.Static
             ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => T.ValidatorOptionsSetSkipBlockLayout(options, val);
+
+        [NativeName("spvValidatorOptionsSetTensorDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetTensorDescriptorLayout")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void ValidatorOptionsSetTensorDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        ) => T.ValidatorOptionsSetTensorDescriptorLayout(options, size, alignment);
 
         [NativeName("spvValidatorOptionsSetUniformBufferStandardLayout")]
         [NativeFunction(
@@ -3211,6 +3306,17 @@ public unsafe partial class Tools : ITools, ITools.Static
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
+        [NativeName("spvValidatorOptionsSetBufferDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBufferDescriptorLayout")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static void ValidatorOptionsSetBufferDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        ) => Underlying.Value!.ValidatorOptionsSetBufferDescriptorLayout(options, size, alignment);
+
         [NativeName("spvValidatorOptionsSetFriendlyNames")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
         [MethodImpl(
@@ -3230,6 +3336,17 @@ public unsafe partial class Tools : ITools, ITools.Static
             ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetFriendlyNames(options, val);
+
+        [NativeName("spvValidatorOptionsSetImageDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetImageDescriptorLayout")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static void ValidatorOptionsSetImageDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        ) => Underlying.Value!.ValidatorOptionsSetImageDescriptorLayout(options, size, alignment);
 
         [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
@@ -3291,6 +3408,20 @@ public unsafe partial class Tools : ITools, ITools.Static
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
+        [NativeName("spvValidatorOptionsSetSamplerDescriptorLayout")]
+        [NativeFunction(
+            "spirv-tools",
+            EntryPoint = "spvValidatorOptionsSetSamplerDescriptorLayout"
+        )]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static void ValidatorOptionsSetSamplerDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        ) => Underlying.Value!.ValidatorOptionsSetSamplerDescriptorLayout(options, size, alignment);
+
         [NativeName("spvValidatorOptionsSetScalarBlockLayout")]
         [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
         [MethodImpl(
@@ -3330,6 +3461,17 @@ public unsafe partial class Tools : ITools, ITools.Static
             ValidatorOptionsHandle options,
             MaybeBool<byte> val
         ) => Underlying.Value!.ValidatorOptionsSetSkipBlockLayout(options, val);
+
+        [NativeName("spvValidatorOptionsSetTensorDescriptorLayout")]
+        [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetTensorDescriptorLayout")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static void ValidatorOptionsSetTensorDescriptorLayout(
+            ValidatorOptionsHandle options,
+            uint size,
+            uint alignment
+        ) => Underlying.Value!.ValidatorOptionsSetTensorDescriptorLayout(options, size, alignment);
 
         [NativeName("spvValidatorOptionsSetUniformBufferStandardLayout")]
         [NativeFunction(
@@ -5444,15 +5586,43 @@ public unsafe partial class Tools : ITools, ITools.Static
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetBeforeHlslLegalization(options, val);
 
+    [NativeName("spvValidatorOptionsSetBufferDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBufferDescriptorLayout")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    void ITools.ValidatorOptionsSetBufferDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    ) =>
+        (
+            (delegate* unmanaged<ValidatorOptionsHandle, uint, uint, void>)(
+                _slots[58] is not null and var loadedFnPtr
+                    ? loadedFnPtr
+                    : _slots[58] = nativeContext.LoadFunction(
+                        "spvValidatorOptionsSetBufferDescriptorLayout",
+                        "spirv-tools"
+                    )
+            )
+        )(options, size, alignment);
+
+    [NativeName("spvValidatorOptionsSetBufferDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetBufferDescriptorLayout")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static void ValidatorOptionsSetBufferDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    ) => DllImport.ValidatorOptionsSetBufferDescriptorLayout(options, size, alignment);
+
     [NativeName("spvValidatorOptionsSetFriendlyNames")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetFriendlyNames")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetFriendlyNames(ValidatorOptionsHandle options, byte val) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
-                _slots[58] is not null and var loadedFnPtr
+                _slots[59] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[58] = nativeContext.LoadFunction(
+                    : _slots[59] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetFriendlyNames",
                         "spirv-tools"
                     )
@@ -5481,15 +5651,43 @@ public unsafe partial class Tools : ITools, ITools.Static
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetFriendlyNames(options, val);
 
+    [NativeName("spvValidatorOptionsSetImageDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetImageDescriptorLayout")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    void ITools.ValidatorOptionsSetImageDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    ) =>
+        (
+            (delegate* unmanaged<ValidatorOptionsHandle, uint, uint, void>)(
+                _slots[60] is not null and var loadedFnPtr
+                    ? loadedFnPtr
+                    : _slots[60] = nativeContext.LoadFunction(
+                        "spvValidatorOptionsSetImageDescriptorLayout",
+                        "spirv-tools"
+                    )
+            )
+        )(options, size, alignment);
+
+    [NativeName("spvValidatorOptionsSetImageDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetImageDescriptorLayout")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static void ValidatorOptionsSetImageDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    ) => DllImport.ValidatorOptionsSetImageDescriptorLayout(options, size, alignment);
+
     [NativeName("spvValidatorOptionsSetRelaxBlockLayout")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetRelaxBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetRelaxBlockLayout(ValidatorOptionsHandle options, byte val) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
-                _slots[59] is not null and var loadedFnPtr
+                _slots[61] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[59] = nativeContext.LoadFunction(
+                    : _slots[61] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetRelaxBlockLayout",
                         "spirv-tools"
                     )
@@ -5526,9 +5724,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     void ITools.ValidatorOptionsSetRelaxLogicalPointer(ValidatorOptionsHandle options, byte val) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
-                _slots[60] is not null and var loadedFnPtr
+                _slots[62] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[60] = nativeContext.LoadFunction(
+                    : _slots[62] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetRelaxLogicalPointer",
                         "spirv-tools"
                     )
@@ -5565,9 +5763,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     void ITools.ValidatorOptionsSetRelaxStoreStruct(ValidatorOptionsHandle options, byte val) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
-                _slots[61] is not null and var loadedFnPtr
+                _slots[63] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[61] = nativeContext.LoadFunction(
+                    : _slots[63] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetRelaxStoreStruct",
                         "spirv-tools"
                     )
@@ -5598,15 +5796,43 @@ public unsafe partial class Tools : ITools, ITools.Static
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetRelaxStoreStruct(options, val);
 
+    [NativeName("spvValidatorOptionsSetSamplerDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSamplerDescriptorLayout")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    void ITools.ValidatorOptionsSetSamplerDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    ) =>
+        (
+            (delegate* unmanaged<ValidatorOptionsHandle, uint, uint, void>)(
+                _slots[64] is not null and var loadedFnPtr
+                    ? loadedFnPtr
+                    : _slots[64] = nativeContext.LoadFunction(
+                        "spvValidatorOptionsSetSamplerDescriptorLayout",
+                        "spirv-tools"
+                    )
+            )
+        )(options, size, alignment);
+
+    [NativeName("spvValidatorOptionsSetSamplerDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetSamplerDescriptorLayout")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static void ValidatorOptionsSetSamplerDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    ) => DllImport.ValidatorOptionsSetSamplerDescriptorLayout(options, size, alignment);
+
     [NativeName("spvValidatorOptionsSetScalarBlockLayout")]
     [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetScalarBlockLayout")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void ITools.ValidatorOptionsSetScalarBlockLayout(ValidatorOptionsHandle options, byte val) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
-                _slots[62] is not null and var loadedFnPtr
+                _slots[65] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[62] = nativeContext.LoadFunction(
+                    : _slots[65] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetScalarBlockLayout",
                         "spirv-tools"
                     )
@@ -5643,9 +5869,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     void ITools.ValidatorOptionsSetSkipBlockLayout(ValidatorOptionsHandle options, byte val) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
-                _slots[63] is not null and var loadedFnPtr
+                _slots[66] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[63] = nativeContext.LoadFunction(
+                    : _slots[66] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetSkipBlockLayout",
                         "spirv-tools"
                     )
@@ -5676,6 +5902,34 @@ public unsafe partial class Tools : ITools, ITools.Static
         MaybeBool<byte> val
     ) => DllImport.ValidatorOptionsSetSkipBlockLayout(options, val);
 
+    [NativeName("spvValidatorOptionsSetTensorDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetTensorDescriptorLayout")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    void ITools.ValidatorOptionsSetTensorDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    ) =>
+        (
+            (delegate* unmanaged<ValidatorOptionsHandle, uint, uint, void>)(
+                _slots[67] is not null and var loadedFnPtr
+                    ? loadedFnPtr
+                    : _slots[67] = nativeContext.LoadFunction(
+                        "spvValidatorOptionsSetTensorDescriptorLayout",
+                        "spirv-tools"
+                    )
+            )
+        )(options, size, alignment);
+
+    [NativeName("spvValidatorOptionsSetTensorDescriptorLayout")]
+    [NativeFunction("spirv-tools", EntryPoint = "spvValidatorOptionsSetTensorDescriptorLayout")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static void ValidatorOptionsSetTensorDescriptorLayout(
+        ValidatorOptionsHandle options,
+        uint size,
+        uint alignment
+    ) => DllImport.ValidatorOptionsSetTensorDescriptorLayout(options, size, alignment);
+
     [NativeName("spvValidatorOptionsSetUniformBufferStandardLayout")]
     [NativeFunction(
         "spirv-tools",
@@ -5688,9 +5942,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     ) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
-                _slots[64] is not null and var loadedFnPtr
+                _slots[68] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[64] = nativeContext.LoadFunction(
+                    : _slots[68] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetUniformBufferStandardLayout",
                         "spirv-tools"
                     )
@@ -5740,9 +5994,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     ) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, ValidatorLimit, uint, void>)(
-                _slots[65] is not null and var loadedFnPtr
+                _slots[69] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[65] = nativeContext.LoadFunction(
+                    : _slots[69] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetUniversalLimit",
                         "spirv-tools"
                     )
@@ -5767,9 +6021,9 @@ public unsafe partial class Tools : ITools, ITools.Static
     ) =>
         (
             (delegate* unmanaged<ValidatorOptionsHandle, byte, void>)(
-                _slots[66] is not null and var loadedFnPtr
+                _slots[70] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[66] = nativeContext.LoadFunction(
+                    : _slots[70] = nativeContext.LoadFunction(
                         "spvValidatorOptionsSetWorkgroupScalarBlockLayout",
                         "spirv-tools"
                     )
