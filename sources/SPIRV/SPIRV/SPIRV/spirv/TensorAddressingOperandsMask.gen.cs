@@ -8,14 +8,18 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.SPIRV;
 
 [NativeName("SpvTensorAddressingOperandsMask_")]
+[Flags]
 public enum TensorAddressingOperandsMask
 {
     [NativeName("SpvTensorAddressingOperandsMaskNone")]
-    None = 0,
+    None = 0x0,
 
     [NativeName("SpvTensorAddressingOperandsTensorViewMask")]
-    TensorView = 1,
+    TensorView = 0x1,
 
     [NativeName("SpvTensorAddressingOperandsDecodeFuncMask")]
-    DecodeFunc = 2,
+    DecodeFunc = 0x2,
+
+    [NativeName("SpvTensorAddressingOperandsDecodeVectorFuncMask")]
+    DecodeVectorFunc = 0x4,
 }

@@ -49,4 +49,7 @@ public enum RayFlagsMask
 
     [NativeName("SpvRayFlagsForceOpacityMicromap2StateEXTMask")]
     ForceOpacityMicromap2StateEXT = 0x400,
+
+    [NativeName("SpvRayFlagsForceOpacityMicromap2StateKHRMask")]
+    ForceOpacityMicromap2StateKHR = 0x400,
 }

@@ -100,4 +100,7 @@ public enum LoopControlMask
 
     [NativeName("SpvLoopControlMaxReinvocationDelayINTELMask")]
     MaxReinvocationDelayINTEL = 0x2000000,
+
+    [NativeName("SpvLoopControlMultipleWaitQueuesQCOMMask")]
+    MultipleWaitQueuesQCOM = 0x10000000,
 }

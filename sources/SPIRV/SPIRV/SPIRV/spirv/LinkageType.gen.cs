@@ -18,4 +18,7 @@ public enum LinkageType
 
     [NativeName("SpvLinkageTypeLinkOnceODR")]
     LinkOnceOdr = 2,
+
+    [NativeName("SpvLinkageTypeWeakAMD")]
+    WeakAMD = 3,
 }

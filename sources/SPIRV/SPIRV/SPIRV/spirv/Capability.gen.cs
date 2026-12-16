@@ -253,6 +253,21 @@ public enum Capability
     [NativeName("SpvCapabilityFloat8CooperativeMatrixEXT")]
     Float8CooperativeMatrixEXT = 4213,
 
+    [NativeName("SpvCapabilityFloat6EXT")]
+    Float6EXT = 4228,
+
+    [NativeName("SpvCapabilityFloat4EXT")]
+    Float4EXT = 4229,
+
+    [NativeName("SpvCapabilityFloat8UnsignedE8M0EXT")]
+    Float8UnsignedE8M0EXT = 4230,
+
+    [NativeName("SpvCapabilityMXInt8EXT")]
+    MXInt8EXT = 4231,
+
+    [NativeName("SpvCapabilityBitcastExtractEXT")]
+    BitcastExtractEXT = 4232,
+
     [NativeName("SpvCapabilityFragmentShadingRateKHR")]
     FragmentShadingRateKHR = 4422,
 
@@ -367,6 +382,21 @@ public enum Capability
     [NativeName("SpvCapabilityTextureBlockMatch2QCOM")]
     TextureBlockMatch2QCOM = 4498,
 
+    [NativeName("SpvCapabilityBFloat16MulAddQCOM")]
+    BFloat16MulAddQCOM = 4504,
+
+    [NativeName("SpvCapabilitySubgroupSizeQCOM")]
+    SubgroupSizeQCOM = 4506,
+
+    [NativeName("SpvCapabilityMultipleWaitQueuesQCOM")]
+    MultipleWaitQueuesQCOM = 4539,
+
+    [NativeName("SpvCapabilityImageGatherLinearQCOM")]
+    ImageGatherLinearQCOM = 4543,
+
+    [NativeName("SpvCapabilityImageGatherExtendedModesQCOM")]
+    ImageGatherExtendedModesQCOM = 4544,
+
     [NativeName("SpvCapabilityFloat16ImageAMD")]
     Float16ImageAMD = 5008,
 
@@ -420,6 +450,15 @@ public enum Capability
 
     [NativeName("SpvCapabilityPoisonFreezeKHR")]
     PoisonFreezeKHR = 5156,
+
+    [NativeName("SpvCapabilityWeakLinkageAMD")]
+    WeakLinkageAMD = 5181,
+
+    [NativeName("SpvCapabilityRayTracingMultiLevelAccelerationStructureAMDX")]
+    RayTracingMultiLevelAccelerationStructureAMDX = 5191,
+
+    [NativeName("SpvCapabilityRayQueryMultiLevelAccelerationStructureAMDX")]
+    RayQueryMultiLevelAccelerationStructureAMDX = 5192,
 
     [NativeName("SpvCapabilitySampleMaskOverrideCoverageNV")]
     SampleMaskOverrideCoverageNV = 5249,
@@ -613,6 +652,9 @@ public enum Capability
     [NativeName("SpvCapabilityRayTracingOpacityMicromapEXT")]
     RayTracingOpacityMicromapEXT = 5381,
 
+    [NativeName("SpvCapabilityRayTracingOpacityMicromapKHR")]
+    RayTracingOpacityMicromapKHR = 5381,
+
     [NativeName("SpvCapabilityShaderInvocationReorderNV")]
     ShaderInvocationReorderNV = 5383,
 
@@ -652,11 +694,20 @@ public enum Capability
     [NativeName("SpvCapabilityShader64BitIndexingEXT")]
     Shader64BitIndexingEXT = 5426,
 
+    [NativeName("SpvCapabilityCooperativeMatrixConversionsEXT")]
+    CooperativeMatrixConversionsEXT = 5429,
+
+    [NativeName("SpvCapabilityCooperativeMatrixReductionsEXT")]
+    CooperativeMatrixReductionsEXT = 5430,
+
     [NativeName("SpvCapabilityCooperativeMatrixReductionsNV")]
     CooperativeMatrixReductionsNV = 5430,
 
     [NativeName("SpvCapabilityCooperativeMatrixConversionsNV")]
     CooperativeMatrixConversionsNV = 5431,
+
+    [NativeName("SpvCapabilityCooperativeMatrixPerElementOperationsEXT")]
+    CooperativeMatrixPerElementOperationsEXT = 5432,
 
     [NativeName("SpvCapabilityCooperativeMatrixPerElementOperationsNV")]
     CooperativeMatrixPerElementOperationsNV = 5432,
@@ -673,8 +724,14 @@ public enum Capability
     [NativeName("SpvCapabilityRayTracingClusterAccelerationStructureNV")]
     RayTracingClusterAccelerationStructureNV = 5437,
 
+    [NativeName("SpvCapabilityCooperativeMatrixGetCoordinateEXT")]
+    CooperativeMatrixGetCoordinateEXT = 5438,
+
     [NativeName("SpvCapabilityTensorAddressingNV")]
     TensorAddressingNV = 5439,
+
+    [NativeName("SpvCapabilityCooperativeMatrixDecodeVectorNV")]
+    CooperativeMatrixDecodeVectorNV = 5447,
 
     [NativeName("SpvCapabilitySubgroupShuffleINTEL")]
     SubgroupShuffleINTEL = 5568,
@@ -895,6 +952,9 @@ public enum Capability
     [NativeName("SpvCapabilityFMAKHR")]
     FmaKHR = 6030,
 
+    [NativeName("SpvCapabilityRayTracingOpacityMicromapExecutionModeKHR")]
+    RayTracingOpacityMicromapExecutionModeKHR = 6032,
+
     [NativeName("SpvCapabilityAtomicFloat32AddEXT")]
     AtomicFloat32AddEXT = 6033,
 
@@ -918,6 +978,9 @@ public enum Capability
 
     [NativeName("SpvCapabilityBFloat16ConversionINTEL")]
     BFloat16ConversionINTEL = 6115,
+
+    [NativeName("SpvCapabilitySplitBarrierEXT")]
+    SplitBarrierEXT = 6141,
 
     [NativeName("SpvCapabilitySplitBarrierINTEL")]
     SplitBarrierINTEL = 6141,
@@ -955,6 +1018,9 @@ public enum Capability
     [NativeName("SpvCapabilityFPGAArgumentInterfacesINTEL")]
     FpgaArgumentInterfacesINTEL = 6174,
 
+    [NativeName("SpvCapabilityDeviceBarrierINTEL")]
+    DeviceBarrierINTEL = 6185,
+
     [NativeName("SpvCapabilityGlobalVariableHostAccessINTEL")]
     GlobalVariableHostAccessINTEL = 6187,
 
@@ -964,8 +1030,20 @@ public enum Capability
     [NativeName("SpvCapabilityGlobalVariableFPGADecorationsINTEL")]
     GlobalVariableFpgaDecorationsINTEL = 6189,
 
+    [NativeName("SpvCapabilitySubgroupBitcastShuffleINTEL")]
+    SubgroupBitcastShuffleINTEL = 6207,
+
+    [NativeName("SpvCapabilityFloatConversionsFToFINTEL")]
+    FloatConversionsFToFINTEL = 6215,
+
+    [NativeName("SpvCapabilityFloatConversionsFToSINTEL")]
+    FloatConversionsFToSINTEL = 6216,
+
     [NativeName("SpvCapabilitySubgroupBufferPrefetchINTEL")]
     SubgroupBufferPrefetchINTEL = 6220,
+
+    [NativeName("SpvCapabilityBFloat16ArithmeticEXT")]
+    BFloat16ArithmeticEXT = 6226,
 
     [NativeName("SpvCapabilitySubgroup2DBlockIOINTEL")]
     Subgroup2DBlockIOINTEL = 6228,
@@ -990,6 +1068,30 @@ public enum Capability
 
     [NativeName("SpvCapabilityFunctionVariantsINTEL")]
     FunctionVariantsINTEL = 6246,
+
+    [NativeName("SpvCapabilityAtomicBFloat16AddINTEL")]
+    AtomicBFloat16AddINTEL = 6255,
+
+    [NativeName("SpvCapabilityAtomicBFloat16MinMaxINTEL")]
+    AtomicBFloat16MinMaxINTEL = 6256,
+
+    [NativeName("SpvCapabilityPredicatedIOINTEL")]
+    PredicatedIOINTEL = 6257,
+
+    [NativeName("SpvCapabilityAtomicInt16CompareExchangeINTEL")]
+    AtomicInt16CompareExchangeINTEL = 6260,
+
+    [NativeName("SpvCapabilityInt16AtomicsINTEL")]
+    Int16AtomicsINTEL = 6261,
+
+    [NativeName("SpvCapabilityAtomicBFloat16LoadStoreINTEL")]
+    AtomicBFloat16LoadStoreINTEL = 6262,
+
+    [NativeName("SpvCapabilityRoundedDivideSqrtINTEL")]
+    RoundedDivideSqrtINTEL = 6265,
+
+    [NativeName("SpvCapabilityPauseINTEL")]
+    PauseINTEL = 6266,
 
     [NativeName("SpvCapabilityGroupUniformArithmeticKHR")]
     GroupUniformArithmeticKHR = 6400,
@@ -1020,4 +1122,7 @@ public enum Capability
 
     [NativeName("SpvCapabilityDotProductFloat8AccFloat32VALVE")]
     DotProductFloat8AccFloat32VALVE = 6915,
+
+    [NativeName("SpvCapabilityIntrinsicSAMSUNG")]
+    IntrinsicSamsung = 7041,
 }

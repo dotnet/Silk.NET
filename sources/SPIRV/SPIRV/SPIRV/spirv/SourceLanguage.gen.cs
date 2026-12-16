@@ -51,4 +51,10 @@ public enum SourceLanguage
 
     [NativeName("SpvSourceLanguageRust")]
     Rust = 13,
+
+    [NativeName("SpvSourceLanguagePred")]
+    Pred = 14,
+
+    [NativeName("SpvSourceLanguageApilaJai")]
+    ApilaJai = 15,
 }

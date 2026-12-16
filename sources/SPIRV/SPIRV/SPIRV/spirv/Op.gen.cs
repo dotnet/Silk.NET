@@ -1084,6 +1084,9 @@ public enum Op
     [NativeName("SpvOpTypeGraphARM")]
     TypeGraphARM = 4190,
 
+    [NativeName("SpvOpBitcastExtractEXT")]
+    BitcastExtractEXT = 4195,
+
     [NativeName("SpvOpTerminateInvocation")]
     TerminateInvocation = 4416,
 
@@ -1264,6 +1267,9 @@ public enum Op
     [NativeName("SpvOpImageBlockMatchGatherSADQCOM")]
     ImageBlockMatchGatherSadQCOM = 4503,
 
+    [NativeName("SpvOpBFloat16MulAddQCOM")]
+    BFloat16MulAddQCOM = 4505,
+
     [NativeName("SpvOpCompositeConstructCoopMatQCOM")]
     CompositeConstructCoopMatQCOM = 4540,
 
@@ -1272,6 +1278,9 @@ public enum Op
 
     [NativeName("SpvOpExtractSubArrayQCOM")]
     ExtractSubArrayQCOM = 4542,
+
+    [NativeName("SpvOpImageGatherQCOM")]
+    ImageGatherQCOM = 4545,
 
     [NativeName("SpvOpGroupIAddNonUniformAMD")]
     GroupIAddNonUniformAMD = 5000,
@@ -1365,6 +1374,33 @@ public enum Op
 
     [NativeName("SpvOpFreezeKHR")]
     FreezeKHR = 5159,
+
+    [NativeName("SpvOpGetInstanceCustomIndexAtLevelAMDX")]
+    GetInstanceCustomIndexAtLevelAMDX = 5193,
+
+    [NativeName("SpvOpGetInstanceIdAtLevelAMDX")]
+    GetInstanceIdAtLevelAMDX = 5194,
+
+    [NativeName("SpvOpGetObjectToWorldAtLevelAMDX")]
+    GetObjectToWorldAtLevelAMDX = 5195,
+
+    [NativeName("SpvOpGetWorldToObjectAtLevelAMDX")]
+    GetWorldToObjectAtLevelAMDX = 5196,
+
+    [NativeName("SpvOpRayQueryGetIntersectionInstanceLevelAMDX")]
+    RayQueryGetIntersectionInstanceLevelAMDX = 5197,
+
+    [NativeName("SpvOpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX")]
+    RayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX = 5198,
+
+    [NativeName("SpvOpRayQueryGetIntersectionInstanceIdAtLevelAMDX")]
+    RayQueryGetIntersectionInstanceIdAtLevelAMDX = 5199,
+
+    [NativeName("SpvOpRayQueryGetIntersectionObjectToWorldAtLevelAMDX")]
+    RayQueryGetIntersectionObjectToWorldAtLevelAMDX = 5200,
+
+    [NativeName("SpvOpRayQueryGetIntersectionWorldToObjectAtLevelAMDX")]
+    RayQueryGetIntersectionWorldToObjectAtLevelAMDX = 5201,
 
     [NativeName("SpvOpHitObjectRecordHitMotionNV")]
     HitObjectRecordHitMotionNV = 5249,
@@ -1488,6 +1524,9 @@ public enum Op
 
     [NativeName("SpvOpCooperativeMatrixConvertNV")]
     CooperativeMatrixConvertNV = 5293,
+
+    [NativeName("SpvOpCooperativeMatrixConvertUseEXT")]
+    CooperativeMatrixConvertUseEXT = 5293,
 
     [NativeName("SpvOpEmitMeshTasksEXT")]
     EmitMeshTasksEXT = 5294,
@@ -1681,11 +1720,17 @@ public enum Op
     [NativeName("SpvOpCooperativeMatrixLengthNV")]
     CooperativeMatrixLengthNV = 5362,
 
+    [NativeName("SpvOpCooperativeMatrixGetCoordinateEXT")]
+    CooperativeMatrixGetCoordinateEXT = 5363,
+
     [NativeName("SpvOpBeginInvocationInterlockEXT")]
     BeginInvocationInterlockEXT = 5364,
 
     [NativeName("SpvOpEndInvocationInterlockEXT")]
     EndInvocationInterlockEXT = 5365,
+
+    [NativeName("SpvOpCooperativeMatrixReduceEXT")]
+    CooperativeMatrixReduceEXT = 5366,
 
     [NativeName("SpvOpCooperativeMatrixReduceNV")]
     CooperativeMatrixReduceNV = 5366,
@@ -1695,6 +1740,9 @@ public enum Op
 
     [NativeName("SpvOpCooperativeMatrixStoreTensorNV")]
     CooperativeMatrixStoreTensorNV = 5368,
+
+    [NativeName("SpvOpCooperativeMatrixPerElementOpEXT")]
+    CooperativeMatrixPerElementOpEXT = 5369,
 
     [NativeName("SpvOpCooperativeMatrixPerElementOpNV")]
     CooperativeMatrixPerElementOpNV = 5369,
@@ -2644,8 +2692,14 @@ public enum Op
     [NativeName("SpvOpConvertBF16ToFINTEL")]
     ConvertBf16ToFINTEL = 6117,
 
+    [NativeName("SpvOpControlBarrierArriveEXT")]
+    ControlBarrierArriveEXT = 6142,
+
     [NativeName("SpvOpControlBarrierArriveINTEL")]
     ControlBarrierArriveINTEL = 6142,
+
+    [NativeName("SpvOpControlBarrierWaitEXT")]
+    ControlBarrierWaitEXT = 6143,
 
     [NativeName("SpvOpControlBarrierWaitINTEL")]
     ControlBarrierWaitINTEL = 6143,
@@ -2682,6 +2736,15 @@ public enum Op
 
     [NativeName("SpvOpTypeTaskSequenceINTEL")]
     TypeTaskSequenceINTEL = 6199,
+
+    [NativeName("SpvOpSubgroupBitcastShuffleINTEL")]
+    SubgroupBitcastShuffleINTEL = 6208,
+
+    [NativeName("SpvOpStochasticRoundFToFINTEL")]
+    StochasticRoundFToFINTEL = 6217,
+
+    [NativeName("SpvOpClampStochasticRoundFToSINTEL")]
+    ClampStochasticRoundFToSINTEL = 6219,
 
     [NativeName("SpvOpSubgroupBlockPrefetchINTEL")]
     SubgroupBlockPrefetchINTEL = 6221,
@@ -2731,6 +2794,15 @@ public enum Op
     [NativeName("SpvOpConditionalCopyObjectINTEL")]
     ConditionalCopyObjectINTEL = 6254,
 
+    [NativeName("SpvOpPredicatedLoadINTEL")]
+    PredicatedLoadINTEL = 6258,
+
+    [NativeName("SpvOpPredicatedStoreINTEL")]
+    PredicatedStoreINTEL = 6259,
+
+    [NativeName("SpvOpPauseINTEL")]
+    PauseINTEL = 6267,
+
     [NativeName("SpvOpGroupIMulKHR")]
     GroupIMulKHR = 6401,
 
@@ -2754,6 +2826,9 @@ public enum Op
 
     [NativeName("SpvOpGroupLogicalXorKHR")]
     GroupLogicalXorKHR = 6408,
+
+    [NativeName("SpvOpClampConvertFToSINTEL")]
+    ClampConvertFToSINTEL = 6424,
 
     [NativeName("SpvOpRoundFToTF32INTEL")]
     RoundFToTf32INTEL = 6426,

@@ -45,4 +45,7 @@ public enum RayFlagsShift
 
     [NativeName("SpvRayFlagsForceOpacityMicromap2StateEXTShift")]
     ForceOpacityMicromap2StateEXT = 10,
+
+    [NativeName("SpvRayFlagsForceOpacityMicromap2StateKHRShift")]
+    ForceOpacityMicromap2StateKHR = 10,
 }

@@ -244,6 +244,9 @@ public enum BuiltIn
     [NativeName("SpvBuiltInResourceHeapEXT")]
     ResourceHeapEXT = 5123,
 
+    [NativeName("SpvBuiltInHitInstanceLevelAMDX")]
+    HitInstanceLevelAMDX = 5190,
+
     [NativeName("SpvBuiltInViewportMaskNV")]
     ViewportNV = 5253,
 
@@ -459,4 +462,10 @@ public enum BuiltIn
 
     [NativeName("SpvBuiltInCullMaskKHR")]
     CullKHR = 6021,
+
+    [NativeName("SpvBuiltInDeviceBarrierExecutionValidINTEL")]
+    DeviceBarrierExecutionValidINTEL = 6186,
+
+    [NativeName("SpvBuiltInDeviceBarrierValidINTEL")]
+    DeviceBarrierValidINTEL = 6186,
 }

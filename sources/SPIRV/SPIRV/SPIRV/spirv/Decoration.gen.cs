@@ -277,6 +277,9 @@ public enum Decoration
     [NativeName("SpvDecorationBoundImageNV")]
     BoundImageNV = 5401,
 
+    [NativeName("SpvDecorationCooperativeMatrixTransposeEXT")]
+    CooperativeMatrixTransposeEXT = 5440,
+
     [NativeName("SpvDecorationSIMTCallINTEL")]
     SimtCallINTEL = 5599,
 
@@ -603,4 +606,7 @@ public enum Decoration
 
     [NativeName("SpvDecorationCacheControlStoreINTEL")]
     CacheControlStoreINTEL = 6443,
+
+    [NativeName("SpvDecorationIntrinsicSAMSUNG")]
+    IntrinsicSamsung = 7040,
 }

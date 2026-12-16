@@ -96,4 +96,7 @@ public enum LoopControlShift
 
     [NativeName("SpvLoopControlMaxReinvocationDelayINTELShift")]
     MaxReinvocationDelayINTEL = 25,
+
+    [NativeName("SpvLoopControlMultipleWaitQueuesQCOMShift")]
+    MultipleWaitQueuesQCOM = 28,
 }

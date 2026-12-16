@@ -15,4 +15,7 @@ public enum TensorAddressingOperandsShift
 
     [NativeName("SpvTensorAddressingOperandsDecodeFuncShift")]
     DecodeFunc = 1,
+
+    [NativeName("SpvTensorAddressingOperandsDecodeVectorFuncShift")]
+    DecodeVectorFunc = 2,
 }

@@ -160,6 +160,12 @@ public enum ExecutionMode
     [NativeName("SpvExecutionModeTileShadingRateQCOM")]
     TileShadingRateQCOM = 4490,
 
+    [NativeName("SpvExecutionModeSubgroupSizeHalfQCOM")]
+    SubgroupSizeHalfQCOM = 4507,
+
+    [NativeName("SpvExecutionModeSubgroupSizeFullQCOM")]
+    SubgroupSizeFullQCOM = 4508,
+
     [NativeName("SpvExecutionModeEarlyAndLateFragmentTestsAMD")]
     EarlyAndLateFragmentTestsAMD = 5017,
 
@@ -300,6 +306,9 @@ public enum ExecutionMode
 
     [NativeName("SpvExecutionModeFPFastMathDefault")]
     FPFastMathDefault = 6028,
+
+    [NativeName("SpvExecutionModeOpacityMicromapIdKHR")]
+    OpacityMicromapIdKHR = 6031,
 
     [NativeName("SpvExecutionModeStreamingInterfaceINTEL")]
     StreamingInterfaceINTEL = 6154,
