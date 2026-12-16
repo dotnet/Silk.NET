@@ -89,7 +89,9 @@ function Update-Submodule {
 
     # Write version
     $newVersion = Get-Version $channels
-    $newVersion.version > $versionFile
+    if ($versionFile) {
+      $newVersion.version > $versionFile
+    }
   } finally {
     Pop-Location
   }
@@ -218,28 +220,13 @@ try {
   if ($dependency -in @("all", "spirv", "spirv-headers")) {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/spirv-headers"
-    $versionFile = "$repoRoot/sources/SPIRV/Cross.Native/version.txt"
-
-    # Submodule
-    Initialize-Submodule $submodulePath
-
-    # Update
-    Push-Location $submodulePath
-    try {
-      # Handles tagged releases and untagged commits
-      $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
-      if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
-        git fetch origin master
-        $latest = @(-split "FETCH_HEAD")
-      }
-
-      if ($latest.Count -gt 0 -and $latest[0]) {
-        git checkout $latest[0]
-        (git describe --tags --match "vulkan-sdk-[0-9]*").substring(11) -replace "-[0-9]+\-", "-" > $versionFile
-      }
-    } finally {
-      Pop-Location
+    $versionFile = $null
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      "vulkan-sdk-(?<version>[0-9.]+)" = ""
     }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
   }
 
   # SPIRV Reflect
@@ -247,27 +234,12 @@ try {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/spirv-reflect"
     $versionFile = "$repoRoot/sources/SPIRV/Reflect.Native/version.txt"
-
-    # Submodule
-    Initialize-Submodule $submodulePath
-
-    # Update
-    Push-Location $submodulePath
-    try {
-      # Handles tagged releases and untagged commits
-      $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
-      if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
-        git fetch origin master
-        $latest = @(-split "FETCH_HEAD")
-      }
-
-      if ($latest.Count -gt 0 -and $latest[0]) {
-        git checkout $latest[0]
-        (git describe --tags --match "vulkan-sdk-[0-9]*").substring(11) -replace "-[0-9]+\-", "-" > $versionFile
-      }
-    } finally {
-      Pop-Location
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      "vulkan-sdk-(?<version>[0-9.]+)" = ""
     }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
   }
 
   # SPIRV Tools
@@ -275,27 +247,12 @@ try {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/spirv-tools"
     $versionFile = "$repoRoot/sources/SPIRV/Tools.Native/version.txt"
-
-    # Submodule
-    Initialize-Submodule $submodulePath
-
-    # Update
-    Push-Location $submodulePath
-    try {
-      # Handles tagged releases and untagged commits
-      $latest = @(-split (git for-each-ref --sort=-committerdate --count=1 --contains=HEAD "refs/tags/vulkan-sdk-[0-9]*"))
-      if (($latest.Count -eq 0 -or -not $latest[0]) -and (Get-Content $versionFile -Raw) -like "*-*") {
-        git fetch origin master
-        $latest = @(-split "FETCH_HEAD")
-      }
-
-      if ($latest.Count -gt 0 -and $latest[0]) {
-        git checkout $latest[0]
-        (git describe --tags --match "vulkan-sdk-[0-9]*").substring(11) -replace "-[0-9]+\-", "-" > $versionFile
-      }
-    } finally {
-      Pop-Location
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      "vulkan-sdk-(?<version>[0-9.]+)" = ""
     }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
   }
 } finally {
   Pop-Location
