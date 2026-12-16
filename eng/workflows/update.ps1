@@ -35,24 +35,54 @@ function Initialize-Submodule {
 function Get-Version {
   $channels = $args[0]
 
+  $commit = git rev-parse --short HEAD
+  $closestVersion = $null
+  $closestCommitDistance = $null
+
   foreach ($channel in $channels.GetEnumerator()) {
     $regex = $channel.Value.regex
     $suffix = $channel.Value.suffix
 
-    $current = (@(git describe --tags) + @(git tag --points-at HEAD)) | Where-Object { $_ -match "^$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?$" } | ForEach-Object { $matches } | Select-Object -first 1
-    $version = "$($current.version)"
+    # Find all tags in the channel that contain the current commit
+    $tags = @(git tag --merged=HEAD --sort=-creatordate) |
+      Where-Object { $_ -match "^$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?$" } |
+      ForEach-Object { @{
+        match = $matches
+        commitDistance = git rev-list --count "$($matches.0)..HEAD"
+      } }
 
-    $isUntagged = "commit" -in $current.Keys
-    if ($isUntagged) {
-      $version += "-$($current.commit)"
+    $closestTag = $tags |
+      # Sort ascending
+      Sort-Object commitDistance |
+      # Then take the closest tag
+      Select-Object -first 1
+
+    if (-not $closestTag) {
+      continue
     }
-    $version += $suffix
 
-    return @{
-      version = $version
-      channel = $isUntagged ? $null : $channel.Key
+    if ((-not $closestVersion) -or ($closestTag.commitDistance -lt $closestCommitDistance)) {
+      $version = "$($closestTag.match.version)"
+      $isUntagged = -not ($closestTag.commitDistance -eq 0)
+      if ($isUntagged) {
+        $version += "-$commit"
+      }
+      $version += $suffix
+
+      $closestCommitDistance = $closestTag.commitDistance
+      $closestVersion = @{
+        version = $version
+        channel = $isUntagged ? $null : $channel.Key
+      }
     }
   }
+
+  if (-not $closestVersion) {
+    Write-Error "Failed to identify version"
+    exit 1
+  }
+
+  return $closestVersion
 }
 
 function Update-TrackedCommit {
