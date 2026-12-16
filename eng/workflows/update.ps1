@@ -84,6 +84,7 @@ function Update-Submodule {
     # Get channel
     $previousVersion = Get-Version $channels
     Write-Host "Previous version: $($previousVersion.version)"
+    Write-Host "Detected channel: $($previousVersion.channel)"
 
     # Update
     Update-TrackedCommit $previousVersion.channel $defaultBranch
