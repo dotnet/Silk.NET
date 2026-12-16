@@ -7,6 +7,7 @@ Set-StrictMode -Version Latest
 # then update to the latest tag in that channel.
 #
 # If the current commit is untagged, then the latest commit in the default branch is used.
+# The version generated for these untagged commits also include the commit distance for proper version sorting and commit SHA for clarity.
 
 # Config
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "../..")
