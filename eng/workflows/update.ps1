@@ -39,7 +39,7 @@ function Get-Version {
     $regex = $channel.Key
     $suffix = $channel.Value
 
-    $current = (git tag --points-at HEAD) | Where-Object { $_ -match "^$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?$" } | ForEach-Object { $matches } | Select-Object -first 1
+    $current = (@(git describe --tags) + @(git tag --points-at HEAD)) | Where-Object { $_ -match "^$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?$" } | ForEach-Object { $matches } | Select-Object -first 1
     $version = "$($current.version)"
 
     $isUntagged = "commit" -in $current.Keys
