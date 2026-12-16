@@ -92,6 +92,12 @@ public unsafe partial struct ReflectShaderModule
     [NativeName("spec_constants")]
     public SpecializationConstant* SpecConstants;
 
+    [NativeName("graph_entry_point_count")]
+    public uint GraphEntryPointCount;
+
+    [NativeName("graph_entry_points")]
+    public GraphEntryPoint* GraphEntryPoints;
+
     [NativeName("_internal")]
     public ReflectShaderModuleInternal* Internal;
 }

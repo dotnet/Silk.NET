@@ -19,4 +19,7 @@ public partial struct TypeDescriptionTraits
 
     [NativeName("array")]
     public ArrayTraits Array;
+
+    [NativeName("tensor")]
+    public TensorTraits Tensor;
 }

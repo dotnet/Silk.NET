@@ -73,4 +73,16 @@ public unsafe partial struct EntryPoint
 
     [NativeName("output_vertices")]
     public uint OutputVertices;
+
+    [NativeName("resource_heap_access_count")]
+    public uint ResourceHeapAccessCount;
+
+    [NativeName("resource_heap_accesses")]
+    public EntryPointResourceHeapAccess* ResourceHeapAccesses;
+
+    [NativeName("sampler_heap_access_count")]
+    public uint SamplerHeapAccessCount;
+
+    [NativeName("sampler_heap_accesses")]
+    public EntryPointSamplerHeapAccess* SamplerHeapAccesses;
 }

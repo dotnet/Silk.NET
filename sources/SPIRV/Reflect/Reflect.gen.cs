@@ -26,7 +26,7 @@ partial class Reflect(INativeContext nativeContext) : IDisposable
         public static void MakeCurrent(IReflect ctx) => Underlying.Value = ctx;
     }
 
-    private readonly unsafe void*[] _slots = new void*[45];
+    private readonly unsafe void*[] _slots = new void*[46];
     public static IReflect Instance { get; } = new StaticWrapper<DllImport>();
 
     public static IReflect Create() => Instance;

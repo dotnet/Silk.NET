@@ -1236,6 +1236,34 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
             }
         }
 
+        [NativeName("spvReflectGetGraphEntryPoint")]
+        [DllImport(
+            "spirv-reflect",
+            ExactSpelling = true,
+            EntryPoint = "spvReflectGetGraphEntryPoint"
+        )]
+        public static extern GraphEntryPoint* GetGraphEntryPoint(
+            ReflectShaderModule* p_module,
+            sbyte* entry_point
+        );
+
+        [NativeName("spvReflectGetGraphEntryPoint")]
+        [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static Ptr<GraphEntryPoint> GetGraphEntryPoint(
+            Ref<ReflectShaderModule> p_module,
+            Ref<sbyte> entry_point
+        )
+        {
+            fixed (sbyte* __dsl_entry_point = entry_point)
+            fixed (ReflectShaderModule* __dsl_p_module = p_module)
+            {
+                return (GraphEntryPoint*)GetGraphEntryPoint(__dsl_p_module, __dsl_entry_point);
+            }
+        }
+
         [NativeName("spvReflectGetInputVariable")]
         [DllImport(
             "spirv-reflect",
@@ -2417,6 +2445,26 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
             Ref<sbyte> entry_point,
             Ref<Result> p_result
         ) => T.GetEntryPointPushConstantBlock(p_module, entry_point, p_result);
+
+        [NativeName("spvReflectGetGraphEntryPoint")]
+        [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public GraphEntryPoint* GetGraphEntryPoint(
+            ReflectShaderModule* p_module,
+            sbyte* entry_point
+        ) => T.GetGraphEntryPoint(p_module, entry_point);
+
+        [NativeName("spvReflectGetGraphEntryPoint")]
+        [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public Ptr<GraphEntryPoint> GetGraphEntryPoint(
+            Ref<ReflectShaderModule> p_module,
+            Ref<sbyte> entry_point
+        ) => T.GetGraphEntryPoint(p_module, entry_point);
 
         [NativeName("spvReflectGetInputVariable")]
         [Obsolete("renamed to spvReflectGetInputVariableByLocation")]
@@ -3957,6 +4005,33 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
                     __dsl_entry_point,
                     __dsl_p_result
                 );
+            }
+        }
+
+        [NativeName("spvReflectGetGraphEntryPoint")]
+        [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static GraphEntryPoint* GetGraphEntryPoint(
+            ReflectShaderModule* p_module,
+            sbyte* entry_point
+        ) => Underlying.Value!.GetGraphEntryPoint(p_module, entry_point);
+
+        [NativeName("spvReflectGetGraphEntryPoint")]
+        [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static Ptr<GraphEntryPoint> GetGraphEntryPoint(
+            Ref<ReflectShaderModule> p_module,
+            Ref<sbyte> entry_point
+        )
+        {
+            fixed (sbyte* __dsl_entry_point = entry_point)
+            fixed (ReflectShaderModule* __dsl_p_module = p_module)
+            {
+                return (GraphEntryPoint*)GetGraphEntryPoint(__dsl_p_module, __dsl_entry_point);
             }
         }
 
@@ -6454,6 +6529,56 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         Ref<Result> p_result
     ) => DllImport.GetEntryPointPushConstantBlock(p_module, entry_point, p_result);
 
+    [NativeName("spvReflectGetGraphEntryPoint")]
+    [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    GraphEntryPoint* IReflect.GetGraphEntryPoint(
+        ReflectShaderModule* p_module,
+        sbyte* entry_point
+    ) =>
+        (
+            (delegate* unmanaged<ReflectShaderModule*, sbyte*, GraphEntryPoint*>)(
+                _slots[35] is not null and var loadedFnPtr
+                    ? loadedFnPtr
+                    : _slots[35] = nativeContext.LoadFunction(
+                        "spvReflectGetGraphEntryPoint",
+                        "spirv-reflect"
+                    )
+            )
+        )(p_module, entry_point);
+
+    [NativeName("spvReflectGetGraphEntryPoint")]
+    [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static GraphEntryPoint* GetGraphEntryPoint(
+        ReflectShaderModule* p_module,
+        sbyte* entry_point
+    ) => DllImport.GetGraphEntryPoint(p_module, entry_point);
+
+    [NativeName("spvReflectGetGraphEntryPoint")]
+    [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    Ptr<GraphEntryPoint> IReflect.GetGraphEntryPoint(
+        Ref<ReflectShaderModule> p_module,
+        Ref<sbyte> entry_point
+    )
+    {
+        fixed (sbyte* __dsl_entry_point = entry_point)
+        fixed (ReflectShaderModule* __dsl_p_module = p_module)
+        {
+            return (GraphEntryPoint*)
+                ((IReflect)this).GetGraphEntryPoint(__dsl_p_module, __dsl_entry_point);
+        }
+    }
+
+    [NativeName("spvReflectGetGraphEntryPoint")]
+    [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static Ptr<GraphEntryPoint> GetGraphEntryPoint(
+        Ref<ReflectShaderModule> p_module,
+        Ref<sbyte> entry_point
+    ) => DllImport.GetGraphEntryPoint(p_module, entry_point);
+
     [NativeName("spvReflectGetInputVariable")]
     [Obsolete("renamed to spvReflectGetInputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetInputVariable")]
@@ -6465,9 +6590,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     ) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, uint, Result*, InterfaceVariable*>)(
-                _slots[35] is not null and var loadedFnPtr
+                _slots[36] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[35] = nativeContext.LoadFunction(
+                    : _slots[36] = nativeContext.LoadFunction(
                         "spvReflectGetInputVariable",
                         "spirv-reflect"
                     )
@@ -6522,9 +6647,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     ) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, uint, Result*, InterfaceVariable*>)(
-                _slots[36] is not null and var loadedFnPtr
+                _slots[37] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[36] = nativeContext.LoadFunction(
+                    : _slots[37] = nativeContext.LoadFunction(
                         "spvReflectGetInputVariableByLocation",
                         "spirv-reflect"
                     )
@@ -6580,9 +6705,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     ) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, sbyte*, Result*, InterfaceVariable*>)(
-                _slots[37] is not null and var loadedFnPtr
+                _slots[38] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[37] = nativeContext.LoadFunction(
+                    : _slots[38] = nativeContext.LoadFunction(
                         "spvReflectGetInputVariableBySemantic",
                         "spirv-reflect"
                     )
@@ -6640,9 +6765,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     ) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, uint, Result*, InterfaceVariable*>)(
-                _slots[38] is not null and var loadedFnPtr
+                _slots[39] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[38] = nativeContext.LoadFunction(
+                    : _slots[39] = nativeContext.LoadFunction(
                         "spvReflectGetOutputVariable",
                         "spirv-reflect"
                     )
@@ -6697,9 +6822,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     ) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, uint, Result*, InterfaceVariable*>)(
-                _slots[39] is not null and var loadedFnPtr
+                _slots[40] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[39] = nativeContext.LoadFunction(
+                    : _slots[40] = nativeContext.LoadFunction(
                         "spvReflectGetOutputVariableByLocation",
                         "spirv-reflect"
                     )
@@ -6755,9 +6880,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     ) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, sbyte*, Result*, InterfaceVariable*>)(
-                _slots[40] is not null and var loadedFnPtr
+                _slots[41] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[40] = nativeContext.LoadFunction(
+                    : _slots[41] = nativeContext.LoadFunction(
                         "spvReflectGetOutputVariableBySemantic",
                         "spirv-reflect"
                     )
@@ -6815,9 +6940,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     ) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, uint, Result*, BlockVariable*>)(
-                _slots[41] is not null and var loadedFnPtr
+                _slots[42] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[41] = nativeContext.LoadFunction(
+                    : _slots[42] = nativeContext.LoadFunction(
                         "spvReflectGetPushConstant",
                         "spirv-reflect"
                     )
@@ -6872,9 +6997,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     ) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, uint, Result*, BlockVariable*>)(
-                _slots[42] is not null and var loadedFnPtr
+                _slots[43] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[42] = nativeContext.LoadFunction(
+                    : _slots[43] = nativeContext.LoadFunction(
                         "spvReflectGetPushConstantBlock",
                         "spirv-reflect"
                     )
@@ -6923,9 +7048,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     Result IReflect.GetShaderModule(nuint size, void* p_code, ReflectShaderModule* p_module) =>
         (
             (delegate* unmanaged<nuint, void*, ReflectShaderModule*, Result>)(
-                _slots[43] is not null and var loadedFnPtr
+                _slots[44] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[43] = nativeContext.LoadFunction(
+                    : _slots[44] = nativeContext.LoadFunction(
                         "spvReflectGetShaderModule",
                         "spirv-reflect"
                     )
@@ -6980,9 +7105,9 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     sbyte* IReflect.SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang) =>
         (
             (delegate* unmanaged<Silk.NET.SPIRV.SourceLanguage, sbyte*>)(
-                _slots[44] is not null and var loadedFnPtr
+                _slots[45] is not null and var loadedFnPtr
                     ? loadedFnPtr
-                    : _slots[44] = nativeContext.LoadFunction(
+                    : _slots[45] = nativeContext.LoadFunction(
                         "spvReflectSourceLanguage",
                         "spirv-reflect"
                     )

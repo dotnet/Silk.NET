@@ -48,6 +48,9 @@ public enum TypeFlags
     [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_ACCELERATION_STRUCTURE")]
     ExternalAccelerationStructure = 0x100000,
 
+    [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_TENSOR_ARM")]
+    ExternalTensorARM = 0x200000,
+
     [NativeName("SPV_REFLECT_TYPE_FLAG_EXTERNAL_MASK")]
     ExternalMask = 0xFF0000,
 

@@ -639,6 +639,20 @@ public unsafe partial interface IReflect
             Ref<Result> p_result
         );
 
+        [NativeName("spvReflectGetGraphEntryPoint")]
+        [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+        static abstract GraphEntryPoint* GetGraphEntryPoint(
+            ReflectShaderModule* p_module,
+            sbyte* entry_point
+        );
+
+        [NativeName("spvReflectGetGraphEntryPoint")]
+        [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+        static abstract Ptr<GraphEntryPoint> GetGraphEntryPoint(
+            Ref<ReflectShaderModule> p_module,
+            Ref<sbyte> entry_point
+        );
+
         [NativeName("spvReflectGetInputVariable")]
         [Obsolete("renamed to spvReflectGetInputVariableByLocation")]
         [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetInputVariable")]
@@ -1373,6 +1387,17 @@ public unsafe partial interface IReflect
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<Result> p_result
+    );
+
+    [NativeName("spvReflectGetGraphEntryPoint")]
+    [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+    GraphEntryPoint* GetGraphEntryPoint(ReflectShaderModule* p_module, sbyte* entry_point);
+
+    [NativeName("spvReflectGetGraphEntryPoint")]
+    [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
+    Ptr<GraphEntryPoint> GetGraphEntryPoint(
+        Ref<ReflectShaderModule> p_module,
+        Ref<sbyte> entry_point
     );
 
     [NativeName("spvReflectGetInputVariable")]

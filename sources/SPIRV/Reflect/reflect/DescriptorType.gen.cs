@@ -46,4 +46,7 @@ public enum DescriptorType
 
     [NativeName("SPV_REFLECT_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR")]
     AccelerationStructureKHR = 1000150000,
+
+    [NativeName("SPV_REFLECT_DESCRIPTOR_TYPE_TENSOR_ARM")]
+    TensorARM = 1000460000,
 }
