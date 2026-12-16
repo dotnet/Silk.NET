@@ -36,19 +36,22 @@ function Get-Version {
   $submodulePath = $args[0]
   $channels = $args[1]
 
-  foreach ($channel -in $channels) {
-
-  }
-
   Push-Location $submodulePath
   try {
-    $current = (git describe --tags) -match "vulkan-sdk-(?<version>[0-9.]+)(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?" | ForEach-Object { $matches } | Select-Object -first 1
-    $version = "$($current.version)"
-    if ("commit" -in $current.PSObject.Properties.Name) {
-      $version += "-$($current.commit)"
-    }
+    $gitDescribe = (git describe --tags)
+    foreach ($channel in $channels.GetEnumerator()) {
+      $regex = $channel.Key
+      $suffix = $channel.Value
 
-    return $version
+      $current = (git describe --tags) -match "$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?" | ForEach-Object { $matches } | Select-Object -first 1
+      $version = "$($current.version)"
+      if ("commit" -in $current.PSObject.Properties.Name) {
+        $version += "-$($current.commit)"
+      }
+      $version += $suffix
+
+      return $version
+    }
   } finally {
     Pop-Location
   }
@@ -178,12 +181,15 @@ try {
     # Config
     $submodulePath = "$repoRoot/eng/submodules/spirv-cross"
     $versionFile = "$repoRoot/sources/SPIRV/Cross.Native/version.txt"
+    $channels = [ordered]@{
+      "vulkan-sdk-(?<version>[0-9.]+)" = ""
+    }
 
     # Submodule
     Initialize-Submodule $submodulePath
 
     # Update
-    Get-Version $submodulePath @("") @("")
+    Get-Version $submodulePath $channels
 
 #
 #
