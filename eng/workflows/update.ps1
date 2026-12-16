@@ -42,12 +42,17 @@ function Get-Version {
 
     $current = (git describe --tags) -match "$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?" | ForEach-Object { $matches } | Select-Object -first 1
     $version = "$($current.version)"
-    if ("commit" -in $current.PSObject.Properties.Name) {
+
+    $isUntagged = "commit" -in $current.Keys
+    if ($isUntagged) {
       $version += "-$($current.commit)"
     }
     $version += $suffix
 
-    return $version
+    return @{
+      version = $version
+      channel = $isUntagged ? $null : $channel
+    }
   }
 }
 
