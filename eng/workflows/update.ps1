@@ -3,6 +3,11 @@ $ErrorActionPreference = "Stop"
 $PSNativeCommandUseErrorActionPreference = $true
 Set-StrictMode -Version Latest
 
+# The default behavior is to identify which channel the current tracked commit is part of,
+# then update to the latest tag in that channel.
+#
+# If the current commit is untagged, then the latest commit in the default branch is used.
+
 # Config
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "../..")
 $supportedDependencies = @(
@@ -43,7 +48,7 @@ function Get-Version {
     $regex = $channel.Value.regex
     $suffix = $channel.Value.suffix
 
-    # Find all tags in the channel that contain the current commit
+    # Find all tags, in the channel, that the current commit contains
     $tags = @(git tag --merged=HEAD --sort=-creatordate) |
       Where-Object { $_ -match "^$regex(-((?<count>\d+)-(?<commit>[a-z0-9]+)))?$" } |
       ForEach-Object { @{
