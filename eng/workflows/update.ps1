@@ -50,7 +50,7 @@ function Get-Version {
 
     return @{
       version = $version
-      channel = $isUntagged ? $null : $channel
+      channel = $isUntagged ? $null : $regex
     }
   }
 }
@@ -62,7 +62,7 @@ function Update-TrackedCommit {
   if ($channel -eq $null) {
     git checkout $(git rev-parse origin/$defaultBranch)
   } else {
-    $regex = $channel.Key
+    $regex = $channel
     $latest = (git for-each-ref --sort=-committerdate) | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/$regex$" } | ForEach-Object { $matches } | Select-Object -first 1
     git checkout $latest.commit
   }
