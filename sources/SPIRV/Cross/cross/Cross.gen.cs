@@ -8738,7 +8738,7 @@ public unsafe partial class Cross : ICross, ICross.Static
     public const int CApiVersionMajor = 0;
 
     [NativeName("SPVC_C_API_VERSION_MINOR")]
-    public const int CApiVersionMinor = 68;
+    public const int CApiVersionMinor = 70;
 
     [NativeName("SPVC_C_API_VERSION_PATCH")]
     public const int CApiVersionPatch = 0;

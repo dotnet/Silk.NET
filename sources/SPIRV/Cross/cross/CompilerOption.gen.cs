@@ -109,6 +109,12 @@ public enum CompilerOption
     [NativeName("SPVC_COMPILER_OPTION_HLSL_USER_SEMANTIC")]
     HlslUserSemantic = 67108958,
 
+    [NativeName("SPVC_COMPILER_OPTION_HLSL_TESS_DOMAIN_ORIGIN_LOWER_LEFT")]
+    HlslTessDomainOriginLowerLeft = 67108960,
+
+    [NativeName("SPVC_COMPILER_OPTION_HLSL_TESS_INPUT_CONTROL_POINTS")]
+    HlslTessInputControlPoints = 67108961,
+
     [NativeName("SPVC_COMPILER_OPTION_MSL_VERSION")]
     MslVersion = 134217745,
 
@@ -300,4 +306,7 @@ public enum CompilerOption
 
     [NativeName("SPVC_COMPILER_OPTION_MSL_ENABLE_POINT_SIZE_DEFAULT")]
     MslEnablePointSizeDefault = 134217821,
+
+    [NativeName("SPVC_COMPILER_OPTION_MSL_INSTANCE_RELATIVE_PATCH_ID")]
+    MslInstanceRelativePatchId = 134217823,
 }
