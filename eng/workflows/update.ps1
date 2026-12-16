@@ -82,15 +82,15 @@ function Update-Submodule {
     Initialize-Submodule $submodulePath
 
     # Get channel
-    $currentVersion = Get-Version $channels
-    Write-Host "Current version: $($currentVersion.version)"
+    $previousVersion = Get-Version $channels
+    Write-Host "Previous version: $($previousVersion.version)"
 
     # Update
-    Update-TrackedCommit $currentVersion.channel $defaultBranch
+    Update-TrackedCommit $previousVersion.channel $defaultBranch
 
     # Write version
     $newVersion = Get-Version $channels
-    Write-Host "New version: $($currentVersion.version)"
+    Write-Host "New version: $($previousVersion.version)"
     if ($versionFile) {
       $newVersion.version > $versionFile
     }
