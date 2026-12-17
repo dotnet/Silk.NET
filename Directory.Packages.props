@@ -56,5 +56,7 @@
     <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.2.3" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.8.0" />
     <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="10.0.9" />
+    <!-- Shadow -->
+    <PackageVersion Include="AsmResolver.DotNet" Version="6.1.0" />
   </ItemGroup>
 </Project>

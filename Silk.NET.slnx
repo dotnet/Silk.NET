@@ -73,6 +73,9 @@
         <Project Path="sources/SDL/Native/Silk.NET.SDL.Native.csproj" />
         <Project Path="sources/SDL/SDL/Silk.NET.SDL.csproj" />
     </Folder>
+    <Folder Name="/sources/Shadow/">
+        <Project Path="sources/Shadow/AbiCompare/Silk.NET.Shadow.AbiCompare.csproj" />
+    </Folder>
     <Folder Name="/sources/SilkTouch/">
         <Project Path="sources/SilkTouch/Jobs/Silk.NET.SilkTouch.Jobs.csproj" />
         <Project Path="sources/SilkTouch/SilkTouch/Silk.NET.SilkTouch.csproj" />
