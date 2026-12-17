@@ -334,7 +334,6 @@ namespace Silk.NET.Maths
             bool result = true;
             scale = default;
 
-            Span<Vector3D<T>> vectorBasis = stackalloc Vector3D<T>[3];
             Matrix3X3<T> canonicalBasis = Matrix3X3<T>.Identity;
             Matrix3X3<T> matTemp;
 
