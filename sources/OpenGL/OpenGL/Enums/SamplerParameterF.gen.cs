@@ -19,11 +19,11 @@ public enum SamplerParameterF : uint
     [NativeName("GL_TEXTURE_MAX_LOD")]
     MaxLod = 33083,
 
-    [NativeName("GL_TEXTURE_LOD_BIAS")]
-    LodBias = 34049,
-
     [NativeName("GL_TEXTURE_MAX_ANISOTROPY")]
     MaxAnisotropy = 34046,
+
+    [NativeName("GL_TEXTURE_LOD_BIAS")]
+    LodBias = 34049,
 
     [NativeName("GL_TEXTURE_UNNORMALIZED_COORDINATES_ARM")]
     UnnormalizedCoordinatesARM = 36714,

@@ -2,17 +2,17 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System.Collections.Concurrent;
+using System.CommandLine;
+using System.CommandLine.Invocation;
 using System.Diagnostics;
-using System.IO.Hashing;
-using System.Runtime.InteropServices;
 using ClangSharp;
 using ClangSharp.Interop;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using Silk.NET.SilkTouch.Caching;
+using Silk.NET.SilkTouch.CommandLine;
 using Silk.NET.SilkTouch.Mods;
 using Silk.NET.SilkTouch.Sources;
 using static ClangSharp.Interop.CXDiagnosticSeverity;
@@ -26,22 +26,38 @@ namespace Silk.NET.SilkTouch.Clang;
 /// <param name="rspHandler">
 /// The handler of response file (.rsp) files i.e. configuration for the ClangSharp generator.
 /// </param>
+/// <param name="documentFactories">The document factories to use.</param>
 /// <param name="config">The configuration to use.</param>
 /// <param name="logger">The logger to use.</param>
 /// <param name="inputResolver">The input resolver to use.</param>
 /// <param name="responseFileMods">The mods that modify response files before they are fed to ClangSharp.</param>
 /// <param name="cacheProvider">The cache provider into which ClangSharp outputs are cached.</param>
-[ModConfiguration<Configuration>]
 public sealed class ClangScraper(
     ResponseFileHandler rspHandler,
-    IOptionsSnapshot<ClangScraper.Configuration> config,
+    IDocumentFactories documentFactories,
+    ClangScraper.Configuration config,
     ILogger<ClangScraper> logger,
     IInputResolver inputResolver,
     ICacheProvider? cacheProvider = null,
-    IEnumerable<IJobDependency<IResponseFileMod>>? responseFileMods = null
-) : IMod
+    IEnumerable<IResponseFileMod>? responseFileMods = null
+) : IMod, ICommandLineConfigurable
 {
     // TODO add Windows SDK and Xcode configuration
+
+    private static Option<bool> UseCacheOnlyOption { get; } =
+        new(["--use-cache-only"], () => false)
+        {
+            Description = $"Limits {nameof(ClangScraper)} to only using the cache.",
+        };
+
+    private static Option<bool> GenerateCacheOnlyOption { get; } =
+        new(["--generate-cache-only"], () => false)
+        {
+            Description = $"Limits {nameof(ClangScraper)} to only generating the cache.",
+        };
+
+    private bool _useCacheOnly = false;
+    private bool _generateCacheOnly = false;
 
     /// <summary>
     /// Configuration for the <see cref="ClangScraper"/> mod.
@@ -75,15 +91,36 @@ public sealed class ClangScraper(
         public int Parallelism { get; init; }
 
         /// <summary>
-        /// Skips generation if any of the given strings are in the applicable "skip ifs" are set.
+        /// Skips generation if evaluates to false.
         /// </summary>
-        // TODO document
-        public string[]? SkipScrapeIf { get; init; }
+        public Func<bool> ScrapeIf { get; init; } = static () => true;
 
         /// <summary>
-        /// Forces the scraper to use cache. Best used on the command line.
+        /// The partial cache key used for this scraper execution.
         /// </summary>
-        public bool ForceCache { get; init; }
+        public string? CacheKey { get; init; }
+
+        /// <summary>
+        /// Whether this mod should end the generation job after a "generate cache only" run.
+        /// </summary>
+        /// <remarks>
+        /// The intended use pattern is setting this to true for the last <see cref="ClangScraper"/> mod in a job.
+        /// </remarks>
+        public bool ExitAfterGenerateCacheOnlyRun { get; init; }
+    }
+
+    /// <inheritdoc />
+    public void RegisterCommandLineOptions(Action<Option> register)
+    {
+        register.Invoke(UseCacheOnlyOption);
+        register.Invoke(GenerateCacheOnlyOption);
+    }
+
+    /// <inheritdoc />
+    public void ReadCommandLineOptions(InvocationContext ctx)
+    {
+        _useCacheOnly = ctx.ParseResult.GetValueForOption(UseCacheOnlyOption);
+        _generateCacheOnly = ctx.ParseResult.GetValueForOption(GenerateCacheOnlyOption);
     }
 
     /// <summary>
@@ -217,15 +254,15 @@ public sealed class ClangScraper(
     /// Runs ClangSharp for each of the given response files and aggregates the raw outputs.
     /// </summary>
     /// <param name="rsps">The response files.</param>
-    /// <param name="job">The job context.</param>
     /// <param name="cfg">The configuration.</param>
+    /// <param name="jobKey">The job key.</param>
     /// <param name="cacheKey">The cache key.</param>
     /// <param name="ct">The cancellation token.</param>
     /// <exception cref="InvalidOperationException">The scraper output wasn't as expected.</exception>
-    private async Task ScrapeBindingsAsync(
+    private async Task<ScrapeResult> ScrapeBindingsAsync(
         IReadOnlyList<ResponseFile> rsps,
-        IModContext job,
         Configuration cfg,
+        string jobKey,
         string cacheKey,
         CancellationToken ct = default
     )
@@ -239,14 +276,10 @@ public sealed class ClangScraper(
         // Figure out what the common root is so we can aggregate the file paths without collisions
         var srcRoot =
             cfg.InputSourceRoot
-            ?? SilkTouchGenerator.GetLongestCommonPath(
-                rsps.Select(x => x.GeneratorConfiguration.OutputLocation)
-            );
+            ?? GetLongestCommonPath(rsps.Select(x => x.GeneratorConfiguration.OutputLocation));
         var testRoot =
             cfg.InputTestRoot
-            ?? SilkTouchGenerator.GetLongestCommonPath(
-                rsps.Select(x => x.GeneratorConfiguration.TestOutputLocation)
-            );
+            ?? GetLongestCommonPath(rsps.Select(x => x.GeneratorConfiguration.TestOutputLocation));
         srcRoot = Path.GetFullPath(srcRoot);
         testRoot = Path.GetFullPath(testRoot);
 
@@ -314,7 +347,7 @@ public sealed class ClangScraper(
                                                 out var @override
                                             ) ?? false
                                                 ? File.OpenRead(
-                                                    await inputResolver.ResolvePath(@override)
+                                                    await inputResolver.ResolvePathAsync(@override)
                                                 )
                                                 : stream
                                         ),
@@ -338,177 +371,238 @@ public sealed class ClangScraper(
                 )
         );
 
+        logger.LogInformation(
+            "Writing raw bindings to cache for {JobKey} (Cache key: {CacheKey})",
+            jobKey,
+            cacheKey
+        );
         await (cacheDir?.CommitAsync() ?? ValueTask.CompletedTask);
 
-        var src = job.SourceProject;
-        foreach (var (fname, tree) in aggregatedSources)
-        {
-            src = src
-                ?.AddDocument(
-                    Path.GetFileName(fname),
-                    await tree.GetRootAsync(ct),
-                    filePath: src.FullPath(fname)
-                )
-                .Project;
-        }
+        var sourceDocuments = await Task.WhenAll(
+            aggregatedSources.Select(async kvp =>
+            {
+                var root = await kvp.Value.GetRootAsync(ct);
+                return new ScrapedDocument(kvp.Key, root);
+            })
+        );
 
-        job.SourceProject = src;
-        var test = job.TestProject;
-        foreach (var (fname, tree) in aggregatedTests)
-        {
-            test = test
-                ?.AddDocument(
-                    Path.GetFileName(fname),
-                    await tree.GetRootAsync(ct),
-                    filePath: test.FullPath(fname)
-                )
-                .Project;
-        }
+        var testDocuments = await Task.WhenAll(
+            aggregatedTests.Select(async kvp =>
+            {
+                var root = await kvp.Value.GetRootAsync(ct);
+                return new ScrapedDocument(kvp.Key, root);
+            })
+        );
 
-        job.TestProject = test;
+        return new ScrapeResult(sourceDocuments, testDocuments);
     }
 
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
-        if (ctx.ConfigurationDirectory is null)
-        {
-            throw new NotSupportedException("I/O not available.");
-        }
-
-        var applicableSkipIfs = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            // Windows-specific conditions
-            OperatingSystem.IsWindows()
-                ? "win"
-                : "!win",
-            OperatingSystem.IsWindowsVersionAtLeast(10) ? "win10" : "!win10",
-            // Linux-specific conditions
-            OperatingSystem.IsLinux()
-                ? "linux"
-                : "!linux",
-            // macOS-specific conditions - .NET 6 doesn't support anything less than Mojave
-            OperatingSystem.IsMacOS()
-                ? "macos"
-                : "!macos",
-            OperatingSystem.IsMacOSVersionAtLeast(10, 14) ? "macos-mojave" : "!macos-mojave",
-            OperatingSystem.IsMacOSVersionAtLeast(10, 15) ? "macos-catalina" : "!macos-catalina",
-            OperatingSystem.IsMacOSVersionAtLeast(11) ? "macos-big-sur" : "!macos-big-sur",
-            OperatingSystem.IsMacOSVersionAtLeast(12) ? "macos-monterey" : "!macos-monterey",
-            // Others
-            VisualStudioResolver.TryGetVisualStudioInfo(out _)
-                ? "vs"
-                : "!vs",
-        };
-
         // Read the configuration.
-        var cfg = await inputResolver.Resolve(config.Get(ctx.JobKey));
+        var resolvedConfig = await inputResolver.ResolveAsync(config);
 
         // Read the response files.
         logger.LogInformation("Reading response files for {}, please wait...", ctx.JobKey);
         var rsps = rspHandler
-            .ReadResponseFiles(ctx.ConfigurationDirectory, cfg.ClangSharpResponseFiles)
+            .ReadResponseFiles(ctx.WorkingDirectory, resolvedConfig.ClangSharpResponseFiles)
             .ToList();
 
         // Apply modifications. This is done before the cache key as modifications to the rsps result in different
         // outputs.
-        foreach (var mod in responseFileMods?.SelectMany(x => x.Get(ctx.JobKey)) ?? [])
+        if (responseFileMods != null)
         {
-            rsps = await mod.BeforeScrapeAsync(ctx.JobKey, rsps);
+            foreach (var mod in responseFileMods)
+            {
+                rsps = await mod.BeforeScrapeAsync(ctx.JobKey, rsps);
+            }
         }
 
         // Resolve any foreign paths referenced in the response files
-        await inputResolver.ResolveInPlace(rsps);
+        await inputResolver.ResolveInPlaceAsync(rsps);
 
-        // Should we completely skip running ClangSharp (e.g. we can't get Windows SDK bindings on macOS)
-        var skip = (cfg.SkipScrapeIf?.Any(applicableSkipIfs.Contains)).GetValueOrDefault();
-        var cacheKey = $"{ctx.JobKey}-ClangSharp";
+        // Try generating the raw bindings with ClangSharp
+        // If scraping needs to be skipped or if the scrape fails, then fall back to a cache if available
+        var shouldScrape = !_useCacheOnly && config.ScrapeIf.Invoke();
+
+        var cacheKey =
+            resolvedConfig.CacheKey != null
+                ? $"{ctx.JobKey}-{resolvedConfig.CacheKey}-ClangSharp"
+                : $"{ctx.JobKey}-ClangSharp";
+
         Exception? innerException = null;
-        try
+        ScrapeResult? scrapeResult = null;
+        if (shouldScrape)
         {
-            if (!skip)
+            try
             {
-                // Run the scraper over the response files
-                await ScrapeBindingsAsync(rsps, ctx, cfg, cacheKey, ct);
-            }
-        }
-        catch (Exception e)
-        {
-            logger.LogError(e, "Failed to scrape raw bindings, will attempt to use the cache...");
-            skip = true;
-            innerException = e;
-        }
-        finally
-        {
-            if (skip && cacheProvider is not null)
-            {
-                await using var cacheDir = await cacheProvider.GetDirectoryAsync(
+                logger.LogInformation(
+                    "Scraping raw bindings for {JobKey} (Cache key: {CacheKey})",
+                    ctx.JobKey,
+                    cacheKey
+                );
+                scrapeResult = await ScrapeBindingsAsync(
+                    rsps,
+                    resolvedConfig,
+                    ctx.JobKey,
                     cacheKey,
-                    CacheIntent.StageIntermediateOutput,
-                    CacheFlags.None,
-                    FileAccess.Read
+                    ct
                 );
-                var src = ctx.SourceProject;
-                var tst = ctx.TestProject;
-                await foreach (
-                    var file in (
-                        cacheDir?.GetCommittedFilesAsync() ?? AsyncEnumerable.Empty<string>()
-                    ).WithCancellation(ct)
-                )
-                {
-                    await cacheDir!.GetCommittedFileAsync(file);
-                    var isSource = file.StartsWith("sources");
-                    var isTest = file.StartsWith("tests");
-                    if (!isSource && !isTest)
-                    {
-                        continue;
-                    }
-
-                    // Have to do this if statement this way as we can't have a ref var over an await point
-                    if ((isSource && src is null) || (isTest && tst is null))
-                    {
-                        continue;
-                    }
-
-                    var rel = file[(isSource ? "sources".Length : "tests".Length)..]
-                        .TrimStart('/', '\\');
-                    var content = await cacheDir.GetCommittedFileAsync(file);
-                    var root = await CSharpSyntaxTree
-                        .ParseText(SourceText.From(content), path: rel, cancellationToken: ct)
-                        .GetRootAsync(ct);
-                    ref var proj = ref isSource ? ref src : ref tst;
-                    var filePath = proj!.FullPath(rel);
-                    proj = proj
-                        ?.AddDocument(Path.GetFileName(file), root, filePath: filePath)
-                        .Project;
-                }
-
-                skip = cacheDir is not null;
-                if (!skip)
-                {
-                    ctx.SourceProject = src;
-                    ctx.TestProject = tst;
-                }
             }
-        }
-
-        // CA2219: Do not raise exceptions in exception clauses
-        if (skip)
-        {
-            if (innerException is not null)
+            catch (Exception e)
             {
-                throw new AggregateException(
-                    "Bindings generation was unable to complete as intended, and there was no cache "
-                        + "available to fall back on.",
-                    innerException
+                logger.LogError(
+                    e,
+                    "Failed to scrape raw bindings, will attempt to use the cache..."
+                );
+                innerException = e;
+            }
+        }
+
+        if (_generateCacheOnly)
+        {
+            // GenerateCacheOnly is intended to be used when not all caches are available (eg: for multi-platform cache population),
+            // so we don't validate whether a cache was generated or not in this branch
+            if (config.ExitAfterGenerateCacheOnlyRun)
+            {
+                ctx.ContinueGeneration = false;
+                return;
+            }
+        }
+        else
+        {
+            if (!scrapeResult.HasValue && cacheProvider is not null)
+            {
+                logger.LogInformation(
+                    "Reading raw bindings from cache for {JobKey} (Cache key: {CacheKey})",
+                    ctx.JobKey,
+                    cacheKey
+                );
+
+                scrapeResult = await ReadBindingsCacheAsync(cacheProvider, cacheKey, ct);
+            }
+
+            if (!scrapeResult.HasValue)
+            {
+                if (innerException is not null)
+                {
+                    throw new AggregateException(
+                        "Bindings generation was unable to complete as intended, and there was no cache "
+                            + "available to fall back on.",
+                        innerException
+                    );
+                }
+
+                throw new InvalidOperationException(
+                    "Bindings generation has been requested to be skipped despite there being no cache to "
+                        + "fall back on."
                 );
             }
 
-            throw new InvalidOperationException(
-                "Bindings generation has been requested to be skipped despite there being no cache to "
-                    + "fall back on."
-            );
+            AddDocuments(ctx, scrapeResult.Value);
         }
+    }
+
+    private async Task<ScrapeResult?> ReadBindingsCacheAsync(
+        ICacheProvider cacheProvider,
+        string cacheKey,
+        CancellationToken ct
+    )
+    {
+        await using var cacheDir = await cacheProvider.GetDirectoryAsync(
+            cacheKey,
+            CacheIntent.StageIntermediateOutput,
+            CacheFlags.None,
+            FileAccess.Read
+        );
+
+        if (cacheDir == null)
+        {
+            return null;
+        }
+
+        var sourceDocuments = new List<ScrapedDocument>();
+        var testDocuments = new List<ScrapedDocument>();
+        await foreach (var file in cacheDir.GetCommittedFilesAsync().WithCancellation(ct))
+        {
+            var isSource = file.StartsWith("sources");
+            var isTest = file.StartsWith("tests");
+            if (!isSource && !isTest)
+            {
+                continue;
+            }
+
+            var rel = file[(isSource ? "sources".Length : "tests".Length)..].TrimStart('/', '\\');
+            await using var content = await cacheDir.GetCommittedFileAsync(file);
+            var root = await CSharpSyntaxTree
+                .ParseText(SourceText.From(content), path: rel, cancellationToken: ct)
+                .GetRootAsync(ct);
+            if (isSource)
+            {
+                sourceDocuments.Add(new ScrapedDocument(rel, root));
+            }
+            else
+            {
+                testDocuments.Add(new ScrapedDocument(rel, root));
+            }
+        }
+
+        return new ScrapeResult(sourceDocuments, testDocuments);
+    }
+
+    private record struct ScrapedDocument(string FilePath, SyntaxNode Root);
+
+    private record struct ScrapeResult(
+        ICollection<ScrapedDocument> SourceDocuments,
+        ICollection<ScrapedDocument> TestDocuments
+    );
+
+    private void AddDocuments(IModContext ctx, ScrapeResult result)
+    {
+        var sourceDocuments = result.SourceDocuments.OrderBy(x => x.FilePath).ToArray();
+        var testDocuments = result.TestDocuments.OrderBy(x => x.FilePath).ToArray();
+
+        // Source
+        foreach (var document in sourceDocuments)
+        {
+            documentFactories.Source.ReportDocument(document.Root);
+        }
+
+        var sourceProject = ctx.SourceProject;
+        foreach (var (filePath, root) in sourceDocuments)
+        {
+            sourceProject = sourceProject
+                .AddDocument(
+                    Path.GetFileName(filePath),
+                    documentFactories.Source.PopulateDocument(root),
+                    filePath: sourceProject.FullPath(filePath)
+                )
+                .Project;
+        }
+        ctx.SourceProject = sourceProject;
+
+        // Test
+        foreach (var document in testDocuments)
+        {
+            documentFactories.Test.ReportDocument(document.Root);
+        }
+
+        var testProject = ctx.TestProject;
+        if (testProject != null)
+        {
+            foreach (var (filePath, root) in testDocuments)
+            {
+                testProject = testProject
+                    ?.AddDocument(
+                        Path.GetFileName(filePath),
+                        root,
+                        filePath: testProject.FullPath(filePath)
+                    )
+                    .Project;
+            }
+        }
+        ctx.TestProject = testProject;
     }
 
     /// <summary>
@@ -523,6 +617,36 @@ public sealed class ClangScraper(
         var normalizedBaseDirPath = Path.GetFullPath(baseDirPath.Replace('\\', '/').TrimEnd('/'));
 
         return normalizedPath.StartsWith(normalizedBaseDirPath, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string GetLongestCommonPath(IEnumerable<string> s)
+    {
+        var ret = GetLongestCommonPrefix(
+            s.Select(x => Path.GetFullPath(x.Replace('\\', '/').TrimEnd('/'))).ToArray()
+        );
+        Debug.Assert(Directory.Exists(ret));
+        return ret;
+    }
+
+    private static string GetLongestCommonPrefix(string[] s)
+    {
+        var k = s[0].Length;
+        for (var i = 1; i < s.Length; i++)
+        {
+            k = Math.Min(k, s[i].Length);
+            for (var j = 0; j < k; j++)
+            {
+                if (s[i][j] == s[0][j])
+                {
+                    continue;
+                }
+
+                k = j;
+                break;
+            }
+        }
+
+        return s[0][..k];
     }
 
     private void LogConfiguration(ResponseFile cfg)

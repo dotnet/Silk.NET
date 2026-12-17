@@ -17,6 +17,35 @@ public class PrettifyNamesTests
     }
 
     [Test]
+    public async Task AtPrefixedNames()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "IcdSurfaceAndroid.gen.cs",
+                """
+                public unsafe partial struct IcdSurfaceAndroid
+                {
+                    public IcdSurfaceBase @base;
+                }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // @base should be prettified as Base
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
     public async Task Regression_UnexpectedCasingChangesInFormatEnums()
     {
         var project = TestUtils
@@ -42,19 +71,17 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration()
+            new PrettifyNames.Configuration()
+            {
+                LongAcronymThreshold = 3,
+                Affixes =
                 {
-                    LongAcronymThreshold = 3,
-                    Affixes =
                     {
-                        {
-                            "SharedPrefix",
-                            new PrettifyNames.NameAffixConfiguration() { Remove = true }
-                        },
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration() { Remove = true }
                     },
-                }
-            )
+                },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
@@ -105,19 +132,17 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration()
+            new PrettifyNames.Configuration()
+            {
+                LongAcronymThreshold = 4,
+                Affixes =
                 {
-                    LongAcronymThreshold = 4,
-                    Affixes =
                     {
-                        {
-                            "SharedPrefix",
-                            new PrettifyNames.NameAffixConfiguration() { Remove = true }
-                        },
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration() { Remove = true }
                     },
-                }
-            )
+                },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
@@ -159,31 +184,29 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration()
+            new PrettifyNames.Configuration()
+            {
+                LongAcronymThreshold = 4,
+                Affixes =
                 {
-                    LongAcronymThreshold = 4,
-                    Affixes =
                     {
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration()
                         {
-                            "SharedPrefix",
-                            new PrettifyNames.NameAffixConfiguration()
-                            {
-                                DiscriminatorPriority = 0,
-                                IsDiscriminator = true,
-                            }
-                        },
-                        {
-                            "KhronosFunctionDataType",
-                            new PrettifyNames.NameAffixConfiguration()
-                            {
-                                DiscriminatorPriority = 1,
-                                IsDiscriminator = true,
-                            }
-                        },
+                            DiscriminatorPriority = 0,
+                            IsDiscriminator = true,
+                        }
                     },
-                }
-            )
+                    {
+                        NameAffixes.KhronosFunctionDataType,
+                        new PrettifyNames.NameAffixConfiguration()
+                        {
+                            DiscriminatorPriority = 1,
+                            IsDiscriminator = true,
+                        }
+                    },
+                },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
@@ -227,31 +250,29 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration()
+            new PrettifyNames.Configuration()
+            {
+                LongAcronymThreshold = 4,
+                Affixes =
                 {
-                    LongAcronymThreshold = 4,
-                    Affixes =
                     {
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration()
                         {
-                            "SharedPrefix",
-                            new PrettifyNames.NameAffixConfiguration()
-                            {
-                                DiscriminatorPriority = 1,
-                                IsDiscriminator = true,
-                            }
-                        },
-                        {
-                            "KhronosFunctionDataType",
-                            new PrettifyNames.NameAffixConfiguration()
-                            {
-                                DiscriminatorPriority = 0,
-                                IsDiscriminator = true,
-                            }
-                        },
+                            DiscriminatorPriority = 1,
+                            IsDiscriminator = true,
+                        }
                     },
-                }
-            )
+                    {
+                        NameAffixes.KhronosFunctionDataType,
+                        new PrettifyNames.NameAffixConfiguration()
+                        {
+                            DiscriminatorPriority = 0,
+                            IsDiscriminator = true,
+                        }
+                    },
+                },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
@@ -288,7 +309,7 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration())
+            new PrettifyNames.Configuration()
         );
 
         await prettifyNames.ExecuteAsync(context);
@@ -300,8 +321,6 @@ public class PrettifyNamesTests
     [Test]
     public async Task SuccessfullyUsesReferencedAffixes_FromParentScope()
     {
-        // Note that at time of writing, no nested scopes are supported
-        // This means that the only valid scope is the global scope
         var project = TestUtils
             .CreateTestProject()
             .AddDocument(
@@ -321,13 +340,47 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration())
+            new PrettifyNames.Configuration()
         );
 
         await prettifyNames.ExecuteAsync(context);
 
         // A should become ASuffix
         // B should become BASuffix
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task SuccessfullyUsesReferencedAffixes_FromQualifiedScope()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Suffix", "Test", nameof(B.C))]
+                public struct A { }
+
+                public struct B
+                {
+                    [NameAffix("Suffix", "Test", "Suffix")]
+                    public static int C;
+                }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // A should become ACSuffix
+        // C should become CSuffix
         await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
 
@@ -352,12 +405,10 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration()
-                {
-                    NameOverrides = { { "ALBUFFERCALLBACKTYPESOFT", "BufferCallbackSOFT" } },
-                }
-            )
+            new PrettifyNames.Configuration()
+            {
+                NameOverrides = { { "ALBUFFERCALLBACKTYPESOFT", "BufferCallbackSOFT" } },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
@@ -387,7 +438,7 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration())
+            new PrettifyNames.Configuration()
         );
 
         Assert.ThrowsAsync<InvalidOperationException>(async () =>
@@ -414,7 +465,7 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration())
+            new PrettifyNames.Configuration()
         );
 
         Assert.ThrowsAsync<InvalidOperationException>(async () =>
@@ -448,20 +499,17 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration())
+            new PrettifyNames.Configuration()
             {
-                Value =
+                Affixes =
                 {
-                    Affixes =
                     {
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration()
                         {
-                            "SharedPrefix",
-                            new PrettifyNames.NameAffixConfiguration()
-                            {
-                                DiscriminatorPriority = 0,
-                                IsDiscriminator = true,
-                            }
-                        },
+                            DiscriminatorPriority = 0,
+                            IsDiscriminator = true,
+                        }
                     },
                 },
             }
@@ -473,6 +521,186 @@ public class PrettifyNamesTests
         // Expected:
         // Property is named "MainValue"
         // Method is named "Main"
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Preserves_ByDefault()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix", "prefix_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be prefix_BaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Prettify()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix", "prefix_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        "TestPrefix",
+                        new PrettifyNames.NameAffixConfiguration() { Prettify = true }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be PrefixBaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Prettify2()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix1", "inner_")]
+                [NameAffix("Prefix", "TestPrefix2", "outer_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        "TestPrefix1",
+                        new PrettifyNames.NameAffixConfiguration() { Prettify = true }
+                    },
+                    {
+                        "TestPrefix2",
+                        new PrettifyNames.NameAffixConfiguration() { Prettify = true }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be OuterInnerBaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Capitalize()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix", "prefix_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        "TestPrefix",
+                        new PrettifyNames.NameAffixConfiguration() { Capitalize = true }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be PREFIX_BaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Prettify_Capitalize()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix", "prefix_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        "TestPrefix",
+                        new PrettifyNames.NameAffixConfiguration()
+                        {
+                            Prettify = true,
+                            Capitalize = true,
+                        }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be PREFIXBaseName
         await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
 }

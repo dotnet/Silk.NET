@@ -1,14 +1,9 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Silk.NET.Core;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 
 namespace Silk.NET.SilkTouch.Mods.Metadata;
@@ -31,6 +26,7 @@ public static class MetadataUtils
     /// </summary>
     /// <param name="cType">The C type or parameter string.</param>
     /// <param name="mutability">The mutabilities for each indirection level.</param>
+    /// <param name="symbolMap">Symbol map used to look up symbol values by the symbol name.</param>
     /// <param name="outerCount">
     /// If the type had an array specifier, this specifies the count of the outermost indirection level. Will be zero
     /// if this is not the case.
@@ -41,7 +37,8 @@ public static class MetadataUtils
     public static void GetTypeDetails(
         this ReadOnlySpan<char> cType,
         Span<bool> mutability,
-        out int outerCount
+        out int outerCount,
+        Dictionary<string, string>? symbolMap = null
     )
     {
         outerCount = 0;
@@ -52,18 +49,18 @@ public static class MetadataUtils
             {
                 do
                 {
-                    var num = cType[(idx + 1)..];
-                    if (num.IndexOf(']') is not -1 and var j)
+                    var arraySize = cType[(idx + 1)..];
+                    if (arraySize.IndexOf(']') is not -1 and var j)
                     {
-                        num = num[..j];
-                        idx += num.Length + 2; // + 1 for [, + 1 again for ]
+                        arraySize = arraySize[..j];
+                        idx += arraySize.Length + 2; // + 1 for [, + 1 again for ]
                     }
                     else
                     {
-                        idx += num.Length;
+                        idx += arraySize.Length;
                     }
 
-                    if (num.Length == 0)
+                    if (arraySize.Length == 0)
                     {
                         break;
                     }
@@ -75,7 +72,30 @@ public static class MetadataUtils
                         outerCount = 1;
                     }
 
-                    outerCount *= int.Parse(num);
+                    var resolutionAttempts = 0;
+                    int parsedArraySize;
+                    const int maxResolutionAttempts = 10;
+                    while (!int.TryParse(arraySize, out parsedArraySize))
+                    {
+                        if (
+                            resolutionAttempts > maxResolutionAttempts
+                            || symbolMap == null
+                            || !symbolMap.TryGetAlternateLookup<ReadOnlySpan<char>>(
+                                out var spanSymbolMap
+                            )
+                            || !spanSymbolMap.TryGetValue(arraySize, out var newArraySize)
+                        )
+                        {
+                            throw new InvalidOperationException(
+                                $"Failed to determine outer array size for C type: {cType}"
+                            );
+                        }
+
+                        arraySize = newArraySize;
+                        resolutionAttempts++;
+                    }
+
+                    outerCount *= parsedArraySize;
                 } while (idx < cType.Length && cType[idx] == '[');
                 idx = cType.LastIndexOf(']');
             }
@@ -98,7 +118,6 @@ public static class MetadataUtils
     /// Gets the first matching metadata item for a specific symbol.
     /// </summary>
     /// <param name="metadataProviders">The metadata providers.</param>
-    /// <param name="jobKey">The current job key.</param>
     /// <param name="parentSymbol">
     /// The parent symbol, optionally containing the symbol identified by <paramref name="childSymbol"/> if provided.
     /// Used as input to <see cref="IApiMetadataProvider{T}.TryGetChildSymbolMetadata"/> if
@@ -118,20 +137,18 @@ public static class MetadataUtils
     [return: NotNullIfNotNull(nameof(defaultValue))]
     public static T? GetMetadata<T>(
         this IEnumerable<IApiMetadataProvider<IEnumerable<T>>> metadataProviders,
-        string? jobKey,
         string? parentSymbol = null,
         string? childSymbol = null,
         Predicate<(T Metadata, MetadataSources Sources)>? filter = default,
         T? defaultValue = default
     ) =>
-        GetAllMetadata(metadataProviders, jobKey, parentSymbol, childSymbol, filter)
+        GetAllMetadata(metadataProviders, parentSymbol, childSymbol, filter)
             .FirstOrDefault(defaultValue);
 
     /// <summary>
     /// Gets all matching metadata items for a specific symbol.
     /// </summary>
     /// <param name="metadataProviders">The metadata providers.</param>
-    /// <param name="jobKey">The current job key.</param>
     /// <param name="parentSymbol">
     /// The parent symbol, optionally containing the symbol identified by <paramref name="childSymbol"/> if provided.
     /// Used as input to <see cref="IApiMetadataProvider{T}.TryGetChildSymbolMetadata"/> if
@@ -149,7 +166,6 @@ public static class MetadataUtils
     /// <returns>The metadata item.</returns>
     public static IEnumerable<T?> GetAllMetadata<T>(
         this IEnumerable<IApiMetadataProvider<IEnumerable<T>>> metadataProviders,
-        string? jobKey,
         string? parentSymbol = null,
         string? childSymbol = null,
         Predicate<(T Metadata, MetadataSources Sources)>? filter = default
@@ -167,9 +183,19 @@ public static class MetadataUtils
         {
             foreach (var provider in metadataProviders)
             {
-                if (provider.TryGetChildSymbolMetadata(jobKey, parentSymbol, childSymbol, out var childMetadata))
+                if (
+                    provider.TryGetChildSymbolMetadata(
+                        parentSymbol,
+                        childSymbol,
+                        out var childMetadata
+                    )
+                )
                 {
-                    foreach (var child in childMetadata.Where(x => filter.Invoke((x, MetadataSources.Child))))
+                    foreach (
+                        var child in childMetadata.Where(x =>
+                            filter.Invoke((x, MetadataSources.Child))
+                        )
+                    )
                     {
                         foundChildMetadata = true;
                         yield return child;
@@ -180,7 +206,7 @@ public static class MetadataUtils
 
         foreach (var provider in metadataProviders)
         {
-            if (provider.TryGetSymbolMetadata(jobKey, parentSymbol, out var parentMetadata))
+            if (provider.TryGetSymbolMetadata(parentSymbol, out var parentMetadata))
             {
                 var source = MetadataSources.Parent;
                 if (!foundChildMetadata)
@@ -289,7 +315,6 @@ public static class MetadataUtils
     /// <param name="decl">The method with the parameters to enumerate.</param>
     /// <param name="providers">The metadata providers.</param>
     /// <param name="entryPoint"></param>
-    /// <param name="jobKey"></param>
     /// <returns></returns>
     public static IEnumerable<(
         ParameterSyntax Param,
@@ -298,8 +323,7 @@ public static class MetadataUtils
     )> EnumerateSymbolConstraints(
         this MethodDeclarationSyntax decl,
         IEnumerable<IApiMetadataProvider<SymbolConstraints>> providers,
-        string? entryPoint = null,
-        string? jobKey = null
+        string? entryPoint = null
     )
     {
         if (entryPoint is null)
@@ -316,7 +340,6 @@ public static class MetadataUtils
                     PtrParamConstraints: providers
                         .Select(z =>
                             z.TryGetChildSymbolMetadata(
-                                jobKey,
                                 entryPoint,
                                 y.PtrParam.Identifier.ToString().TrimStart('@'),
                                 out var md
@@ -336,7 +359,6 @@ public static class MetadataUtils
     /// <param name="decl">The method declaration.</param>
     /// <param name="providers">The metadata providers.</param>
     /// <param name="entryPoint">The entry point. Determined from the declaration if not provided.</param>
-    /// <param name="jobKey">The job key to use when looking up metadata.</param>
     /// <returns>
     /// An enumerable over the declaration's parameters, where the parameter syntax and indices are given along with an
     /// enumerable of the other parameter syntaxes (along with the indices and constraints) for which the parameter
@@ -353,15 +375,14 @@ public static class MetadataUtils
     )> EnumerateCountParameterInfo(
         this MethodDeclarationSyntax decl,
         IEnumerable<IApiMetadataProvider<SymbolConstraints>> providers,
-        string? entryPoint = null,
-        string? jobKey = null
+        string? entryPoint = null
     ) =>
         decl.ParameterList.Parameters.Select(
             (x, i) =>
                 (
                     CountParam: x,
                     CountParamIdx: i,
-                    ParamsForCount: decl.EnumerateSymbolConstraints(providers, entryPoint, jobKey)
+                    ParamsForCount: decl.EnumerateSymbolConstraints(providers, entryPoint)
                         .Where(y =>
                             y.ParamConstraints?.CommonUsage?.CountExpression.AsSpan()
                                 .TrimStart('@')

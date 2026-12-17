@@ -48,13 +48,15 @@ public class MixKhronosDataTests
                 async (x, ct) =>
                 {
                     var mod = new MixKhronosData(
+                        new DummyDocumentFactories(),
                         new NullLogger<MixKhronosData>(),
-                        new DummyOptions<MixKhronosData.Configuration>(
-                            new MixKhronosData.Configuration { SpecPath = TestFile(x) }
-                        )
+                        new MixKhronosData.Configuration { SpecPath = TestFile(x) }
                     );
-                    await mod.InitializeAsync(new DummyModContext(), ct);
-                    return (object[])[x, mod.Jobs[""]];
+                    await mod.InitializeAsync(
+                        new DummyModContext() { SourceProject = TestUtils.CreateTestProject() },
+                        ct
+                    );
+                    return (object[])[x, mod.Job];
                 }
             );
     }
@@ -94,17 +96,22 @@ public class MixKhronosDataTests
     }
 
     [Test, TestCaseSource(nameof(EnumTestCases))]
-    public Task EnumsToGroups(string file, object data) =>
-        Verifier
+    public Task EnumsToGroups(string file, object data)
+    {
+        var jobData = (MixKhronosData.JobData)data;
+        return Verifier
             .Verify(
                 string.Join(
                     '\n',
-                    ((MixKhronosData.JobData)data)
+                    jobData
                         .EnumsToGroups.OrderBy(x => x.Key)
-                        .Select(x => $"{x.Key} = {string.Join(", ", x.Value.Order())}")
+                        .Select(x =>
+                            $"{x.Key} = {string.Join(", ", x.Value.Select(x => jobData.Groups[x].Name).Order())}"
+                        )
                 )
             )
             .UseFileName($"{nameof(MixKhronosDataTests)}.{nameof(EnumsToGroups)}.{file}");
+    }
 
     [Test, TestCaseSource(nameof(TestCases))]
     public Task ApiSets(string file, object data) =>
@@ -156,14 +163,14 @@ public class MixKhronosDataTests
                 constituents.Add(token.NativeName);
             }
         }
-        var newGroups = ((MixKhronosData.JobData)data).Groups.ToDictionary(
-            x => x.Key,
-            _ => new HashSet<string>()
-        );
-        foreach (var (enumName, groupNames) in ((MixKhronosData.JobData)data).EnumsToGroups)
+
+        var jobData = (MixKhronosData.JobData)data;
+        var newGroups = jobData.Groups.Values.ToDictionary(x => x.Name, _ => new HashSet<string>());
+        foreach (var (enumName, groupNativeNames) in jobData.EnumsToGroups)
         {
-            foreach (var groupName in groupNames)
+            foreach (var groupNativeName in groupNativeNames)
             {
+                var groupName = jobData.Groups[groupNativeName].Name;
                 if (newGroups.TryGetValue(groupName, out var constituents))
                 {
                     constituents.Add(enumName);
@@ -253,7 +260,8 @@ public class MixKhronosDataTests
                         .SupportedApiProfiles?.OrderBy(x => x.Key)
                         .Select(x =>
                             $"{x.Key}\n{new string('-', x.Key.Length)}\n{string.Join('\n', x.Value.Select(y => AttributeList(SingletonSeparatedList(y.GetSupportedApiProfileAttribute())).ToString()).Order())}\n"
-                        ) ?? []
+                        )
+                        ?? []
                 )
             )
             .UseFileName($"{nameof(MixKhronosDataTests)}.{nameof(SupportedApiProfiles)}.{file}");
@@ -310,17 +318,19 @@ public class MixKhronosDataTests
             )
             .Project;
 
-        var context = new DummyModContext() { JobKey = "OpenGL", SourceProject = project };
+        var context = new DummyModContext() { SourceProject = project };
+        var documentFactories = new DummyDocumentFactories();
 
-        var mixKhronosData = new MixKhronosData(NullLogger<MixKhronosData>.Instance, null!)
+        var mixKhronosData = new MixKhronosData(
+            documentFactories,
+            NullLogger<MixKhronosData>.Instance,
+            null!
+        )
         {
-            Jobs =
+            Job = new MixKhronosData.JobData
             {
-                ["OpenGL"] = new MixKhronosData.JobData
-                {
-                    Configuration = new MixKhronosData.Configuration(),
-                    Vendors = ["NV"],
-                },
+                Configuration = new MixKhronosData.Configuration(),
+                Vendors = ["NV"],
             },
         };
 
@@ -347,20 +357,22 @@ public class MixKhronosDataTests
             )
             .Project;
 
-        var context = new DummyModContext() { JobKey = "OpenGL", SourceProject = project };
+        var context = new DummyModContext() { SourceProject = project };
+        var documentFactories = new DummyDocumentFactories();
 
-        var mixKhronosData = new MixKhronosData(NullLogger<MixKhronosData>.Instance, null!)
+        var mixKhronosData = new MixKhronosData(
+            documentFactories,
+            NullLogger<MixKhronosData>.Instance,
+            null!
+        )
         {
-            Jobs =
+            Job = new MixKhronosData.JobData
             {
-                ["OpenGL"] = new MixKhronosData.JobData
+                Configuration = new MixKhronosData.Configuration()
                 {
-                    Configuration = new MixKhronosData.Configuration()
-                    {
-                        IdentifyEnumMemberImpliedVendors = true,
-                    },
-                    Vendors = ["NV"],
+                    IdentifyEnumMemberImpliedVendors = true,
                 },
+                Vendors = ["NV"],
             },
         };
 
@@ -388,20 +400,22 @@ public class MixKhronosDataTests
             )
             .Project;
 
-        var context = new DummyModContext() { JobKey = "OpenGL", SourceProject = project };
+        var context = new DummyModContext() { SourceProject = project };
+        var documentFactories = new DummyDocumentFactories();
 
-        var mixKhronosData = new MixKhronosData(NullLogger<MixKhronosData>.Instance, null!)
+        var mixKhronosData = new MixKhronosData(
+            documentFactories,
+            NullLogger<MixKhronosData>.Instance,
+            null!
+        )
         {
-            Jobs =
+            Job = new MixKhronosData.JobData
             {
-                ["OpenGL"] = new MixKhronosData.JobData
+                Configuration = new MixKhronosData.Configuration()
                 {
-                    Configuration = new MixKhronosData.Configuration()
-                    {
-                        IdentifyEnumTypeNonExclusiveVendors = true,
-                    },
-                    Vendors = ["ARB"],
+                    IdentifyEnumTypeNonExclusiveVendors = true,
                 },
+                Vendors = ["ARB"],
             },
         };
 
@@ -426,31 +440,29 @@ public class MixKhronosDataTests
             )
             .Project;
 
-        var context = new DummyModContext() { JobKey = "OpenGL", SourceProject = project };
+        var context = new DummyModContext() { SourceProject = project };
+        var documentFactories = new DummyDocumentFactories();
 
-        var mixKhronosData = new MixKhronosData(NullLogger<MixKhronosData>.Instance, null!)
+        var mixKhronosData = new MixKhronosData(
+            documentFactories,
+            NullLogger<MixKhronosData>.Instance,
+            null!
+        )
         {
-            Jobs =
+            Job = new MixKhronosData.JobData
             {
-                ["OpenGL"] = new MixKhronosData.JobData
+                Configuration = new MixKhronosData.Configuration(),
+                Groups =
                 {
-                    Configuration = new MixKhronosData.Configuration()
                     {
-                        IdentifyEnumTypeNonExclusiveVendors = true,
-                    },
-                    Vendors = ["ARB"],
-                    Groups =
-                    {
+                        "GLenum",
+                        new MixKhronosData.EnumGroup()
                         {
-                            "GLEnum",
-                            new MixKhronosData.EnumGroup()
-                            {
-                                Name = "GLEnum",
-                                NativeName = "GLenum",
-                                BaseType = "GLenum",
-                                Namespace = "GL",
-                            }
-                        },
+                            Name = "GLEnum",
+                            NativeName = "GLenum",
+                            BaseType = "GLenum",
+                            Namespace = "GL",
+                        }
                     },
                 },
             },
@@ -458,8 +470,7 @@ public class MixKhronosDataTests
 
         await mixKhronosData.ExecuteAsync(context);
 
-        // The ARB suffix on the type name should be identified as KhronosNonExclusiveVendor
-        // This is because the enum group contains core enums
+        // The GL suffix on the type name should be identified as KhronosNamespaceEnum
         await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
 }

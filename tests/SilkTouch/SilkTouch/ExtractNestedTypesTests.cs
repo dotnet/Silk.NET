@@ -44,8 +44,9 @@ public class ExtractNestedTypesTests
             .Project;
 
         var context = new DummyModContext() { SourceProject = project };
+        var documentFactories = new DummyDocumentFactories();
 
-        var extractNestedTyping = new ExtractNestedTypes();
+        var extractNestedTyping = new ExtractNestedTypes(documentFactories);
 
         await extractNestedTyping.ExecuteAsync(context);
 

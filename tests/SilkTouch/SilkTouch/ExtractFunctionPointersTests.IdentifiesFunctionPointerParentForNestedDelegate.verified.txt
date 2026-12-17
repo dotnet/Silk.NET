@@ -1,0 +1,62 @@
+﻿// _cl_icd_dispatch_clBuildProgram_p4.gen.cs @ OpenCL/_cl_icd_dispatch_clBuildProgram_p4.gen.cs
+using System.Diagnostics.CodeAnalysis;
+
+[NativeName("_cl_icd_dispatch_clBuildProgram_p4")]
+[Transformed]
+[NameAffix("Prefix", "FunctionPointerNameFallbackParent", nameof(_cl_icd_dispatch_clBuildProgram))]
+public unsafe readonly struct _cl_icd_dispatch_clBuildProgram_p4 : IDisposable
+{
+    private readonly void* _pointer;
+    [UnscopedRef]
+    public ref delegate* unmanaged<cl_program*, void*, void> Handle => ref *(delegate* unmanaged<cl_program*, void*, void> *)_pointer;
+
+    public _cl_icd_dispatch_clBuildProgram_p4(delegate* unmanaged<cl_program*, void*, void> ptr) => _pointer = ptr;
+    public _cl_icd_dispatch_clBuildProgram_p4(_cl_icd_dispatch_clBuildProgram_p4Delegate proc) => _pointer = SilkMarshal.DelegateToPtr(proc);
+    public void Dispose() => SilkMarshal.Free(_pointer);
+    public static implicit operator _cl_icd_dispatch_clBuildProgram_p4(delegate* unmanaged<cl_program*, void*, void> pfn) => new(pfn);
+    public static implicit operator delegate* unmanaged<cl_program*, void*, void> (_cl_icd_dispatch_clBuildProgram_p4 pfn) => (delegate* unmanaged<cl_program*, void*, void> )pfn._pointer;
+}
+
+// _cl_icd_dispatch_clBuildProgram_p4Delegate.gen.cs @ OpenCL/_cl_icd_dispatch_clBuildProgram_p4Delegate.gen.cs
+using System.Diagnostics.CodeAnalysis;
+
+[NativeName("_cl_icd_dispatch_clBuildProgram_p4")]
+[Transformed]
+[NameAffix("Prefix", "FunctionPointerParent", nameof(_cl_icd_dispatch_clBuildProgram_p4))]
+[NameAffix("Suffix", "FunctionPointerDelegateType", "Delegate")]
+public unsafe delegate void _cl_icd_dispatch_clBuildProgram_p4Delegate(cl_program* arg0, void* arg1);
+
+// _cl_icd_dispatch_clBuildProgram.gen.cs @ OpenCL/_cl_icd_dispatch_clBuildProgram.gen.cs
+using System.Diagnostics.CodeAnalysis;
+
+[NativeName("_cl_icd_dispatch_clBuildProgram")]
+[Transformed]
+[NameAffix("Prefix", "FunctionPointerNameFallbackParent", nameof(_cl_icd_dispatch))]
+public unsafe readonly struct _cl_icd_dispatch_clBuildProgram : IDisposable
+{
+    private readonly void* _pointer;
+    [UnscopedRef]
+    public ref delegate* unmanaged<cl_program*, uint, cl_device_id**, sbyte*, _cl_icd_dispatch_clBuildProgram_p4, void*, int> Handle => ref *(delegate* unmanaged<cl_program*, uint, cl_device_id**, sbyte*, _cl_icd_dispatch_clBuildProgram_p4, void*, int> *)_pointer;
+
+    public _cl_icd_dispatch_clBuildProgram(delegate* unmanaged<cl_program*, uint, cl_device_id**, sbyte*, _cl_icd_dispatch_clBuildProgram_p4, void*, int> ptr) => _pointer = ptr;
+    public _cl_icd_dispatch_clBuildProgram(_cl_icd_dispatch_clBuildProgramDelegate proc) => _pointer = SilkMarshal.DelegateToPtr(proc);
+    public void Dispose() => SilkMarshal.Free(_pointer);
+    public static implicit operator _cl_icd_dispatch_clBuildProgram(delegate* unmanaged<cl_program*, uint, cl_device_id**, sbyte*, _cl_icd_dispatch_clBuildProgram_p4, void*, int> pfn) => new(pfn);
+    public static implicit operator delegate* unmanaged<cl_program*, uint, cl_device_id**, sbyte*, _cl_icd_dispatch_clBuildProgram_p4, void*, int> (_cl_icd_dispatch_clBuildProgram pfn) => (delegate* unmanaged<cl_program*, uint, cl_device_id**, sbyte*, _cl_icd_dispatch_clBuildProgram_p4, void*, int> )pfn._pointer;
+}
+
+// _cl_icd_dispatch_clBuildProgramDelegate.gen.cs @ OpenCL/_cl_icd_dispatch_clBuildProgramDelegate.gen.cs
+using System.Diagnostics.CodeAnalysis;
+
+[NativeName("_cl_icd_dispatch_clBuildProgram")]
+[Transformed]
+[NameAffix("Prefix", "FunctionPointerParent", nameof(_cl_icd_dispatch_clBuildProgram))]
+[NameAffix("Suffix", "FunctionPointerDelegateType", "Delegate")]
+public unsafe delegate int _cl_icd_dispatch_clBuildProgramDelegate(cl_program* arg0, uint arg1, cl_device_id** arg2, sbyte* arg3, _cl_icd_dispatch_clBuildProgram_p4 arg4, void* arg5);
+
+// _cl_icd_dispatch.gen.cs @ OpenCL/_cl_icd_dispatch.gen.cs
+public unsafe partial struct _cl_icd_dispatch
+{
+    [NativeTypeName("clBuildProgram_t *")]
+    public _cl_icd_dispatch_clBuildProgram clBuildProgram;
+}

@@ -4,7 +4,6 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.Extensions.Options;
 using Silk.NET.SilkTouch.Naming;
 
 namespace Silk.NET.SilkTouch.Mods;
@@ -17,9 +16,7 @@ namespace Silk.NET.SilkTouch.Mods;
 /// These are identified as [NameAffix] attributes that
 /// <see cref="PrettifyNames"/> and other mods can then process further.
 /// </summary>
-[ModConfiguration<Configuration>]
-public class IdentifySharedPrefixes(IOptionsSnapshot<IdentifySharedPrefixes.Configuration> config)
-    : IMod
+public class IdentifySharedPrefixes(IdentifySharedPrefixes.Configuration config) : IMod
 {
     /// <summary>
     /// This was from the original NameTrimmer code
@@ -57,18 +54,13 @@ public class IdentifySharedPrefixes(IOptionsSnapshot<IdentifySharedPrefixes.Conf
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
-        var configuration = config.Get(ctx.JobKey);
         var project = ctx.SourceProject;
-        if (project is null)
-        {
-            return;
-        }
 
         // Sort the hints from large to small
         // This makes it so that we prefer longer prefixes
-        var hints = configuration.GlobalPrefixHints.ToList();
+        var hints = config.GlobalPrefixHints.ToList();
         hints.Sort((x, y) => -x.Length.CompareTo(y.Length));
-        configuration = configuration with { GlobalPrefixHints = hints };
+        config = config with { GlobalPrefixHints = hints };
 
         // Gather all the names
         var visitor = new Visitor();
@@ -81,7 +73,7 @@ public class IdentifySharedPrefixes(IOptionsSnapshot<IdentifySharedPrefixes.Conf
         var results = new Dictionary<string, Dictionary<string, string>>();
         foreach (var (scope, members) in visitor.Scopes)
         {
-            var prefixes = IdentifyPrefixes(scope, members, visitor.NonDeterminant, configuration);
+            var prefixes = IdentifyPrefixes(scope, members, visitor.NonDeterminant, config);
             if (prefixes == null)
             {
                 continue;
@@ -615,7 +607,8 @@ public class IdentifySharedPrefixes(IOptionsSnapshot<IdentifySharedPrefixes.Conf
                 node.AccessorList?.Accessors.Any(a =>
                     a.IsKind(SyntaxKind.SetAccessorDeclaration)
                     || a.IsKind(SyntaxKind.InitAccessorDeclaration)
-                ) ?? false;
+                )
+                ?? false;
 
             if (hasSetter)
             {
@@ -650,7 +643,7 @@ public class IdentifySharedPrefixes(IOptionsSnapshot<IdentifySharedPrefixes.Conf
 
             return memberAttributeLists.AddNameAffix(
                 NameAffixType.Prefix,
-                "SharedPrefix",
+                NameAffixes.SharedPrefix,
                 prefix,
                 true
             );
@@ -664,9 +657,9 @@ public class IdentifySharedPrefixes(IOptionsSnapshot<IdentifySharedPrefixes.Conf
 
             var previousScope = _scope;
             _scope = node;
-            node = node.WithMembers(
-                [.. node.Members.Select(member => (MemberDeclarationSyntax)Visit(member))]
-            );
+            node = node.WithMembers([
+                .. node.Members.Select(member => (MemberDeclarationSyntax)Visit(member)),
+            ]);
             _scope = previousScope;
 
             return node;
@@ -678,9 +671,9 @@ public class IdentifySharedPrefixes(IOptionsSnapshot<IdentifySharedPrefixes.Conf
 
             var previousScope = _scope;
             _scope = node;
-            node = node.WithMembers(
-                [.. node.Members.Select(member => (MemberDeclarationSyntax)Visit(member))]
-            );
+            node = node.WithMembers([
+                .. node.Members.Select(member => (MemberDeclarationSyntax)Visit(member)),
+            ]);
             _scope = previousScope;
 
             return node;
@@ -692,9 +685,9 @@ public class IdentifySharedPrefixes(IOptionsSnapshot<IdentifySharedPrefixes.Conf
 
             var previousScope = _scope;
             _scope = node;
-            node = node.WithMembers(
-                [.. node.Members.Select(member => (EnumMemberDeclarationSyntax)Visit(member))]
-            );
+            node = node.WithMembers([
+                .. node.Members.Select(member => (EnumMemberDeclarationSyntax)Visit(member)),
+            ]);
             _scope = previousScope;
 
             return node;

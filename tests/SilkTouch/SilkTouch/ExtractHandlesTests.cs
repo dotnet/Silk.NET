@@ -40,8 +40,12 @@ public class ExtractHandlesTests
             .Project;
 
         var context = new DummyModContext() { SourceProject = project };
+        var documentFactories = new DummyDocumentFactories();
 
-        var extractHandles = new ExtractHandles(NullLogger<ExtractHandles>.Instance);
+        var extractHandles = new ExtractHandles(
+            NullLogger<ExtractHandles>.Instance,
+            documentFactories
+        );
 
         await extractHandles.ExecuteAsync(context);
 

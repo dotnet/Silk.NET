@@ -19,16 +19,12 @@ namespace Silk.NET.SilkTouch.Mods;
 /// Apparently this mod only handles the special nested structs output by <see cref="ClangScraper"/>
 /// right now. We might change this in the future if there is the need.
 /// </remarks>
-public partial class ExtractNestedTypes : IMod
+public partial class ExtractNestedTypes(IDocumentFactories documentFactories) : IMod
 {
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
         var project = ctx.SourceProject;
-        if (project == null)
-        {
-            return;
-        }
 
         // Scan and extract nested structs
         var rewriter = new Rewriter();
@@ -55,21 +51,25 @@ public partial class ExtractNestedTypes : IMod
                 project = project
                     .AddDocument(
                         $"{newStruct.Identifier}.gen.cs",
-                        CompilationUnit()
-                            .WithMembers(
-                                rewriter.Namespace is not null
-                                    ? SingletonList<MemberDeclarationSyntax>(
-                                        FileScopedNamespaceDeclaration(
-                                                ModUtils.NamespaceIntoIdentifierName(
-                                                    rewriter.Namespace
+                        documentFactories.Source.PopulateDocument(
+                            CompilationUnit()
+                                .WithMembers(
+                                    rewriter.Namespace is not null
+                                        ? SingletonList<MemberDeclarationSyntax>(
+                                            FileScopedNamespaceDeclaration(
+                                                    ModUtils.NamespaceIntoIdentifierName(
+                                                        rewriter.Namespace
+                                                    )
                                                 )
-                                            )
-                                            .WithMembers(
-                                                SingletonList<MemberDeclarationSyntax>(newStruct)
-                                            )
-                                    )
-                                    : SingletonList<MemberDeclarationSyntax>(newStruct)
-                            ),
+                                                .WithMembers(
+                                                    SingletonList<MemberDeclarationSyntax>(
+                                                        newStruct
+                                                    )
+                                                )
+                                        )
+                                        : SingletonList<MemberDeclarationSyntax>(newStruct)
+                                )
+                        ),
                         // Place extracted struct next to the original file it came from
                         filePath: project.FullPath(
                             $"{file.AsSpan()[..file.LastIndexOf('/')]}/{newStruct.Identifier}.gen.cs"
@@ -121,7 +121,7 @@ public partial class ExtractNestedTypes : IMod
                     continue;
                 }
 
-                var extractedIdentifier = $"{node.Identifier}{match.Groups[1].Value}";
+                var extractedIdentifier = $"{node.Identifier}_{match.Groups[1].Value}";
                 _typeRenames[structNode.Identifier.ToString()] = extractedIdentifier;
                 structNode =
                     VisitStructDeclaration(
@@ -130,7 +130,7 @@ public partial class ExtractNestedTypes : IMod
                             .WithAttributeLists(
                                 structNode.AttributeLists.AddReferencedNameAffix(
                                     NameAffixType.Prefix,
-                                    "NestedStructParent",
+                                    NameAffixes.NestedStructParent,
                                     node.Identifier.ToString()
                                 )
                             )

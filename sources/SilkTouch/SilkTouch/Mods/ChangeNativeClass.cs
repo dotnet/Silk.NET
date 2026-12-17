@@ -9,8 +9,6 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using Silk.NET.Core;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 
 namespace Silk.NET.SilkTouch.Mods;
@@ -27,11 +25,10 @@ namespace Silk.NET.SilkTouch.Mods;
 /// <see cref="Configuration.NewClasses"/>. Nested types are not supported at this time. Only static members are moved.
 /// </remarks>
 /// <param name="log">The logger.</param>
-/// <param name="options">The configuration options.</param>
-[ModConfiguration<Configuration>]
+/// <param name="config">The configuration options.</param>
 public class ChangeNativeClass(
     ILogger<ChangeNativeClass> log,
-    IOptionsSnapshot<ChangeNativeClass.Configuration> options
+    ChangeNativeClass.Configuration config
 ) : IMod
 {
     /// <summary>
@@ -49,11 +46,8 @@ public class ChangeNativeClass(
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
-        // Get the config.
-        var cfg = options.Get(ctx.JobKey);
-
         // Compile all the patterns
-        var patterns = cfg
+        var patterns = config
             .NewClasses.Select(x => (Regex: new Regex(x.Key, RegexOptions.Compiled), x.Value))
             .ToList();
         var finder = new MatchFinder(patterns);
@@ -61,7 +55,7 @@ public class ChangeNativeClass(
         // Remove all the members from the old classes.
         var proj = ctx.SourceProject;
         Debug.Assert(proj is not null);
-        foreach (var docId in ctx.SourceProject?.DocumentIds ?? [])
+        foreach (var docId in ctx.SourceProject.DocumentIds)
         {
             var doc = proj.GetDocument(docId)!; // <-- should defo exist
             if (await doc.GetSyntaxTreeAsync(ct) is not { } tree)
@@ -224,7 +218,7 @@ public class ChangeNativeClass(
     /// <summary>
     /// Discover the classes, and also discover matching members.
     /// </summary>
-    class MatchFinder(List<(Regex Regex, string Value)> patterns) : CSharpSyntaxRewriter
+    private class MatchFinder(List<(Regex Regex, string Value)> patterns) : CSharpSyntaxRewriter
     {
         /// <summary>
         /// A map of fully qualified class names to the declarations of those classes and the members that would like to
@@ -280,7 +274,7 @@ public class ChangeNativeClass(
                 return ret;
             }
 
-            SyntaxNode? member = null;
+            SyntaxNode? member;
             if (
                 // This is a double negative so it's short-circuiting - likely worth it given how often visit is called.
                 !(
@@ -294,7 +288,7 @@ public class ChangeNativeClass(
                             is VariableDeclaratorSyntax
                             {
                                 Parent: not VariableDeclarationSyntax
-                                    or { Parent: not FieldDeclarationSyntax }
+                                    or { Parent: not FieldDeclarationSyntax },
                             }
                     )
                 )
@@ -356,8 +350,8 @@ public class ChangeNativeClass(
                     {
                         Parent: VariableDeclarationSyntax
                         {
-                            Parent: BaseFieldDeclarationSyntax fld
-                        } decl
+                            Parent: BaseFieldDeclarationSyntax fld,
+                        } decl,
                     } decla
                 )
                 {
@@ -376,7 +370,7 @@ public class ChangeNativeClass(
         }
     }
 
-    class MemberMover : CSharpSyntaxRewriter
+    private class MemberMover : CSharpSyntaxRewriter
     {
         public string? FullyQualifiedTargetType { get; set; }
         public IReadOnlyList<MemberDeclarationSyntax>? Members { get; set; }

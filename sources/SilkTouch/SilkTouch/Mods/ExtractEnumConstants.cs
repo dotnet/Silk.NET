@@ -20,16 +20,12 @@ namespace Silk.NET.SilkTouch.Mods;
 /// extern MyEnum GetMyEnum();
 /// </code>
 /// </summary>
-public class ExtractEnumConstants : IMod
+public class ExtractEnumConstants(IDocumentFactories documentFactories) : IMod
 {
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
         var project = ctx.SourceProject;
-        if (project == null)
-        {
-            return;
-        }
 
         // First pass to gather data, such as the types to extract and generate
         var walker = new Walker();
@@ -78,19 +74,23 @@ public class ExtractEnumConstants : IMod
             var ns = NameUtils.FindCommonPrefix(namespaces, true, false, true);
             var dir = NameUtils.FindCommonPrefix(fileDirs, true, false, true).TrimEnd('/');
             project = project
-                ?.AddDocument(
+                .AddDocument(
                     $"{identifier}.gen.cs",
-                    CompilationUnit()
-                        .WithMembers(
-                            ns is { Length: > 0 }
-                                ? SingletonList<MemberDeclarationSyntax>(
-                                    FileScopedNamespaceDeclaration(
-                                            ModUtils.NamespaceIntoIdentifierName(ns.TrimEnd('.'))
-                                        )
-                                        .WithMembers(SingletonList(typeDecl))
-                                )
-                                : SingletonList(typeDecl)
-                        ),
+                    documentFactories.Source.PopulateDocument(
+                        CompilationUnit()
+                            .WithMembers(
+                                ns is { Length: > 0 }
+                                    ? SingletonList<MemberDeclarationSyntax>(
+                                        FileScopedNamespaceDeclaration(
+                                                ModUtils.NamespaceIntoIdentifierName(
+                                                    ns.TrimEnd('.')
+                                                )
+                                            )
+                                            .WithMembers(SingletonList(typeDecl))
+                                    )
+                                    : SingletonList(typeDecl)
+                            )
+                    ),
                     // Place extracted enum types in the directory common to where the types are referenced from
                     filePath: project.FullPath($"{dir}/{identifier}.gen.cs")
                 )
@@ -237,20 +237,7 @@ public class ExtractEnumConstants : IMod
                     );
                 }
 
-                if (
-                    thisType
-                        is not (
-                            SyntaxKind.ByteKeyword
-                            or SyntaxKind.SByteKeyword
-                            or SyntaxKind.ShortKeyword
-                            or SyntaxKind.UShortKeyword
-                            or SyntaxKind.IntKeyword
-                            or SyntaxKind.UIntKeyword
-                            or SyntaxKind.LongKeyword
-                            or SyntaxKind.ULongKeyword
-                        )
-                    || thisType != numericTypeName?.Type
-                )
+                if (!thisType.IsEnumBaseType() || thisType != numericTypeName?.Type)
                 {
                     _numericTypeNames[nativeTypeName] = numericTypeName = null;
                 }
@@ -346,7 +333,8 @@ public class ExtractEnumConstants : IMod
                                     StringComparison.OrdinalIgnoreCase
                                 )
                                 || (
-                                    constCandidate[enumCandidate.Length] != '_'
+                                    constCandidate.Length > enumCandidate.Length
+                                    && constCandidate[enumCandidate.Length] != '_'
                                     && char.IsUpper(constCandidate[enumCandidate.Length - 1])
                                         == char.IsUpper(constCandidate[enumCandidate.Length])
                                 )

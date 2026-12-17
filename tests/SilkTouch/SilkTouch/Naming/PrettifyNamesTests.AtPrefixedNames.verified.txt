@@ -1,0 +1,5 @@
+﻿// IcdSurfaceAndroid.gen.cs
+public unsafe partial struct IcdSurfaceAndroid
+{
+    public IcdSurfaceBase Base;
+}

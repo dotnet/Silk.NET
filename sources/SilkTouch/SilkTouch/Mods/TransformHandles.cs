@@ -7,7 +7,6 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.FindSymbols;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using Silk.NET.SilkTouch.Mods.LocationTransformation;
 using Silk.NET.SilkTouch.Naming;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
@@ -28,16 +27,15 @@ namespace Silk.NET.SilkTouch.Mods;
 /// <remarks>
 /// The `Handle` suffix is not applied until <see cref="PrettifyNames"/> executes.
 /// </remarks>
-[ModConfiguration<Config>]
 public class TransformHandles(
-    IOptionsSnapshot<TransformHandles.Config> config,
+    TransformHandles.Configuration configuration,
     ILogger<TransformHandles> logger
 ) : IMod
 {
     /// <summary>
     /// The configuration for the <see cref="TransformHandles"/> mod.
     /// </summary>
-    public class Config
+    public class Configuration
     {
         /// <summary>
         /// Whether the DSL (i.e. <c>nullptr</c>) should be usable with handle types.
@@ -48,12 +46,7 @@ public class TransformHandles(
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
-        var cfg = config.Get(ctx.JobKey);
         var project = ctx.SourceProject;
-        if (project == null)
-        {
-            return;
-        }
 
         var compilation = await project.GetCompilationAsync(ct);
         if (compilation == null)
@@ -100,7 +93,7 @@ public class TransformHandles(
         project = ctx.SourceProject;
 
         // Use document IDs from earlier
-        var handleTypeRewriter = new HandleTypeRewriter(cfg.UseDsl);
+        var handleTypeRewriter = new HandleTypeRewriter(configuration.UseDsl);
         foreach (var documentId in handleTypeDocumentIds)
         {
             var document =
@@ -233,9 +226,11 @@ public class TransformHandles(
             var structName = node.Identifier.Text;
             return node.WithIdentifier(Identifier(structName))
                 .WithAttributeLists(
-                    new SyntaxList<AttributeListSyntax>()
-                        .WithNativeName(structName)
-                        .AddNameAffix(NameAffixType.Suffix, "HandleType", "Handle")
+                    node.AttributeLists.AddNameAffix(
+                        NameAffixType.Suffix,
+                        NameAffixes.HandleType,
+                        "Handle"
+                    )
                 )
                 .WithMembers(
                     List(
@@ -450,12 +445,10 @@ public class TransformHandles(
                 )
                 .WithParameterList(
                     ParameterList(
-                        SeparatedList(
-                            [
-                                Parameter(Identifier("left")).WithType(IdentifierName(structName)),
-                                Parameter(Identifier("right")).WithType(IdentifierName(structName)),
-                            ]
-                        )
+                        SeparatedList([
+                            Parameter(Identifier("left")).WithType(IdentifierName(structName)),
+                            Parameter(Identifier("right")).WithType(IdentifierName(structName)),
+                        ])
                     )
                 )
                 .WithExpressionBody(
@@ -550,12 +543,10 @@ public class TransformHandles(
                 )
                 .WithParameterList(
                     ParameterList(
-                        SeparatedList(
-                            [
-                                Parameter(Identifier("left")).WithType(IdentifierName(structName)),
-                                Parameter(Identifier("right")).WithType(IdentifierName("NullPtr")),
-                            ]
-                        )
+                        SeparatedList([
+                            Parameter(Identifier("left")).WithType(IdentifierName(structName)),
+                            Parameter(Identifier("right")).WithType(IdentifierName("NullPtr")),
+                        ])
                     )
                 )
                 .WithExpressionBody(

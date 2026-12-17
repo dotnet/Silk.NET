@@ -2,6 +2,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Silk.NET.SilkTouch.Clang;
 
@@ -21,10 +22,6 @@ public class MarkNativeNames : IMod
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
         var proj = ctx.SourceProject;
-        if (proj == null)
-        {
-            return;
-        }
 
         var compilation = await proj.GetCompilationAsync(ct);
         if (compilation == null)
@@ -46,7 +43,7 @@ public class MarkNativeNames : IMod
         ctx.SourceProject = proj;
     }
 
-    private class Rewriter : ModCSharpSyntaxRewriter
+    private class Rewriter : CSharpSyntaxRewriter
     {
         private SyntaxList<AttributeListSyntax> TryAddNativeNameAttribute(
             SyntaxList<AttributeListSyntax> attributeLists,

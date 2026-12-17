@@ -5,8 +5,11 @@
 // being header-derived only, implementations of the headers may have a less permissive license.
 using System;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Silk.NET.Core.Loader;
 
 namespace Silk.NET.OpenAL;
 
@@ -208,12 +211,17 @@ public unsafe partial interface IALContext
         [NativeName("alcGetIntegerv")]
         [SupportedApiProfile("alc", ["ALC_VERSION_1_0", "ALC_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alcGetIntegerv")]
-        static abstract void GetInteger(DeviceHandle device, int param1, int size, Ref<int> values);
+        static abstract void GetInteger(
+            DeviceHandle device,
+            Constant<int, ContextInteger> param1,
+            int size,
+            Ref<int> values
+        );
 
         [NativeName("alcGetIntegerv")]
         [SupportedApiProfile("alc", ["ALC_VERSION_1_0", "ALC_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alcGetIntegerv")]
-        static abstract int GetInteger(DeviceHandle device, int param1);
+        static abstract int GetInteger(DeviceHandle device, Constant<int, ContextInteger> param1);
 
         [NativeName("alcGetProcAddress")]
         [SupportedApiProfile("alc", ["ALC_VERSION_1_0", "ALC_VERSION_1_1"], MinVersion = "1.0")]
@@ -570,12 +578,17 @@ public unsafe partial interface IALContext
     [NativeName("alcGetIntegerv")]
     [SupportedApiProfile("alc", ["ALC_VERSION_1_0", "ALC_VERSION_1_1"], MinVersion = "1.0")]
     [NativeFunction("openal", EntryPoint = "alcGetIntegerv")]
-    void GetInteger(DeviceHandle device, int param1, int size, Ref<int> values);
+    void GetInteger(
+        DeviceHandle device,
+        Constant<int, ContextInteger> param1,
+        int size,
+        Ref<int> values
+    );
 
     [NativeName("alcGetIntegerv")]
     [SupportedApiProfile("alc", ["ALC_VERSION_1_0", "ALC_VERSION_1_1"], MinVersion = "1.0")]
     [NativeFunction("openal", EntryPoint = "alcGetIntegerv")]
-    int GetInteger(DeviceHandle device, int param1);
+    int GetInteger(DeviceHandle device, Constant<int, ContextInteger> param1);
 
     [NativeName("alcGetProcAddress")]
     [SupportedApiProfile("alc", ["ALC_VERSION_1_0", "ALC_VERSION_1_1"], MinVersion = "1.0")]
