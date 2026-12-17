@@ -18,8 +18,8 @@ namespace Silk.NET.Maths
         /// <summary>Constructs a <see cref="Matrix4X4{T}"/> from the given <see cref="Matrix3X2{T}"/>.</summary>
         /// <param name="value">The source <see cref="Matrix3X2{T}"/>.</param>
         public static Matrix4X4<T> CreateFromAffine<T>(Matrix3X2<T> value)
-            where T : INumber<T> => new
-            (
+            where T : INumber<T> =>
+            new(
                 new(value.M11, value.M12, T.Zero, T.Zero),
                 new(value.M21, value.M22, T.Zero, T.Zero),
                 Vector4D<T>.UnitZ,
@@ -29,8 +29,8 @@ namespace Silk.NET.Maths
         /// <summary>Constructs a <see cref="Matrix4X4{T}"/> from the given <see cref="Matrix3X3{T}"/>.</summary>
         /// <param name="value">The source <see cref="Matrix3X3{T}"/>.</param>
         public static Matrix4X4<T> CreateFromAffine<T>(Matrix3X3<T> value)
-            where T : INumber<T> => new
-            (
+            where T : INumber<T> =>
+            new(
                 new(value.M11, value.M12, value.M13, T.Zero),
                 new(value.M21, value.M22, value.M23, T.Zero),
                 Vector4D<T>.UnitZ,
@@ -40,8 +40,8 @@ namespace Silk.NET.Maths
         /// <summary>Constructs a <see cref="Matrix4X4{T}"/> from the given <see cref="Matrix3X3{T}"/>.</summary>
         /// <param name="value">The source <see cref="Matrix3X3{T}"/>.</param>
         public static Matrix4X4<T> CreateFromHomogeneous<T>(Matrix3X3<T> value)
-            where T : INumber<T> => new
-            (
+            where T : INumber<T> =>
+            new(
                 new(value.M11, value.M12, T.Zero, value.M13),
                 new(value.M21, value.M22, T.Zero, value.M23),
                 Vector4D<T>.UnitZ,
@@ -54,17 +54,24 @@ namespace Silk.NET.Maths
         /// <param name="cameraUpVector">The up vector of the camera.</param>
         /// <param name="cameraForwardVector">The forward vector of the camera.</param>
         /// <returns>The created billboard matrix</returns>
-        public static Matrix4X4<T> CreateBillboardRH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> cameraUpVector, Vector3D<T> cameraForwardVector)
+        public static Matrix4X4<T> CreateBillboardRH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraUpVector,
+            Vector3D<T> cameraForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateBillboard(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(objectPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateBillboard(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(objectPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector)
+                    )
+                );
             }
 
             Vector3D<T> zaxis = objectPosition - cameraPosition;
@@ -86,7 +93,8 @@ namespace Silk.NET.Maths
                 new(xaxis, T.Zero),
                 new(yaxis, T.Zero),
                 new(zaxis, T.Zero),
-                new(objectPosition, T.One));
+                new(objectPosition, T.One)
+            );
         }
 
         /// <summary>Creates a spherical billboard that rotates around a specified object position.</summary>
@@ -95,17 +103,24 @@ namespace Silk.NET.Maths
         /// <param name="cameraUpVector">The up vector of the camera.</param>
         /// <param name="cameraForwardVector">The forward vector of the camera.</param>
         /// <returns>The created billboard matrix</returns>
-        public static Matrix4X4<T> CreateBillboardLH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> cameraUpVector, Vector3D<T> cameraForwardVector)
+        public static Matrix4X4<T> CreateBillboardLH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraUpVector,
+            Vector3D<T> cameraForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateBillboardLeftHanded(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(objectPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateBillboardLeftHanded(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(objectPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector)
+                    )
+                );
             }
 
             Vector3D<T> zaxis = cameraPosition - objectPosition;
@@ -127,7 +142,8 @@ namespace Silk.NET.Maths
                 new(xaxis, T.Zero),
                 new(yaxis, T.Zero),
                 new(zaxis, T.Zero),
-                new(objectPosition, T.One));
+                new(objectPosition, T.One)
+            );
         }
 
         /// <summary>Creates a cylindrical billboard that rotates around a specified axis.</summary>
@@ -137,18 +153,26 @@ namespace Silk.NET.Maths
         /// <param name="cameraForwardVector">Forward vector of the camera.</param>
         /// <param name="objectForwardVector">Forward vector of the object.</param>
         /// <returns>The created billboard matrix.</returns>
-        public static Matrix4X4<T> CreateConstrainedBillboardRH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> rotateAxis, Vector3D<T> cameraForwardVector, Vector3D<T> objectForwardVector)
+        public static Matrix4X4<T> CreateConstrainedBillboardRH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> rotateAxis,
+            Vector3D<T> cameraForwardVector,
+            Vector3D<T> objectForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateConstrainedBillboard(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(objectPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(rotateAxis),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(objectForwardVector)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateConstrainedBillboard(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(objectPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(rotateAxis),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(objectForwardVector)
+                    )
+                );
             }
 
             // Treat the case when object and camera positions are too close.
@@ -199,7 +223,8 @@ namespace Silk.NET.Maths
                 new(xaxis, T.Zero),
                 new(yaxis, T.Zero),
                 new(zaxis, T.Zero),
-                new(objectPosition, T.One));
+                new(objectPosition, T.One)
+            );
         }
 
         /// <summary>Creates a cylindrical billboard that rotates around a specified axis.</summary>
@@ -209,18 +234,26 @@ namespace Silk.NET.Maths
         /// <param name="cameraForwardVector">Forward vector of the camera.</param>
         /// <param name="objectForwardVector">Forward vector of the object.</param>
         /// <returns>The created billboard matrix.</returns>
-        public static Matrix4X4<T> CreateConstrainedBillboardLH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> rotateAxis, Vector3D<T> cameraForwardVector, Vector3D<T> objectForwardVector)
+        public static Matrix4X4<T> CreateConstrainedBillboardLH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> rotateAxis,
+            Vector3D<T> cameraForwardVector,
+            Vector3D<T> objectForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateConstrainedBillboardLeftHanded(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(objectPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(rotateAxis),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(objectForwardVector)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateConstrainedBillboardLeftHanded(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(objectPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(rotateAxis),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(objectForwardVector)
+                    )
+                );
             }
 
             // Treat the case when object and camera positions are too close.
@@ -271,7 +304,8 @@ namespace Silk.NET.Maths
                 new(xaxis, T.Zero),
                 new(yaxis, T.Zero),
                 new(zaxis, T.Zero),
-                new(objectPosition, T.One));
+                new(objectPosition, T.One)
+            );
         }
 
         /// <summary>Creates a matrix that rotates around an arbitrary vector.</summary>
@@ -283,10 +317,12 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateFromAxisAngle(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(axis),
-                    Unsafe.BitCast<T, float>(angle)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateFromAxisAngle(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(axis),
+                        Unsafe.BitCast<T, float>(angle)
+                    )
+                );
             }
 
             // a: angle
@@ -314,10 +350,17 @@ namespace Silk.NET.Maths
             // M = [ xy-cosa*yx+sina*z    yy+cosa(1-yy)  yz-cosa*yz-sina*x ]
             //     [ zx-cosa*zx-sina*y zy-cosa*zy+sina*x   zz+cosa*(1-zz)  ]
             //
-            T x = axis.X, y = axis.Y, z = axis.Z;
-            T sa = T.Sin(angle), ca = T.Cos(angle);
-            T xx = x * x, yy = y * y, zz = z * z;
-            T xy = x * y, xz = x * z, yz = y * z;
+            T x = axis.X,
+                y = axis.Y,
+                z = axis.Z;
+            T sa = T.Sin(angle),
+                ca = T.Cos(angle);
+            T xx = x * x,
+                yy = y * y,
+                zz = z * z;
+            T xy = x * y,
+                xz = x * z,
+                yz = y * z;
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
 
@@ -344,9 +387,11 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateFromQuaternion(
-                    Unsafe.BitCast<Quaternion<T>, System.Numerics.Quaternion>(quaternion)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateFromQuaternion(
+                        Unsafe.BitCast<Quaternion<T>, System.Numerics.Quaternion>(quaternion)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -377,7 +422,6 @@ namespace Silk.NET.Maths
             return result;
         }
 
-
         /// <summary>Creates a rotation matrix from the specified yaw, pitch, and roll.</summary>
         /// <param name="yaw">Angle of rotation, in radians, around the Y-axis.</param>
         /// <param name="pitch">Angle of rotation, in radians, around the X-axis.</param>
@@ -388,11 +432,13 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateFromYawPitchRoll(
-                    Unsafe.BitCast<T, float>(yaw),
-                    Unsafe.BitCast<T, float>(pitch),
-                    Unsafe.BitCast<T, float>(roll)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateFromYawPitchRoll(
+                        Unsafe.BitCast<T, float>(yaw),
+                        Unsafe.BitCast<T, float>(pitch),
+                        Unsafe.BitCast<T, float>(roll)
+                    )
+                );
             }
 
             var q = Quaternion.CreateFromYawPitchRoll(yaw, pitch, roll);
@@ -404,16 +450,22 @@ namespace Silk.NET.Maths
         /// <param name="cameraTarget">The target towards which the camera is pointing.</param>
         /// <param name="cameraUpVector">The direction that is "up" from the camera's point of view.</param>
         /// <returns>The view matrix.</returns>
-        public static Matrix4X4<T> CreateLookAtRH<T>(Vector3D<T> cameraPosition, Vector3D<T> cameraTarget, Vector3D<T> cameraUpVector)
+        public static Matrix4X4<T> CreateLookAtRH<T>(
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraTarget,
+            Vector3D<T> cameraUpVector
+        )
             where T : IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateLookAt(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraTarget),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateLookAt(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraTarget),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector)
+                    )
+                );
             }
 
             Vector3D<T> zaxis = Vector3D.Normalize(cameraPosition - cameraTarget);
@@ -446,16 +498,22 @@ namespace Silk.NET.Maths
         /// <param name="cameraForwardVector">The direction along which the camera is pointing.</param>
         /// <param name="cameraUpVector">The direction that is "up" from the camera's point of view.</param>
         /// <returns>The view matrix.</returns>
-        public static Matrix4X4<T> CreateLookToRH<T>(Vector3D<T> cameraPosition, Vector3D<T> cameraForwardVector, Vector3D<T> cameraUpVector)
+        public static Matrix4X4<T> CreateLookToRH<T>(
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraForwardVector,
+            Vector3D<T> cameraUpVector
+        )
             where T : IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateLookTo(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateLookTo(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector)
+                    )
+                );
             }
 
             Vector3D<T> zaxis = Vector3D.Normalize(cameraForwardVector);
@@ -488,16 +546,22 @@ namespace Silk.NET.Maths
         /// <param name="cameraTarget">The target towards which the camera is pointing.</param>
         /// <param name="cameraUpVector">The direction that is "up" from the camera's point of view.</param>
         /// <returns>The view matrix.</returns>
-        public static Matrix4X4<T> CreateLookAtLH<T>(Vector3D<T> cameraPosition, Vector3D<T> cameraTarget, Vector3D<T> cameraUpVector)
+        public static Matrix4X4<T> CreateLookAtLH<T>(
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraTarget,
+            Vector3D<T> cameraUpVector
+        )
             where T : IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateLookAtLeftHanded(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraTarget),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateLookAtLeftHanded(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraTarget),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector)
+                    )
+                );
             }
 
             Vector3D<T> zaxis = Vector3D.Normalize(cameraTarget - cameraPosition);
@@ -530,16 +594,22 @@ namespace Silk.NET.Maths
         /// <param name="cameraForwardVector">The direction along which the camera is pointing.</param>
         /// <param name="cameraUpVector">The direction that is "up" from the camera's point of view.</param>
         /// <returns>The view matrix.</returns>
-        public static Matrix4X4<T> CreateLookToLH<T>(Vector3D<T> cameraPosition, Vector3D<T> cameraForwardVector, Vector3D<T> cameraUpVector)
+        public static Matrix4X4<T> CreateLookToLH<T>(
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraForwardVector,
+            Vector3D<T> cameraUpVector
+        )
             where T : IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateLookToLeftHanded(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateLookToLeftHanded(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraPosition),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraForwardVector),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(cameraUpVector)
+                    )
+                );
             }
 
             Vector3D<T> zaxis = Vector3D.Normalize(cameraForwardVector);
@@ -573,17 +643,24 @@ namespace Silk.NET.Maths
         /// <param name="zNearPlane">Minimum Z-value of the view volume.</param>
         /// <param name="zFarPlane">Maximum Z-value of the view volume.</param>
         /// <returns>The orthographic projection matrix.</returns>
-        public static Matrix4X4<T> CreateOrthographicRH<T>(T width, T height, T zNearPlane, T zFarPlane)
+        public static Matrix4X4<T> CreateOrthographicRH<T>(
+            T width,
+            T height,
+            T zNearPlane,
+            T zFarPlane
+        )
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateOrthographic(
-                    Unsafe.BitCast<T, float>(width),
-                    Unsafe.BitCast<T, float>(height),
-                    Unsafe.BitCast<T, float>(zNearPlane),
-                    Unsafe.BitCast<T, float>(zFarPlane)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateOrthographic(
+                        Unsafe.BitCast<T, float>(width),
+                        Unsafe.BitCast<T, float>(height),
+                        Unsafe.BitCast<T, float>(zNearPlane),
+                        Unsafe.BitCast<T, float>(zFarPlane)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -603,17 +680,24 @@ namespace Silk.NET.Maths
         /// <param name="zNearPlane">Minimum Z-value of the view volume.</param>
         /// <param name="zFarPlane">Maximum Z-value of the view volume.</param>
         /// <returns>The orthographic projection matrix.</returns>
-        public static Matrix4X4<T> CreateOrthographicLH<T>(T width, T height, T zNearPlane, T zFarPlane)
+        public static Matrix4X4<T> CreateOrthographicLH<T>(
+            T width,
+            T height,
+            T zNearPlane,
+            T zFarPlane
+        )
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateOrthographicLeftHanded(
-                    Unsafe.BitCast<T, float>(width),
-                    Unsafe.BitCast<T, float>(height),
-                    Unsafe.BitCast<T, float>(zNearPlane),
-                    Unsafe.BitCast<T, float>(zFarPlane)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateOrthographicLeftHanded(
+                        Unsafe.BitCast<T, float>(width),
+                        Unsafe.BitCast<T, float>(height),
+                        Unsafe.BitCast<T, float>(zNearPlane),
+                        Unsafe.BitCast<T, float>(zFarPlane)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -635,19 +719,28 @@ namespace Silk.NET.Maths
         /// <param name="zNearPlane">Minimum Z-value of the view volume.</param>
         /// <param name="zFarPlane">Maximum Z-value of the view volume.</param>
         /// <returns>The orthographic projection matrix.</returns>
-        public static Matrix4X4<T> CreateOrthographicOffCenterRH<T>(T left, T right, T bottom, T top, T zNearPlane, T zFarPlane)
+        public static Matrix4X4<T> CreateOrthographicOffCenterRH<T>(
+            T left,
+            T right,
+            T bottom,
+            T top,
+            T zNearPlane,
+            T zFarPlane
+        )
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateOrthographicOffCenter(
-                    Unsafe.BitCast<T, float>(left),
-                    Unsafe.BitCast<T, float>(right),
-                    Unsafe.BitCast<T, float>(bottom),
-                    Unsafe.BitCast<T, float>(top),
-                    Unsafe.BitCast<T, float>(zNearPlane),
-                    Unsafe.BitCast<T, float>(zFarPlane)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateOrthographicOffCenter(
+                        Unsafe.BitCast<T, float>(left),
+                        Unsafe.BitCast<T, float>(right),
+                        Unsafe.BitCast<T, float>(bottom),
+                        Unsafe.BitCast<T, float>(top),
+                        Unsafe.BitCast<T, float>(zNearPlane),
+                        Unsafe.BitCast<T, float>(zFarPlane)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -677,19 +770,28 @@ namespace Silk.NET.Maths
         /// <param name="zNearPlane">Minimum Z-value of the view volume.</param>
         /// <param name="zFarPlane">Maximum Z-value of the view volume.</param>
         /// <returns>The orthographic projection matrix.</returns>
-        public static Matrix4X4<T> CreateOrthographicOffCenterLH<T>(T left, T right, T bottom, T top, T zNearPlane, T zFarPlane)
+        public static Matrix4X4<T> CreateOrthographicOffCenterLH<T>(
+            T left,
+            T right,
+            T bottom,
+            T top,
+            T zNearPlane,
+            T zFarPlane
+        )
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateOrthographicOffCenterLeftHanded(
-                    Unsafe.BitCast<T, float>(left),
-                    Unsafe.BitCast<T, float>(right),
-                    Unsafe.BitCast<T, float>(bottom),
-                    Unsafe.BitCast<T, float>(top),
-                    Unsafe.BitCast<T, float>(zNearPlane),
-                    Unsafe.BitCast<T, float>(zFarPlane)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateOrthographicOffCenterLeftHanded(
+                        Unsafe.BitCast<T, float>(left),
+                        Unsafe.BitCast<T, float>(right),
+                        Unsafe.BitCast<T, float>(bottom),
+                        Unsafe.BitCast<T, float>(top),
+                        Unsafe.BitCast<T, float>(zNearPlane),
+                        Unsafe.BitCast<T, float>(zFarPlane)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -717,17 +819,24 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X4<T> CreatePerspectiveRH<T>(T width, T height, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X4<T> CreatePerspectiveRH<T>(
+            T width,
+            T height,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreatePerspective(
-                    Unsafe.BitCast<T, float>(width),
-                    Unsafe.BitCast<T, float>(height),
-                    Unsafe.BitCast<T, float>(nearPlaneDistance),
-                    Unsafe.BitCast<T, float>(farPlaneDistance)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreatePerspective(
+                        Unsafe.BitCast<T, float>(width),
+                        Unsafe.BitCast<T, float>(height),
+                        Unsafe.BitCast<T, float>(nearPlaneDistance),
+                        Unsafe.BitCast<T, float>(farPlaneDistance)
+                    )
+                );
             }
 
             if (!(nearPlaneDistance > T.Zero))
@@ -763,17 +872,24 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X4<T> CreatePerspectiveLH<T>(T width, T height, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X4<T> CreatePerspectiveLH<T>(
+            T width,
+            T height,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreatePerspectiveLeftHanded(
-                    Unsafe.BitCast<T, float>(width),
-                    Unsafe.BitCast<T, float>(height),
-                    Unsafe.BitCast<T, float>(nearPlaneDistance),
-                    Unsafe.BitCast<T, float>(farPlaneDistance)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreatePerspectiveLeftHanded(
+                        Unsafe.BitCast<T, float>(width),
+                        Unsafe.BitCast<T, float>(height),
+                        Unsafe.BitCast<T, float>(nearPlaneDistance),
+                        Unsafe.BitCast<T, float>(farPlaneDistance)
+                    )
+                );
             }
 
             if (!(nearPlaneDistance > T.Zero))
@@ -809,17 +925,24 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X4<T> CreatePerspectiveFieldOfViewRH<T>(T fieldOfView, T aspectRatio, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X4<T> CreatePerspectiveFieldOfViewRH<T>(
+            T fieldOfView,
+            T aspectRatio,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>, ITrigonometricFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreatePerspectiveFieldOfView(
-                    Unsafe.BitCast<T, float>(fieldOfView),
-                    Unsafe.BitCast<T, float>(aspectRatio),
-                    Unsafe.BitCast<T, float>(nearPlaneDistance),
-                    Unsafe.BitCast<T, float>(farPlaneDistance)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreatePerspectiveFieldOfView(
+                        Unsafe.BitCast<T, float>(fieldOfView),
+                        Unsafe.BitCast<T, float>(aspectRatio),
+                        Unsafe.BitCast<T, float>(nearPlaneDistance),
+                        Unsafe.BitCast<T, float>(farPlaneDistance)
+                    )
+                );
             }
 
             if (!(fieldOfView > T.Zero) || (fieldOfView >= T.Pi))
@@ -843,7 +966,9 @@ namespace Silk.NET.Maths
             result.M21 = result.M23 = result.M24 = T.Zero;
 
             result.M31 = result.M32 = T.Zero;
-            T negFarRange = T.IsPositiveInfinity(farPlaneDistance) ? -T.One : farPlaneDistance / (nearPlaneDistance - farPlaneDistance);
+            T negFarRange = T.IsPositiveInfinity(farPlaneDistance)
+                ? -T.One
+                : farPlaneDistance / (nearPlaneDistance - farPlaneDistance);
             result.M33 = negFarRange;
             result.M34 = -T.One;
 
@@ -859,17 +984,24 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X4<T> CreatePerspectiveFieldOfViewLH<T>(T fieldOfView, T aspectRatio, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X4<T> CreatePerspectiveFieldOfViewLH<T>(
+            T fieldOfView,
+            T aspectRatio,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>, ITrigonometricFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreatePerspectiveFieldOfViewLeftHanded(
-                    Unsafe.BitCast<T, float>(fieldOfView),
-                    Unsafe.BitCast<T, float>(aspectRatio),
-                    Unsafe.BitCast<T, float>(nearPlaneDistance),
-                    Unsafe.BitCast<T, float>(farPlaneDistance)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreatePerspectiveFieldOfViewLeftHanded(
+                        Unsafe.BitCast<T, float>(fieldOfView),
+                        Unsafe.BitCast<T, float>(aspectRatio),
+                        Unsafe.BitCast<T, float>(nearPlaneDistance),
+                        Unsafe.BitCast<T, float>(farPlaneDistance)
+                    )
+                );
             }
 
             if (!(fieldOfView > T.Zero) || (fieldOfView >= T.Pi))
@@ -893,7 +1025,9 @@ namespace Silk.NET.Maths
             result.M21 = result.M23 = result.M24 = T.Zero;
 
             result.M31 = result.M32 = T.Zero;
-            T negFarRange = T.IsPositiveInfinity(farPlaneDistance) ? T.One : farPlaneDistance / (farPlaneDistance - nearPlaneDistance);
+            T negFarRange = T.IsPositiveInfinity(farPlaneDistance)
+                ? T.One
+                : farPlaneDistance / (farPlaneDistance - nearPlaneDistance);
             result.M33 = negFarRange;
             result.M34 = -T.One;
 
@@ -911,19 +1045,28 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to of the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X4<T> CreatePerspectiveOffCenterRH<T>(T left, T right, T bottom, T top, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X4<T> CreatePerspectiveOffCenterRH<T>(
+            T left,
+            T right,
+            T bottom,
+            T top,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreatePerspectiveOffCenter(
-                    Unsafe.BitCast<T, float>(left),
-                    Unsafe.BitCast<T, float>(right),
-                    Unsafe.BitCast<T, float>(bottom),
-                    Unsafe.BitCast<T, float>(top),
-                    Unsafe.BitCast<T, float>(nearPlaneDistance),
-                    Unsafe.BitCast<T, float>(farPlaneDistance)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreatePerspectiveOffCenter(
+                        Unsafe.BitCast<T, float>(left),
+                        Unsafe.BitCast<T, float>(right),
+                        Unsafe.BitCast<T, float>(bottom),
+                        Unsafe.BitCast<T, float>(top),
+                        Unsafe.BitCast<T, float>(nearPlaneDistance),
+                        Unsafe.BitCast<T, float>(farPlaneDistance)
+                    )
+                );
             }
 
             if (!(nearPlaneDistance > T.Zero))
@@ -942,7 +1085,9 @@ namespace Silk.NET.Maths
 
             result.M31 = (left + right) / (right - left);
             result.M32 = (top + bottom) / (top - bottom);
-            T negFarRange = T.IsPositiveInfinity(farPlaneDistance) ? -T.One : farPlaneDistance / (nearPlaneDistance - farPlaneDistance);
+            T negFarRange = T.IsPositiveInfinity(farPlaneDistance)
+                ? -T.One
+                : farPlaneDistance / (nearPlaneDistance - farPlaneDistance);
             result.M33 = negFarRange;
             result.M34 = -T.One;
 
@@ -960,19 +1105,28 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to of the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X4<T> CreatePerspectiveOffCenterLH<T>(T left, T right, T bottom, T top, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X4<T> CreatePerspectiveOffCenterLH<T>(
+            T left,
+            T right,
+            T bottom,
+            T top,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreatePerspectiveOffCenterLeftHanded(
-                    Unsafe.BitCast<T, float>(left),
-                    Unsafe.BitCast<T, float>(right),
-                    Unsafe.BitCast<T, float>(bottom),
-                    Unsafe.BitCast<T, float>(top),
-                    Unsafe.BitCast<T, float>(nearPlaneDistance),
-                    Unsafe.BitCast<T, float>(farPlaneDistance)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreatePerspectiveOffCenterLeftHanded(
+                        Unsafe.BitCast<T, float>(left),
+                        Unsafe.BitCast<T, float>(right),
+                        Unsafe.BitCast<T, float>(bottom),
+                        Unsafe.BitCast<T, float>(top),
+                        Unsafe.BitCast<T, float>(nearPlaneDistance),
+                        Unsafe.BitCast<T, float>(farPlaneDistance)
+                    )
+                );
             }
 
             if (!(nearPlaneDistance > T.Zero))
@@ -991,7 +1145,9 @@ namespace Silk.NET.Maths
 
             result.M31 = (left + right) / (right - left);
             result.M32 = (top + bottom) / (top - bottom);
-            T negFarRange = T.IsPositiveInfinity(farPlaneDistance) ? T.One : farPlaneDistance / (farPlaneDistance - nearPlaneDistance);
+            T negFarRange = T.IsPositiveInfinity(farPlaneDistance)
+                ? T.One
+                : farPlaneDistance / (farPlaneDistance - nearPlaneDistance);
             result.M33 = negFarRange;
             result.M34 = -T.One;
 
@@ -1009,9 +1165,11 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateReflection(
-                    Unsafe.BitCast<Plane<T>, System.Numerics.Plane>(value)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateReflection(
+                        Unsafe.BitCast<Plane<T>, System.Numerics.Plane>(value)
+                    )
+                );
             }
 
             value = Plane.Normalize(value);
@@ -1053,9 +1211,9 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateRotationX(
-                    Unsafe.BitCast<T, float>(radians)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateRotationX(Unsafe.BitCast<T, float>(radians))
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1085,10 +1243,12 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateRotationX(
-                    Unsafe.BitCast<T, float>(radians),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateRotationX(
+                        Unsafe.BitCast<T, float>(radians),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1122,9 +1282,9 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateRotationY(
-                    Unsafe.BitCast<T, float>(radians)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateRotationY(Unsafe.BitCast<T, float>(radians))
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1153,10 +1313,12 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateRotationY(
-                    Unsafe.BitCast<T, float>(radians),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateRotationY(
+                        Unsafe.BitCast<T, float>(radians),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1189,9 +1351,9 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateRotationZ(
-                    Unsafe.BitCast<T, float>(radians)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateRotationZ(Unsafe.BitCast<T, float>(radians))
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1220,10 +1382,12 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateRotationZ(
-                    Unsafe.BitCast<T, float>(radians),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateRotationZ(
+                        Unsafe.BitCast<T, float>(radians),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1258,11 +1422,13 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateScale(
-                    Unsafe.BitCast<T, float>(xScale),
-                    Unsafe.BitCast<T, float>(yScale),
-                    Unsafe.BitCast<T, float>(zScale)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateScale(
+                        Unsafe.BitCast<T, float>(xScale),
+                        Unsafe.BitCast<T, float>(yScale),
+                        Unsafe.BitCast<T, float>(zScale)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1278,17 +1444,24 @@ namespace Silk.NET.Maths
         /// <param name="zScale">Value to scale by on the Z-axis.</param>
         /// <param name="centerPoint">The center point.</param>
         /// <returns>The scaling matrix.</returns>
-        public static Matrix4X4<T> CreateScale<T>(T xScale, T yScale, T zScale, Vector3D<T> centerPoint)
+        public static Matrix4X4<T> CreateScale<T>(
+            T xScale,
+            T yScale,
+            T zScale,
+            Vector3D<T> centerPoint
+        )
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateScale(
-                    Unsafe.BitCast<T, float>(xScale),
-                    Unsafe.BitCast<T, float>(yScale),
-                    Unsafe.BitCast<T, float>(zScale),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateScale(
+                        Unsafe.BitCast<T, float>(xScale),
+                        Unsafe.BitCast<T, float>(yScale),
+                        Unsafe.BitCast<T, float>(zScale),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1314,9 +1487,9 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateScale(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(scales)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateScale(Unsafe.BitCast<Vector3D<T>, Vector3>(scales))
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1335,10 +1508,12 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateScale(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(scales),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateScale(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(scales),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1364,9 +1539,9 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateScale(
-                    Unsafe.BitCast<T, float>(scale)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateScale(Unsafe.BitCast<T, float>(scale))
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1387,10 +1562,12 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateScale(
-                    Unsafe.BitCast<T, float>(scale),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateScale(
+                        Unsafe.BitCast<T, float>(scale),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(centerPoint)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1419,15 +1596,20 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateShadow(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(lightDirection),
-                    Unsafe.BitCast<Plane<T>, System.Numerics.Plane>(plane)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateShadow(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(lightDirection),
+                        Unsafe.BitCast<Plane<T>, System.Numerics.Plane>(plane)
+                    )
+                );
             }
 
             Plane<T> p = Plane.Normalize(plane);
 
-            T dot = (p.Normal.X * lightDirection.X) + (p.Normal.Y * lightDirection.Y) + (p.Normal.Z * lightDirection.Z);
+            T dot =
+                (p.Normal.X * lightDirection.X)
+                + (p.Normal.Y * lightDirection.Y)
+                + (p.Normal.Z * lightDirection.Z);
             T a = -p.Normal.X;
             T b = -p.Normal.Y;
             T c = -p.Normal.Z;
@@ -1463,9 +1645,9 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateTranslation(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(position)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateTranslation(Unsafe.BitCast<Vector3D<T>, Vector3>(position))
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1485,11 +1667,13 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateTranslation(
-                    Unsafe.BitCast<T, float>(xPosition),
-                    Unsafe.BitCast<T, float>(yPosition),
-                    Unsafe.BitCast<T, float>(zPosition)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateTranslation(
+                        Unsafe.BitCast<T, float>(xPosition),
+                        Unsafe.BitCast<T, float>(yPosition),
+                        Unsafe.BitCast<T, float>(zPosition)
+                    )
+                );
             }
 
             Matrix4X4<T> result = Matrix4X4<T>.Identity;
@@ -1504,16 +1688,22 @@ namespace Silk.NET.Maths
         /// <param name="forward">Forward direction of the object.</param>
         /// <param name="up">Upward direction of the object; usually [0, 1, 0].</param>
         /// <returns>The world matrix.</returns>
-        public static Matrix4X4<T> CreateWorld<T>(Vector3D<T> position, Vector3D<T> forward, Vector3D<T> up)
+        public static Matrix4X4<T> CreateWorld<T>(
+            Vector3D<T> position,
+            Vector3D<T> forward,
+            Vector3D<T> up
+        )
             where T : IRootFunctions<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateWorld(
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(position),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(forward),
-                    Unsafe.BitCast<Vector3D<T>, Vector3>(up)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateWorld(
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(position),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(forward),
+                        Unsafe.BitCast<Vector3D<T>, Vector3>(up)
+                    )
+                );
             }
 
             Vector3D<T> zaxis = Vector3D.Normalize(-forward);
@@ -1557,19 +1747,28 @@ namespace Silk.NET.Maths
         /// | x + width / 2 | y + height / 2 |       minDepth      | 1 |
         /// </remarks>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static Matrix4X4<T> CreateViewportRH<T>(T x, T y, T width, T height, T minDepth, T maxDepth)
+        public static Matrix4X4<T> CreateViewportRH<T>(
+            T x,
+            T y,
+            T width,
+            T height,
+            T minDepth,
+            T maxDepth
+        )
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateViewport(
-                    Unsafe.BitCast<T, float>(x),
-                    Unsafe.BitCast<T, float>(y),
-                    Unsafe.BitCast<T, float>(width),
-                    Unsafe.BitCast<T, float>(height),
-                    Unsafe.BitCast<T, float>(minDepth),
-                    Unsafe.BitCast<T, float>(maxDepth)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateViewport(
+                        Unsafe.BitCast<T, float>(x),
+                        Unsafe.BitCast<T, float>(y),
+                        Unsafe.BitCast<T, float>(width),
+                        Unsafe.BitCast<T, float>(height),
+                        Unsafe.BitCast<T, float>(minDepth),
+                        Unsafe.BitCast<T, float>(maxDepth)
+                    )
+                );
             }
 
             // From: https://github.com/dotnet/dotnet/blob/main/src/runtime/src/libraries/System.Private.CoreLib/src/System/Numerics/Matrix4x4.Impl.cs
@@ -1598,19 +1797,28 @@ namespace Silk.NET.Maths
         /// | x + width / 2 | y + height / 2 |       minDepth      | 1 |
         /// </remarks>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static Matrix4X4<T> CreateViewportLH<T>(T x, T y, T width, T height, T minDepth, T maxDepth)
+        public static Matrix4X4<T> CreateViewportLH<T>(
+            T x,
+            T y,
+            T width,
+            T height,
+            T minDepth,
+            T maxDepth
+        )
             where T : INumberBase<T>
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.CreateViewportLeftHanded(
-                    Unsafe.BitCast<T, float>(x),
-                    Unsafe.BitCast<T, float>(y),
-                    Unsafe.BitCast<T, float>(width),
-                    Unsafe.BitCast<T, float>(height),
-                    Unsafe.BitCast<T, float>(minDepth),
-                    Unsafe.BitCast<T, float>(maxDepth)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.CreateViewportLeftHanded(
+                        Unsafe.BitCast<T, float>(x),
+                        Unsafe.BitCast<T, float>(y),
+                        Unsafe.BitCast<T, float>(width),
+                        Unsafe.BitCast<T, float>(height),
+                        Unsafe.BitCast<T, float>(minDepth),
+                        Unsafe.BitCast<T, float>(maxDepth)
+                    )
+                );
             }
 
             // From: https://github.com/dotnet/dotnet/blob/main/src/runtime/src/libraries/System.Private.CoreLib/src/System/Numerics/Matrix4x4.Impl.cs
@@ -1733,10 +1941,22 @@ namespace Silk.NET.Maths
             //
             // Cost of operation
             // 53 adds, 104 muls, and 1 div.
-            T a = matrix.M11, b = matrix.M12, c = matrix.M13, d = matrix.M14;
-            T e = matrix.M21, f = matrix.M22, g = matrix.M23, h = matrix.M24;
-            T i = matrix.M31, j = matrix.M32, k = matrix.M33, l = matrix.M34;
-            T m = matrix.M41, n = matrix.M42, o = matrix.M43, p = matrix.M44;
+            T a = matrix.M11,
+                b = matrix.M12,
+                c = matrix.M13,
+                d = matrix.M14;
+            T e = matrix.M21,
+                f = matrix.M22,
+                g = matrix.M23,
+                h = matrix.M24;
+            T i = matrix.M31,
+                j = matrix.M32,
+                k = matrix.M33,
+                l = matrix.M34;
+            T m = matrix.M41,
+                n = matrix.M42,
+                o = matrix.M43,
+                p = matrix.M44;
 
             T kp_lo = (k * p) - (l * o);
             T jp_ln = (j * p) - (l * n);
@@ -1824,7 +2044,12 @@ namespace Silk.NET.Maths
         /// <param name="rotation">The rotation component of the transformation matrix.</param>
         /// <param name="translation">The translation component of the transformation matrix</param>
         /// <returns><c>true</c> if the source matrix was successfully decomposed; <c>false</c> otherwise.</returns>
-        public static bool Decompose<T>(Matrix4X4<T> matrix, out Vector3D<T> scale, out Quaternion<T> rotation, out Vector3D<T> translation)
+        public static bool Decompose<T>(
+            Matrix4X4<T> matrix,
+            out Vector3D<T> scale,
+            out Quaternion<T> rotation,
+            out Vector3D<T> translation
+        )
             where T : INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
         {
             if (typeof(T) == typeof(float))
@@ -1843,26 +2068,38 @@ namespace Silk.NET.Maths
             bool result = true;
             scale = default;
 
-            Vector3D<T>[] vectorBasis = new Vector3D<T>[3];
+            Span<Vector3D<T>> vectorBasis = stackalloc Vector3D<T>[3];
             Matrix3X3<T> canonicalBasis = Matrix3X3<T>.Identity;
             Matrix4X4<T> matTemp;
 
-            translation = new Vector3D<T>(
-                matrix.M41,
-                matrix.M42,
-                matrix.M43);
+            translation = new Vector3D<T>(matrix.M41, matrix.M42, matrix.M43);
 
             matTemp = new Matrix4X4<T>(
-                matrix.M11, matrix.M12, matrix.M13, T.Zero,
-                matrix.M21, matrix.M22, matrix.M23, T.Zero,
-                matrix.M31, matrix.M32, matrix.M33, T.Zero,
-                T.Zero, T.Zero, T.Zero, T.One);
+                matrix.M11,
+                matrix.M12,
+                matrix.M13,
+                T.Zero,
+                matrix.M21,
+                matrix.M22,
+                matrix.M23,
+                T.Zero,
+                matrix.M31,
+                matrix.M32,
+                matrix.M33,
+                T.Zero,
+                T.Zero,
+                T.Zero,
+                T.Zero,
+                T.One
+            );
 
             T x = scale.X = matTemp.Row1.Length;
             T y = scale.Y = matTemp.Row2.Length;
             T z = scale.Z = matTemp.Row3.Length;
 
-            int a, b, c;
+            int a,
+                b,
+                c;
             if (!(x >= y))
             {
                 if (!(y >= z))
@@ -1927,7 +2164,9 @@ namespace Silk.NET.Maths
             if (!(scale[b] >= eps))
             {
                 int cc;
-                T absX, absY, absZ;
+                T absX,
+                    absY,
+                    absZ;
 
                 absX = T.Abs(matTemp[a].X);
                 absY = T.Abs(matTemp[a].Y);
@@ -2028,10 +2267,12 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.Transform(
-                    Unsafe.BitCast<Matrix4X4<T>, Matrix4x4>(value),
-                    Unsafe.BitCast<Quaternion<T>, System.Numerics.Quaternion>(rotation)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.Transform(
+                        Unsafe.BitCast<Matrix4X4<T>, Matrix4x4>(value),
+                        Unsafe.BitCast<Quaternion<T>, System.Numerics.Quaternion>(rotation)
+                    )
+                );
             }
 
             // Compute rotation matrix.
@@ -2070,7 +2311,7 @@ namespace Silk.NET.Maths
                 new(value.M21 * q1 + value.M22 * q2 + value.M23 * q3, value.M24),
                 new(value.M31 * q1 + value.M32 * q2 + value.M33 * q3, value.M34),
                 new(value.M41 * q1 + value.M42 * q2 + value.M43 * q3, value.M44)
-                );
+            );
         }
 
         /// <summary>Transposes the rows and columns of a matrix.</summary>
@@ -2081,9 +2322,9 @@ namespace Silk.NET.Maths
         {
             if (typeof(T) == typeof(float))
             {
-                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(Matrix4x4.Transpose(
-                    Unsafe.BitCast<Matrix4X4<T>, Matrix4x4>(matrix)
-                ));
+                return Unsafe.BitCast<Matrix4x4, Matrix4X4<T>>(
+                    Matrix4x4.Transpose(Unsafe.BitCast<Matrix4X4<T>, Matrix4x4>(matrix))
+                );
             }
 
             return new(matrix.Column1, matrix.Column2, matrix.Column3, matrix.Column4);

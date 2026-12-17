@@ -11,17 +11,23 @@ namespace Silk.NET.Maths
     /// </summary>
     [Serializable]
     [DataContract]
-    public struct Box2D<T> :
-        IEquatable<Box2D<T>>, IExtents2D<T>
+    public struct Box2D<T> : IEquatable<Box2D<T>>, IExtents2D<T>
         where T : INumber<T>
     {
-        /// <inheritdoc/>
+        /// <summary>
+        /// The coordinates of the minimum bounding box.
+        /// </summary>
         [DataMember]
-        public Vector2D<T> Min { get; set; }
+        public Vector2D<T> Min;
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// The coordinates of the maximum bounding box.
+        /// </summary>
         [DataMember]
-        public Vector2D<T> Max { get; set; }
+        public Vector2D<T> Max;
+
+        readonly Vector2D<T> IExtents2D<T>.Min => Min;
+        readonly Vector2D<T> IExtents2D<T>.Max => Max;
 
         /// <summary>
         /// Constructs a Box2D from a min and a max
@@ -41,9 +47,7 @@ namespace Silk.NET.Maths
         /// <param name="maxX">The max X component of the box.</param>
         /// <param name="maxY">The max Y component of the box.</param>
         public Box2D(Vector2D<T> min, T maxX, T maxY)
-            : this(min, new Vector2D<T>(maxX, maxY))
-        {
-        }
+            : this(min, new Vector2D<T>(maxX, maxY)) { }
 
         /// <summary>
         /// Constructs a Box2D from components of a min and a max
@@ -52,9 +56,7 @@ namespace Silk.NET.Maths
         /// <param name="minY">The min Y component of the box.</param>
         /// <param name="max">The max of the box.</param>
         public Box2D(T minX, T minY, Vector2D<T> max)
-            : this(new Vector2D<T>(minX, minY), max)
-        {
-        }
+            : this(new Vector2D<T>(minX, minY), max) { }
 
         /// <summary>
         /// Constructs a Box2D from components of a min and components of a max
@@ -64,9 +66,7 @@ namespace Silk.NET.Maths
         /// <param name="maxX">The max X component of the box.</param>
         /// <param name="maxY">The max Y component of the box.</param>
         public Box2D(T minX, T minY, T maxX, T maxY)
-            : this(new Vector2D<T>(minX, minY), new Vector2D<T>(maxX, maxY))
-        {
-        }
+            : this(new Vector2D<T>(minX, minY), new Vector2D<T>(maxX, maxY)) { }
 
         /// <inheritdoc/>
         [IgnoreDataMember]
@@ -82,13 +82,11 @@ namespace Silk.NET.Maths
 
         /// <inheritdoc/>
         public readonly bool Contains<TOther>(TOther other)
-            where TOther : IExtents2D<T> =>
-            Extents2D.Contains<Box2D<T>, TOther, T>(this, other);
+            where TOther : IExtents2D<T> => Extents2D.Contains<Box2D<T>, TOther, T>(this, other);
 
         /// <inheritdoc/>
         public readonly bool Intersects<TOther>(TOther other)
-            where TOther : IExtents2D<T> =>
-            Extents2D.Intersects<Box2D<T>, TOther, T>(this, other);
+            where TOther : IExtents2D<T> => Extents2D.Intersects<Box2D<T>, TOther, T>(this, other);
 
         /// <summary>
         /// Calculates a new Box2D scaled by the given scale around the given anchor.
@@ -130,13 +128,11 @@ namespace Silk.NET.Maths
         /// <summary>Returns a boolean indicating whether the given Object is equal to this Box2D instance.</summary>
         /// <param name="obj">The Object to compare against.</param>
         /// <returns><c>true</c> if the Object is equal to this Box2D; <c>false</c> otherwise.</returns>
-        public override bool Equals(object? obj) =>
-            obj is Box2D<T> other && Equals(other);
+        public override bool Equals(object? obj) => obj is Box2D<T> other && Equals(other);
 
         /// <summary>Returns the hash code for this instance.</summary>
         /// <returns>The hash code.</returns>
-        public override readonly int GetHashCode() =>
-            HashCode.Combine(Min, Max);
+        public override readonly int GetHashCode() => HashCode.Combine(Min, Max);
 
         /// <summary>Returns a boolean indicating whether the two given Box2s are equal.</summary>
         /// <param name="left">The first Box2D to compare.</param>
