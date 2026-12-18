@@ -50,6 +50,7 @@
         <Project Path="sources/Core/Silk.NET/Silk.NET.csproj" />
     </Folder>
     <Folder Name="/sources/Maths/">
+        <Project Path="sources/Maths/Generator/Silk.NET.Maths.Generator.csproj" />
         <Project Path="sources/Maths/Maths/Silk.NET.Maths.csproj" />
     </Folder>
     <Folder Name="/sources/Assimp/">
