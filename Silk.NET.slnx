@@ -75,6 +75,7 @@
     </Folder>
     <Folder Name="/sources/Shadow/">
         <Project Path="sources/Shadow/AbiCompare/Silk.NET.Shadow.AbiCompare.csproj" />
+        <Project Path="sources/Shadow/Shadow/Silk.NET.Shadow.csproj" />
     </Folder>
     <Folder Name="/sources/SilkTouch/">
         <Project Path="sources/SilkTouch/Jobs/Silk.NET.SilkTouch.Jobs.csproj" />
