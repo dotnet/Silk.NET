@@ -265,10 +265,10 @@ public partial struct Matrix5X4<T> : IEquatable<Matrix5X4<T>>
             Row5.W
         );
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is Matrix5X4<T> other && Equals(other);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public bool Equals(Matrix5X4<T> other) =>
         Row1.Equals(other.Row1)
         && Row2.Equals(other.Row2)
@@ -276,7 +276,7 @@ public partial struct Matrix5X4<T> : IEquatable<Matrix5X4<T>>
         && Row4.Equals(other.Row4)
         && Row5.Equals(other.Row5);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(Row1, Row2, Row3, Row4, Row5);
 
     /// <summary>Converts the components of this matrix to another type.</summary>

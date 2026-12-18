@@ -146,13 +146,13 @@ public partial struct Matrix2X4<T> : IEquatable<Matrix2X4<T>>
             Row2.W
         );
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is Matrix2X4<T> other && Equals(other);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public bool Equals(Matrix2X4<T> other) => Row1.Equals(other.Row1) && Row2.Equals(other.Row2);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(Row1, Row2);
 
     /// <summary>Converts the components of this matrix to another type.</summary>

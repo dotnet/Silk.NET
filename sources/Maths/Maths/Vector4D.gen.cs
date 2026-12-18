@@ -468,10 +468,10 @@ public partial struct Vector4D<T>
         [MaybeNullWhen(false)] out Vector4D<T> result
     ) => TryParse(s, provider, out result);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is Vector4D<T> other && Equals(other);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public bool Equals(Vector4D<T> other) =>
         X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z) && W.Equals(other.W);
 
@@ -489,7 +489,7 @@ public partial struct Vector4D<T>
     public static bool operator !=(Vector4D<T> left, Vector4D<T> right) =>
         left.X != right.X || left.Y != right.Y || left.Z != right.Z || left.W != right.W;
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(X, Y, Z, W);
 
     /// <summary>Converts the components of this vector to another type.</summary>

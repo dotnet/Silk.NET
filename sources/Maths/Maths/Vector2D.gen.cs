@@ -369,10 +369,10 @@ public partial struct Vector2D<T>
         [MaybeNullWhen(false)] out Vector2D<T> result
     ) => TryParse(s, provider, out result);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is Vector2D<T> other && Equals(other);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public bool Equals(Vector2D<T> other) => X.Equals(other.X) && Y.Equals(other.Y);
 
     /// <summary>Returns a boolean indicating whether the given two vectors are equal.</summary>
@@ -389,7 +389,7 @@ public partial struct Vector2D<T>
     public static bool operator !=(Vector2D<T> left, Vector2D<T> right) =>
         left.X != right.X || left.Y != right.Y;
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(X, Y);
 
     /// <summary>Converts the components of this vector to another type.</summary>

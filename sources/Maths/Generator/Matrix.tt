@@ -135,15 +135,15 @@ public partial struct <#= Name(thisType) #><T> :
             <# foreach (var (r, delimit) in rows.Delimit()) { #><# foreach (var (c, delimitColumn) in cols.Delimit()) { #>Row<#= r #>.<#= Vector.VectorFieldNames[c - 1] #><#= delimitColumn(", ") #><# } #><#= delimit(",") #>
             <# } #>);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is <#= Name(thisType) #><T> other && Equals(other);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public bool Equals(<#= Name(thisType) #><T> other) =>
         <# foreach (var (r, delimit) in rows.Delimit()) { #>Row<#= r #>.Equals(other.Row<#= r #>)<#= delimit(" &&") #>
         <# } #>;
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(<# foreach (var (r, delimit) in rows.Delimit()) { #>Row<#= r #><#= delimit(", ") #><# } #>);
 
     /// <summary>Converts the components of this matrix to another type.</summary>

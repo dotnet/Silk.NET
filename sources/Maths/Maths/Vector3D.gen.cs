@@ -420,10 +420,10 @@ public partial struct Vector3D<T>
         [MaybeNullWhen(false)] out Vector3D<T> result
     ) => TryParse(s, provider, out result);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is Vector3D<T> other && Equals(other);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public bool Equals(Vector3D<T> other) =>
         X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z);
 
@@ -441,7 +441,7 @@ public partial struct Vector3D<T>
     public static bool operator !=(Vector3D<T> left, Vector3D<T> right) =>
         left.X != right.X || left.Y != right.Y || left.Z != right.Z;
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(X, Y, Z);
 
     /// <summary>Converts the components of this vector to another type.</summary>

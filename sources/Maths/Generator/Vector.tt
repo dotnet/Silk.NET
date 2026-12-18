@@ -365,10 +365,10 @@ public partial struct <#= Name(thisType) #><T> :
     static bool IParsable<<#= Name(thisType) #><T>>.TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out <#= Name(thisType) #><T> result) =>
         TryParse(s, provider, out result);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override bool Equals(object? obj) => obj is <#= Name(thisType) #><T> other && Equals(other);
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public bool Equals(<#= Name(thisType) #><T> other) =>
         <# foreach (var (f, delimit) in fields.Delimit()) { #><#= f #>.Equals(other.<#= f #>)<#= delimit(" &&") #>
         <# } #>;
@@ -389,7 +389,7 @@ public partial struct <#= Name(thisType) #><T> :
         <# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> != right.<#= f #><#= delimit(" ||") #>
         <# } #>;
 
-    /// <inheridoc/>
+    /// <inheritdoc/>
     public override int GetHashCode() => HashCode.Combine(<# foreach (var (f, delimit) in fields.Delimit()) { #><#= f #><#= delimit(", ") #><# } #>);
 
     /// <summary>Converts the components of this vector to another type.</summary>
