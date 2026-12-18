@@ -5,10 +5,11 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $referenceVersion = "2.23.0"
 
-$artifacts = [IO.Path]::GetFullPath("$PSScriptRoot/../artifacts")
-$baseline = "$artifacts/baseline"
+$root = Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..') -ErrorAction Stop
+$artifacts = Join-Path $root 'artifacts'
+$baseline = Join-Path $artifacts 'baseline'
 
-$packageIds = Get-ChildItem -LiteralPath "$artifacts/bin/sources" -Directory | Select-Object -ExpandProperty Name
+$packageIds = Get-ChildItem -LiteralPath (Join-Path $artifacts 'bin' 'sources') -Directory | Select-Object -ExpandProperty Name
 New-Item -ItemType Directory -Path $baseline -Force | Out-Null
 
 foreach ($id in $packageIds)
@@ -31,7 +32,7 @@ foreach ($id in $packageIds)
 
     foreach ($dll in $dlls)
     {
-      [IO.Compression.ZipFileExtensions]::ExtractToFile($dll, "$baseline/$( $dll.Name )", $true)
+      [IO.Compression.ZipFileExtensions]::ExtractToFile($dll, (Join-Path $baseline $dll.Name), $true)
       Write-Host "Saved $id -> $( $dll.Name )"
     }
   }
