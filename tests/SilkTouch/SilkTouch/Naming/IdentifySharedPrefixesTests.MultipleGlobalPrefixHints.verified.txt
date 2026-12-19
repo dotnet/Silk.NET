@@ -1,0 +1,6 @@
+﻿// ContextFlagsEXT.gen.cs
+public enum ContextFlagsEXT
+{
+    [NameAffix("Prefix", "SharedPrefix", "ALC")]
+    ALC_CONTEXT_DEBUG_BIT_EXT
+}

@@ -1,7 +1,7 @@
-using System;
-using System.Collections.Generic;
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+
 using System.Diagnostics;
-using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -10,7 +10,7 @@ using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 namespace Silk.NET.SilkTouch.Mods.Transformation;
 
 /// <summary>
-/// Utilities for implementing the Silk DSL.
+/// Utilities for implementing the Silk.NET DSL.
 /// </summary>
 public static class TransformationUtils
 {
@@ -37,7 +37,7 @@ public static class TransformationUtils
         IReadOnlyDictionary<string, string> reassignments
     ) => new IdentifierRewriter(reassignments).Visit(syn);
 
-    class IdentifierRewriter(IReadOnlyDictionary<string, string> reassignments)
+    private class IdentifierRewriter(IReadOnlyDictionary<string, string> reassignments)
         : CSharpSyntaxRewriter(true)
     {
         public override SyntaxNode VisitIdentifierName(IdentifierNameSyntax node) =>
@@ -103,7 +103,7 @@ public static class TransformationUtils
         return node.CastFunctionCalls(callee, newReturnType, toRw);
     }
 
-    class MethodCallRewriter(
+    private class MethodCallRewriter(
         MethodDeclarationSyntax callee,
         TypeSyntax? castReturnType = null,
         IReadOnlyList<(int Index, TypeSyntax CastType)>? castParameterTypes = null
@@ -259,16 +259,13 @@ public static class TransformationUtils
             GenericNameSyntax { TypeArgumentList.Arguments.Count: 1 } gn
                 when gn.Identifier.ToString().AsSpan() is { Length: >= 3 } span
                     && span[..3] is "Ref" or "Ptr"
-                    && (span.Length == 3 || span[^1] is 'D')
-                => span.Length == 3
-                    ? gn.TypeArgumentList.Arguments[0]
-                    : byte.TryParse(span[3..^1], out var nd)
-                        ? gn.WithIdentifier(
-                            nd <= 2
-                                ? Identifier(span[..3].ToString())
-                                : Identifier($"{span[..3]}{nd - 1}")
-                        )
-                        : null,
-            _ => null
+                    && (span.Length == 3 || span[^1] is 'D') => span.Length == 3
+                ? gn.TypeArgumentList.Arguments[0]
+            : byte.TryParse(span[3..^1], out var nd)
+                ? gn.WithIdentifier(
+                    nd <= 2 ? Identifier(span[..3].ToString()) : Identifier($"{span[..3]}{nd - 1}")
+                )
+            : null,
+            _ => null,
         };
 }

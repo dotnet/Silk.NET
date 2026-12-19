@@ -1,0 +1,4 @@
+﻿// VkPresentModeKHR.gen.cs
+public enum VkPresentModeKHR
+{
+}

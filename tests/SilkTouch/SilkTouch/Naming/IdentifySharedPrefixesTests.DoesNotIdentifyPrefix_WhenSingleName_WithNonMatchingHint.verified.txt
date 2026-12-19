@@ -1,0 +1,4 @@
+﻿// OcclusionQueryParameterNameNV.gen.cs
+public enum OcclusionQueryParameterNameNV
+{
+}

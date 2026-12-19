@@ -1,0 +1,17 @@
+--remap
+VkFilter=uint
+VkSamplerMipmapMode=uint
+VkSamplerAddressMode=uint
+VkComponentSwizzle=uint
+
+VkAllocationCallbacks*=void*
+VkDeviceCreateInfo*=void*
+VkFormat*=void*
+VkInstanceCreateInfo*=void*
+
+VkDevice_T*=void*
+VkInstance_T*=void*
+VkPhysicalDevice_T*=void*
+
+VkImage_T*=ulong
+VkSurfaceKHR_T*=ulong

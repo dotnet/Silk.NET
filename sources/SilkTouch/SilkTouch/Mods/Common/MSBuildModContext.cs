@@ -1,137 +1,121 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using System;
 using System.Buffers;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
 using System.IO.Hashing;
-using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using CSharpier;
+using CSharpier.Core;
+using CSharpier.Core.CSharp;
 using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
-using EndOfLine = CSharpier.EndOfLine;
+using EndOfLine = CSharpier.Core.EndOfLine;
+using ILogger = Microsoft.Extensions.Logging.ILogger;
 
 namespace Silk.NET.SilkTouch.Mods;
 
 internal class MSBuildModContext(
-    MSBuildModContextProvider parent,
-    IConfigurationSection cfg,
+    MSBuildModContextFactory parent,
+    string jobKey,
+    SilkTouchConfiguration jobConfig,
     ILogger logger
 ) : IModContext
 {
-    private Project? _srcProject,
-        _testProject;
+    private Project? _srcProject;
+    private Project? _testProject;
 
-    private SilkTouchConfiguration? _cfg = cfg.Get<SilkTouchConfiguration>();
-    public string JobKey { get; } = cfg.Key;
-    public string ConfigurationDirectory { get; init; } = Environment.CurrentDirectory;
+    public string JobKey => jobKey;
 
-    public Project? SourceProject
+    public string WorkingDirectory { get; init; } = Environment.CurrentDirectory;
+
+    public Project SourceProject
     {
-        get => _srcProject;
-        set => Assign(ref _srcProject, ref _testProject, value, nameof(TestProject));
+        get =>
+            _srcProject
+            ?? throw new InvalidOperationException(
+                $"{nameof(MSBuildModContext)} has not been initialized"
+            );
+        set
+        {
+            _srcProject = value ?? throw new ArgumentNullException(nameof(value));
+            if (_testProject is not null)
+            {
+                _testProject =
+                    _srcProject.Solution.GetProject(_testProject.Id)
+                    ?? throw new ArgumentException(
+                        $"New {(string?)null} solution does not contain {nameof(TestProject)}.",
+                        nameof(value)
+                    );
+            }
+        }
     }
+
     public Project? TestProject
     {
         get => _testProject;
-        set => Assign(ref _testProject, ref _srcProject, value, nameof(SourceProject));
-    }
-
-    private static void Assign(
-        ref Project? thisProject,
-        ref Project? otherProject,
-        Project? value,
-        string otherProjectMemberName,
-        [CallerMemberName] string? thisProjectMemberName = null
-    )
-    {
-        if (thisProject is null)
+        set
         {
-            if (value is null)
+            if (_testProject is null)
             {
-                return;
+                if (value is null)
+                {
+                    return;
+                }
+
+                throw new InvalidOperationException(
+                    $"Can't set {(string?)null} if it did not exist at time of context creation."
+                );
             }
 
-            throw new InvalidOperationException(
-                $"Can't set {thisProjectMemberName} if it did not exist at time of context creation."
-            );
-        }
-
-        thisProject = value ?? throw new ArgumentNullException(nameof(value));
-        if (otherProject is not null)
-        {
-            otherProject =
-                thisProject.Solution.GetProject(otherProject.Id)
+            _testProject = value ?? throw new ArgumentNullException(nameof(value));
+            _srcProject =
+                _testProject.Solution.GetProject(SourceProject.Id)
                 ?? throw new ArgumentException(
-                    $"New {thisProjectMemberName} solution does not contain {otherProjectMemberName}.",
+                    $"New {(string?)null} solution does not contain {nameof(SourceProject)}.",
                     nameof(value)
                 );
         }
     }
 
+    public bool ContinueGeneration { get; set; } = true;
+
     public async Task InitializeAsync()
     {
-        if (_cfg?.Solution is null)
-        {
-            throw new InvalidOperationException("No solution provided in configuration.");
-        }
-
-        var solution = await parent.OpenSolutionAsync(
-            Path.GetFullPath(_cfg.Solution, ConfigurationDirectory)
-        );
-
-        if (_cfg?.SourceProject is null)
-        {
-            throw new InvalidOperationException("No source project provided in configuration.");
-        }
+        var solutionPath = Path.GetFullPath(jobConfig.Solution, WorkingDirectory);
+        var solution = await parent.OpenSolutionAsync(solutionPath);
 
         // First locate the source project
-        var projectFile = Path.GetFullPath(_cfg.SourceProject, ConfigurationDirectory);
-        _srcProject = solution
-            .Projects.Where(x => x.FilePath is not null)
-            .FirstOrDefault(x =>
-                Path.GetFullPath(x.FilePath!, ConfigurationDirectory) == projectFile
-            );
-        if (_srcProject is null)
+        var projectFile = Path.GetFullPath(jobConfig.SourceProject, WorkingDirectory);
         {
-            throw new InvalidOperationException("Failed to locate source project.");
+            var srcProject = solution
+                .Projects.Where(x => x.FilePath is not null)
+                .FirstOrDefault(x =>
+                    Path.GetFullPath(x.FilePath!, WorkingDirectory) == projectFile
+                );
+
+            _srcProject =
+                srcProject
+                ?? throw new InvalidOperationException("Failed to locate source project.");
         }
 
         // Wipe the slate clean. The generator should only be able to see generated code.
         // TODO maybe one day we'll lift this restriction? I couldn't think of a reason not to have it, but there's also not many to have it.
         SourceProject = _srcProject.RemoveDocuments([.. _srcProject.DocumentIds]);
         solution = _srcProject.Solution;
-        if (_cfg.TestProject is not null)
+        if (jobConfig.TestProject is not null)
         {
-            var testProjectFile = Path.GetFullPath(_cfg.TestProject, ConfigurationDirectory);
+            var testProjectFile = Path.GetFullPath(jobConfig.TestProject, WorkingDirectory);
             _testProject = solution
                 .Projects.Where(x => x.FilePath is not null)
                 .FirstOrDefault(x =>
-                    Path.GetFullPath(x.FilePath!, ConfigurationDirectory) == testProjectFile
+                    Path.GetFullPath(x.FilePath!, WorkingDirectory) == testProjectFile
                 );
             TestProject = _testProject?.RemoveDocuments([.. _testProject.DocumentIds]);
             solution = _testProject?.Solution ?? solution;
         }
     }
 
-    private string ObtainCacheKey()
-    {
-        // Obtain a cache key for the job, should the mods want to cache any artifacts.
-        var cacheKey = string.Join(',', cfg.AsEnumerable().OrderBy(x => x.Key));
-        logger.LogDebug("Cache key for job (before hashing): {}", cacheKey);
-        return Convert.ToHexString(XxHash64.Hash(Encoding.UTF8.GetBytes(cacheKey)));
-    }
-
-    public async ValueTask DisposeAsync()
+    public async Task OutputBindingsAsync()
     {
         IEnumerable<string>? existingFiles = null;
         if (Path.GetDirectoryName(_srcProject?.FilePath) is not { Length: > 0 } srcDir)
@@ -154,14 +138,9 @@ internal class MSBuildModContext(
         var existingFileGate = 0;
         var sw = Stopwatch.StartNew();
         logger.LogInformation("Writing {} to disk...", JobKey);
-        var defaultLicenseHeaderTrivia = _cfg?.DefaultLicenseHeader is null
-            ? null
-            : (await File.ReadAllLinesAsync(_cfg.DefaultLicenseHeader))
-                .Where(x => x.Length == 0 || x.StartsWith("//"))
-                .Select(x => Comment(x.Trim()))
-                .ToArray();
+
         await Parallel.ForEachAsync(
-            [.. SourceProject?.Documents ?? [], .. TestProject?.Documents ?? []],
+            [.. SourceProject.Documents, .. TestProject?.Documents ?? []],
             async (doc, ct) =>
             {
                 if (
@@ -186,7 +165,7 @@ internal class MSBuildModContext(
                 }
 
                 Directory.CreateDirectory(fileDir);
-                await DiffWriteAsync(doc.FilePath, root, pool, defaultLicenseHeaderTrivia, ct);
+                await DiffWriteAsync(doc.FilePath, root, pool, ct);
                 while (Interlocked.CompareExchange(ref existingFileGate, 1, 0) != 0)
                 {
                     // look ma I made a BreakneckLock
@@ -210,7 +189,6 @@ internal class MSBuildModContext(
         string fname,
         SyntaxNode node,
         ArrayPool<byte> pool,
-        SyntaxTrivia[]? defaultLicenseHeaderTrivia = null,
         CancellationToken ct = default
     )
     {
@@ -236,25 +214,6 @@ internal class MSBuildModContext(
                     ct
                 )
                 : Task.CompletedTask;
-        }
-
-        // Add a license header to files that don't have one
-        if (defaultLicenseHeaderTrivia is not null)
-        {
-            var shouldAddHeader =
-                !node.GetLeadingTrivia().Any(x => x.Kind() is SyntaxKind.SingleLineCommentTrivia)
-                || !(
-                    node.ChildNodes()
-                        .FirstOrDefault()
-                        ?.GetLeadingTrivia()
-                        .Any(x => x.Kind() is SyntaxKind.SingleLineCommentTrivia)
-                ).GetValueOrDefault();
-            if (shouldAddHeader)
-            {
-                node = node.WithLeadingTrivia(
-                    defaultLicenseHeaderTrivia.Concat(node.GetLeadingTrivia())
-                );
-            }
         }
 
         // Convert our syntax node to a UTF-8 byte array using CSharpier
@@ -308,13 +267,10 @@ internal class MSBuildModContext(
         CancellationToken ct = default
     )
     {
-        var result = await CodeFormatter.FormatAsync(
-            root.NormalizeWhitespace().SyntaxTree,
-            _opts,
-            ct
-        );
-        return !result.CompilationErrors.Any()
-            ? result.Code
-            : root.NormalizeWhitespace(eol: "\n").ToFullString();
+        var normalizedRoot = root.NormalizeWhitespace();
+        var result = await CSharpFormatter.FormatAsync(normalizedRoot.SyntaxTree, _opts, ct);
+        return !result.ErrorDiagnostics.Any() ? result.Code : normalizedRoot.ToFullString();
     }
+
+    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
 }

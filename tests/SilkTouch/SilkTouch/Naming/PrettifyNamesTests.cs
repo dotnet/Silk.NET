@@ -1,10 +1,8 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using Microsoft.CodeAnalysis;
 using Microsoft.Extensions.Logging.Abstractions;
 using Silk.NET.SilkTouch.Mods;
-using Silk.NET.SilkTouch.Naming;
 
 namespace Silk.NET.SilkTouch.UnitTests.Naming;
 
@@ -19,17 +17,16 @@ public class PrettifyNamesTests
     }
 
     [Test]
-    public async Task TrimsSharedPrefix()
+    public async Task AtPrefixedNames()
     {
         var project = TestUtils
             .CreateTestProject()
             .AddDocument(
-                "OcclusionQueryParameterNameNV.gen.cs",
+                "IcdSurfaceAndroid.gen.cs",
                 """
-                public enum OcclusionQueryParameterNameNV
+                public unsafe partial struct IcdSurfaceAndroid
                 {
-                    GL_PIXEL_COUNT_NV = 34918,
-                    GL_PIXEL_COUNT_AVAILABLE_NV = 34919,
+                    public IcdSurfaceBase @base;
                 }
                 """
             )
@@ -39,358 +36,13 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration()),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
+            new PrettifyNames.Configuration()
         );
 
         await prettifyNames.ExecuteAsync(context);
 
-        // The prefix shared by the member names should be trimmed
-        // The type name should not be modified
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
-    }
-
-    [Test]
-    public async Task TrimsSharedPrefix2()
-    {
-        var project = TestUtils
-            .CreateTestProject()
-            .AddDocument(
-                "VocalMorpherPhoneme.gen.cs",
-                """
-                public enum VocalMorpherPhoneme
-                {
-                    AL_VOCAL_MORPHER_PHONEME_A = 0,
-                    AL_VOCAL_MORPHER_PHONEME_E = 1,
-                    AL_VOCAL_MORPHER_PHONEME_I = 2,
-                }
-                """
-            )
-            .Project;
-
-        var context = new DummyModContext() { SourceProject = project };
-
-        var prettifyNames = new PrettifyNames(
-            NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration()),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-        );
-
-        await prettifyNames.ExecuteAsync(context);
-
-        // The prefix shared by the member names should be trimmed
-        // The type name should not be modified
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
-    }
-
-    [Test]
-    public async Task TrimsSharedPrefix_ForTypes()
-    {
-        var project = TestUtils
-            .CreateTestProject()
-            .AddDocument(
-                "Vk.gen.cs",
-                """
-                public enum VkPresentModeKHR { }
-                public enum VkPresentIdKHR { }
-                """
-            )
-            .Project;
-
-        var context = new DummyModContext() { SourceProject = project };
-
-        var prettifyNames = new PrettifyNames(
-            NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration()),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-        );
-
-        await prettifyNames.ExecuteAsync(context);
-
-        // The type names should be trimmed as ModeKHR and IdKHR
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
-    }
-
-    [Test]
-    public async Task TrimsSharedPrefix_WhenAffixesDeclared()
-    {
-        var project = TestUtils
-            .CreateTestProject()
-            .AddDocument(
-                "OcclusionQueryParameterNameNV.gen.cs",
-                """
-                public enum OcclusionQueryParameterNameNV
-                {
-                    [NameAffix("Suffix", "KhronosVendor", "NV")]
-                    GL_PIXEL_COUNT_NV = 34918,
-
-                    [NameAffix("Suffix", "KhronosVendor", "NV")]
-                    GL_PIXEL_COUNT_AVAILABLE_NV = 34919,
-                }
-                """
-            )
-            .Project;
-
-        var context = new DummyModContext() { SourceProject = project };
-
-        var prettifyNames = new PrettifyNames(
-            NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration()),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-        );
-
-        await prettifyNames.ExecuteAsync(context);
-
-        // The declaration of the 2 NV member suffixes should make PrettifyNames trim less of the member name
-        // This is because NameTrimmer only sees the name without the suffixes
-        // The type name should remain unchanged except for the removal of the NV suffix
-        //
-        // Note: When this test was first added, the names were not being trimmed at all.
-        // The fix was to ensure NameTrimmer.GetTrimmingName trimmed the trailing underscore.
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
-    }
-
-    [Test]
-    public async Task HintShouldNotAffectSharedPrefixTrimming()
-    {
-        string result1;
-        string result2;
-
-        {
-            var project = TestUtils
-                .CreateTestProject()
-                .AddDocument(
-                    "OcclusionQueryParameterNameNV.gen.cs",
-                    """
-                    public enum OcclusionQueryParameterNameNV
-                    {
-                        GL_PIXEL_COUNT_NV = 34918,
-                        GL_PIXEL_COUNT_AVAILABLE_NV = 34919,
-                    }
-                    """
-                )
-                .Project;
-
-            var context = new DummyModContext() { SourceProject = project };
-
-            var prettifyNames = new PrettifyNames(
-                NullLogger<PrettifyNames>.Instance,
-                new DummyOptions<PrettifyNames.Configuration>(
-                    new PrettifyNames.Configuration() { GlobalPrefixHints = ["gl"] }
-                ),
-                [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-            );
-
-            await prettifyNames.ExecuteAsync(context);
-
-            var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-            result1 = result!.NormalizeWhitespace().ToString();
-        }
-
-        {
-            var project = TestUtils
-                .CreateTestProject()
-                .AddDocument(
-                    "OcclusionQueryParameterNameNV.gen.cs",
-                    """
-                    public enum OcclusionQueryParameterNameNV
-                    {
-                        GL_PIXEL_COUNT_NV = 34918,
-                        GL_PIXEL_COUNT_AVAILABLE_NV = 34919,
-                    }
-                    """
-                )
-                .Project;
-
-            var context = new DummyModContext() { SourceProject = project };
-
-            var prettifyNames = new PrettifyNames(
-                NullLogger<PrettifyNames>.Instance,
-                new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration()),
-                [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-            );
-
-            await prettifyNames.ExecuteAsync(context);
-
-            var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-            result2 = result!.NormalizeWhitespace().ToString();
-        }
-
-        // The two results should match because member names share prefixes in both cases, regardless of what the hint is
-        // The NameAffix attributes are also required to cause the regression back when this test was first added
-        Assert.That(result1, Is.EqualTo(result2));
-    }
-
-    [Test]
-    public async Task HintShouldNotAffectSharedPrefixTrimming_WhenAffixesDeclared()
-    {
-        string result1;
-        string result2;
-
-        {
-            var project = TestUtils
-                .CreateTestProject()
-                .AddDocument(
-                    "OcclusionQueryParameterNameNV.gen.cs",
-                    """
-                    public enum OcclusionQueryParameterNameNV
-                    {
-                        [NameAffix("Suffix", "KhronosVendor", "NV")]
-                        GL_PIXEL_COUNT_NV = 34918,
-
-                        [NameAffix("Suffix", "KhronosVendor", "NV")]
-                        GL_PIXEL_COUNT_AVAILABLE_NV = 34919,
-                    }
-                    """
-                )
-                .Project;
-
-            var context = new DummyModContext() { SourceProject = project };
-
-            var prettifyNames = new PrettifyNames(
-                NullLogger<PrettifyNames>.Instance,
-                new DummyOptions<PrettifyNames.Configuration>(
-                    new PrettifyNames.Configuration() { GlobalPrefixHints = ["gl"] }
-                ),
-                [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-            );
-
-            await prettifyNames.ExecuteAsync(context);
-
-            var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-            result1 = result!.NormalizeWhitespace().ToString();
-        }
-
-        {
-            var project = TestUtils
-                .CreateTestProject()
-                .AddDocument(
-                    "OcclusionQueryParameterNameNV.gen.cs",
-                    """
-                    public enum OcclusionQueryParameterNameNV
-                    {
-                        [NameAffix("Suffix", "KhronosVendor", "NV")]
-                        GL_PIXEL_COUNT_NV = 34918,
-
-                        [NameAffix("Suffix", "KhronosVendor", "NV")]
-                        GL_PIXEL_COUNT_AVAILABLE_NV = 34919,
-                    }
-                    """
-                )
-                .Project;
-
-            var context = new DummyModContext() { SourceProject = project };
-
-            var prettifyNames = new PrettifyNames(
-                NullLogger<PrettifyNames>.Instance,
-                new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration()),
-                [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-            );
-
-            await prettifyNames.ExecuteAsync(context);
-
-            var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-            result2 = result!.NormalizeWhitespace().ToString();
-        }
-
-        // The two results should match because member names share prefixes in both cases, regardless of what the hint is
-        // The NameAffix attributes are also required to cause the regression back when this test was first added
-        Assert.That(result1, Is.EqualTo(result2));
-    }
-
-    [Test]
-    public async Task TrimsSharedPrefix_WhenAffixesDeclared_AndNamesWithoutAffixesConflict()
-    {
-        var project = TestUtils
-            .CreateTestProject()
-            .AddDocument(
-                "VkPresentModeKHR.gen.cs",
-                """
-                [NameAffix("Suffix", "KhronosVendor", "KHR")]
-                public enum VkPresentModeKHR
-                {
-                    [NameAffix("Suffix", "KhronosVendor", "KHR")]
-                    VK_PRESENT_MODE_FIFO_LATEST_READY_KHR = 1000361000,
-
-                    [NameAffix("Suffix", "KhronosVendor", "EXT")]
-                    VK_PRESENT_MODE_FIFO_LATEST_READY_EXT = VK_PRESENT_MODE_FIFO_LATEST_READY_KHR,
-                }
-                """
-            )
-            .Project;
-
-        var context = new DummyModContext() { SourceProject = project };
-
-        var prettifyNames = new PrettifyNames(
-            NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(new PrettifyNames.Configuration()),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-        );
-
-        await prettifyNames.ExecuteAsync(context);
-
-        // This test should run without erroring
-        // This is to catch a regression where NameTrimmer would error
-        // since the names with the affixes removed would conflict
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
-    }
-
-    [Test]
-    public async Task TrimsPrefix_WhenMatchingHint()
-    {
-        var project = TestUtils
-            .CreateTestProject()
-            .AddDocument("VkPresentModeKHR.gen.cs", "public enum VkPresentModeKHR { }")
-            .Project;
-
-        var context = new DummyModContext() { SourceProject = project };
-
-        var prettifyNames = new PrettifyNames(
-            NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration() { GlobalPrefixHints = ["vk"] }
-            ),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-        );
-
-        await prettifyNames.ExecuteAsync(context);
-
-        // The type name should be trimmed as PresentModeKHR
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
-    }
-
-    [Test]
-    public async Task DoesNotTrimTypeName_WhenNotMatchingHint_AndOnlyOneType()
-    {
-        var project = TestUtils
-            .CreateTestProject()
-            .AddDocument(
-                "OcclusionQueryParameterNameNV.gen.cs",
-                "public enum OcclusionQueryParameterNameNV { }"
-            )
-            .Project;
-
-        var context = new DummyModContext() { SourceProject = project };
-
-        var prettifyNames = new PrettifyNames(
-            NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration() { GlobalPrefixHints = ["gl"] }
-            ),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
-        );
-
-        await prettifyNames.ExecuteAsync(context);
-
-        // The type name should remain as OcclusionQueryParameterNameNV
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
+        // @base should be prettified as Base
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
 
     [Test]
@@ -403,9 +55,11 @@ public class PrettifyNamesTests
                 """
                 public enum InternalFormat
                 {
+                    [NameAffix("Prefix", "SharedPrefix", "GL")]
                     [NameAffix("Suffix", "KhronosVendor", "ARB")]
                     GL_RGBA32F_ARB = 34836,
 
+                    [NameAffix("Prefix", "SharedPrefix", "GL")]
                     [NameAffix("Suffix", "KhronosVendor", "ARB")]
                     GL_RGB32F_ARB = 34837,
                 }
@@ -417,10 +71,17 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration() { LongAcronymThreshold = 3 }
-            ),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
+            new PrettifyNames.Configuration()
+            {
+                LongAcronymThreshold = 3,
+                Affixes =
+                {
+                    {
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration() { Remove = true }
+                    },
+                },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
@@ -431,8 +92,7 @@ public class PrettifyNamesTests
         //
         // While the core issue is already covered by another test,
         // this test is kept because the format enums tend to be a bit sensitive to codebase changes
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
 
     [Test]
@@ -445,18 +105,22 @@ public class PrettifyNamesTests
                 """
                 public enum GLEnum
                 {
+                    [NameAffix("Prefix", "SharedPrefix", "GL")]
                     [NameAffix("Suffix", "KhronosVendor", "EXT")]
                     GL_RGB16_EXT = 32852,
 
+                    [NameAffix("Prefix", "SharedPrefix", "GL")]
                     [NameAffix("Suffix", "KhronosVendor", "EXT")]
                     GL_RGB16F_EXT = 34843,
                 }
 
                 public enum ALEnum
                 {
+                    [NameAffix("Prefix", "SharedPrefix", "AL")]
                     [NameAffix("Suffix", "KhronosVendor", "SOFT")]
                     AL_MONO16_SOFT = 4353,
 
+                    [NameAffix("Prefix", "SharedPrefix", "AL")]
                     [NameAffix("Suffix", "KhronosVendor", "SOFT")]
                     AL_MONO32F_SOFT = 65552,
                 }
@@ -468,10 +132,17 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration() { LongAcronymThreshold = 4 }
-            ),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
+            new PrettifyNames.Configuration()
+            {
+                LongAcronymThreshold = 4,
+                Affixes =
+                {
+                    {
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration() { Remove = true }
+                    },
+                },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
@@ -481,12 +152,11 @@ public class PrettifyNamesTests
         // NameUtilsTests.Prettify_Capital_AfterNumber_DoesNotAffect_PreviousWord tests for the underlying issue
         //
         // Note that the NameAffix attributes do affect the output
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
 
     [Test]
-    public async Task Regression_IncorrectSecondary_ChosenAsFallback()
+    public async Task FallbackIsChosenCorrectly()
     {
         var project = TestUtils
             .CreateTestProject()
@@ -495,18 +165,16 @@ public class PrettifyNamesTests
                 """
                 public class AL
                 {
+                    [NameAffix("Prefix", "SharedPrefix", "al")]
                     [NameAffix("Suffix", "KhronosNonVendorSuffix", "Direct")]
                     [NameAffix("Suffix", "KhronosVendor", "SOFT")]
                     public void alGetBufferPtrDirectSOFT() { }
 
+                    [NameAffix("Prefix", "SharedPrefix", "al")]
                     [NameAffix("Suffix", "KhronosFunctionDataType", "v")]
                     [NameAffix("Suffix", "KhronosNonVendorSuffix", "Direct")]
                     [NameAffix("Suffix", "KhronosVendor", "SOFT")]
                     public void alGetBufferPtrvDirectSOFT() { }
-
-                    // This is to ensure that prefix identification doesn't trim too much
-                    [NameAffix("Suffix", "KhronosFunctionDataType", "i")]
-                    public void alFilteri() { }
                 }
                 """
             )
@@ -516,42 +184,64 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration()
+            new PrettifyNames.Configuration()
+            {
+                LongAcronymThreshold = 4,
+                Affixes =
                 {
-                    LongAcronymThreshold = 4,
-                    GlobalPrefixHints = ["al"],
-                    Affixes =
                     {
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration()
                         {
-                            "KhronosFunctionDataType",
-                            new PrettifyNames.NameAffixConfiguration() { IsDiscriminator = true }
-                        },
+                            DiscriminatorPriority = 0,
+                            IsDiscriminator = true,
+                        }
                     },
-                }
-            ),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
+                    {
+                        NameAffixes.KhronosFunctionDataType,
+                        new PrettifyNames.NameAffixConfiguration()
+                        {
+                            DiscriminatorPriority = 1,
+                            IsDiscriminator = true,
+                        }
+                    },
+                },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
 
         // This is to catch a regression where choosing the shortest secondary available is not always correct
-        // The second method (with the -v suffix) should not have the global prefix restored
+        // The second method (with the -v suffix) should not have the shared prefix restored
         // Eg: We don't want AlGetBufferPtr
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
+        //
+        // The expected output is:
+        // GetBufferPtrDirectSOFT
+        // GetBufferPtrvDirectSOFT
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
 
     [Test]
-    public async Task PreserveKhronosNamespaceEnumPrefix()
+    public async Task FallbackIsChosenCorrectly_ReversedPriority()
     {
         var project = TestUtils
             .CreateTestProject()
             .AddDocument(
-                "GLEnum.gen.cs",
+                "AL.gen.cs",
                 """
-                [NameAffix("Prefix", "KhronosNamespaceEnum", "GL")]
-                public enum GLEnum { }
+                public class AL
+                {
+                    [NameAffix("Prefix", "SharedPrefix", "al")]
+                    [NameAffix("Suffix", "KhronosNonVendorSuffix", "Direct")]
+                    [NameAffix("Suffix", "KhronosVendor", "SOFT")]
+                    public void alGetBufferPtrDirectSOFT() { }
+
+                    [NameAffix("Prefix", "SharedPrefix", "al")]
+                    [NameAffix("Suffix", "KhronosFunctionDataType", "v")]
+                    [NameAffix("Suffix", "KhronosNonVendorSuffix", "Direct")]
+                    [NameAffix("Suffix", "KhronosVendor", "SOFT")]
+                    public void alGetBufferPtrvDirectSOFT() { }
+                }
                 """
             )
             .Project;
@@ -560,16 +250,457 @@ public class PrettifyNamesTests
 
         var prettifyNames = new PrettifyNames(
             NullLogger<PrettifyNames>.Instance,
-            new DummyOptions<PrettifyNames.Configuration>(
-                new PrettifyNames.Configuration() { GlobalPrefixHints = ["gl"] }
-            ),
-            [new DummyJobDependency<INameTrimmer>([new NameTrimmer()])]
+            new PrettifyNames.Configuration()
+            {
+                LongAcronymThreshold = 4,
+                Affixes =
+                {
+                    {
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration()
+                        {
+                            DiscriminatorPriority = 1,
+                            IsDiscriminator = true,
+                        }
+                    },
+                    {
+                        NameAffixes.KhronosFunctionDataType,
+                        new PrettifyNames.NameAffixConfiguration()
+                        {
+                            DiscriminatorPriority = 0,
+                            IsDiscriminator = true,
+                        }
+                    },
+                },
+            }
         );
 
         await prettifyNames.ExecuteAsync(context);
 
-        // The presence of the NameAffix attribute should prevent the GL- prefix of GLEnum from being removed
-        var result = await context.SourceProject.Documents.First().GetSyntaxRootAsync();
-        await Verify(result!.NormalizeWhitespace().ToString());
+        // This ensures that the config is respected
+        //
+        // The expected output is:
+        // GetBufferPtrDirectSOFT
+        // alGetBufferPtrDirectSOFT (affixes are not prettified by default)
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task SuccessfullyUsesReferencedAffixes()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "SDL.gen.cs",
+                """
+                [NameAffix("Suffix", "Test", "ShouldBeInOutputName")]
+                public struct GamepadBinding { }
+
+                [NameAffix("Prefix", "NestedStructParent", nameof(GamepadBinding))]
+                public struct GamepadBindingInput { }
+
+                [NameAffix("Prefix", "NestedStructParent", nameof(GamepadBindingInput))]
+                public struct GamepadBindingInputAxis { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // All names should start with GamepadBindingShouldBeInOutputName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task SuccessfullyUsesReferencedAffixes_FromParentScope()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Suffix", "Test", "Suffix")]
+                public struct A
+                {
+                    [NameAffix("Suffix", "Test", nameof(A))]
+                    public static int B;
+                }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // A should become ASuffix
+        // B should become BASuffix
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task SuccessfullyUsesReferencedAffixes_FromQualifiedScope()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Suffix", "Test", nameof(B.C))]
+                public struct A { }
+
+                public struct B
+                {
+                    [NameAffix("Suffix", "Test", "Suffix")]
+                    public static int C;
+                }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // A should become ACSuffix
+        // C should become CSuffix
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task SuccessfullyUsesReferencedAffixes_WhenOverridden()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "AL.gen.cs",
+                """
+                public struct ALBUFFERCALLBACKTYPESOFT;
+
+                [NameAffix("Prefix", "FunctionPointerParent", nameof(ALBUFFERCALLBACKTYPESOFT))]
+                [NameAffix("Suffix", "FunctionPointerDelegateType", "Delegate")]
+                public delegate int ALBUFFERCALLBACKTYPESOFTDelegate();
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                NameOverrides = { { "ALBUFFERCALLBACKTYPESOFT", "BufferCallbackSOFT" } },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Both names should be affected by the override
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public void CycleInReferencedAffixes_Throws()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Suffix", "Test", nameof(B))]
+                public struct A { }
+
+                [NameAffix("Suffix", "Test", nameof(A))]
+                public struct B { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        {
+            await prettifyNames.ExecuteAsync(context);
+        });
+    }
+
+    [Test]
+    public void MissingReferencedAffix_Throws()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Suffix", "Test", nameof(B))]
+                public struct A { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        Assert.ThrowsAsync<InvalidOperationException>(async () =>
+        {
+            await prettifyNames.ExecuteAsync(context);
+        });
+    }
+
+    [Test]
+    public async Task ConflictsAreResolved_ForMethodsAndConstants()
+    {
+        // This test focuses on an edge case where method conflicts might be resolved while
+        // ignoring the fact that a constant also wants to have the same output name
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Sdl.gen.cs",
+                """
+                public class Sdl
+                {
+                    public static delegate* <int, sbyte**, int> main => &SDL_main;
+
+                    [NameAffix("Prefix", "SharedPrefix", "SDL")]
+                    public static extern int SDL_main(int argc, sbyte** argv);
+                }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        NameAffixes.SharedPrefix,
+                        new PrettifyNames.NameAffixConfiguration()
+                        {
+                            DiscriminatorPriority = 0,
+                            IsDiscriminator = true,
+                        }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // The two members should not be output as the same name
+        // Expected:
+        // Property is named "MainValue"
+        // Method is named "Main"
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Preserves_ByDefault()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix", "prefix_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be prefix_BaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Prettify()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix", "prefix_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        "TestPrefix",
+                        new PrettifyNames.NameAffixConfiguration() { Prettify = true }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be PrefixBaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Prettify2()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix1", "inner_")]
+                [NameAffix("Prefix", "TestPrefix2", "outer_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        "TestPrefix1",
+                        new PrettifyNames.NameAffixConfiguration() { Prettify = true }
+                    },
+                    {
+                        "TestPrefix2",
+                        new PrettifyNames.NameAffixConfiguration() { Prettify = true }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be OuterInnerBaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Capitalize()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix", "prefix_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        "TestPrefix",
+                        new PrettifyNames.NameAffixConfiguration() { Capitalize = true }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be PREFIX_BaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
+    }
+
+    [Test]
+    public async Task ReapplyAffixesProcessor_Prettify_Capitalize()
+    {
+        var project = TestUtils
+            .CreateTestProject()
+            .AddDocument(
+                "Test.gen.cs",
+                """
+                [NameAffix("Prefix", "TestPrefix", "prefix_")]
+                public struct BaseName { }
+                """
+            )
+            .Project;
+
+        var context = new DummyModContext() { SourceProject = project };
+
+        var prettifyNames = new PrettifyNames(
+            NullLogger<PrettifyNames>.Instance,
+            new PrettifyNames.Configuration()
+            {
+                Affixes =
+                {
+                    {
+                        "TestPrefix",
+                        new PrettifyNames.NameAffixConfiguration()
+                        {
+                            Prettify = true,
+                            Capitalize = true,
+                        }
+                    },
+                },
+            }
+        );
+
+        await prettifyNames.ExecuteAsync(context);
+
+        // Result should be PREFIXBaseName
+        await TestUtils.VerifyDocumentsAsync(context.SourceProject.Documents);
     }
 }

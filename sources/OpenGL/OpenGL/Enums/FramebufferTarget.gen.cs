@@ -16,9 +16,9 @@ public enum FramebufferTarget : uint
     [NativeName("GL_DRAW_FRAMEBUFFER")]
     DrawFramebuffer = 36009,
 
-    [NativeName("GL_FRAMEBUFFER")]
-    Framebuffer = 36160,
-
     [NativeName("GL_FRAMEBUFFER_OES")]
     FramebufferOES = 36160,
+
+    [NativeName("GL_FRAMEBUFFER")]
+    Framebuffer = 36160,
 }

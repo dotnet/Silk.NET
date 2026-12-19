@@ -1,0 +1,366 @@
+----- Dependencies -----
+----- Native -----
+workflowFilters<<EOF
+OpenAL-Soft: ["sources/OpenAL/Soft.Native/*","eng/submodules/openal-soft"]
+SDL: ["sources/SDL/Native/*","eng/submodules/sdl"]
+EOF
+----- Bindings -----
+workflowFilters<<EOF
+OpenAL: ["sources/SilkTouch/**","eng/submodules/openal-soft","eng/silktouch/openal/**"]
+OpenCL: ["sources/SilkTouch/**","eng/submodules/opencl-docs","eng/submodules/opencl-headers","eng/silktouch/opencl/**"]
+OpenGL: ["sources/SilkTouch/**","eng/submodules/egl-registry","eng/submodules/opengl-registry","eng/silktouch/opengl/**","eng/include/**"]
+OpenXR: ["sources/SilkTouch/**","eng/submodules/openxr-sdk","eng/submodules/vulkan-headers","eng/silktouch/openxr/**"]
+SDL: ["sources/SilkTouch/**","eng/submodules/sdl","eng/silktouch/sdl/**"]
+Vulkan: ["sources/SilkTouch/**","eng/submodules/vulkan-docs","eng/submodules/vulkan-headers","eng/silktouch/vulkan/**"]
+EOF
+----- Matrix - Valid -----
+----- Native -----
+matrix<<EOF
+[
+  {
+    "job": "OpenAL-Soft",
+    "runner": "ubuntu-latest",
+    "runtime": "android-arm64",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/android-arm64/**/*\nsources/OpenAL/Soft.Native/lib/*android-arm64*/**/*\nsources/OpenAL/Soft.Native/*android-arm64*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "ubuntu-latest",
+    "runtime": "android-arm",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/android-arm/**/*\nsources/OpenAL/Soft.Native/lib/*android-arm*/**/*\nsources/OpenAL/Soft.Native/*android-arm*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "ubuntu-latest",
+    "runtime": "android-x64",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/android-x64/**/*\nsources/OpenAL/Soft.Native/lib/*android-x64*/**/*\nsources/OpenAL/Soft.Native/*android-x64*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "ubuntu-latest",
+    "runtime": "android-x86",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/android-x86/**/*\nsources/OpenAL/Soft.Native/lib/*android-x86*/**/*\nsources/OpenAL/Soft.Native/*android-x86*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "macos-latest",
+    "runtime": "ios",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/ios*/**/*\nsources/OpenAL/Soft.Native/lib/*ios*/**/*\nsources/OpenAL/Soft.Native/*ios*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "macos-latest",
+    "runtime": "iossimulator",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/iossimulator*/**/*\nsources/OpenAL/Soft.Native/lib/*iossimulator*/**/*\nsources/OpenAL/Soft.Native/*iossimulator*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "ubuntu-latest",
+    "runtime": "linux-arm64",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/linux-arm64/**/*\nsources/OpenAL/Soft.Native/lib/*linux-arm64*/**/*\nsources/OpenAL/Soft.Native/*linux-arm64*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "ubuntu-latest",
+    "runtime": "linux-arm",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/linux-arm/**/*\nsources/OpenAL/Soft.Native/lib/*linux-arm*/**/*\nsources/OpenAL/Soft.Native/*linux-arm*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "ubuntu-latest",
+    "runtime": "linux-x64",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/linux-x64/**/*\nsources/OpenAL/Soft.Native/lib/*linux-x64*/**/*\nsources/OpenAL/Soft.Native/*linux-x64*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "macos-latest",
+    "runtime": "osx",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/osx*/**/*\nsources/OpenAL/Soft.Native/lib/*osx*/**/*\nsources/OpenAL/Soft.Native/*osx*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "macos-latest",
+    "runtime": "tvos",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/tvos*/**/*\nsources/OpenAL/Soft.Native/lib/*tvos*/**/*\nsources/OpenAL/Soft.Native/*tvos*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "macos-latest",
+    "runtime": "tvossimulator",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/tvossimulator*/**/*\nsources/OpenAL/Soft.Native/lib/*tvossimulator*/**/*\nsources/OpenAL/Soft.Native/*tvossimulator*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "windows-latest",
+    "runtime": "win-arm64",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/win-arm64/**/*\nsources/OpenAL/Soft.Native/lib/*win-arm64*/**/*\nsources/OpenAL/Soft.Native/*win-arm64*/**/*"
+  },
+  {
+    "job": "OpenAL-Soft",
+    "runner": "windows-latest",
+    "runtime": "win-x64",
+    "dir": "sources/OpenAL/Soft.Native",
+    "outputs": "sources/OpenAL/Soft.Native/runtimes/win-x64/**/*\nsources/OpenAL/Soft.Native/lib/*win-x64*/**/*\nsources/OpenAL/Soft.Native/*win-x64*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "ubuntu-latest",
+    "runtime": "android-arm64",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/android-arm64/**/*\nsources/SDL/Native/lib/*android-arm64*/**/*\nsources/SDL/Native/*android-arm64*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "ubuntu-latest",
+    "runtime": "android-arm",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/android-arm/**/*\nsources/SDL/Native/lib/*android-arm*/**/*\nsources/SDL/Native/*android-arm*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "ubuntu-latest",
+    "runtime": "android-x64",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/android-x64/**/*\nsources/SDL/Native/lib/*android-x64*/**/*\nsources/SDL/Native/*android-x64*/**/*\nsources/SDL/Native/android"
+  },
+  {
+    "job": "SDL",
+    "runner": "ubuntu-latest",
+    "runtime": "android-x86",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/android-x86/**/*\nsources/SDL/Native/lib/*android-x86*/**/*\nsources/SDL/Native/*android-x86*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "macos-latest",
+    "runtime": "ios",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/ios*/**/*\nsources/SDL/Native/lib/*ios*/**/*\nsources/SDL/Native/*ios*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "macos-latest",
+    "runtime": "iossimulator",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/iossimulator*/**/*\nsources/SDL/Native/lib/*iossimulator*/**/*\nsources/SDL/Native/*iossimulator*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "ubuntu-latest",
+    "runtime": "linux-arm64",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/linux-arm64/**/*\nsources/SDL/Native/lib/*linux-arm64*/**/*\nsources/SDL/Native/*linux-arm64*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "ubuntu-latest",
+    "runtime": "linux-arm",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/linux-arm/**/*\nsources/SDL/Native/lib/*linux-arm*/**/*\nsources/SDL/Native/*linux-arm*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "ubuntu-latest",
+    "runtime": "linux-x64",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/linux-x64/**/*\nsources/SDL/Native/lib/*linux-x64*/**/*\nsources/SDL/Native/*linux-x64*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "macos-latest",
+    "runtime": "osx",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/osx*/**/*\nsources/SDL/Native/lib/*osx*/**/*\nsources/SDL/Native/*osx*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "macos-latest",
+    "runtime": "tvos",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/tvos*/**/*\nsources/SDL/Native/lib/*tvos*/**/*\nsources/SDL/Native/*tvos*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "macos-latest",
+    "runtime": "tvossimulator",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/tvossimulator*/**/*\nsources/SDL/Native/lib/*tvossimulator*/**/*\nsources/SDL/Native/*tvossimulator*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "windows-latest",
+    "runtime": "win-arm64",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/win-arm64/**/*\nsources/SDL/Native/lib/*win-arm64*/**/*\nsources/SDL/Native/*win-arm64*/**/*"
+  },
+  {
+    "job": "SDL",
+    "runner": "windows-latest",
+    "runtime": "win-x64",
+    "dir": "sources/SDL/Native",
+    "outputs": "sources/SDL/Native/runtimes/win-x64/**/*\nsources/SDL/Native/lib/*win-x64*/**/*\nsources/SDL/Native/*win-x64*/**/*"
+  }
+]
+EOF
+----- Bindings -----
+scrapeMatrix<<EOF
+[
+  {
+    "job": "Vulkan",
+    "runner": "windows-latest",
+    "caches": [
+      "vulkan-clangsharp.stout"
+    ]
+  },
+  {
+    "job": "OpenXR",
+    "runner": "ubuntu-latest",
+    "caches": [
+      "openxr-linux-clangsharp.stout"
+    ]
+  },
+  {
+    "job": "OpenXR",
+    "runner": "macos-latest",
+    "caches": [
+      "openxr-mac-clangsharp.stout"
+    ]
+  },
+  {
+    "job": "OpenXR",
+    "runner": "windows-latest",
+    "caches": [
+      "openxr-windows-clangsharp.stout"
+    ]
+  },
+  {
+    "job": "OpenGL",
+    "runner": "windows-latest",
+    "caches": [
+      "opengl-clangsharp.stout"
+    ]
+  }
+]
+EOF
+regenerateMatrix<<EOF
+[
+  {
+    "job": "Vulkan"
+  },
+  {
+    "job": "OpenXR"
+  },
+  {
+    "job": "OpenGL"
+  }
+]
+EOF
+----- Matrix - Invalid -----
+----- Native -----
+Unknown job name: 123123123
+matrix<<EOF
+[]
+EOF
+----- Bindings -----
+Unknown job name: 123123123
+scrapeMatrix<<EOF
+[]
+EOF
+regenerateMatrix<<EOF
+[]
+EOF
+----- Parse - No input -----
+----- Native -----
+jobs=
+----- Bindings -----
+jobs=
+----- Parse - Wildcard -----
+----- Native -----
+jobs=OpenAL-Soft SDL
+----- Bindings -----
+jobs=OpenAL OpenCL OpenGL OpenXR SDL Vulkan
+----- Parse - Valid -----
+----- Native -----
+jobs=OpenAL-Soft SDL
+----- Bindings -----
+jobs=OpenGL OpenXR Vulkan
+----- Parse - Invalid -----
+----- Native -----
+Unknown job name: 123123123
+jobs=
+----- Bindings -----
+Unknown job name: 123123123
+jobs=
+----- Prerequisites -----
+----- Native -----
+Running as a dry run. Please use the --apply option if you want the prerequisites to be applied
+Initializing submodules: eng/submodules/sdl
+git submodule update --init --recursive --depth 1 eng/submodules/sdl
+----- Bindings -----
+Running as a dry run. Please use the --apply option if you want the prerequisites to be applied
+Initializing submodules: eng/submodules/sdl
+git submodule update --init --recursive --depth 1 eng/submodules/sdl
+Restoring .NET and its workloads
+Installing dependencies needed for regeneration
+----- Reminder comment - No affected, no existing comment (Should have no output) -----
+----- Native -----
+----- Bindings -----
+----- Reminder comment - Missing affected, with existing comment -----
+----- Native -----
+comment<<EOF
+## Silk.NET native build reminder
+
+No native builds are likely to have been affected by this PR.
+EOF
+----- Bindings -----
+comment<<EOF
+## Silk.NET bindings regeneration reminder
+
+No bindings are likely to have been affected by this PR.
+EOF
+----- Reminder comment - No affected, with existing comment -----
+----- Native -----
+comment<<EOF
+## Silk.NET native build reminder
+
+No native builds are likely to have been affected by this PR.
+EOF
+----- Bindings -----
+comment<<EOF
+## Silk.NET bindings regeneration reminder
+
+No bindings are likely to have been affected by this PR.
+EOF
+----- Reminder comment - Affected, with existing comment -----
+----- Native -----
+comment<<EOF
+## Silk.NET native build reminder
+
+Some of the native builds are likely affected by this PR.
+Please rebuild these by posting a comment with `/native OpenAL-Soft`.
+
+If you believe this to be in error, then please write a comment explaining why and ignore this reminder.
+EOF
+----- Bindings -----
+comment<<EOF
+## Silk.NET bindings regeneration reminder
+
+Some of the bindings are likely affected by this PR.
+Please regenerate these by posting a comment with `/bindings OpenAL OpenXR`.
+
+If you believe this to be in error, then please write a comment explaining why and ignore this reminder.
+EOF
+

@@ -21,6 +21,7 @@ public class NamePrettifier(int longAcronymThreshold)
 {
     /// <summary>
     /// Prettifies the given C# identifier.
+    /// This involves transformation steps such as removing underscores and pascal casing the identifier.
     /// </summary>
     /// <remarks>
     /// See the test cases for this method to see examples on how this method behaves.
@@ -31,12 +32,7 @@ public class NamePrettifier(int longAcronymThreshold)
     /// <exception cref="InvalidOperationException">Thrown when the input or output is an empty identifier.</exception>
     public string Prettify(string identifier, bool allowAllCaps = false)
     {
-        if (identifier.Length == 0)
-        {
-            throw new InvalidOperationException("Cannot prettify an empty identifier");
-        }
-
-        var words = NameSplitter.BreakIntoWords(identifier);
+        var words = NameSplitter.SplitIntoWords(identifier);
 
         // Add "X" to separate out numbers
         for (var i = words.Count - 1; i >= 1; i--)
@@ -50,15 +46,6 @@ public class NamePrettifier(int longAcronymThreshold)
             }
         }
 
-        // Add "X" if first word is a number
-        if (words.Count > 0)
-        {
-            if (NameUtils.GetCharType(words[0][0]) is CharType.Number)
-            {
-                words.Insert(0, "X");
-            }
-        }
-
         // Pretend there is an underscore between each word
         // This is used as a heuristic for determining whether we can treat short, all uppercase words as acronyms
         //
@@ -68,7 +55,7 @@ public class NamePrettifier(int longAcronymThreshold)
         // ["REG", "0"] is also 4 characters, but has an effective length of 5
         // "REG0" therefore becomes "Reg0"
         //
-        // Comment from Exanite: This behavior is ported from the original Silk 3 prettifier, which used spaces instead.
+        // Comment from Exanite: This behavior is ported from the original Silk.NET 3.X prettifier, which used spaces instead.
         // Since this leads to better behavior, I'm not sure if this was intentionally taken advantage of
         // or a happy accident from using Humanizer's Humanize method.
         var effectiveLength = int.Max(0, words.Count - 1);
@@ -179,17 +166,11 @@ public class NamePrettifier(int longAcronymThreshold)
             }
         }
 
-        var result = string.Join("", words);
-        if (result.Length == 0)
-        {
-            throw new InvalidOperationException(
-                $"Prettification for '{identifier}' led to an empty identifier"
-            );
-        }
+        var result = string.Join(null, words);
 
         // Disallow all capitals
         var resultSpan = result.AsSpan();
-        if (!allowAllCaps && IsAllCaps(result))
+        if (result.Length > 0 && !allowAllCaps && IsAllCaps(result))
         {
             Span<char> caps = stackalloc char[resultSpan.Length - 1];
             resultSpan[1..].ToLower(caps, CultureInfo.InvariantCulture);

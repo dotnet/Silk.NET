@@ -1,10 +1,7 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using System;
-using System.Buffers;
 using System.Diagnostics;
-using System.Linq;
 using Humanizer;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -33,11 +30,6 @@ public class ArrayParameterTransformer : IFunctionTransformer
 
         // Keep the original in the loop:
         next(decl);
-
-        if (ctx.Transformers is null)
-        {
-            return;
-        }
 
         decl.AttributeLists.GetNativeFunctionInfo(out _, out var entryPoint, out _);
         entryPoint ??= decl.Identifier.ToString();
@@ -78,8 +70,7 @@ public class ArrayParameterTransformer : IFunctionTransformer
             // 1. Get all count parameters
             decl.EnumerateCountParameterInfo(
                     ctx.Transformers.OfType<IApiMetadataProvider<SymbolConstraints>>(),
-                    entryPoint,
-                    ctx.JobKey
+                    entryPoint
                 )
                 .Select(x =>
                     (
@@ -97,7 +88,7 @@ public class ArrayParameterTransformer : IFunctionTransformer
                     // (as indicated by the 0 index)
                     x
                         is {
-                            ParamForCount: { PtrParamInfo.PtrParam: not null, ParamForCountIdx: 0 }
+                            ParamForCount: { PtrParamInfo.PtrParam: not null, ParamForCountIdx: 0 },
                         }
                 )
                 // 4. Only select the last count parameter
@@ -109,8 +100,7 @@ public class ArrayParameterTransformer : IFunctionTransformer
         {
             ((ptrParam, _, ptrCount), countParamNo) = decl.EnumerateSymbolConstraints(
                     ctx.Transformers.OfType<IApiMetadataProvider<SymbolConstraints>>(),
-                    entryPoint,
-                    ctx.JobKey
+                    entryPoint
                 )
                 .Where(x => x.ParamConstraints?.CommonUsage?.StaticCount == 1)
                 .Select((x, i) => (x, i))
@@ -222,7 +212,7 @@ public class ArrayParameterTransformer : IFunctionTransformer
         next(rw.Visit(decl) as MethodDeclarationSyntax ?? decl);
     }
 
-    class TransformArrayParameterRewriter(
+    private class TransformArrayParameterRewriter(
         string? countParam,
         string ptrParam,
         TypeSyntax ptrParamType,
@@ -231,15 +221,16 @@ public class ArrayParameterTransformer : IFunctionTransformer
         bool isHr
     ) : CSharpSyntaxRewriter
     {
-        public override SyntaxNode VisitMethodDeclaration(MethodDeclarationSyntax node) =>
-            node.WithIdentifier(
-                    // TODO: Temporarily hack to fix issue where OpenGL -OES vendor suffix gets replaced with -O
-                    Identifier(
-                        node.Identifier.Text.EndsWith("OES")
-                            ? node.Identifier.Text
-                            : node.Identifier.Text.Singularize(false)
-                    )
-                )
+        public override SyntaxNode VisitMethodDeclaration(MethodDeclarationSyntax node)
+        {
+            var identifier = node.Identifier.Text;
+            var affixes = node.AttributeLists.GetNameAffixes();
+            var singularizedIdentifier = NameAffixer.ApplyAffixes(
+                NameAffixer.StripAffixes(identifier, affixes).Singularize(),
+                affixes
+            );
+
+            return node.WithIdentifier(Identifier(singularizedIdentifier))
                 .WithReturnType(
                     isOutput ? ptrElementType : PredefinedType(Token(SyntaxKind.VoidKeyword))
                 )
@@ -288,6 +279,7 @@ public class ArrayParameterTransformer : IFunctionTransformer
                 .WithParameterList(
                     Visit(node.ParameterList) as ParameterListSyntax ?? ParameterList()
                 );
+        }
 
         public override SyntaxNode VisitReturnStatement(ReturnStatementSyntax node) =>
             ExpressionStatement(

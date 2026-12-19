@@ -1,9 +1,12 @@
-﻿using System.Diagnostics;
+﻿// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using Silk.NET.SilkTouch.Clang;
 using Silk.NET.SilkTouch.Naming;
 
@@ -12,36 +15,19 @@ namespace Silk.NET.SilkTouch.Mods;
 /// <summary>
 /// A mod that will convert other naming conventions to the PascalCase nomenclature typically used in C#.
 /// </summary>
-/// <param name="logger">The logger.</param>
-/// <param name="config">Configuration snapshot.</param>
-/// <param name="trimmerProviders">Name trimmer providers.</param>
-[ModConfiguration<Configuration>]
-public class PrettifyNames(
-    ILogger<PrettifyNames> logger,
-    IOptionsSnapshot<PrettifyNames.Configuration> config,
-    IEnumerable<IJobDependency<INameTrimmer>> trimmerProviders
-) : IMod, IResponseFileMod
+/// <remarks>
+/// Does not support nested types. Please use <see cref="ExtractNestedTypes"/> before this mod.
+/// Note that despite this, some initial work has been done to add nested type support so that it can be added when necessary.
+/// </remarks>
+public class PrettifyNames(ILogger<PrettifyNames> logger, PrettifyNames.Configuration config)
+    : IMod,
+        IResponseFileMod
 {
     /// <summary>
-    /// The configuration for the prettify names mod.
+    /// The configuration for the <see cref="PrettifyNames"/> mod.
     /// </summary>
-    public record Configuration // DON'T USE CONSTRUCTOR-STYLE RECORDS! Needs a default ctor.
+    public record Configuration
     {
-        /// <summary>
-        /// Corrections to the automatic prefix determination.
-        /// </summary>
-        public Dictionary<string, string> PrefixOverrides { get; init; } = [];
-
-        /// <summary>
-        /// Manually renamed native names.
-        /// </summary>
-        public Dictionary<string, string> NameOverrides { get; init; } = [];
-
-        /// <summary>
-        /// The base trimmer version. If null, trimming is disabled.
-        /// </summary>
-        public Version? TrimmerBaseline { get; init; } = new(3, 0);
-
         /// <summary>
         /// The maximum length of an all capitals string to be treated as a single acronym, rather than as an all
         /// capitals word.
@@ -53,9 +39,9 @@ public class PrettifyNames(
         public int LongAcronymThreshold { get; init; } = 2;
 
         /// <summary>
-        /// Multiple candidate name prefixes that may apply across all of the bindings generated.
+        /// Manually renamed native names.
         /// </summary>
-        public IReadOnlyList<string>? GlobalPrefixHints { get; init; }
+        public Dictionary<string, string> NameOverrides { get; init; } = [];
 
         /// <summary>
         /// The configuration for each category of name affixes.
@@ -71,8 +57,24 @@ public class PrettifyNames(
     {
         /// <summary>
         /// Whether the affix should be removed.
+        /// Defaults to false.
         /// </summary>
         public bool Remove { get; init; } = false;
+
+        /// <summary>
+        /// Whether the affix should be prettified.
+        /// Defaults to false.
+        /// </summary>
+        public bool Prettify { get; init; } = false;
+
+        /// <summary>
+        /// Whether the affix should be fully capitalized.
+        /// Defaults to false.
+        /// </summary>
+        /// <remarks>
+        /// Applies after <see cref="Prettify"/>, if <see cref="Prettify"/> is also enabled.
+        /// </remarks>
+        public bool Capitalize { get; init; } = false;
 
         /// <summary>
         /// The order with which the affix is applied.
@@ -106,212 +108,47 @@ public class PrettifyNames(
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
-        // First pass to scan the sources and create a dictionary of type/member names.
-        var cfg = config.Get(ctx.JobKey);
-
-        // Sort the hints from large to small (longest prefix match)
-        var hints = cfg.GlobalPrefixHints?.ToList();
-        hints?.Sort((x, y) => -x.Length.CompareTo(y.Length));
-        cfg = cfg with { GlobalPrefixHints = hints };
-
-        var visitor = new Visitor();
-        if (ctx.SourceProject is null)
-        {
-            return;
-        }
-
+        // Scan sources to gather names
+        var visitor = new NameDataVisitor();
         foreach (var doc in ctx.SourceProject.Documents)
         {
             visitor.Visit(await doc.GetSyntaxRootAsync(ct));
         }
 
-        // The dictionary containing mappings from the original type names to the new names of the type and its members
-        var newNames = new Dictionary<string, RenamedType>();
-
-        var nameAffixer = new NameAffixer(visitor.AffixTypes, cfg.Affixes);
-        var namePrettifier = new NamePrettifier(cfg.LongAcronymThreshold);
-
-        // Trim the trimmable names if the trimmer baseline is set
-        // Otherwise, we just prettify the trimmable names
-        if (cfg.TrimmerBaseline is null)
+        // Process the names
+        var nameProcessorContext = new NameProcessorContext(visitor);
         {
-            // Only prettify the trimmable names
-            foreach (var (name, (nonFunctions, functions)) in visitor.TrimmableTypes)
+            var namePrettifier = new NamePrettifier(config.LongAcronymThreshold);
+
+            // Define name processors
+            var nameProcessors = new INameProcessor[]
             {
-                newNames[name] = new RenamedType(
-                    ApplyPrettifyOnlyPipeline(
-                        null,
-                        name,
-                        cfg.NameOverrides,
-                        nameAffixer,
-                        namePrettifier
-                    ),
-                    nonFunctions.ToDictionary(
-                        x => x,
-                        x =>
-                            ApplyPrettifyOnlyPipeline(
-                                name,
-                                x,
-                                cfg.NameOverrides,
-                                nameAffixer,
-                                namePrettifier
-                            )
-                    ),
-                    functions.ToDictionary(
-                        x => x.Name,
-                        x =>
-                            ApplyPrettifyOnlyPipeline(
-                                name,
-                                x.Name,
-                                cfg.NameOverrides,
-                                nameAffixer,
-                                namePrettifier
-                            )
-                    )
-                );
-            }
-        }
-        else
-        {
-            // Trim and prettify the trimmable names
+                new HandleOverridesProcessor(config.NameOverrides),
+                new StripAffixesProcessor(visitor),
+                new PrettifyProcessor(namePrettifier),
+                new ReapplyAffixesProcessor(visitor, namePrettifier, config.Affixes),
+                new PrefixIfStartsWithNumberProcessor(),
+                new ResolveConflictsProcessor(visitor, logger),
+                new OutputFinalNamesProcessor(),
+                new RemoveUnmodifiedFinalNamesProcessor(),
+            };
 
-            // Get all the trimmers that are above this baseline. We also sort by the version. Why? Because someone
-            // couldn't be bothered to introduce a weight property. It is also unclear what effect this has on 2.17/2.18
-            // but to be honest those trimmers aren't used and are only included for posterity and understanding of the
-            // old logic.
-            var trimmers = trimmerProviders
-                .SelectMany(x => x.Get(ctx.JobKey))
-                .Append(new NameAffixerEarlyTrimmer(nameAffixer))
-                .Append(new NameAffixerLateTrimmer(nameAffixer))
-                .Append(new PrettifyNamesTrimmer(namePrettifier))
-                .OrderBy(x => x.Order)
-                .ToArray();
-
-            // Create a type name dictionary to trim the type names.
-            var typeNames = visitor.TrimmableTypes.ToDictionary(
-                x => x.Key,
-                x => new CandidateNames(x.Key, [])
-            );
-
-            // If we don't have a prefix hint and don't have more than one type, we can't determine a prefix so don't
-            // trim.
-            if (typeNames.Count > 1 || cfg.GlobalPrefixHints is not null)
+            foreach (var nameProcessor in nameProcessors)
             {
-                Trim(
-                    new NameTrimmerContext
-                    {
-                        Container = null,
-                        Names = typeNames,
-                        Configuration = cfg,
-                        JobKey = ctx.JobKey,
-                        NonDeterminant = visitor.NonDeterminant,
-                    },
-                    trimmers
-                );
-            }
-
-            // Now rename everything within each type.
-            foreach (var (typeName, (newTypeName, _)) in typeNames)
-            {
-                var (_, (consts, functions)) = visitor.TrimmableTypes.First(x => x.Key == typeName);
-
-                // Rename the "constants" i.e. all the consts/static readonlys in this type. These are treated
-                // individually because everything that isn't a constant or a function is only prettified instead of prettified & trimmed.
-                var constNames = consts.ToDictionary(x => x, x => new CandidateNames(x, []));
-
-                // Trim the constants.
-                Trim(
-                    new NameTrimmerContext
-                    {
-                        Container = typeName,
-                        Names = constNames,
-                        Configuration = cfg,
-                        JobKey = ctx.JobKey,
-                        NonDeterminant = visitor.NonDeterminant,
-                    },
-                    trimmers
-                );
-
-                // Rename the functions. More often that not functions have different nomenclature to constants, so we
-                // treat them separately.
-                var functionNames = functions
-                    .DistinctBy(x => x.Name)
-                    .ToDictionary(x => x.Name, x => new CandidateNames(x.Name, []));
-
-                // Collect the syntax as this is used for conflict resolution in the Trim function.
-                var functionSyntax = functionNames.Keys.ToDictionary(
-                    x => x,
-                    x => functions.Where(y => y.Name == x).Select(y => y.Syntax)
-                );
-
-                // Trim the functions.
-                Trim(
-                    new NameTrimmerContext
-                    {
-                        Container = typeName,
-                        Names = functionNames,
-                        Configuration = cfg,
-                        JobKey = ctx.JobKey,
-                        NonDeterminant = visitor.NonDeterminant,
-                    },
-                    trimmers,
-                    functionSyntax
-                );
-
-                // Add it to the rewriter's list of names to... rewrite...
-                newNames[typeName] = new RenamedType(
-                    newTypeName,
-                    constNames.ToDictionary(x => x.Key, x => x.Value.Primary),
-                    functionNames.ToDictionary(x => x.Key, x => x.Value.Primary)
-                );
+                nameProcessor.ProcessNames(nameProcessorContext);
             }
         }
 
-        // Prettify the prettify only names
-        foreach (var (typeName, memberNames) in visitor.PrettifyOnlyTypes)
-        {
-            if (!newNames.TryGetValue(typeName, out var renamedType))
-            {
-                renamedType = new RenamedType(
-                    ApplyPrettifyOnlyPipeline(
-                        null,
-                        typeName,
-                        cfg.NameOverrides,
-                        nameAffixer,
-                        namePrettifier
-                    ),
-                    [],
-                    []
-                );
-            }
-
-            foreach (var memberName in memberNames)
-            {
-                renamedType.NonFunctions[memberName] = ApplyPrettifyOnlyPipeline(
-                    typeName,
-                    memberName,
-                    cfg.NameOverrides,
-                    nameAffixer,
-                    namePrettifier
-                );
-            }
-
-            newNames[typeName] = renamedType;
-        }
-
+        var newNames = nameProcessorContext.FinalNames;
         if (logger.IsEnabled(LogLevel.Debug))
         {
-            foreach (var (name, (newName, nonFunctions, functions)) in newNames)
+            logger.LogDebug("Prettified names by scope:");
+            foreach (var (scope, members) in newNames)
             {
-                logger.LogDebug("{} = {}", name, newName);
-                foreach (var (old, @new) in nonFunctions)
+                logger.LogDebug("Scope: {}", scope);
+                foreach (var (oldMemberName, newMemberName) in members)
                 {
-                    logger.LogDebug("{}.{} = {}.{}", name, old, newName, @new);
-                }
-
-                foreach (var (old, @new) in functions)
-                {
-                    logger.LogDebug("{}.{} = {}.{}", name, old, newName, @new);
+                    logger.LogDebug("    {} = {}", oldMemberName, newMemberName);
                 }
             }
         }
@@ -341,53 +178,16 @@ public class PrettifyNames(
         logger.LogDebug("Discovering references to symbols to rename for {}...", ctx.JobKey);
         ctx.SourceProject = proj;
 
-        var comp =
+        var compilation =
             await proj.GetCompilationAsync(ct)
             ?? throw new InvalidOperationException(
                 "Failed to obtain compilation for source project!"
             );
 
-        await NameUtils.RenameAllAsync(
-            ctx,
-            newNames.SelectMany(x =>
-            {
-                var nonFunctionConflicts = x
-                    .Value.NonFunctions.Values.Where(y => x.Value.Functions.ContainsValue(y))
-                    .ToHashSet();
-                return comp.GetSymbolsWithName(x.Key, SymbolFilter.Type, ct)
-                    .OfType<ITypeSymbol>()
-                    .SelectMany<ITypeSymbol, (ISymbol, string)>(y =>
-                        [
-                            .. Enumerable.SelectMany(
-                                [
-                                    .. x.Value.NonFunctions.Select(z =>
-                                        nonFunctionConflicts.Contains(z.Value)
-                                            ? new KeyValuePair<string, string>(
-                                                z.Key,
-                                                $"{z.Value}Value"
-                                            )
-                                            : z
-                                    ),
-                                    .. x.Value.Functions,
-                                ],
-                                z =>
-                                {
-                                    return y.GetMembers(z.Key).Select(w => (w, z.Value));
-                                }
-                            ),
-                            .. y.GetMembers()
-                                .OfType<IMethodSymbol>()
-                                .Where(z =>
-                                    z.MethodKind is MethodKind.Constructor or MethodKind.Destructor
-                                )
-                                .Select(z => (z, x.Value.NewName)),
-                            (y, x.Value.NewName),
-                        ]
-                    );
-            }),
-            logger,
-            ct
-        );
+        // Gather symbols and rename
+        var symbolVisitor = new NameSymbolVisitor(newNames);
+        symbolVisitor.Visit(compilation.Assembly);
+        await NameUtils.RenameAllAsync(ctx, symbolVisitor.ToRename, logger, ct);
 
         logger.LogDebug(
             "Reference renaming took {} seconds for {}.",
@@ -397,437 +197,59 @@ public class PrettifyNames(
 
         // Change the filenames where appropriate.
         proj = ctx.SourceProject;
+
+        var typeNames = newNames.GetValueOrDefault("", []);
+        var typeNamesLongestFirst = typeNames.OrderByDescending(x => x.Key.Length).ToArray();
+
+        var documentPaths = new HashSet<string?>(
+            proj.Documents.Select(d => d.RelativePath()).Where(d => d != null),
+            StringComparer.OrdinalIgnoreCase // Also handle casing differences
+        );
+
         foreach (var docId in proj.DocumentIds)
         {
             var doc = proj.GetDocument(docId);
-            if (
-                doc is not { FilePath: not null }
-                || newNames
-                    .OrderByDescending(x => x.Key.Length)
-                    .FirstOrDefault(x => doc.FilePath.Contains(x.Key) || doc.Name.Contains(x.Key))
-                    is not { Key: { } oldName, Value.NewName: { } newName }
-            )
+            if (doc?.FilePath == null)
             {
                 continue;
             }
 
-            var originalName = doc.Name;
-            doc = doc.ReplaceNameAndPath(oldName, newName);
-
-            var found = false;
-            if (doc.FilePath is not null)
+            // Find best matching document for renamed types
+            var firstMatch = typeNamesLongestFirst.FirstOrDefault(x =>
+                doc.FilePath.Contains(x.Key) || doc.Name.Contains(x.Key)
+            );
+            if (firstMatch is not { Key: { } oldName, Value: { } newName })
             {
-                foreach (var checkDocId in proj.DocumentIds)
-                {
-                    if (checkDocId == docId)
-                    {
-                        continue;
-                    }
-
-                    var checkDoc = proj.GetDocument(checkDocId);
-                    if (checkDoc?.FilePath is null)
-                    {
-                        continue;
-                    }
-
-                    if (checkDoc.FilePath == doc.FilePath)
-                    {
-                        found = true;
-                        break;
-                    }
-                }
+                continue;
             }
 
-            if (found)
+            // Rename doc and update path
+            var originalName = doc.Name;
+            var originalPath = doc.RelativePath();
+            doc = await doc.PreserveSyntaxRootAsync(
+                async doc => doc.ReplaceNameAndPath(oldName, newName),
+                ct
+            );
+            var newPath = doc.RelativePath();
+
+            // Check for path conflict
+            documentPaths.Remove(originalPath);
+            if (!documentPaths.Add(newPath))
             {
                 logger.LogError(
-                    $"{originalName} -> {doc.Name} failed to rename file as a file already exists at {doc.FilePath}"
+                    "Refusing to rename doc from {OldName} to {NewNew} since another document already exists at {Path}",
+                    originalName,
+                    doc.Name,
+                    newPath
                 );
+
+                continue;
             }
-            else
-            {
-                proj = doc.Project;
-            }
+
+            proj = doc.Project;
         }
 
         ctx.SourceProject = proj;
-    }
-
-    /// <summary>
-    /// Applies the prettify only pipeline.
-    /// This currently consists of checking for name overrides first.
-    /// Then if no override is found, then the name's affixes are removed,
-    /// the name is prettified, and the name's affixes are added back.
-    /// </summary>
-    private string ApplyPrettifyOnlyPipeline(
-        string? container,
-        string name,
-        Dictionary<string, string> nameOverrides,
-        NameAffixer nameAffixer,
-        NamePrettifier namePrettifier
-    )
-    {
-        // Check for overrides
-        foreach (var (nativeName, overriddenName) in nameOverrides)
-        {
-            if (nativeName.Contains('.'))
-            {
-                // We're processing a type dictionary, so don't add a member thing.
-                if (container is null)
-                {
-                    continue;
-                }
-
-                // Check whether the override is for this type.
-                var span = nativeName.AsSpan();
-                var containerSpan = span[..span.IndexOf('.')];
-                if (
-                    !containerSpan.Equals("*", StringComparison.Ordinal)
-                    && !containerSpan.Equals(container, StringComparison.Ordinal)
-                )
-                {
-                    continue;
-                }
-
-                var nameToAdd = span[(span.IndexOf('.') + 1)..].ToString();
-                if (nameToAdd == name)
-                {
-                    return overriddenName;
-                }
-            }
-            else if (nativeName == name)
-            {
-                return overriddenName;
-            }
-        }
-
-        // Be lenient about caps for type names (e.g. GL)
-        var allowAllCaps = container == null;
-
-        var result = name;
-        result = nameAffixer.RemoveAffixes(result, container, name, null);
-        result = namePrettifier.Prettify(result, allowAllCaps);
-        result = nameAffixer.ApplyAffixes(result, container, name, null);
-
-        return result;
-    }
-
-    private void Trim(
-        NameTrimmerContext context,
-        IEnumerable<INameTrimmer> trimmers,
-        Dictionary<string, IEnumerable<MethodDeclarationSyntax>>? functionSyntax = null
-    )
-    {
-        // Ensure the trimmers don't see names that have been manually overridden, as we don't want them to influence
-        // automatic prefix determination for example
-        var namesToTrim = context.Names;
-        foreach (var (nativeName, overriddenName) in context.Configuration.NameOverrides)
-        {
-            var nameToAdd = nativeName;
-            if (nativeName.Contains('.'))
-            {
-                // We're processing a type dictionary, so don't add a member thing.
-                if (context.Container is null)
-                {
-                    continue;
-                }
-
-                // Check whether the override is for this type.
-                var span = nativeName.AsSpan();
-                var containerSpan = span[..span.IndexOf('.')];
-                if (
-                    containerSpan.Equals("*", StringComparison.Ordinal)
-                    || containerSpan.Equals(context.Container, StringComparison.Ordinal)
-                )
-                {
-                    nameToAdd = span[(span.IndexOf('.') + 1)..].ToString();
-                }
-                else
-                {
-                    continue;
-                }
-            }
-
-            if (!namesToTrim.TryGetValue(nameToAdd, out var v))
-            {
-                continue;
-            }
-
-            // If we haven't created the differentiated dictionary yet, then do so now. We do want to keep the original
-            // dictionary so we can actually apply the renames; if we have created two different branching dictionaries
-            // they are recombined following trimming.
-            if (namesToTrim == context.Names)
-            {
-                namesToTrim = namesToTrim.ToDictionary();
-            }
-
-            // Don't let the trimmers see the overridden native name.
-            namesToTrim.Remove(nameToAdd);
-
-            // Apply the name override to the dictionary we actually use.
-            context.Names[nameToAdd] = new CandidateNames(
-                overriddenName,
-                [.. v.Secondary, nameToAdd]
-            );
-        }
-
-        // Run each trimmer
-        foreach (var trimmer in trimmers)
-        {
-            trimmer.Trim(context with { Names = namesToTrim });
-        }
-
-        // Apply changes
-        if (namesToTrim != context.Names)
-        {
-            foreach (var (evalName, result) in namesToTrim)
-            {
-                context.Names[evalName] = result;
-            }
-        }
-
-        // Prefer shorter names
-        foreach (var (_, (_, secondary)) in context.Names)
-        {
-            secondary.Sort((a, b) => -a.Length.CompareTo(b.Length));
-        }
-
-        // Create a map from primaries to trimming names, to account for multiple overloads with the same primary and
-        // same trimming name (i.e. it is a generated/transformed overload) but differing discriminators.
-        var primaries = new Dictionary<string, HashSet<string>>();
-        foreach (var (trimmingName, (primary, _)) in context.Names)
-        {
-            var trimmingNamesForPrimary = primaries.TryGetValue(primary, out var tnfp)
-                ? tnfp
-                : primaries[primary] = [];
-            trimmingNamesForPrimary.Add(trimmingName);
-        }
-
-        // Unwind some names back to their secondary names if the primaries would duplicate
-        // We'll use a hash set to determine whether or not we need to check a primary for conflicts.
-        var namesToEval = primaries.Keys.ToHashSet();
-
-        // Keep track of the method discriminators to determine whether we have incompatible overloads that need to be
-        // renamed. We keep track of the first trimming name so that we can add it to conflictingTrimmingNames when we
-        // do discover a conflict (along with the trimming name of the actual conflict).
-        var methDiscrims =
-            new Dictionary<
-                string,
-                (string? FirstTrimmingName, List<MethodDeclarationSyntax> Methods)
-            >();
-        var conflictingTrimmingNames = new HashSet<string>();
-        while (namesToEval.GetEnumerator() is var e && e.MoveNext() && e.Current is var primary)
-        {
-            // ^-- We can't use a foreach loop because we're mutating below. We're also using GetEnumerator instead of
-            // First to avoid allocations.
-
-            // First, let's check whether we have any conflicting discriminators. If we don't, we can mark this as all
-            // good right away.
-            methDiscrims.Clear();
-            conflictingTrimmingNames.Clear();
-            var trimmingNamesForOldPrimary = primaries[primary];
-
-            // Function-specific logic where some conflicts are okay, so we have to evaluate each signature to see if
-            // we can discriminate each one such that there are no conflicts.
-            //
-            // An example of where this is the case is e.g. alGetBufferf/alGetBufferfv - signatures are identical.
-            var nMethConflicts = 0;
-            var nMethods = 0;
-            var nNoSecondaries = 0; // <-- at least all but one needs to have a secondary to resolve conflicts
-            string? noSecondaryTrimmingName = null;
-            foreach (var trimmingNameToEval in trimmingNamesForOldPrimary)
-            {
-                // Do we even have a secondary to fall back on if there is a conflict?
-                if (context.Names[trimmingNameToEval].Secondary.Count == 0)
-                {
-                    noSecondaryTrimmingName ??= trimmingNameToEval;
-                    nNoSecondaries++;
-                }
-
-                if (functionSyntax is not null)
-                {
-                    foreach (var meth in functionSyntax[trimmingNameToEval])
-                    {
-                        var discrim = ModUtils.DiscrimStr(
-                            meth.Modifiers,
-                            meth.TypeParameterList,
-                            primary,
-                            meth.ParameterList,
-                            returnType: null
-                        );
-                        var (ogTrimmingName, discrimMatches) = methDiscrims.TryGetValue(
-                            discrim,
-                            out var dte
-                        )
-                            ? dte
-                            : methDiscrims[discrim] = (trimmingNameToEval, []);
-                        discrimMatches.Add(meth);
-                        nMethods++;
-
-                        // NOTE: The number of conflicts influences how we go about conflict resolution. See the
-                        // logic below all of these loops just in case this comment is out of date, but at time of
-                        // writing if 50% or more of the methods with this primary name are conflicting then we
-                        // rename all of them, otherwise we rename only the conflicting overloads.
-                        nMethConflicts += discrimMatches.Count switch
-                        {
-                            2 => 2, // The original needs to be counted as a conflict in addition to this conflict
-                            > 2 => 1, // Just mark this conflict, original is already counted.
-                            _ => 0, // No conflict to see here (not yet anyway, call it Schrodinger's Conflict)
-                        };
-
-                        if (discrimMatches.Count == 2 && ogTrimmingName is not null)
-                        {
-                            conflictingTrimmingNames.Add(ogTrimmingName);
-                        }
-
-                        if (discrimMatches.Count > 1)
-                        {
-                            conflictingTrimmingNames.Add(trimmingNameToEval);
-                        }
-                    }
-                }
-            }
-
-            // If we're checking methods for conflicts and in our travels we've discovered that there are in fact
-            // no conflicts, we can bail out early here.
-            if (nMethods > 0 && (methDiscrims.Count == 0 || nMethConflicts == 0))
-            {
-                namesToEval.Remove(primary);
-                continue;
-            }
-
-            // We need to determine if we even have alternative names. If one doesn't that's fine because as long
-            // as we unwind all the others that one still won't conflict.
-            if (nNoSecondaries > 1)
-            {
-                logger.LogError(
-                    "Couldn't resolve conflict for \"{}\" because {} of the APIs with that primary name did not have any secondary names.",
-                    primary,
-                    nNoSecondaries
-                );
-                namesToEval.Remove(primary);
-                continue;
-            }
-
-            var renameOnlyConflicts = nMethConflicts <= nMethods / 2.0;
-
-            // We can afford to leave one API alone. If that place isn't already filled by a method without a secondary
-            // name then we should fill it with whatever has the shortest trimming name. The logic being that the more
-            // characters (i.e. longer suffix) a name has, the more discriminatory/important that name is ergo the
-            // reverse (the shorter the name, the less discriminatory/important it is) is also true.
-            string? first = null;
-            var primaryClaimed = noSecondaryTrimmingName is not null;
-            namesToEval.Remove(primary); // <-- just in case the below loop somehow produces the same primary again.
-            foreach (
-                var conflictingTrimmingName in (
-                    renameOnlyConflicts ? conflictingTrimmingNames : primaries[primary]
-                ).OrderBy(x => x.Length)
-            )
-            {
-                // Do not rename if this is the trimming name that does not have a secondary.
-                if (noSecondaryTrimmingName == conflictingTrimmingName)
-                {
-                    continue;
-                }
-
-                // If the current primary hasn't been "claimed" by a trimming name without a secondary, we only want
-                // to let the shortest name claim it (per the logic described in the last comment) if it is actually
-                // the absolute shortest name and not joint-1st for that title. Therefore, the first trimming name
-                // is saved for the second iteration where we'll make that judgement call and handle both at the
-                // same time.
-                if (first is null)
-                {
-                    first = conflictingTrimmingName;
-                    if (!primaryClaimed)
-                    {
-                        continue;
-                    }
-                }
-
-                // Now we're going to make the above judgement call. If the first item has the same length as the
-                // second item, the first item has no right to claim the primary name therefore both items will be
-                // demoted to use their secondary name.
-                if (!primaryClaimed)
-                {
-                    if (first.Length == conflictingTrimmingName.Length)
-                    {
-                        // Update the output name.
-                        var firstSecondary =
-                            context.Names[first].Secondary
-                            ?? throw new InvalidOperationException(
-                                "More than one trimming name without secondary names."
-                            );
-                        var firstNextPrimary = firstSecondary[^1];
-                        firstSecondary.RemoveAt(firstSecondary.Count - 1);
-                        context.Names[first] = new CandidateNames(firstNextPrimary, firstSecondary);
-
-                        // Update our primary to trimming name map
-                        var trimmingNamesForFirst = primaries.TryGetValue(
-                            firstNextPrimary,
-                            out var tnff
-                        )
-                            ? tnff
-                            : primaries[firstNextPrimary] = [];
-                        trimmingNamesForFirst.Add(first);
-                        trimmingNamesForOldPrimary.Remove(first);
-                        if (trimmingNamesForOldPrimary.Count == 0)
-                        {
-                            primaries.Remove(primary);
-                        }
-
-                        // Make sure we do a pass over the new primary just in case we already have APIs with that
-                        // primary
-                        namesToEval.Add(firstNextPrimary);
-                        if (logger.IsEnabled(LogLevel.Trace)) // <-- prevent needless string.Join
-                        {
-                            logger.LogTrace(
-                                "{}: {} -> {} (remaining secondaries: {})",
-                                first,
-                                primary,
-                                firstNextPrimary,
-                                string.Join(", ", firstNextPrimary)
-                            );
-                        }
-                    }
-
-                    primaryClaimed = true;
-                }
-
-                // Conflict resolution! Update the output name.
-                var secondary =
-                    context.Names[conflictingTrimmingName].Secondary
-                    ?? throw new InvalidOperationException(
-                        "More than one trimming name without secondary names."
-                    );
-                var nextPrimary = secondary[^1];
-                secondary.RemoveAt(secondary.Count - 1);
-                context.Names[conflictingTrimmingName] = new CandidateNames(nextPrimary, secondary);
-
-                // Update our primary to trimming name map
-                var trimmingNamesForNewPrimary = primaries.TryGetValue(nextPrimary, out var tnfp)
-                    ? tnfp
-                    : primaries[nextPrimary] = [];
-                trimmingNamesForNewPrimary.Add(conflictingTrimmingName);
-                trimmingNamesForOldPrimary.Remove(conflictingTrimmingName);
-                if (trimmingNamesForOldPrimary.Count == 0)
-                {
-                    primaries.Remove(primary);
-                }
-
-                // Make sure we do a pass over the new primary just in case we already have APIs with that primary
-                namesToEval.Add(nextPrimary);
-                if (logger.IsEnabled(LogLevel.Trace)) // <-- prevent needless string.Join
-                {
-                    logger.LogTrace(
-                        "{}: {} -> {} (remaining secondaries: {})",
-                        conflictingTrimmingName,
-                        primary,
-                        nextPrimary,
-                        string.Join(", ", secondary)
-                    );
-                }
-            }
-        }
     }
 
     /// <inheritdoc />
@@ -859,421 +281,186 @@ public class PrettifyNames(
     }
 
     /// <summary>
-    /// Contains the new name of a type and mappings between original names and new names of its members.
+    /// Stores additional data for each scope member.
     /// </summary>
-    /// <param name="NewName">The new name of the type.</param>
-    /// <param name="NonFunctions">The mappings from original names to new names of the type's non-function members.</param>
-    /// <param name="Functions">The mappings from original names to new names of the type's function members.</param>
-    private record struct RenamedType(
-        string NewName,
-        Dictionary<string, string> NonFunctions,
-        Dictionary<string, string> Functions
+    /// <param name="Affixes">The affixes declared for the name.</param>
+    /// <param name="Declarations">The declaration syntaxes for the member.</param>
+    private record struct MemberData(
+        NameAffix[] Affixes,
+        List<MemberDeclarationSyntax> Declarations
     );
 
-    private record struct NameAffix(
-        bool IsPrefix,
-        string Category,
-        string Affix,
-        int DeclarationOrder
-    );
-
-    private record struct TypeData(List<string> NonFunctions, List<FunctionData> Functions);
-
-    private record struct FunctionData(string Name, MethodDeclarationSyntax Syntax);
-
-    private record struct TypeAffixData(
-        NameAffix[] TypeAffixes,
-        Dictionary<string, NameAffix[]>? MemberAffixes
-    );
-
-    private class Visitor : CSharpSyntaxWalker
+    private class NameDataVisitor : CSharpSyntaxWalker
     {
         /// <summary>
-        /// A mapping from type names to their member names (along with some additional info).
-        /// These names are first trimmed, then prettified.
+        /// Represents a mapping: ScopeName -> (MemberName -> MemberData).
+        /// This data is used by name processors to transform and prettify the names.
         /// </summary>
-        public Dictionary<string, TypeData> TrimmableTypes { get; } = new();
+        public Dictionary<string, Dictionary<string, MemberData>> Names { get; } = [];
 
-        /// <summary>
-        /// A mapping from type names to their member names.
-        /// These names do not participate in trimming and are only prettified.
-        /// </summary>
-        public Dictionary<string, List<string>> PrettifyOnlyTypes { get; } = new();
+        private BaseTypeDeclarationSyntax? _scope;
 
-        /// <summary>
-        /// A mapping from type names to the type's affix data, which contains mappings from member names to each member's affix data.
-        /// This is used at the start of trimming to remove declared affixes and at the end to restore declared affixes.
-        /// Declared affixes are defined by the [NamePrefix] and [NameSuffix] attributes and don't contribute towards the usual trimming processes.
-        /// </summary>
-        public Dictionary<string, TypeAffixData> AffixTypes { get; } = new();
-
-        /// <summary>
-        /// A set of type names marked with the [Transformed] attribute.
-        /// </summary>
-        /// <remarks>
-        /// These are not used for prefix determination since they can contain identifiers that
-        /// are not part of the original source code.
-        /// </remarks>
-        public HashSet<string> NonDeterminant { get; } = new();
-
-        /// <summary>
-        /// Tracks the type that we currently are visiting.
-        /// </summary>
-        private TypeInProgress? _typeInProgress;
-
-        /// <summary>
-        /// Tracks the enum that we currently are visiting.
-        /// </summary>
-        private EnumInProgress? _enumInProgress;
-
-        /// <summary>
-        /// While this is called a "type" in progress, this represents either a class or a struct.
-        /// </summary>
-        /// <param name="Type">The class or struct's declaration syntax node.</param>
-        /// <param name="NonFunctions">The names of the non-function members directly contained by the type.</param>
-        /// <param name="Functions">The names of the function members directly contained by the type.</param>
-        private record struct TypeInProgress(
-            TypeDeclarationSyntax Type,
-            List<string> NonFunctions,
-            List<FunctionData> Functions
-        );
-
-        /// <summary>
-        /// Represents an enum.
-        /// </summary>
-        /// <param name="Enum">The enum's declaration syntax node.</param>
-        /// <param name="EnumMembers">The names of the members directly contained by the enum.</param>
-        private record struct EnumInProgress(EnumDeclarationSyntax Enum, List<string> EnumMembers);
-
-        /// <summary>
-        /// Returns whether we are currently inside of a type.
-        /// </summary>
-        /// <remarks>
-        /// Note that we currently do not handle nested types.
-        /// If we encounter a type while we are already in a type, we ignore that type.
-        /// If we encounter a non-type (i.e., a type member), we add the member to the type we are already in.
-        /// </remarks>
-        private bool IsCurrentlyInType(SyntaxNode node) =>
-            _typeInProgress is not null
-            || _enumInProgress is not null
-            || node.Ancestors().OfType<BaseTypeDeclarationSyntax>().Any();
-
-        private bool TryGetAffixData(
-            SyntaxList<AttributeListSyntax> attributeLists,
-            out NameAffix[] affixes
+        private void ReportName(
+            SyntaxToken memberIdentifier,
+            SyntaxList<AttributeListSyntax> memberAttributeLists,
+            MemberDeclarationSyntax memberDeclaration
         )
         {
-            affixes = [];
-            var declarationOrder = 0;
-            foreach (var list in attributeLists)
-            {
-                foreach (var attribute in list.Attributes)
-                {
-                    if (!attribute.IsAttribute("Silk.NET.Core.NameAffix"))
-                    {
-                        continue;
-                    }
+            var scopeName = _scope?.Identifier.ToString().TrimStart('@') ?? "";
+            var memberName = memberIdentifier.ToString().TrimStart('@');
+            var affixes = memberAttributeLists.GetNameAffixes();
 
-                    var argumentList = attribute.ArgumentList;
-                    if (
-                        argumentList != null
-                        && argumentList.Arguments[0].Expression
-                            is LiteralExpressionSyntax { Token.Value: string type }
-                        && argumentList.Arguments[1].Expression
-                            is LiteralExpressionSyntax { Token.Value: string category }
-                        && argumentList.Arguments[2].Expression
-                            is LiteralExpressionSyntax { Token.Value: string affix }
-                    )
-                    {
-                        affixes =
-                        [
-                            .. affixes,
-                            new NameAffix(type == "Prefix", category, affix, declarationOrder),
-                        ];
-                        declarationOrder++;
-                    }
-                }
+            if (!Names.TryGetValue(scopeName, out var members))
+            {
+                Names[scopeName] = members = [];
             }
 
-            return affixes.Length != 0;
-        }
-
-        private void ReportTypeAffixData(
-            string typeIdentifier,
-            SyntaxList<AttributeListSyntax> attributeLists
-        )
-        {
-            if (!TryGetAffixData(attributeLists, out var affixes))
+            if (!members.TryGetValue(memberName, out var memberData))
             {
-                return;
+                // Note that we only store affix data for the first encountered version of the name
+                // This is fine because if two members have the same name, they should have the same affixes
+                memberData = new MemberData(affixes, []);
             }
 
-            if (!AffixTypes.TryGetValue(typeIdentifier, out var typeAffixData))
-            {
-                typeAffixData = new TypeAffixData([], null);
-            }
-
-            AffixTypes[typeIdentifier] = typeAffixData with
-            {
-                TypeAffixes = [.. typeAffixData.TypeAffixes, .. affixes],
-            };
-        }
-
-        private void ReportMemberAffixData(
-            string typeIdentifier,
-            string memberIdentifier,
-            SyntaxList<AttributeListSyntax> attributeLists
-        )
-        {
-            if (!TryGetAffixData(attributeLists, out var affixData))
-            {
-                return;
-            }
-
-            if (!AffixTypes.TryGetValue(typeIdentifier, out var typeAffixData))
-            {
-                typeAffixData = new TypeAffixData([], null);
-            }
-
-            // Note that TryAdd will lead to affixes for later members being silently dropped.
-            // This is to handle methods which have the same name and affixes. It is fine to drop the affixes in this case.
-            (typeAffixData.MemberAffixes ??= []).TryAdd(memberIdentifier, affixData);
-            AffixTypes[typeIdentifier] = typeAffixData;
+            memberData.Declarations.Add(memberDeclaration);
+            members[memberName] = memberData;
         }
 
         // ----- Types -----
 
         public override void VisitClassDeclaration(ClassDeclarationSyntax node)
         {
-            if (IsCurrentlyInType(node))
+            ReportName(node.Identifier, node.AttributeLists, node);
+
+            var previousScope = _scope;
+            _scope = node;
+            foreach (var member in node.Members)
             {
-                return;
+                Visit(member);
             }
-
-            var identifier = node.Identifier.ToString();
-            if (node.AttributeLists.ContainsAttribute("Silk.NET.Core.Transformed"))
-            {
-                NonDeterminant.Add(identifier);
-            }
-
-            ReportTypeAffixData(identifier, node.AttributeLists);
-
-            // Recurse into members.
-            _typeInProgress = new TypeInProgress(node, [], []);
-            base.VisitClassDeclaration(node);
-
-            // Merge with existing data in case of partials
-            if (!TrimmableTypes.TryGetValue(identifier, out var typeData))
-            {
-                typeData = new TypeData([], []);
-                TrimmableTypes.Add(identifier, typeData);
-            }
-
-            typeData.NonFunctions.AddRange(
-                _typeInProgress.Value.NonFunctions.Where(nonFunction =>
-                    !typeData.NonFunctions.Contains(nonFunction)
-                )
-            );
-            typeData.Functions.AddRange(_typeInProgress.Value.Functions);
-
-            _typeInProgress = null;
+            _scope = previousScope;
         }
 
         public override void VisitStructDeclaration(StructDeclarationSyntax node)
         {
-            if (IsCurrentlyInType(node))
+            ReportName(node.Identifier, node.AttributeLists, node);
+
+            var previousScope = _scope;
+            _scope = node;
+            foreach (var member in node.Members)
             {
-                return;
+                Visit(member);
             }
-
-            var identifier = node.Identifier.ToString();
-            if (node.AttributeLists.ContainsAttribute("Silk.NET.Core.Transformed"))
-            {
-                NonDeterminant.Add(identifier);
-            }
-
-            ReportTypeAffixData(identifier, node.AttributeLists);
-
-            // Recurse into members
-            _typeInProgress = new TypeInProgress(node, [], []);
-            base.VisitStructDeclaration(node);
-
-            // Merge with existing data in case of partials
-            if (!TrimmableTypes.TryGetValue(identifier, out var typeData))
-            {
-                typeData = new TypeData([], []);
-                TrimmableTypes.Add(identifier, typeData);
-            }
-
-            typeData.NonFunctions.AddRange(
-                _typeInProgress.Value.NonFunctions.Where(nonFunction =>
-                    !typeData.NonFunctions.Contains(nonFunction)
-                )
-            );
-            typeData.Functions.AddRange(_typeInProgress.Value.Functions);
-
-            _typeInProgress = null;
+            _scope = previousScope;
         }
 
         public override void VisitEnumDeclaration(EnumDeclarationSyntax node)
         {
-            if (IsCurrentlyInType(node))
+            ReportName(node.Identifier, node.AttributeLists, node);
+
+            var previousScope = _scope;
+            _scope = node;
+            foreach (var member in node.Members)
             {
-                return;
+                Visit(member);
             }
-
-            var identifier = node.Identifier.ToString();
-            if (node.AttributeLists.ContainsAttribute("Silk.NET.Core.Transformed"))
-            {
-                NonDeterminant.Add(identifier);
-            }
-
-            ReportTypeAffixData(identifier, node.AttributeLists);
-
-            // Recurse into members
-            _enumInProgress = new EnumInProgress(node, []);
-            base.VisitEnumDeclaration(node);
-
-            // Merge with existing data in case of partials
-            if (!TrimmableTypes.TryGetValue(identifier, out var typeData))
-            {
-                typeData = new TypeData([], []);
-                TrimmableTypes.Add(identifier, typeData);
-            }
-
-            typeData.NonFunctions.AddRange(_enumInProgress.Value.EnumMembers);
-            _enumInProgress = null;
+            _scope = previousScope;
         }
 
-        public override void VisitDelegateDeclaration(DelegateDeclarationSyntax node)
-        {
-            var identifier = node.Identifier.ToString();
-            if (IsCurrentlyInType(node))
-            {
-                if (node.Parent == _typeInProgress?.Type)
-                {
-                    _typeInProgress!.Value.NonFunctions.Add(identifier);
-                }
+        public override void VisitDelegateDeclaration(DelegateDeclarationSyntax node) =>
+            ReportName(node.Identifier, node.AttributeLists, node);
 
+        // ----- Members -----
+
+        public override void VisitEnumMemberDeclaration(EnumMemberDeclarationSyntax node) =>
+            ReportName(node.Identifier, node.AttributeLists, node);
+
+        public override void VisitFieldDeclaration(FieldDeclarationSyntax node)
+        {
+            var firstVariable = node.Declaration.Variables.First();
+            ReportName(firstVariable.Identifier, node.AttributeLists, node);
+        }
+
+        public override void VisitPropertyDeclaration(PropertyDeclarationSyntax node) =>
+            ReportName(node.Identifier, node.AttributeLists, node);
+
+        public override void VisitMethodDeclaration(MethodDeclarationSyntax node) =>
+            ReportName(node.Identifier, node.AttributeLists, node);
+    }
+
+    /// <summary>
+    /// Discovers and stores symbol to new name mappings to be used by <see cref="NameUtils.RenameAllAsync"/>.
+    /// </summary>
+    /// <param name="newNames">The new names in the format defined by <see cref="NameProcessorContext.FinalNames"/>.</param>
+    private class NameSymbolVisitor(Dictionary<string, Dictionary<string, string>> newNames)
+        : SymbolVisitor
+    {
+        public readonly List<(ISymbol Symbol, string NewName)> ToRename = [];
+
+        private INamedTypeSymbol? _scope;
+
+        private void ReportSymbol(ISymbol symbol)
+        {
+            var scopeName = _scope?.Name ?? "";
+            var memberName = symbol.Name;
+
+            if (
+                symbol is IMethodSymbol methodSymbol
+                && methodSymbol.MethodKind is MethodKind.Constructor or MethodKind.Destructor
+            )
+            {
+                // Constructors/destructors use the name of their containing types
+                memberName = scopeName;
+                scopeName = "";
+            }
+
+            if (!newNames.TryGetValue(scopeName, out var memberNewNames))
+            {
                 return;
             }
 
-            if (node.AttributeLists.ContainsAttribute("Silk.NET.Core.Transformed"))
+            if (!memberNewNames.TryGetValue(memberName, out var memberNewName))
             {
-                NonDeterminant.Add(identifier);
+                return;
             }
 
-            ReportTypeAffixData(identifier, node.AttributeLists);
-            TrimmableTypes.Add(identifier, new TypeData([], []));
+            ToRename.Add((symbol, memberNewName));
+        }
+
+        // ----- Entry -----
+
+        public override void VisitAssembly(IAssemblySymbol symbol) => Visit(symbol.GlobalNamespace);
+
+        public override void VisitNamespace(INamespaceSymbol symbol)
+        {
+            foreach (var member in symbol.GetMembers())
+            {
+                Visit(member);
+            }
+        }
+
+        // ----- Types -----
+
+        public override void VisitNamedType(INamedTypeSymbol symbol)
+        {
+            ReportSymbol(symbol);
+
+            var previousScope = _scope;
+            _scope = symbol;
+            foreach (var member in symbol.GetMembers())
+            {
+                Visit(member);
+            }
+            _scope = previousScope;
         }
 
         // ----- Members -----
 
-        public override void VisitEnumMemberDeclaration(EnumMemberDeclarationSyntax node)
-        {
-            if (node.Parent == _enumInProgress?.Enum)
-            {
-                var typeIdentifier = _enumInProgress!.Value.Enum.Identifier.ToString();
-                var memberIdentifier = node.Identifier.ToString();
-                ReportMemberAffixData(typeIdentifier, memberIdentifier, node.AttributeLists);
+        public override void VisitField(IFieldSymbol symbol) => ReportSymbol(symbol);
 
-                _enumInProgress!.Value.EnumMembers.Add(memberIdentifier);
-            }
-        }
+        public override void VisitProperty(IPropertySymbol symbol) => ReportSymbol(symbol);
 
-        public override void VisitFieldDeclaration(FieldDeclarationSyntax node)
-        {
-            // If it's not a constant then we only prettify
-            // C constants are globally scoped and typically prefixed, so we trim in addition to prettifying
-            var prettifyOnly =
-                !node.Modifiers.Any(SyntaxKind.ConstKeyword)
-                && !node.Modifiers.Any(SyntaxKind.StaticKeyword);
-
-            if (node.Parent == _typeInProgress?.Type)
-            {
-                var typeIdentifier = _typeInProgress!.Value.Type.Identifier.ToString();
-                foreach (var variable in node.Declaration.Variables)
-                {
-                    var memberIdentifier = variable.Identifier.ToString();
-                    ReportMemberAffixData(typeIdentifier, memberIdentifier, node.AttributeLists);
-
-                    if (prettifyOnly)
-                    {
-                        if (!PrettifyOnlyTypes.TryGetValue(typeIdentifier, out var typeData))
-                        {
-                            typeData = [];
-                            PrettifyOnlyTypes.Add(typeIdentifier, typeData);
-                        }
-
-                        typeData.Add(memberIdentifier);
-                    }
-                    else
-                    {
-                        _typeInProgress.Value.NonFunctions.Add(memberIdentifier);
-                    }
-                }
-            }
-        }
-
-        public override void VisitMethodDeclaration(MethodDeclarationSyntax node)
-        {
-            if (node.Parent == _typeInProgress?.Type)
-            {
-                var typeIdentifier = _typeInProgress!.Value.Type.Identifier.ToString();
-                var memberIdentifier = node.Identifier.ToString();
-
-                if (_typeInProgress!.Value.Type.IsKind(SyntaxKind.StructDeclaration))
-                {
-                    // Prettify only
-                    // Struct methods are introduced by the generator so they are not prefixed
-                    if (!PrettifyOnlyTypes.TryGetValue(typeIdentifier, out var typeData))
-                    {
-                        typeData = [];
-                        PrettifyOnlyTypes.Add(typeIdentifier, typeData);
-                    }
-
-                    typeData.Add(memberIdentifier);
-                }
-                else
-                {
-                    // Trim + Prettify
-                    ReportMemberAffixData(typeIdentifier, memberIdentifier, node.AttributeLists);
-
-                    _typeInProgress!.Value.Functions.Add(new FunctionData(memberIdentifier, node));
-                }
-            }
-        }
-
-        public override void VisitPropertyDeclaration(PropertyDeclarationSyntax node)
-        {
-            if (node.Parent == _typeInProgress?.Type)
-            {
-                var typeIdentifier = _typeInProgress!.Value.Type.Identifier.ToString();
-                var memberIdentifier = node.Identifier.ToString();
-                ReportMemberAffixData(typeIdentifier, memberIdentifier, node.AttributeLists);
-
-                // If it's not a constant then we only prettify.
-                var hasSetter =
-                    node.AccessorList?.Accessors.Any(a =>
-                        a.IsKind(SyntaxKind.SetAccessorDeclaration)
-                        || a.IsKind(SyntaxKind.InitAccessorDeclaration)
-                    ) ?? false;
-                if (hasSetter)
-                {
-                    if (!PrettifyOnlyTypes.TryGetValue(typeIdentifier, out var typeData))
-                    {
-                        typeData = [];
-                        PrettifyOnlyTypes.Add(typeIdentifier, typeData);
-                    }
-
-                    typeData.Add(memberIdentifier);
-                }
-                else
-                {
-                    _typeInProgress!.Value.NonFunctions.Add(memberIdentifier);
-                }
-            }
-        }
+        public override void VisitMethod(IMethodSymbol symbol) => ReportSymbol(symbol);
     }
 
     private class RenameSafeAttributeListsRewriter : CSharpSyntaxRewriter
@@ -1284,118 +471,330 @@ public class PrettifyNames(
             ).WithRenameSafeAttributeLists();
     }
 
-    /// <param name="affixTypes">The affix data retrieved by the <see cref="Visitor"/>.</param>
-    /// <param name="config">The configuration from <see cref="Configuration.Affixes"/>.</param>
-    private class NameAffixer(
-        Dictionary<string, TypeAffixData> affixTypes,
-        Dictionary<string, NameAffixConfiguration> config
-    )
+    /// <summary>
+    /// Applies name overrides and moves overridden names to the final set of names.
+    /// Overridden names are removed from the working set to prevent later processors from directly seeing them.
+    /// </summary>
+    private class HandleOverridesProcessor(Dictionary<string, string> nameOverrides)
+        : INameProcessor
     {
-        private static readonly NameAffixConfiguration _defaultConfig = new();
-
-        /// <summary>
-        /// Removes affixes from the specified primary name and adds the original specified primary to the secondary list if provided.
-        /// </summary>
-        /// <remarks>
-        /// Designed to be used by either <see cref="ApplyPrettifyOnlyPipeline"/> or <see cref="NameAffixerEarlyTrimmer"/>.
-        /// </remarks>
-        /// <param name="primary">The current primary name.</param>
-        /// <param name="container">The container name. Either null or the containing type.</param>
-        /// <param name="originalName">The original name of the identifier. Either the type name or the member name.</param>
-        /// <param name="secondary">The list of secondary names. This should be null if used by <see cref="ApplyPrettifyOnlyPipeline"/>.</param>
-        /// <returns>The new primary name.</returns>
-        public string RemoveAffixes(
-            string primary,
-            string? container,
-            string originalName,
-            List<string>? secondary
-        )
+        public void ProcessNames(NameProcessorContext context)
         {
-            var affixes = GetAffixes(container, originalName);
-            if (affixes.Length == 0)
+            var overriddenNames = new List<(string Scope, string Member, string OverriddenName)>();
+            foreach (var (overrideTargetName, overriddenName) in nameOverrides)
             {
-                return primary;
-            }
+                // Target format can either be "Member" or "Scope.Member"
+                // Split into the two parts here
+                var overrideTargetScopeEnd = overrideTargetName.IndexOf('.');
+                var overrideTargetScope =
+                    overrideTargetScopeEnd >= 0
+                        ? overrideTargetName[..overrideTargetScopeEnd]
+                        : null;
+                var overrideTargetMember = overrideTargetName[(overrideTargetScopeEnd + 1)..];
 
-            var originalPrimary = primary;
-
-            // Sort affixes so that the outer affixes are first
-            affixes.Sort(
-                static (a, b) =>
+                // Wildcard scope is the same as not specifying a scope
+                if (
+                    overrideTargetScope != null
+                    && overrideTargetScope.Equals("*", StringComparison.Ordinal)
+                )
                 {
-                    // Sort by descending declaration order
-                    // Lower declaration order means the affix is closer to the inside of the name
-                    return -a.DeclarationOrder.CompareTo(b.DeclarationOrder);
+                    overrideTargetScope = null;
                 }
-            );
 
-            var prefixes = affixes.Where(x => x.IsPrefix).ToList();
-            var suffixes = affixes.Where(x => !x.IsPrefix).ToList();
-
-            RemoveSide(true, prefixes);
-            RemoveSide(false, suffixes);
-
-            if (originalPrimary != primary)
-            {
-                secondary?.Add(originalPrimary);
-            }
-
-            return primary;
-
-            void RemoveSide(bool isPrefix, List<NameAffix> nameAffixes)
-            {
-                while (nameAffixes.Count > 0)
+                if (overrideTargetScope == null)
                 {
-                    var removedAffix = false;
-                    for (var i = 0; i < nameAffixes.Count; i++)
+                    // Apply unscoped override
+                    foreach (var (scope, members) in context.Names)
                     {
-                        var affix = nameAffixes[i];
-                        if (
-                            isPrefix
-                                ? primary.StartsWith(affix.Affix)
-                                : primary.EndsWith(affix.Affix)
-                        )
+                        if (members.ContainsKey(overrideTargetMember))
                         {
-                            primary = isPrefix
-                                ? primary[affix.Affix.Length..]
-                                : primary[..^affix.Affix.Length];
-
-                            nameAffixes.RemoveAt(i);
-                            removedAffix = true;
-                            break;
+                            overriddenNames.Add((scope, overrideTargetMember, overriddenName));
                         }
                     }
-
-                    if (!removedAffix)
+                }
+                else
+                {
+                    // Apply scoped override
+                    if (
+                        context.Names.TryGetValue(overrideTargetScope, out var members)
+                        && members.ContainsKey(overrideTargetMember)
+                    )
                     {
-                        break;
+                        overriddenNames.Add(
+                            (overrideTargetScope, overrideTargetMember, overriddenName)
+                        );
                     }
+                }
+            }
+
+            // Move overridden names to final output
+            foreach (var overriddenName in overriddenNames)
+            {
+                // Remove from working set
+                // This is to prevent later processors from modifying overrides
+                context.Names[overriddenName.Scope].Remove(overriddenName.Member);
+
+                // Add to final names
+                if (!context.FinalNames.TryGetValue(overriddenName.Scope, out var members))
+                {
+                    context.FinalNames[overriddenName.Scope] = members = [];
+                }
+
+                members[overriddenName.Member] = overriddenName.OverriddenName;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Removes identified affixes so that other name processors can process the base name separately.
+    /// These affixes should be reapplied by <see cref="ReapplyAffixesProcessor"/>.
+    /// </summary>
+    private class StripAffixesProcessor(NameDataVisitor nameData) : INameProcessor
+    {
+        public void ProcessNames(NameProcessorContext context)
+        {
+            foreach (var (scope, members) in context.Names)
+            {
+                if (!nameData.Names.TryGetValue(scope, out var scopeData))
+                {
+                    continue;
+                }
+
+                foreach (var (original, candidateNames) in members)
+                {
+                    if (!scopeData.TryGetValue(original, out var memberData))
+                    {
+                        continue;
+                    }
+
+                    members[original] = StripAffixes(candidateNames, memberData.Affixes);
                 }
             }
         }
 
         /// <summary>
-        /// Applies affixes to the specified primary name and adds fallbacks to the secondary list if provided.
+        /// Removes affixes from the primary name and adds the original primary to the secondary list.
         /// </summary>
-        /// <remarks>
-        /// Designed to be used by either <see cref="ApplyPrettifyOnlyPipeline"/> or <see cref="NameAffixerLateTrimmer"/>.
-        /// </remarks>
-        /// <param name="primary">The current primary name.</param>
-        /// <param name="container">The container name. Either null or the containing type.</param>
-        /// <param name="originalName">The original name of the identifier. Either the type name or the member name.</param>
-        /// <param name="secondary">The list of secondary names. This should be null if used by <see cref="ApplyPrettifyOnlyPipeline"/>.</param>
-        /// <returns>The new primary name.</returns>
-        public string ApplyAffixes(
-            string primary,
-            string? container,
-            string originalName,
-            List<string>? secondary
-        )
+        /// <param name="candidateNames">The current candidate names.</param>
+        /// <param name="affixes">The affixes declared for the original name.</param>
+        private CandidateNames StripAffixes(CandidateNames candidateNames, NameAffix[] affixes)
         {
-            var affixes = GetAffixes(container, originalName);
             if (affixes.Length == 0)
             {
-                return primary;
+                return candidateNames;
+            }
+
+            var stripped = NameAffixer.StripAffixes(candidateNames.Primary, affixes);
+            if (stripped != candidateNames.Primary)
+            {
+                candidateNames.Secondary.Add(candidateNames.Primary);
+            }
+
+            return new CandidateNames(stripped, candidateNames.Secondary);
+        }
+    }
+
+    /// <summary>
+    /// Prettifies the primary and secondary candidate names.
+    /// Also see <see cref="NamePrettifier.Prettify"/>.
+    /// </summary>
+    private class PrettifyProcessor(NamePrettifier namePrettifier) : INameProcessor
+    {
+        public void ProcessNames(NameProcessorContext context)
+        {
+            foreach (var (scope, members) in context.Names)
+            {
+                // Be lenient about caps for type names (e.g. GL)
+                var allowAllCaps = scope == "";
+
+                foreach (var (original, (primary, secondary)) in members)
+                {
+                    for (var i = 0; i < secondary.Count; i++)
+                    {
+                        secondary[i] = namePrettifier.Prettify(secondary[i], allowAllCaps);
+                    }
+
+                    members[original] = new CandidateNames(
+                        namePrettifier.Prettify(primary, allowAllCaps),
+                        secondary
+                    );
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Reapplies and transforms identified affixes based on <see cref="NameAffixConfiguration"/>.
+    /// </summary>
+    private class ReapplyAffixesProcessor(
+        NameDataVisitor nameData,
+        NamePrettifier namePrettifier,
+        Dictionary<string, NameAffixConfiguration> config
+    ) : INameProcessor
+    {
+        private readonly record struct MemberKey(string Scope, string Member);
+
+        private readonly record struct NameFragment(string Value, bool Prettify, bool Capitalize);
+
+        private static readonly NameAffixConfiguration _defaultConfig = new();
+
+        public void ProcessNames(NameProcessorContext context)
+        {
+            // Calculate processing order using topological sort
+            // Name affixes can reference other names
+            // We want names that don't reference other names to be processed first
+            var processingOrderByKey = new List<MemberKey>();
+
+            var ready = new Queue<MemberKey>();
+            var dependencyCountByKey = new Dictionary<MemberKey, int>();
+            var notifyDependantByKey = new Dictionary<MemberKey, List<MemberKey>>();
+
+            foreach (var (scope, members) in context.Names)
+            {
+                if (!nameData.Names.TryGetValue(scope, out var scopeData))
+                {
+                    continue;
+                }
+
+                // Build dependency graph
+                foreach (var (member, _) in members)
+                {
+                    if (!scopeData.TryGetValue(member, out var memberData))
+                    {
+                        continue;
+                    }
+
+                    var dependencyCount = 0;
+                    var affixes = memberData.Affixes;
+                    foreach (var affix in affixes)
+                    {
+                        if (!affix.IsReference)
+                        {
+                            continue;
+                        }
+
+                        var reference = affix.Affix;
+                        if (
+                            TryResolveName(
+                                context,
+                                scope,
+                                reference,
+                                out var memberScope,
+                                out var memberName,
+                                out _,
+                                out var isInFinalSet
+                            )
+                        )
+                        {
+                            // Add as dependency only if not in final set
+                            // This is because this processor does not process names from the final set
+                            // Names from the final set should therefore not affect the processing order
+                            if (!isInFinalSet)
+                            {
+                                var referencedMemberKey = new MemberKey(memberScope, memberName);
+                                if (
+                                    !notifyDependantByKey.TryGetValue(
+                                        referencedMemberKey,
+                                        out var dependants
+                                    )
+                                )
+                                {
+                                    notifyDependantByKey[referencedMemberKey] = dependants = [];
+                                }
+
+                                dependants.Add(new MemberKey(scope, member));
+                                dependencyCount++;
+                            }
+                        }
+                        else
+                        {
+                            // Failed to resolve reference
+                            throw new InvalidOperationException(
+                                $"Failed to resolve a name affix reference '{affix.Affix}' defined for member '{member}'"
+                            );
+                        }
+                    }
+
+                    if (dependencyCount == 0)
+                    {
+                        // No dependencies
+                        ready.Enqueue(new MemberKey(scope, member));
+                        continue;
+                    }
+
+                    // Store dependency count
+                    dependencyCountByKey.Add(new MemberKey(scope, member), dependencyCount);
+                }
+            }
+
+            // Output final order
+            while (ready.TryDequeue(out var key))
+            {
+                processingOrderByKey.Add(key);
+                if (notifyDependantByKey.TryGetValue(key, out var dependants))
+                {
+                    foreach (var dependant in dependants)
+                    {
+                        if (dependencyCountByKey.TryGetValue(dependant, out var dependencyCount))
+                        {
+                            dependencyCount--;
+                            if (dependencyCount == 0)
+                            {
+                                ready.Enqueue(dependant);
+                                dependencyCountByKey.Remove(dependant);
+                                continue;
+                            }
+
+                            dependencyCountByKey[dependant] = dependencyCount;
+                        }
+                    }
+                }
+            }
+
+            // Check for cycles
+            if (dependencyCountByKey.Count != 0)
+            {
+                throw new InvalidOperationException(
+                    $"Detected cycle in referenced affixes. Names that are part of the cycle: {string.Join(", ", dependencyCountByKey.Keys)}"
+                );
+            }
+
+            foreach (var key in processingOrderByKey)
+            {
+                var scopeData = nameData.Names[key.Scope];
+                var scopeMembers = context.Names[key.Scope];
+                if (!scopeData.TryGetValue(key.Member, out var memberData))
+                {
+                    continue;
+                }
+
+                scopeMembers[key.Member] = ApplyAffixes(
+                    key.Scope,
+                    scopeMembers[key.Member],
+                    memberData.Affixes,
+                    context
+                );
+            }
+        }
+
+        /// <summary>
+        /// Applies affixes to the primary name and adds fallbacks to the secondary list.
+        /// </summary>
+        /// <param name="scope">The scope of the original name. Used for resolving referenced affixes.</param>
+        /// <param name="candidateNames">The current candidate names.</param>
+        /// <param name="affixes">The affixes declared for the original name.</param>
+        /// <returns>The new primary name.</returns>
+        /// <param name="context">The current <see cref="NameProcessorContext"/>. Used for resolving referenced affixes.</param>
+        private CandidateNames ApplyAffixes(
+            string scope,
+            CandidateNames candidateNames,
+            NameAffix[] affixes,
+            NameProcessorContext context
+        )
+        {
+            if (affixes.Length == 0)
+            {
+                return candidateNames;
             }
 
             // Sort affixes by priority
@@ -1424,6 +823,9 @@ public class PrettifyNames(
             // This is guaranteed to be non-null when this method returns if there is at least one affix
             string? newPrimary = null;
 
+            // Used to track the number of secondaries added
+            var originalSecondaryCount = candidateNames.Secondary.Count;
+
             // Process each group of affixes
             var hasProcessedNonDiscriminator = false;
             var currentPriority = int.MaxValue;
@@ -1443,94 +845,225 @@ public class PrettifyNames(
                 {
                     hasProcessedNonDiscriminator = true;
                     currentPriority = GetConfiguration(affix).DiscriminatorPriority;
-                    CreateName(primary, affixes.AsSpan()[..affixI]);
-                    if (secondary == null)
-                    {
-                        return newPrimary!;
-                    }
+                    OutputName(
+                        CreateName(
+                            scope,
+                            candidateNames.Primary,
+                            affixes.AsSpan()[..affixI],
+                            context
+                        )
+                    );
                 }
             }
 
             // Process final group since the loop above skips the final group
-            CreateName(primary, affixes);
+            OutputName(CreateName(scope, candidateNames.Primary, affixes, context));
 
-            return newPrimary!;
+            // Reverse the secondaries added since secondaries later in the list have higher priority
+            // The original code above assumed that earlier had higher priority so this fixes that
+            var secondaryNamesAdded = candidateNames.Secondary.Count - originalSecondaryCount;
+            candidateNames.Secondary.AsSpan()[^secondaryNamesAdded..].Reverse();
 
-            void CreateName(string name, Span<NameAffix> currentAffixes)
+            return new CandidateNames(newPrimary!, candidateNames.Secondary);
+
+            void OutputName(string name)
             {
-                // Sort affixes so that the inner affixes are first
-                currentAffixes.Sort(
-                    (a, b) =>
-                    {
-                        // Sort by descending order
-                        // Higher order means the affix is closer to the inside of the name
-                        if (GetConfiguration(a).Order != GetConfiguration(b).Order)
-                        {
-                            return -GetConfiguration(a).Order.CompareTo(GetConfiguration(b).Order);
-                        }
-
-                        // Then by ascending declaration order
-                        // Lower declaration order means the affix is closer to the inside of the name
-                        return a.DeclarationOrder.CompareTo(b.DeclarationOrder);
-                    }
-                );
-
-                foreach (var affix in currentAffixes)
-                {
-                    if (!GetConfiguration(affix).Remove)
-                    {
-                        if (affix.IsPrefix)
-                        {
-                            name = affix.Affix + name;
-                        }
-                        else
-                        {
-                            name += affix.Affix;
-                        }
-                    }
-                }
-
                 if (newPrimary == null)
                 {
                     newPrimary = name;
                 }
                 else
                 {
-                    secondary?.Add(name);
+                    candidateNames.Secondary.Add(name);
                 }
             }
         }
 
         /// <summary>
-        /// Gets affix data for the specified container and original name of the identifier.
+        /// Creates a new name using the provided information.
+        /// See the docs for what each individual parameter does.
         /// </summary>
-        /// <param name="container">The container name. Either null or the containing type.</param>
-        /// <param name="originalName">The original name of the identifier. Either the type name or the member name.</param>
-        /// <returns>The name affixes for the specified identifier.</returns>
-        private NameAffix[] GetAffixes(string? container, string originalName)
+        /// <param name="scope">The scope the original name is in. Used for referenced affix resolution.</param>
+        /// <param name="baseName">The base name that affixes will be applied to.</param>
+        /// <param name="affixes">The affixes to be applied to the base name.</param>
+        /// <param name="context">The context from which referenced affixes will be resolved from.</param>
+        private string CreateName(
+            string scope,
+            string baseName,
+            Span<NameAffix> affixes,
+            NameProcessorContext context
+        )
         {
-            TypeAffixData typeAffixData;
-            if (container == null)
-            {
-                if (!affixTypes.TryGetValue(originalName, out typeAffixData))
+            // Sort affixes so that the inner affixes are first
+            affixes.Sort(
+                (a, b) =>
                 {
-                    return [];
+                    var configA = GetConfiguration(a);
+                    var configB = GetConfiguration(b);
+
+                    // Sort by descending order
+                    // Higher order means the affix is closer to the inside of the name
+                    if (configA.Order != configB.Order)
+                    {
+                        return -configA.Order.CompareTo(configB.Order);
+                    }
+
+                    // Then by ascending declaration order
+                    // Lower declaration order means the affix is closer to the inside of the name
+                    return a.DeclarationOrder.CompareTo(b.DeclarationOrder);
+                }
+            );
+
+            var nameFragments = new List<NameFragment> { new(baseName, false, false) };
+            foreach (var affix in affixes)
+            {
+                var affixValue = affix.Affix;
+                if (affix.IsReference)
+                {
+                    if (
+                        TryResolveName(
+                            context,
+                            scope,
+                            affixValue,
+                            out _,
+                            out _,
+                            out var referencedMemberValue,
+                            out _
+                        )
+                    )
+                    {
+                        affixValue = referencedMemberValue;
+                    }
                 }
 
-                return typeAffixData.TypeAffixes;
+                var affixConfig = GetConfiguration(affix);
+                if (!affixConfig.Remove)
+                {
+                    var fragment = new NameFragment(
+                        affixValue,
+                        affixConfig.Prettify,
+                        affixConfig.Capitalize
+                    );
+
+                    if (affix.Type == NameAffixType.Prefix)
+                    {
+                        nameFragments.Insert(0, fragment);
+                    }
+                    else
+                    {
+                        nameFragments.Add(fragment);
+                    }
+                }
             }
 
-            if (affixTypes.TryGetValue(container, out typeAffixData))
+            // Build result by merging fragments
+            var result = "";
+            foreach (var fragment in nameFragments)
             {
+                var fragmentValue = fragment.Value;
+                if (fragment.Prettify)
+                {
+                    fragmentValue = namePrettifier.Prettify(fragmentValue, true);
+                }
+
+                if (fragment.Capitalize)
+                {
+                    fragmentValue = fragmentValue.ToUpperInvariant();
+                }
+
+                result += fragmentValue;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Tries the resolve the current output name of the referenced member from the current scope.
+        /// </summary>
+        /// <param name="context">The name processor context. Used during the name resolution process.</param>
+        /// <param name="resolutionScope">The scope from which the reference was made. The reference scope and its parent scopes will be used during the resolution process.</param>
+        /// <param name="reference">The reference to resolve a member for. Can be qualified.</param>
+        /// <param name="memberScope">The scope in which the referenced member was found.</param>
+        /// <param name="memberName">The current name of the referenced member.</param>
+        /// <param name="memberValue">The current output name of the member being referenced.</param>
+        /// <param name="isInFinalSet">Whether the referenced member was found in the final set.</param>
+        private bool TryResolveName(
+            NameProcessorContext context,
+            string resolutionScope,
+            string reference,
+            [NotNullWhen(true)] out string? memberScope,
+            [NotNullWhen(true)] out string? memberName,
+            [NotNullWhen(true)] out string? memberValue,
+            out bool isInFinalSet
+        )
+        {
+            // referencedMember can be in the format ContainingType.Member
+            // This splits the qualifier out
+            string referenceScope;
+            string referenceName;
+            if (reference.IndexOf('.') is var index and >= 0)
+            {
+                referenceScope = reference[..index];
+                referenceName = reference[(index + 1)..];
+            }
+            else
+            {
+                referenceScope = "";
+                referenceName = reference;
+            }
+
+            while (true)
+            {
+                var testScope =
+                    resolutionScope != "" && referenceScope != ""
+                        ? $"{resolutionScope}.{referenceScope}"
+                        : $"{resolutionScope}{referenceScope}";
+
+                // Try resolve from working set
                 if (
-                    typeAffixData.MemberAffixes?.TryGetValue(originalName, out var affixes) ?? false
+                    context.Names.TryGetValue(testScope, out var workingScopeMembers)
+                    && workingScopeMembers.TryGetValue(
+                        referenceName,
+                        out var referencedCandidateNames
+                    )
                 )
                 {
-                    return affixes;
+                    memberScope = testScope;
+                    memberName = referenceName;
+                    memberValue = referencedCandidateNames.Primary;
+                    isInFinalSet = false;
+                    return true;
                 }
+
+                // Try resolve from final set
+                if (
+                    context.FinalNames.TryGetValue(testScope, out var finalScopeMembers)
+                    && finalScopeMembers.TryGetValue(referenceName, out var referencedFinalName)
+                )
+                {
+                    memberScope = testScope;
+                    memberName = referenceName;
+                    memberValue = referencedFinalName;
+                    isInFinalSet = true;
+                    return true;
+                }
+
+                // Try to go up a scope
+                // This currently does not handle nested scopes
+                if (resolutionScope != "")
+                {
+                    resolutionScope = "";
+                    continue;
+                }
+
+                break;
             }
 
-            return [];
+            memberScope = null;
+            memberName = null;
+            memberValue = null;
+            isInFinalSet = false;
+            return false;
         }
 
         private NameAffixConfiguration GetConfiguration(NameAffix affix) =>
@@ -1541,109 +1074,604 @@ public class PrettifyNames(
     }
 
     /// <summary>
-    /// Removes identified affixes so that other trimmers can process the base name separately.
-    /// These affixes should be reapplied by <see cref="NameAffixerLateTrimmer"/>.
+    /// Prefixes candidate names that start with a number.
+    /// This is required because C# identifiers cannot start with a number.
     /// </summary>
-    private class NameAffixerEarlyTrimmer(NameAffixer affixer) : INameTrimmer
+    private class PrefixIfStartsWithNumberProcessor : INameProcessor
     {
-        /// <inheritdoc/>
-        public Version Version => new(0, 0, 0);
-
-        /// <inheritdoc/>
-        public int Order => (int)TrimmerOrder.NameAffixerEarlyTrimmer;
-
-        public void Trim(NameTrimmerContext context)
+        public void ProcessNames(NameProcessorContext context)
         {
-            if (context.Container == null)
+            foreach (var (_, members) in context.Names)
             {
-                foreach (var (original, (primary, secondary)) in context.Names)
+                foreach (var (original, (primary, secondary)) in members)
                 {
-                    var secondaries = secondary;
-                    var newPrimary = affixer.RemoveAffixes(primary, null, original, secondaries);
-                    context.Names[original] = new CandidateNames(newPrimary, secondaries);
+                    for (var i = 0; i < secondary.Count; i++)
+                    {
+                        secondary[i] = NameUtils.PrefixIfStartsWithNumber(secondary[i]);
+                    }
+
+                    members[original] = new CandidateNames(
+                        NameUtils.PrefixIfStartsWithNumber(primary),
+                        secondary
+                    );
                 }
-
-                return;
-            }
-
-            foreach (var (original, (primary, secondary)) in context.Names)
-            {
-                var secondaries = secondary;
-                var newPrimary = affixer.RemoveAffixes(
-                    primary,
-                    context.Container,
-                    original,
-                    secondaries
-                );
-                context.Names[original] = new CandidateNames(newPrimary, secondaries);
             }
         }
     }
 
     /// <summary>
-    /// Reapplies and transforms identified affixes based on <see cref="NameAffixConfiguration"/>.
+    /// Resolves conflicts where multiple names have been transformed into the same output name.
+    /// This also considers cases where the methods with the same name are compatible because of method overloading rules.
     /// </summary>
-    private class NameAffixerLateTrimmer(NameAffixer affixer) : INameTrimmer
+    /// <remarks>
+    /// This also copies the names from the final set back into the working set.
+    /// This is to ensure that all names are considered by the conflict resolution algorithm.
+    /// </remarks>
+    private class ResolveConflictsProcessor(NameDataVisitor nameData, ILogger logger)
+        : INameProcessor
     {
-        /// <inheritdoc/>
-        public Version Version => new(0, 0, 0);
-
-        /// <inheritdoc/>
-        public int Order => (int)TrimmerOrder.NameAffixerLateTrimmer;
-
-        public void Trim(NameTrimmerContext context)
+        public void ProcessNames(NameProcessorContext context)
         {
-            if (context.Container == null)
+            // Add the names from the final set to the working set
+            // This is so that conflicts are resolved with all names available
+            foreach (var (scope, finalMembers) in context.FinalNames)
             {
-                foreach (var (original, (primary, secondary)) in context.Names)
+                if (!context.Names.TryGetValue(scope, out var workingMembers))
                 {
-                    var secondaries = secondary;
-                    var newPrimary = affixer.ApplyAffixes(primary, null, original, secondaries);
-                    context.Names[original] = new CandidateNames(newPrimary, secondaries);
+                    context.Names[scope] = workingMembers = [];
                 }
 
-                return;
+                // Naively overwrite working set names
+                foreach (var (member, newMemberName) in finalMembers)
+                {
+                    workingMembers[member] = new CandidateNames(newMemberName, []);
+                }
             }
 
-            foreach (var (original, (primary, secondary)) in context.Names)
+            // This loop cannot be part of the loop below because it modifies the primaries
+            foreach (var (scope, members) in context.Names)
             {
-                var secondaries = secondary;
-                var newPrimary = affixer.ApplyAffixes(
-                    primary,
-                    context.Container,
-                    original,
-                    secondaries
-                );
-                context.Names[original] = new CandidateNames(newPrimary, secondaries);
+                if (!nameData.Names.TryGetValue(scope, out var scopeData))
+                {
+                    continue;
+                }
+
+                var originalNamesByPrimary = GetOriginalNamesByPrimary(members);
+                foreach (var (_, originalNames) in originalNamesByPrimary)
+                {
+                    // Count the number of original members that share this primary name
+                    var nNonMethods = 0;
+                    var nMethods = 0;
+                    foreach (var originalName in originalNames)
+                    {
+                        if (scopeData.TryGetValue(originalName, out var memberData))
+                        {
+                            foreach (var declaration in memberData.Declarations)
+                            {
+                                if (declaration is MethodDeclarationSyntax)
+                                {
+                                    nMethods++;
+                                    continue;
+                                }
+
+                                nNonMethods++;
+                            }
+                        }
+                    }
+
+                    // If there are both non-methods and methods sharing the primary name,
+                    // suffix the non-methods with "-Value"
+                    //
+                    // Main case: Non-method and method share the same name, but with different casing/underscoring
+                    // GL_PROGRAM_STRING_ARB (constant) and glProgramStringARB (method)
+                    // Both usually result in primaries of ProgramStringARB
+                    // Prefixing the non-member with "-Value" works here
+                    //
+                    // Another way to handle this is to restore the namespace prefix for one of the members
+                    // This works here, but is not always the case
+                    // Suffixing with "-Value" should almost always work
+                    if (nNonMethods != 0 && nMethods != 0)
+                    {
+                        foreach (var originalName in originalNames)
+                        {
+                            if (
+                                scopeData.TryGetValue(originalName, out var memberData)
+                                && memberData.Declarations.Any(d =>
+                                    d is not MethodDeclarationSyntax
+                                )
+                            )
+                            {
+                                var candidateNames = members[originalName];
+                                candidateNames.Secondary.Add(candidateNames.Primary);
+                                members[originalName] = new CandidateNames(
+                                    $"{candidateNames.Primary}Value",
+                                    candidateNames.Secondary
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+
+            // These collections are used later.
+            // These keep track of method discriminators to determine whether we have incompatible overloads.
+            // We keep track of the first original name so that we can add it to conflictingOriginalNames when we
+            // do discover a conflict (along with the original name of the actual conflict).
+            var methodDiscriminators =
+                new Dictionary<
+                    string,
+                    (string? FirstOriginalName, List<MethodDeclarationSyntax> Methods)
+                >();
+            var conflictingOriginalNames = new HashSet<string>();
+
+            foreach (var (scope, members) in context.Names)
+            {
+                nameData.Names.TryGetValue(scope, out var scopeData);
+                var originalNamesByPrimary = GetOriginalNamesByPrimary(members);
+
+                // Unwind some names back to their secondary names if the primaries would duplicate
+                // We'll use a hash set to determine whether we need to check a primary for conflicts.
+                var primariesToEval = originalNamesByPrimary.Keys.ToHashSet();
+
+                while (
+                    primariesToEval.GetEnumerator() is var e
+                    && e.MoveNext()
+                    && e.Current is var primary
+                )
+                {
+                    // ^-- We can't use a foreach loop because we're mutating below.
+                    // We're also using GetEnumerator instead of First to avoid allocations.
+
+                    // Clear temporary collections
+                    methodDiscriminators.Clear();
+                    conflictingOriginalNames.Clear();
+
+                    // We map the primary name to the original names so we can fetch information about the original members
+                    var originalNamesForPrimary = originalNamesByPrimary[primary];
+
+                    // Count the number of original members that share this primary name
+                    var nNonMethods = 0;
+                    var nMethods = 0;
+                    if (scopeData != null)
+                    {
+                        foreach (var originalName in originalNamesForPrimary)
+                        {
+                            if (scopeData.TryGetValue(originalName, out var memberData))
+                            {
+                                foreach (var declaration in memberData.Declarations)
+                                {
+                                    if (declaration is MethodDeclarationSyntax)
+                                    {
+                                        nMethods++;
+                                        continue;
+                                    }
+
+                                    nNonMethods++;
+                                }
+                            }
+                        }
+                    }
+
+                    // Methods can have the same names assuming their overloads are compatible
+                    // We need to evaluate each signature to see
+                    // if we can discriminate each one such that there are no conflicts.
+                    //
+                    // Example: alGetBufferf/alGetBufferfv (signatures are identical)
+                    // In this case, we have to use secondary names to prevent the methods from conflicting
+                    var nMethodConflicts = 0;
+                    var nNoSecondaries = 0; // <-- at least all but one needs to have a secondary to resolve conflicts
+                    string? noSecondaryOriginalName = null;
+                    foreach (var originalName in originalNamesForPrimary)
+                    {
+                        // Do we even have a secondary to fall back on if there is a conflict?
+                        if (members[originalName].Secondary.Count == 0)
+                        {
+                            noSecondaryOriginalName ??= originalName;
+                            nNoSecondaries++;
+                        }
+
+                        if (
+                            scopeData != null
+                            && scopeData.TryGetValue(originalName, out var memberData)
+                        )
+                        {
+                            foreach (var declaration in memberData.Declarations)
+                            {
+                                if (declaration is not MethodDeclarationSyntax methodDeclaration)
+                                {
+                                    continue;
+                                }
+
+                                var discriminator = ModUtils.GetMethodDiscriminator(
+                                    methodDeclaration.Modifiers,
+                                    methodDeclaration.TypeParameterList,
+                                    primary,
+                                    methodDeclaration.ParameterList,
+                                    returnType: null
+                                );
+
+                                if (
+                                    !methodDiscriminators.TryGetValue(
+                                        discriminator,
+                                        out var methodDiscriminator
+                                    )
+                                )
+                                {
+                                    methodDiscriminators[discriminator] = methodDiscriminator = (
+                                        originalName,
+                                        []
+                                    );
+                                }
+
+                                var (firstOriginalName, discriminatorMatches) = methodDiscriminator;
+
+                                discriminatorMatches.Add(methodDeclaration);
+
+                                // NOTE: The number of conflicts influences how we go about conflict resolution. See the
+                                // logic below all of these loops just in case this comment is out of date, but at time of
+                                // writing if 50% or more of the methods with this primary name are conflicting then we
+                                // rename all of them, otherwise we rename only the conflicting overloads.
+                                nMethodConflicts += discriminatorMatches.Count switch
+                                {
+                                    2 => 2, // The original needs to be counted as a conflict in addition to this conflict
+                                    > 2 => 1, // Just mark this conflict, original is already counted.
+                                    _ => 0, // No conflict to see here (not yet anyway, call it Schrodinger's Conflict)
+                                };
+
+                                if (
+                                    discriminatorMatches.Count == 2
+                                    && firstOriginalName is not null
+                                )
+                                {
+                                    conflictingOriginalNames.Add(firstOriginalName);
+                                }
+
+                                if (discriminatorMatches.Count > 1)
+                                {
+                                    conflictingOriginalNames.Add(originalName);
+                                }
+                            }
+                        }
+                    }
+
+                    // If there are methods, check for two conditions:
+                    // 1. That there are no non-methods (these always conflict)
+                    // 2. That there are no conflicting method signatures
+                    // If these conditions are satisfied, we can bail out early
+                    if (
+                        nMethods > 0
+                        && nNonMethods == 0
+                        && (methodDiscriminators.Count == 0 || nMethodConflicts == 0)
+                    )
+                    {
+                        primariesToEval.Remove(primary);
+                        continue;
+                    }
+
+                    // We need to determine if we even have alternative names. If one doesn't that's fine because as long
+                    // as we unwind all the others that one still won't conflict.
+                    if (nNoSecondaries > 1)
+                    {
+                        logger.LogError(
+                            "Couldn't resolve conflict for \"{}\" because {} of the APIs with that primary name did not have any secondary names.",
+                            primary,
+                            nNoSecondaries
+                        );
+                        primariesToEval.Remove(primary);
+                        continue;
+                    }
+
+                    // Only rename the conflicts if most of the methods do not conflict
+                    // Exception to this rule: If we have both non-methods and methods
+                    var renameOnlyConflicts =
+                        nMethodConflicts <= (nMethods / 2.0) && !(nNonMethods > 0 && nMethods > 0);
+
+                    // We can afford to leave one API alone. If that place isn't already filled by a method without a secondary
+                    // name then we should fill it with whatever has the shortest original name. The logic being that the more
+                    // characters (i.e. longer suffix) a name has, the more discriminatory/important that name is ergo the
+                    // reverse (the shorter the name, the less discriminatory/important it is) is also true.
+                    string? first = null;
+                    var primaryClaimed = noSecondaryOriginalName is not null;
+                    primariesToEval.Remove(primary); // <-- just in case the below loop somehow produces the same primary again.
+                    foreach (
+                        var conflictingOriginalName in (
+                            renameOnlyConflicts
+                                ? conflictingOriginalNames
+                                : originalNamesByPrimary[primary]
+                        )
+                            .OrderBy(x => x.Length) // Short names have priority
+                            .ThenBy(x => x) // Tie-breaker
+                    )
+                    {
+                        // Do not rename if this is the original name that does not have a secondary.
+                        if (noSecondaryOriginalName == conflictingOriginalName)
+                        {
+                            continue;
+                        }
+
+                        // If the current primary hasn't been "claimed" by an original name without a secondary, we only want
+                        // to let the shortest name claim it (per the logic described in the last comment) if it is actually
+                        // the absolute shortest name and not joint-1st for that title. Therefore, the first original name
+                        // is saved for the second iteration where we'll make that judgement call and handle both at the
+                        // same time.
+                        if (first is null)
+                        {
+                            first = conflictingOriginalName;
+                            if (!primaryClaimed)
+                            {
+                                continue;
+                            }
+                        }
+
+                        // Now we're going to make the above judgement call. If the first item has the same length as the
+                        // second item, the first item has no right to claim the primary name therefore both items will be
+                        // demoted to use their secondary name.
+                        if (!primaryClaimed)
+                        {
+                            if (first.Length == conflictingOriginalName.Length)
+                            {
+                                // Update the output name.
+                                var firstSecondary =
+                                    members[first].Secondary
+                                    ?? throw new InvalidOperationException(
+                                        "More than one original member name without secondary names."
+                                    );
+                                var firstNextPrimary = firstSecondary[^1];
+                                firstSecondary.RemoveAt(firstSecondary.Count - 1);
+                                members[first] = new CandidateNames(
+                                    firstNextPrimary,
+                                    firstSecondary
+                                );
+
+                                // Update our primary to original name map
+                                if (
+                                    !originalNamesByPrimary.TryGetValue(
+                                        firstNextPrimary,
+                                        out var originalNamesForFirst
+                                    )
+                                )
+                                {
+                                    originalNamesByPrimary[firstNextPrimary] =
+                                        originalNamesForFirst = [];
+                                }
+
+                                originalNamesForFirst.Add(first);
+                                originalNamesForPrimary.Remove(first);
+                                if (originalNamesForPrimary.Count == 0)
+                                {
+                                    originalNamesByPrimary.Remove(primary);
+                                }
+
+                                // Make sure we do a pass over the new primary just in case we already have APIs with that
+                                // primary
+                                primariesToEval.Add(firstNextPrimary);
+                                if (logger.IsEnabled(LogLevel.Trace)) // <-- prevent needless string.Join
+                                {
+                                    logger.LogTrace(
+                                        "{}: {} -> {} (remaining secondaries: {})",
+                                        first,
+                                        primary,
+                                        firstNextPrimary,
+                                        string.Join(", ", firstNextPrimary)
+                                    );
+                                }
+                            }
+
+                            primaryClaimed = true;
+                        }
+
+                        // Conflict resolution! Update the output name.
+                        var secondary =
+                            members[conflictingOriginalName].Secondary
+                            ?? throw new InvalidOperationException(
+                                "More than one original member name without secondary names."
+                            );
+                        var nextPrimary = secondary[^1];
+                        secondary.RemoveAt(secondary.Count - 1);
+                        members[conflictingOriginalName] = new CandidateNames(
+                            nextPrimary,
+                            secondary
+                        );
+
+                        // Update our primary to original name map
+                        if (
+                            !originalNamesByPrimary.TryGetValue(
+                                nextPrimary,
+                                out var originalNamesForNewPrimary
+                            )
+                        )
+                        {
+                            originalNamesByPrimary[nextPrimary] = originalNamesForNewPrimary = [];
+                        }
+
+                        originalNamesForNewPrimary.Add(conflictingOriginalName);
+                        originalNamesForPrimary.Remove(conflictingOriginalName);
+                        if (originalNamesForPrimary.Count == 0)
+                        {
+                            originalNamesByPrimary.Remove(primary);
+                        }
+
+                        // Make sure we do a pass over the new primary just in case we already have APIs with that primary
+                        primariesToEval.Add(nextPrimary);
+                        if (logger.IsEnabled(LogLevel.Trace)) // <-- prevent needless string.Join
+                        {
+                            logger.LogTrace(
+                                "{}: {} -> {} (remaining secondaries: {})",
+                                conflictingOriginalName,
+                                primary,
+                                nextPrimary,
+                                string.Join(", ", secondary)
+                            );
+                        }
+                    }
+                }
+            }
+
+            return;
+
+            Dictionary<string, HashSet<string>> GetOriginalNamesByPrimary(
+                Dictionary<string, CandidateNames> members
+            )
+            {
+                // Create a mapping: Primary name -> Original name
+                // Primary name refers to the primary candidate name
+                // Original name refers to the original name of the member as seen in source code
+                //
+                // This is to account for method overloads that have the
+                // same primary candidate name and original name, but different discriminators
+                //
+                // This usually happens with generated/transformed overloads
+                var originalNamesByPrimary = new Dictionary<string, HashSet<string>>();
+                foreach (var (originalName, (primary, _)) in members)
+                {
+                    if (
+                        !originalNamesByPrimary.TryGetValue(
+                            primary,
+                            out var originalNamesForPrimary
+                        )
+                    )
+                    {
+                        originalNamesByPrimary[primary] = originalNamesForPrimary = [];
+                    }
+
+                    originalNamesForPrimary.Add(originalName);
+                }
+
+                return originalNamesByPrimary;
             }
         }
     }
 
-    private class PrettifyNamesTrimmer(NamePrettifier namePrettifier) : INameTrimmer
+    /// <summary>
+    /// Outputs all primary names to the final set of names.
+    /// </summary>
+    /// <remarks>
+    /// This is intentionally implemented in a naive manner.
+    /// The working set of names is not cleared and existing data in the final set can be overwritten.
+    /// </remarks>
+    private class OutputFinalNamesProcessor : INameProcessor
     {
-        /// <inheritdoc/>
-        public Version Version => new(0, 0, 0);
-
-        /// <inheritdoc/>
-        public int Order => (int)TrimmerOrder.PrettifyNamesTrimmer;
-
-        public void Trim(NameTrimmerContext context)
+        public void ProcessNames(NameProcessorContext context)
         {
-            foreach (var (original, (primary, secondary)) in context.Names)
+            foreach (var (scope, members) in context.Names)
             {
-                // Be lenient about caps for type names (e.g. GL)
-                var allowAllCaps = context.Container == null;
-
-                for (var i = 0; i < secondary.Count; i++)
+                if (!context.FinalNames.TryGetValue(scope, out var outputScope))
                 {
-                    secondary[i] = namePrettifier.Prettify(secondary[i], allowAllCaps);
+                    context.FinalNames[scope] = outputScope = [];
                 }
 
-                context.Names[original] = new CandidateNames(
-                    namePrettifier.Prettify(primary, allowAllCaps),
-                    secondary
-                );
+                foreach (var (member, (primary, _)) in members)
+                {
+                    outputScope[member] = primary;
+                }
             }
         }
+    }
+
+    /// <summary>
+    /// Removes all unmodified names from the final set of names.
+    /// </summary>
+    private class RemoveUnmodifiedFinalNamesProcessor : INameProcessor
+    {
+        public void ProcessNames(NameProcessorContext context)
+        {
+            var unmodified = new List<string>();
+
+            // Remove unmodified members
+            foreach (var (_, members) in context.FinalNames)
+            {
+                unmodified.Clear();
+                foreach (var (originalName, newName) in members)
+                {
+                    if (originalName == newName)
+                    {
+                        unmodified.Add(originalName);
+                    }
+                }
+
+                foreach (var unmodifiedMember in unmodified)
+                {
+                    members.Remove(unmodifiedMember);
+                }
+            }
+
+            // Remove unmodified scopes
+            foreach (var (scope, members) in context.FinalNames)
+            {
+                if (members.Count == 0)
+                {
+                    unmodified.Add(scope);
+                }
+            }
+
+            foreach (var unmodifiedScope in unmodified)
+            {
+                context.FinalNames.Remove(unmodifiedScope);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Represents a name processor.
+    /// </summary>
+    private interface INameProcessor
+    {
+        /// <summary>
+        /// Process and transform the names within the given scope.
+        /// </summary>
+        public void ProcessNames(NameProcessorContext context);
+    }
+
+    /// <summary>
+    /// State made available to <see cref="INameProcessor"/> implementations.
+    /// </summary>
+    private class NameProcessorContext
+    {
+        /// <summary>
+        /// Represents a mapping: ScopeName -> (MemberName -> MemberCandidateNames).
+        /// This stores the candidates for the final prettified name for each name organized by scope.
+        /// Also known as the working set of names.
+        /// </summary>
+        public Dictionary<string, Dictionary<string, CandidateNames>> Names { get; }
+
+        /// <summary>
+        /// Represents a mapping: ScopeName -> (MemberName -> NewMemberName).
+        /// This stores the final names for each member.
+        /// </summary>
+        /// <remarks>
+        /// Processors are allowed to modify these, but should have a good reason in doing so.
+        /// </remarks>
+        public Dictionary<string, Dictionary<string, string>> FinalNames { get; } = [];
+
+        /// <summary>
+        /// Creates a new context from the scraped name data.
+        /// </summary>
+        public NameProcessorContext(NameDataVisitor nameData) =>
+            Names = nameData.Names.ToDictionary(
+                // Scope
+                x => x.Key,
+                x =>
+                    x.Value.ToDictionary(
+                        // Member name
+                        y => y.Key,
+                        // Member candidate names
+                        y => new CandidateNames(y.Key, [])
+                    )
+            );
+    }
+
+    /// <summary>
+    /// Represents the set of primary and secondary candidates for the prettified version of a name.
+    /// </summary>
+    /// <param name="Primary">The preferred version of the output name.</param>
+    /// <param name="Secondary">
+    /// The fallback versions of the output name.
+    /// Used in the case the primary causes conflicts.
+    /// Names later in the list have higher priority.
+    /// </param>
+    private readonly record struct CandidateNames(string Primary, List<string> Secondary)
+    {
+        public override string ToString() =>
+            $"(Primary={Primary}, Secondary=[{string.Join(", ", Secondary)}])";
     }
 }

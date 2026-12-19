@@ -1,0 +1,5 @@
+﻿// GLEnum.gen.cs
+[NameAffix("Prefix", "KhronosNamespaceEnum", "GL")]
+public enum GLEnum
+{
+}

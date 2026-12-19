@@ -1,0 +1,6 @@
+﻿// EvalMapsModeNV.gen.cs
+public enum EvalMapsModeNV
+{
+    [NameAffix("Prefix", "SharedPrefix", "GL")]
+    GL_FILL_NV
+}

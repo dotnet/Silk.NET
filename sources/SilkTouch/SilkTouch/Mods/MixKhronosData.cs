@@ -1,5 +1,6 @@
-﻿using System.Collections.Concurrent;
-using System.Diagnostics;
+﻿// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+
 using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
@@ -7,10 +8,10 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using Silk.NET.SilkTouch.Clang;
 using Silk.NET.SilkTouch.Mods.Metadata;
 using Silk.NET.SilkTouch.Mods.Transformation;
+using Silk.NET.SilkTouch.Naming;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 
 namespace Silk.NET.SilkTouch.Mods;
@@ -18,12 +19,10 @@ namespace Silk.NET.SilkTouch.Mods;
 /// <summary>
 /// A mod that reads Khronos specifications to influence codegen.
 /// </summary>
-/// <param name="logger">The logger.</param>
-/// <param name="cfg">The configuration.</param>
-[ModConfiguration<Configuration>]
 public partial class MixKhronosData(
+    IDocumentFactories documentFactories,
     ILogger<MixKhronosData> logger,
-    IOptionsSnapshot<MixKhronosData.Configuration> cfg
+    MixKhronosData.Configuration config
 )
     : IMod,
         IResponseFileMod,
@@ -31,7 +30,7 @@ public partial class MixKhronosData(
         IApiMetadataProvider<SymbolConstraints>,
         IApiMetadataProvider<IEnumerable<SupportedApiProfileAttribute>>
 {
-    internal ConcurrentDictionary<string, JobData> Jobs = new();
+    internal JobData Job = null!;
     private static readonly char[] _listSeparators = { ',', '|', '+' };
 
     internal class JobData
@@ -42,7 +41,7 @@ public partial class MixKhronosData(
         public required Configuration Configuration { get; init; }
 
         /// <summary>
-        /// A mapping of enum native names to group names.
+        /// A mapping from enum native names to group native names.
         /// </summary>
         /// <remarks>
         /// This is OpenGL and OpenCL specific.
@@ -50,7 +49,7 @@ public partial class MixKhronosData(
         public Dictionary<string, HashSet<string>> EnumsToGroups { get; } = [];
 
         /// <summary>
-        /// A mapping of group names to constant declarators.
+        /// A mapping from group native names to constant declarators.
         /// </summary>
         /// <remarks>
         /// This is OpenGL and OpenCL specific.
@@ -58,7 +57,7 @@ public partial class MixKhronosData(
         public Dictionary<string, EnumGroup> Groups { get; } = [];
 
         /// <summary>
-        /// A mapping of feature/extension names to whether they're a feature or not and their API set dependencies for
+        /// A mapping from feature/extension names to whether they're a feature or not and their API set dependencies for
         /// each profile/variant.
         /// </summary>
         /// <remarks>
@@ -72,7 +71,7 @@ public partial class MixKhronosData(
         > ApiSets { get; set; } = [];
 
         /// <summary>
-        /// A mapping of native names to their supported API profile attributes.
+        /// A mapping from native names to their supported API profile attributes.
         /// </summary>
         public Dictionary<
             string,
@@ -119,6 +118,19 @@ public partial class MixKhronosData(
         /// This was added for Vulkan Flags/FlagBits remappings.
         /// </remarks>
         public Dictionary<string, string> AdditionalTypeRemappings = [];
+
+        /// <summary>
+        /// A mapping from struct type to information about the structure type member.
+        /// </summary>
+        public Dictionary<string, StructureTypeMember> StructureTypeMembers = [];
+
+        /// <summary>
+        /// Whether the API is determined to be likely in OpenCL's style.
+        /// </summary>
+        /// <remarks>
+        /// OpenCL differs strongly from the rest of the Khronos APIs so this is used to special case some functionality.
+        /// </remarks>
+        public bool IsLikelyOpenCL { get; set; } = false;
     }
 
     /// <summary>
@@ -146,11 +158,17 @@ public partial class MixKhronosData(
         public Dictionary<string, string>? TypeMap { get; init; }
 
         /// <summary>
+        /// The structure type enums used by the API.
+        /// Eg: VkStructureType for Vulkan
+        /// </summary>
+        public HashSet<string> StructureTypes { get; init; } = [];
+
+        /// <summary>
         /// The base type used for flags/bitmask enums.
         /// For example, VkFlags and VkFlags64 for Vulkan.
         /// </summary>
         /// <remarks>
-        /// This mainly affects remappings.
+        /// This mainly affects the auto-injected ClangSharp remappings.
         /// If some flags types are showing as integral types instead of their proper type, make sure this property is configured.
         /// </remarks>
         public string[] FlagsTypes { get; init; } = [];
@@ -179,14 +197,14 @@ public partial class MixKhronosData(
         /// when determining a data type suffix to trim when <see cref="IdentifyFunctionDataTypes"/> is on. For example,
         /// <c>Direct</c> for OpenAL.
         /// <para/>
-        /// Identified suffixes will be categorized as a "KhronosNonVendor" affix.
+        /// Identified suffixes will be categorized as a <see cref="NameAffixes.KhronosNonVendor"/> affix.
         /// </summary>
         public List<string> NonVendorSuffixes { get; init; } = [];
 
         /// <summary>
         /// Whether OpenGL-style data type suffixes should be identified.
         /// <para/>
-        /// Identified suffixes will be categorized as a "KhronosFunctionDataType" affix.
+        /// Identified suffixes will be categorized as a <see cref="NameAffixes.KhronosFunctionDataType"/>" affix.
         /// </summary>
         public bool IdentifyFunctionDataTypes { get; init; }
 
@@ -194,7 +212,7 @@ public partial class MixKhronosData(
         /// Whether enum type vendor suffixes should be identified
         /// if the enum type contains members that don't match the exclusive vendor.
         /// <para/>
-        /// Identified suffixes will be categorized as a "KhronosNonExclusiveVendor" affix.
+        /// Identified suffixes will be categorized as a <see cref="NameAffixes.KhronosNonExclusiveVendor"/>" affix.
         /// </summary>
         /// <remarks>
         /// For context, OpenGL has a problem where an enum group starts out as ARB but never gets promoted,
@@ -214,7 +232,7 @@ public partial class MixKhronosData(
         /// Whether enum members should have their vendor suffixes identified
         /// if they share a vendor suffix with the containing type.
         /// <para/>
-        /// Identified suffixes will be categorized as a "KhronosImpliedVendor" affix.
+        /// Identified suffixes will be categorized as a <see cref="NameAffixes.KhronosImpliedVendor"/> affix.
         /// </summary>
         /// <example>
         /// <c>VkPresentModeKHR</c> in Vulkan is a KHR suffixed enum that contains <c>VK_PRESENT_MODE_IMMEDIATE_KHR</c>.
@@ -231,25 +249,22 @@ public partial class MixKhronosData(
     /// <inheritdoc />
     public async Task InitializeAsync(IModContext ctx, CancellationToken ct = default)
     {
-        var currentConfig = cfg.Get(ctx.JobKey);
-        var specPath = currentConfig.SpecPath;
-        var job = Jobs[ctx.JobKey] = new JobData
+        var specPath = config.SpecPath;
+        Job = new JobData
         {
-            Configuration = currentConfig,
-            TypeMap = currentConfig.TypeMap is not null
-                ? new Dictionary<string, string>(currentConfig.TypeMap)
+            Configuration = config,
+            TypeMap = config.TypeMap is not null
+                ? new Dictionary<string, string>(config.TypeMap)
                 : [],
         };
-        job.TypeMap.TryAdd("int8_t", "sbyte");
-        job.TypeMap.TryAdd("uint8_t", "byte");
-        job.TypeMap.TryAdd("int16_t", "short");
-        job.TypeMap.TryAdd("uint16_t", "ushort");
-        job.TypeMap.TryAdd("int32_t", "int");
-        job.TypeMap.TryAdd("uint32_t", "uint");
-        job.TypeMap.TryAdd("int64_t", "long");
-        job.TypeMap.TryAdd("uint64_t", "ulong");
-        job.TypeMap.TryAdd("GLenum", "uint");
-        job.TypeMap.TryAdd("GLbitfield", "uint");
+        Job.TypeMap.TryAdd("int8_t", "sbyte");
+        Job.TypeMap.TryAdd("uint8_t", "byte");
+        Job.TypeMap.TryAdd("int16_t", "short");
+        Job.TypeMap.TryAdd("uint16_t", "ushort");
+        Job.TypeMap.TryAdd("int32_t", "int");
+        Job.TypeMap.TryAdd("uint32_t", "uint");
+        Job.TypeMap.TryAdd("int64_t", "long");
+        Job.TypeMap.TryAdd("uint64_t", "ulong");
         if (specPath is null)
         {
             // No metadata, can't continue. It'd be odd if the Khronos mod is being used in this case. There was once
@@ -263,50 +278,49 @@ public partial class MixKhronosData(
         var xml = await XDocument.LoadAsync(fs, LoadOptions.None, CancellationToken.None);
 
         var (apiSets, supportedApiProfiles) = EvaluateProfiles(xml);
-        job.ApiSets = apiSets;
-        job.SupportedApiProfiles = supportedApiProfiles;
+        Job.ApiSets = apiSets;
+        Job.SupportedApiProfiles = supportedApiProfiles;
 
         var profiles = supportedApiProfiles
             .SelectMany(x => x.Value)
             .Select(x => x.Profile)
             .ToHashSet();
 
-        job.Vendors.UnionWith(
-            [
-                .. xml.Element("registry")
-                    ?.Element("tags")
-                    ?.Elements("tag")
+        Job.Vendors.UnionWith([
+            .. xml.Element("registry")
+                ?.Element("tags")
+                ?.Elements("tag")
+                .Attributes("name")
+                .Select(x => x.Value)
+                ?? [],
+            .. config.NonStandardExtensionNomenclature
+                ? []
+                : xml.Element("registry")
+                    ?.Element("extensions")
+                    ?.Elements("extension")
+                    // Only include vendors who have extensions that match a declared profile
+                    // This is mainly to exclude extensions that are declared as supported="disabled"
+                    .Where(ext =>
+                    {
+                        var supportedProfiles = ext.Attribute("supported")?.Value.Split("|") ?? [];
+                        return profiles.Intersect(supportedProfiles).Any();
+                    })
                     .Attributes("name")
-                    .Select(x => x.Value) ?? [],
-                .. currentConfig.NonStandardExtensionNomenclature
-                    ? []
-                    : xml.Element("registry")
-                        ?.Element("extensions")
-                        ?.Elements("extension")
-                        // Only include vendors who have extensions that match a declared profile
-                        // This is mainly to exclude extensions that are declared as supported="disabled"
-                        .Where(ext =>
-                        {
-                            var supportedProfiles =
-                                ext.Attribute("supported")?.Value.Split("|") ?? [];
-                            return profiles.Intersect(supportedProfiles).Any();
-                        })
-                        .Attributes("name")
-                        // Extract the second part from the extension name
-                        // Eg: GL_NV_command_list -> NV
-                        .Select(name => name.Value.Split('_')[1].ToUpper()) ?? [],
-                .. currentConfig.Vendors ?? [],
-            ]
-        );
+                    // Extract the second part from the extension name
+                    // Eg: GL_NV_command_list -> NV
+                    .Select(name => name.Value.Split('_')[1].ToUpper())
+                    ?? [],
+            .. config.Vendors ?? [],
+        ]);
 
-        job.DeprecatedAliases = xml.Descendants()
+        Job.DeprecatedAliases = xml.Descendants()
             .Where(x =>
                 x.Attribute("deprecated")?.Value == "aliased" && x.Attribute("name") != null
             )
             .Select(x => x.Attribute("name")!.Value)
             .ToHashSet();
 
-        ReadGroups(xml, job, job.Vendors);
+        ReadGroups(xml, Job, Job.Vendors);
 
         foreach (var typeElement in xml.Elements("registry").Elements("types").Elements("type"))
         {
@@ -317,14 +331,14 @@ public partial class MixKhronosData(
                 continue;
             }
 
-            job.TypeMap.TryAdd(type, baseType);
+            Job.TypeMap.TryAdd(type, baseType);
         }
 
         // Add mappings from Flags storage types to FlagBits enums types
         // We want Flags as the output, but in order to generate everything correctly,
         // we need to first map Flags to FlagBits, then rename FlagBits back to Flags (this is done in the rewriters).
         // Without this, ClangSharp will output the Flags types as the integral storage type instead of the enum
-        var flagsTypesSet = currentConfig.FlagsTypes.ToHashSet();
+        var flagsTypesSet = config.FlagsTypes.ToHashSet();
         foreach (var typeElement in xml.Elements("registry").Elements("types").Elements("type"))
         {
             var typedef = typeElement.Element("type")?.Value;
@@ -341,30 +355,76 @@ public partial class MixKhronosData(
                 continue;
             }
 
-            job.AdditionalTypeRemappings[mapFrom] = mapTo;
+            Job.AdditionalTypeRemappings[mapFrom] = mapTo;
+        }
+
+        // Gather information about struct structure type enums
+        if (config.StructureTypes.Count != 0)
+        {
+            foreach (
+                var typeElement in xml.Elements("registry")
+                    .Elements("types")
+                    .Elements("type")
+                    .Where(x => x.Attribute("category")?.Value == "struct")
+            )
+            {
+                var structName = typeElement.Attribute("name")?.Value;
+                if (structName == null)
+                {
+                    continue;
+                }
+
+                foreach (var memberElement in typeElement.Elements("member"))
+                {
+                    var memberType = memberElement.Element("type")?.Value;
+                    if (memberType == null)
+                    {
+                        continue;
+                    }
+
+                    if (config.StructureTypes.Contains(memberType))
+                    {
+                        var memberName = memberElement.Element("name")?.Value;
+                        if (memberName == null)
+                        {
+                            continue;
+                        }
+
+                        var memberValue = memberElement.Attribute("values")?.Value;
+                        if (memberValue == null)
+                        {
+                            continue;
+                        }
+
+                        Job.StructureTypeMembers.Add(
+                            structName,
+                            new StructureTypeMember()
+                            {
+                                Name = memberName,
+                                Type = memberType,
+                                Value = memberValue,
+                            }
+                        );
+                    }
+                }
+            }
         }
     }
 
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
-        var jobData = Jobs[ctx.JobKey];
-        var currentConfig = jobData.Configuration;
+        var currentConfig = Job.Configuration;
         var proj = ctx.SourceProject;
 
-        if (proj == null)
-        {
-            return;
-        }
-
         // Rewrite phase 1
-        var rewriter1 = new RewriterPhase1(jobData, logger);
+        var rewriter1 = new RewriterPhase1(Job, logger);
         foreach (var docId in proj.DocumentIds)
         {
             var doc =
                 proj.GetDocument(docId) ?? throw new InvalidOperationException("Document missing");
             proj = doc.WithSyntaxRoot(
-                rewriter1.Visit(await doc.GetSyntaxRootAsync(ct))?.NormalizeWhitespace()
+                rewriter1.Visit(await doc.GetSyntaxRootAsync(ct))
                     ?? throw new InvalidOperationException("Visit returned null.")
             ).Project;
         }
@@ -374,31 +434,51 @@ public partial class MixKhronosData(
         {
             proj = proj.AddDocument(
                 Path.GetFileName(filePath),
-                node.NormalizeWhitespace(),
+                documentFactories.Source.PopulateDocument(node),
                 filePath: proj.FullPath(filePath)
             ).Project;
         }
 
         // Rewrite phase 2
-        var rewriter2 = new RewriterPhase2(jobData, rewriter1);
+        var rewriter2 = new RewriterPhase2(Job, rewriter1);
         foreach (var docId in proj.DocumentIds)
         {
             var doc =
                 proj.GetDocument(docId) ?? throw new InvalidOperationException("Document missing");
             proj = doc.WithSyntaxRoot(
-                rewriter2.Visit(await doc.GetSyntaxRootAsync(ct))?.NormalizeWhitespace()
+                rewriter2.Visit(await doc.GetSyntaxRootAsync(ct))
                     ?? throw new InvalidOperationException("Visit returned null.")
             ).Project;
         }
 
         // Rewrite phase 3
-        var rewriter3 = new RewriterPhase3(jobData, currentConfig);
+        {
+            // OpenCL uses lower snake case names
+            var vendorSuffixComparison = Job.IsLikelyOpenCL
+                ? StringComparison.OrdinalIgnoreCase
+                : StringComparison.Ordinal;
+
+            var rewriter3 = new RewriterPhase3(Job, currentConfig, vendorSuffixComparison);
+            foreach (var docId in proj.DocumentIds)
+            {
+                var doc =
+                    proj.GetDocument(docId)
+                    ?? throw new InvalidOperationException("Document missing");
+                proj = doc.WithSyntaxRoot(
+                    rewriter3.Visit(await doc.GetSyntaxRootAsync(ct))
+                        ?? throw new InvalidOperationException("Visit returned null.")
+                ).Project;
+            }
+        }
+
+        // Rewrite phase 4
+        var rewriter4 = new RewriterPhase4(Job);
         foreach (var docId in proj.DocumentIds)
         {
             var doc =
                 proj.GetDocument(docId) ?? throw new InvalidOperationException("Document missing");
             proj = doc.WithSyntaxRoot(
-                rewriter3.Visit(await doc.GetSyntaxRootAsync(ct))?.NormalizeWhitespace()
+                rewriter4.Visit(await doc.GetSyntaxRootAsync(ct))
                     ?? throw new InvalidOperationException("Visit returned null.")
             ).Project;
         }
@@ -413,7 +493,11 @@ public partial class MixKhronosData(
                 continue;
             }
 
-            proj = doc.ReplaceNameAndPath("FlagBits", "Flags").Project;
+            doc = await doc.PreserveSyntaxRootAsync(
+                async doc => doc.ReplaceNameAndPath("FlagBits", "Flags"),
+                ct
+            );
+            proj = doc.Project;
         }
 
         ctx.SourceProject = proj;
@@ -422,8 +506,6 @@ public partial class MixKhronosData(
     /// <inheritdoc />
     public Task<List<ResponseFile>> BeforeScrapeAsync(string key, List<ResponseFile> rsps)
     {
-        var job = Jobs[key];
-
         rsps = rsps.Select(rsp =>
                 rsp with
                 {
@@ -431,7 +513,7 @@ public partial class MixKhronosData(
                     {
                         RemappedNames = rsp
                             .GeneratorConfiguration.RemappedNames.Concat(
-                                job.AdditionalTypeRemappings
+                                Job.AdditionalTypeRemappings
                             )
                             .ToDictionary(),
                     },
@@ -442,22 +524,62 @@ public partial class MixKhronosData(
         return Task.FromResult(rsps);
     }
 
-    /// <param name="Name">The name of the group. This is the name used for the C# enum.</param>
-    /// <param name="NativeName">The native name of the group, if available. This is the name used for the [NativeName] attribute.</param>
-    /// <param name="Type"></param>
-    /// <param name="Enums"></param>
-    /// <param name="KnownBitmask"></param>
-    /// <param name="ExclusiveVendor"></param>
-    /// <param name="Namespace"></param>
-    internal record EnumGroup(
-        string Name,
-        string? NativeName,
-        string? Type,
-        List<VariableDeclaratorSyntax> Enums,
-        bool KnownBitmask,
-        string? ExclusiveVendor,
-        string? Namespace
-    );
+    internal record struct StructureTypeMember
+    {
+        public string Name;
+        public string Type;
+        public string Value;
+    }
+
+    /// <summary>
+    /// Contains information about a group of enums.
+    /// </summary>
+    /// <remarks>
+    /// There are two bitmask properties to better handle OpenGL-style enums.
+    /// Some enums are explicitly stated to be bitmasks while some have to be inferred.
+    /// </remarks>
+    internal record EnumGroup
+    {
+        /// <summary>
+        /// The name of the group. This is the name used for the C# enum.
+        /// </summary>
+        public required string Name { get; init; }
+
+        /// <summary>
+        /// The native name of the group. This is the name used for the [NativeName] attribute.
+        /// </summary>
+        public required string NativeName { get; init; }
+
+        /// <summary>
+        /// The base type of the group.
+        /// </summary>
+        public string? BaseType { get; init; }
+
+        /// <summary>
+        /// Members of this group extracted from other parts of the generated bindings.
+        /// </summary>
+        public List<VariableDeclaratorSyntax> Enums { get; init; } = [];
+
+        /// <summary>
+        /// Whether the group is explicitly known to be a bitmask, i.e., it is stated in the XML spec.
+        /// </summary>
+        public bool IsDefinitelyBitmask { get; init; }
+
+        /// <summary>
+        /// Whether the group is likely a bitmask based on heuristics.
+        /// </summary>
+        public bool IsMaybeBitmask { get; init; }
+
+        /// <summary>
+        /// The identified exclusive vendor for the group. Eg: NV.
+        /// </summary>
+        public string? ExclusiveVendor { get; init; }
+
+        /// <summary>
+        /// The namespace for the group. Eg: GL.
+        /// </summary>
+        public string? Namespace { get; init; }
+    }
 
     private record ProfileEvaluation(
         Version? StartVersion,
@@ -577,7 +699,8 @@ public partial class MixKhronosData(
                         )[0]
                 )
                 .ThenBy(x => x.Attribute("number")?.Value, VersionComparer.Instance)
-                .ToArray() ?? [];
+                .ToArray()
+            ?? [];
 
         // Record the variations declared within those elements (OpenGL only atm)
         var profileVariations = new Dictionary<string, HashSet<string>>();
@@ -651,7 +774,8 @@ public partial class MixKhronosData(
                     ?.Value.Split(
                         _listSeparators,
                         StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries
-                    ) ?? [];
+                    )
+                ?? [];
 
             // Evaluate all of the elements.
             for (var i = 0; i < allApis.Length; i++)
@@ -1124,7 +1248,8 @@ public partial class MixKhronosData(
                     ?.Value.Split(
                         _listSeparators,
                         StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries
-                    ) ?? [];
+                    )
+                ?? [];
 
             foreach (var supportedApi in supportedApis)
             {
@@ -1218,12 +1343,6 @@ public partial class MixKhronosData(
         Action<MethodDeclarationSyntax> next
     )
     {
-        if (ctx.JobKey is null)
-        {
-            next(current);
-            return;
-        }
-
         current.AttributeLists.GetNativeFunctionInfo(out _, out var entryPoint, out _);
         entryPoint ??= current.Identifier.ToString();
         foreach (var meth in TransformToConstants(current, ctx, entryPoint))
@@ -1239,8 +1358,6 @@ public partial class MixKhronosData(
         string entryPoint
     )
     {
-        Debug.Assert(ctx.JobKey is not null);
-
         // This will contain the changed parameters. Note that the changes from the previous passes (see below) are kept
         // in this list so that we don't create differences between fully grouped pointer overloads vs partially grouped
         // pointer overloads. In addition, we want to keep things like the Constant DSL type even if we're overloading
@@ -1259,7 +1376,7 @@ public partial class MixKhronosData(
             var newRet = GetTypeTransformation(
                 entryPoint,
                 ":return",
-                Jobs[ctx.JobKey],
+                Job,
                 ret,
                 pass,
                 ref anyNonTrivialParameters
@@ -1279,7 +1396,7 @@ public partial class MixKhronosData(
                     || GetTypeTransformation(
                         entryPoint,
                         param.Identifier.ToString(),
-                        Jobs[ctx.JobKey],
+                        Job,
                         param.Type,
                         pass,
                         ref anyNonTrivialParameters
@@ -1433,16 +1550,13 @@ public partial class MixKhronosData(
 
     /// <inheritdoc />
     public bool TryGetChildSymbolMetadata(
-        string? jobKey,
         string nativeName,
         string childNativeName,
         [NotNullWhen(true)] out SymbolConstraints? metadata
     )
     {
         if (
-            jobKey is not null
-            && Jobs[jobKey]
-                .Annotations.TryGetValue((nativeName, childNativeName), out var annotation)
+            Job.Annotations.TryGetValue((nativeName, childNativeName), out var annotation)
             && annotation.Usage is not null
         )
         {
@@ -1456,30 +1570,24 @@ public partial class MixKhronosData(
 
     /// <inheritdoc />
     public bool TryGetChildSymbolMetadata(
-        string? jobKey,
         string nativeName,
         string childNativeName,
         [NotNullWhen(true)] out IEnumerable<SupportedApiProfileAttribute>? metadata
-    ) => TryGetSymbolMetadata(jobKey, childNativeName, out metadata);
+    ) => TryGetSymbolMetadata(childNativeName, out metadata);
 
     /// <inheritdoc />
     public bool TryGetSymbolMetadata(
-        string? jobKey,
         string nativeName,
         [NotNullWhen(true)] out IEnumerable<SupportedApiProfileAttribute>? metadata
     )
     {
-        if (
-            jobKey is null
-            || !Jobs.TryGetValue(jobKey, out var job)
-            || job.SupportedApiProfiles is null
-        )
+        if (Job.SupportedApiProfiles is null)
         {
             metadata = null;
             return false;
         }
 
-        if (!job.SupportedApiProfiles.TryGetValue(nativeName, out var mdList))
+        if (!Job.SupportedApiProfiles.TryGetValue(nativeName, out var mdList))
         {
             metadata = null;
             return false;
@@ -1490,29 +1598,60 @@ public partial class MixKhronosData(
     }
 
     /// <summary>
-    /// This regex matches against known OpenGL function endings, picking them out from function names.
+    /// This regex matches against known OpenGL function data type suffixes.
     /// It is comprised of two parts - the main matching set (here, the main capturing group), and a negative
     /// lookbehind workaround for difficult-to-match names. The primary set matches the actual function ending,
     /// while the lookbehind asserts that the ending match will not overreach into the end of a word.
     /// </summary>
     // NOTE: LET THIS BE A LESSON! Do NOT add x (fixed) here, these will frequently conflict with integer overloads.
     [GeneratedRegex("(?<!xe)([fdh]v?|u?[isb](64)?v?|v|i_v|fi|hi)$")]
-    private static partial Regex EndingsToTrim();
+    private static partial Regex FunctionDataTypesToIdentify();
 
     /// <summary>
-    /// This regex acts like a whitelist for endings that could have been matched in some way by the main
-    /// expression, but should be exempt from trimming altogether.
+    /// This regex is used by <see cref="CanIdentifySuffix"/> to identify cases where suffix identification
+    /// might have identified more than it should have.
     /// </summary>
-    // Rewindv is to prevent Rewindv from being trimmed as Rewin
-    // TODO: Consider replacing this with something that prevents a list of words from being trimmed into instead of not being trimmed at all
+    /// <remarks>
+    /// This is configured to return rightmost matches first because we only care about the last match.
+    /// </remarks>
     [GeneratedRegex(
-        "(sh|ib|[tdrey]s|(?<![A-Z])[eE]n[vd]|bled|Attrib|Access|Boolean|Coord|Depth|Feedbacks|Finish|Flag|"
+        // Note: This first line has the end specifier ($)
+        "((sh|ib|[tdrey]s|(?<![A-Z])[eE]n[vd]|bled)$)|"
+            // The rest are words that we don't want to accidentally identify into
+            + "(Attrib|Access|Boolean|Coord|Depth|Feedbacks|Finish|Flag|"
             + "Groups|IDs|Indexed|Instanced|Pixels|Queries|Status|Tess|Through|Uniforms|Varyings|Weight|Width|Bias|Id|"
             + "Fixed|Pass|Address|Configs|Thread|Subpass|Deferred|Extended|Affix|Annex|Box|Aux|Ex|Index|Vertex|Path|"
             + "Arch|Arith|Afresh|Both|High|Math|Mesh|Sinh|Bench|Brush|Bunch|Crash|Flush|Depth|Latch|Morph|Pinch|"
-            + "Pitch|Stretch|Smooth|Matrix|Radix|Sound|Supported|Rewind|Rewindv)$"
+            + "Pitch|Stretch|Smooth|Matrix|Radix|Sound|Supported|Rewind|"
+            // CONTEXT is often incorrectly identified as CONT + EXT, where EXT is a vendor suffix
+            + "context|Context|CONTEXT)",
+        RegexOptions.RightToLeft
     )]
-    private static partial Regex EndingsNotToTrim();
+    private static partial Regex EndingsToNotIdentifyInto();
+
+    /// <summary>
+    /// Returns whether the identified suffix can be identified by
+    /// checking against the <see cref="EndingsToNotIdentifyInto"/> regex.
+    /// </summary>
+    /// <remarks>
+    /// This is currently used when identifying function data types and vendor suffixes.
+    /// </remarks>
+    private static bool CanIdentifySuffix(string name, int identifiedSuffixLength)
+    {
+        var match = EndingsToNotIdentifyInto().Match(name);
+        if (!match.Success)
+        {
+            return true;
+        }
+
+        // End of matched region must be before the suffix
+        if (match.Index + match.Length <= name.Length - identifiedSuffixLength)
+        {
+            return true;
+        }
+
+        return false;
+    }
 
     /// <summary>
     /// This rewriter focuses on adding missing enums.
@@ -1527,12 +1666,12 @@ public partial class MixKhronosData(
     private class RewriterPhase1(JobData job, ILogger logger) : CSharpSyntaxRewriter
     {
         /// <summary>
-        /// Tracks enum groups that already exist in the project, prior to the generation of missing enums.
+        /// Tracks enum groups that already exist in the project by their native name, prior to the generation of missing enums.
         /// </summary>
         public HashSet<string> AlreadyPresentGroups { get; } = [];
 
         /// <summary>
-        /// Tracks enums that exist in the project.
+        /// Tracks enums that exist in the project by their native name.
         /// Note that this includes any enum, including enums not present in <see cref="MixKhronosData.JobData.Groups"/>.
         /// </summary>
         public HashSet<string> AllKnownEnums { get; } = [];
@@ -1542,33 +1681,32 @@ public partial class MixKhronosData(
             var results = new List<(string FilePath, SyntaxNode Node)>();
 
             // Generate initial syntax trees
-            foreach (var (groupName, groupInfo) in job.Groups)
+            foreach (var group in job.Groups.Values)
             {
-                if (!AlreadyPresentGroups.Contains(groupName))
+                if (!AlreadyPresentGroups.Contains(group.NativeName))
                 {
-                    var baseType = groupInfo.Type ?? groupName;
+                    var baseType = group.BaseType ?? group.NativeName;
                     while (job.TypeMap.TryGetValue(baseType, out var ty))
                     {
                         baseType = ty;
                     }
 
-                    if (baseType == groupName)
+                    if (baseType == group.NativeName)
                     {
                         logger?.LogError(
                             "Enum \"{}\" has no base type. Please add TypeMap entry to the configuration. "
                                 + "This enum group will be skipped.",
-                            groupName
+                            group.NativeName
                         );
                         continue;
                     }
 
-                    var ns = groupInfo
+                    var ns = group
                         .Enums.Select(x => x.NamespaceFromSyntaxNode())
                         .Distinct()
                         .Select((x, i) => (x, i))
                         .LastOrDefault()
-                        is
-                        (var n, 0)
+                        is (var n, 0)
                         ? n
                         : null;
 
@@ -1578,27 +1716,23 @@ public partial class MixKhronosData(
                         logger?.LogError(
                             "Enum \"{}\" has no namespace. Please add Namespace to the configuration. "
                                 + "This enum group will be skipped.",
-                            groupName
+                            group.NativeName
                         );
                         continue;
                     }
 
-                    AllKnownEnums.Add(groupName);
+                    AllKnownEnums.Add(group.NativeName);
 
                     var attributes = SingletonList(
                         AttributeList([Attribute(IdentifierName("Transformed"))])
                     );
-
-                    if (groupInfo.NativeName != null)
-                    {
-                        attributes = attributes.WithNativeName(groupInfo.NativeName);
-                    }
+                    attributes = attributes.WithNativeName(group.NativeName);
 
                     var baseTypeSyntax = ParseTypeName(baseType);
 
                     results.Add(
                         (
-                            $"Enums/{groupName}.gen.cs",
+                            $"Enums/{group.Name}.gen.cs",
                             CompilationUnit()
                                 .WithMembers(
                                     SingletonList<MemberDeclarationSyntax>(
@@ -1607,7 +1741,7 @@ public partial class MixKhronosData(
                                             )
                                             .WithMembers(
                                                 SingletonList<MemberDeclarationSyntax>(
-                                                    EnumDeclaration(groupName)
+                                                    EnumDeclaration(group.Name)
                                                         .WithModifiers(
                                                             TokenList(
                                                                 Token(SyntaxKind.PublicKeyword)
@@ -1615,13 +1749,13 @@ public partial class MixKhronosData(
                                                         )
                                                         .WithAttributeLists(attributes)
                                                         .WithBaseList(
-                                                            BaseList(
-                                                                [SimpleBaseType(baseTypeSyntax)]
-                                                            )
+                                                            BaseList([
+                                                                SimpleBaseType(baseTypeSyntax),
+                                                            ])
                                                         )
                                                         .WithMembers(
                                                             SeparatedList(
-                                                                groupInfo.Enums.Select(x =>
+                                                                group.Enums.Select(x =>
                                                                     EnumMemberDeclaration(
                                                                             x.Identifier.ToString()
                                                                         )
@@ -1665,21 +1799,26 @@ public partial class MixKhronosData(
 
         public override SyntaxNode? VisitEnumDeclaration(EnumDeclarationSyntax node)
         {
+            var nativeName = node
+                .AttributeLists.GetNativeNameOrDefault(node.Identifier)
+                .Replace("FlagBits", "Flags");
+
+            var managedName = node.Identifier.Text.Replace("FlagBits", "Flags");
+
             // Track which enums already exist
-            var identifier = node.Identifier.ToString();
-            identifier = identifier.Replace("FlagBits", "Flags");
-
-            AllKnownEnums.Add(identifier);
-
+            AllKnownEnums.Add(nativeName);
             if (
-                job.Groups.TryGetValue(identifier, out _)
+                job.Groups.TryGetValue(nativeName, out _)
                 && !node.Ancestors().OfType<BaseTypeDeclarationSyntax>().Any()
             )
             {
-                AlreadyPresentGroups.Add(identifier);
+                AlreadyPresentGroups.Add(nativeName);
             }
 
-            return base.VisitEnumDeclaration(node.WithIdentifier(Identifier(identifier)));
+            return base.VisitEnumDeclaration(
+                node.WithIdentifier(Identifier(managedName))
+                    .WithAttributeLists(node.AttributeLists.WithNativeName(nativeName))
+            );
         }
 
         public override SyntaxNode? VisitFieldDeclaration(FieldDeclarationSyntax node)
@@ -1693,7 +1832,12 @@ public partial class MixKhronosData(
                 return base.VisitFieldDeclaration(node);
             }
 
-            if (node.AttributeLists.TryParseNativeTypeName(out var info) && info.IsConst)
+            if (
+                node.Declaration.Type is PredefinedTypeSyntax predefined
+                && predefined.Keyword.Kind().IsEnumBaseType()
+                && node.AttributeLists.TryParseNativeTypeName(out var info)
+                && info.IsConst
+            )
             {
                 var name = info.Name.Replace("FlagBits", "Flags");
                 if (info.IsDefine)
@@ -1747,28 +1891,25 @@ public partial class MixKhronosData(
 
         public override SyntaxNode? VisitEnumDeclaration(EnumDeclarationSyntax node)
         {
-            var identifier = node.Identifier.ToString();
+            var nativeName = node.AttributeLists.GetNativeNameOrDefault(node.Identifier);
 
             if (node.Members.Any(m => job.DeprecatedAliases.Contains(m.Identifier.ValueText)))
             {
                 // Remove deprecated aliases
-                node = node.WithMembers(
-                    [
-                        .. node.Members.Where(m =>
-                            !job.DeprecatedAliases.Contains(m.Identifier.ValueText)
-                        ),
-                    ]
-                );
+                node = node.WithMembers([
+                    .. node.Members.Where(m =>
+                        !job.DeprecatedAliases.Contains(m.Identifier.ValueText)
+                    ),
+                ]);
             }
 
-            if (job.Groups.TryGetValue(identifier, out var group) && group.KnownBitmask)
+            if (
+                job.Groups.TryGetValue(nativeName, out var group)
+                && (group.IsDefinitelyBitmask || group.IsMaybeBitmask)
+            )
             {
                 // Add [Flags] attribute
-                var flagsAttribute = AttributeList(
-                    SingletonSeparatedList(Attribute(IdentifierName("Flags")))
-                );
-
-                node = node.WithAttributeLists(node.AttributeLists.Add(flagsAttribute));
+                node = node.WithAttributeLists(node.AttributeLists.WithFlags());
             }
 
             return base.VisitEnumDeclaration(node);
@@ -1784,13 +1925,11 @@ public partial class MixKhronosData(
             {
                 // Remove deprecated aliases
                 node = node.WithDeclaration(
-                    node.Declaration.WithVariables(
-                        [
-                            .. node.Declaration.Variables.Where(v =>
-                                !job.DeprecatedAliases.Contains(v.Identifier.ValueText)
-                            ),
-                        ]
-                    )
+                    node.Declaration.WithVariables([
+                        .. node.Declaration.Variables.Where(v =>
+                            !job.DeprecatedAliases.Contains(v.Identifier.ValueText)
+                        ),
+                    ])
                 );
 
                 if (node.Declaration.Variables.Count == 0)
@@ -1868,10 +2007,11 @@ public partial class MixKhronosData(
     /// <summary>
     /// This rewriter identifies and extracts vendor extension suffixes into [NameSuffix] attributes.
     /// </summary>
-    /// <remarks>
-    /// Yes, this is a 3rd rewriter.
-    /// </remarks>
-    private class RewriterPhase3(JobData job, Configuration config) : CSharpSyntaxRewriter
+    private class RewriterPhase3(
+        JobData job,
+        Configuration config,
+        StringComparison vendorSuffixComparison
+    ) : CSharpSyntaxRewriter
     {
         private SyntaxList<AttributeListSyntax> ProcessAndGetNewAttributes(
             SyntaxList<AttributeListSyntax> attributeLists,
@@ -1880,9 +2020,8 @@ public partial class MixKhronosData(
             MethodDeclarationSyntax? methodDeclaration = null
         )
         {
-            // Get the name of the identifier, preferring the native one if available
             // This name will be modified by the code below as different suffixes are identified
-            var trimmedName = attributeLists.GetNativeNameOrDefault(identifier);
+            var trimmedName = identifier.ToString();
 
             if (trimHandleSuffix)
             {
@@ -1891,7 +2030,12 @@ public partial class MixKhronosData(
                 {
                     trimmedName = trimmedName[..^handleSuffix.Length];
                     attributeLists = attributeLists
-                        .AddNameSuffix("KhronosHandleType", handleSuffix, true)
+                        .AddNameAffix(
+                            NameAffixType.Suffix,
+                            NameAffixes.KhronosHandleType,
+                            handleSuffix,
+                            true
+                        )
                         .WithNativeName(trimmedName);
                 }
             }
@@ -1901,10 +2045,18 @@ public partial class MixKhronosData(
                 // Try to identify vendor suffixes
                 foreach (var vendor in job.Vendors)
                 {
-                    if (trimmedName.EndsWith(vendor))
+                    if (
+                        trimmedName.EndsWith(vendor, vendorSuffixComparison)
+                        && CanIdentifySuffix(trimmedName, vendor.Length)
+                    )
                     {
-                        attributeLists = attributeLists.AddNameSuffix("KhronosVendor", vendor);
-                        trimmedName = trimmedName[..^vendor.Length];
+                        var identifiedSuffix = trimmedName[^vendor.Length..];
+                        attributeLists = attributeLists.AddNameAffix(
+                            NameAffixType.Suffix,
+                            NameAffixes.KhronosVendor,
+                            identifiedSuffix
+                        );
+                        trimmedName = trimmedName[..^identifiedSuffix.Length];
 
                         break;
                     }
@@ -1919,36 +2071,39 @@ public partial class MixKhronosData(
                 // Try to identify non-vendor suffixes
                 foreach (var suffix in config.NonVendorSuffixes)
                 {
-                    if (trimmedName.EndsWith(suffix))
+                    if (
+                        trimmedName.EndsWith(suffix)
+                        && CanIdentifySuffix(trimmedName, suffix.Length)
+                    )
                     {
-                        attributeLists = attributeLists.AddNameSuffix(
-                            "KhronosNonVendor",
-                            suffix,
+                        var identifiedSuffix = trimmedName[^suffix.Length..];
+                        attributeLists = attributeLists.AddNameAffix(
+                            NameAffixType.Suffix,
+                            NameAffixes.KhronosNonVendor,
+                            identifiedSuffix,
                             true
                         );
-                        trimmedName = trimmedName[..^suffix.Length];
+                        trimmedName = trimmedName[..^identifiedSuffix.Length];
 
                         break;
                     }
                 }
 
                 // Try to identify data type suffixes
-                if (config.IdentifyFunctionDataTypes)
+                if (
+                    config.IdentifyFunctionDataTypes
+                    && FunctionDataTypesToIdentify().Match(trimmedName) is { Success: true } match
+                    && CanIdentifySuffix(trimmedName, match.Length)
+                )
                 {
-                    if (
-                        EndingsToTrim().Match(trimmedName) is { Success: true } match // Check if we end in a data type suffix
-                        && !EndingsNotToTrim().IsMatch(trimmedName)
-                    ) // Check if the ending is excluded
-                    {
-                        var dataTypeSuffix = trimmedName[match.Index..];
-                        trimmedName = trimmedName[..match.Index];
-
-                        attributeLists = attributeLists.AddNameSuffix(
-                            "KhronosFunctionDataType",
-                            dataTypeSuffix,
-                            true
-                        );
-                    }
+                    var identifiedSuffix = trimmedName[match.Index..];
+                    attributeLists = attributeLists.AddNameAffix(
+                        NameAffixType.Suffix,
+                        NameAffixes.KhronosFunctionDataType,
+                        identifiedSuffix,
+                        true
+                    );
+                    trimmedName = trimmedName[..^identifiedSuffix.Length];
                 }
             }
 
@@ -1986,19 +2141,27 @@ public partial class MixKhronosData(
         // Trimming is done by PrettifyNames, if PrettifyNames is configured to do so
         public override SyntaxNode VisitEnumDeclaration(EnumDeclarationSyntax node)
         {
-            var typeName = node.AttributeLists.GetNativeNameOrDefault(node.Identifier);
-            var groupInfo = job.Groups.GetValueOrDefault(typeName);
+            var nativeTypeName = node.AttributeLists.GetNativeNameOrDefault(node.Identifier);
+            var managedTypeName = node.Identifier.Text;
 
-            var typeVendor = job.Vendors.FirstOrDefault(typeName.EndsWith);
+            var groupInfo = job.Groups.GetValueOrDefault(nativeTypeName);
+
+            var typeVendor = job.Vendors.FirstOrDefault(s =>
+                managedTypeName.EndsWith(s, vendorSuffixComparison)
+            );
             var hasTypeSuffix = typeVendor != null;
-            var vendorAffixType = "KhronosVendor";
+            var vendorAffixType = NameAffixes.KhronosVendor;
 
             // Identify the namespace enum
             // Eg: GLEnum, ALEnum
-            if (groupInfo?.Namespace != null && typeName == $"{groupInfo.Namespace}Enum")
+            if (groupInfo?.Namespace != null && nativeTypeName == $"{groupInfo.Namespace}enum")
             {
                 node = node.WithAttributeLists(
-                    node.AttributeLists.AddNamePrefix("KhronosNamespaceEnum", groupInfo.Namespace)
+                    node.AttributeLists.AddNameAffix(
+                        NameAffixType.Prefix,
+                        NameAffixes.KhronosNamespaceEnum,
+                        groupInfo.Namespace
+                    )
                 );
             }
 
@@ -2006,7 +2169,10 @@ public partial class MixKhronosData(
             var exclusiveVendor = groupInfo?.ExclusiveVendor ?? typeVendor;
             if (
                 exclusiveVendor == null
-                || !node.Members.All(member => member.Identifier.Text.EndsWith(exclusiveVendor))
+                || !node.Members.All(member =>
+                    member.Identifier.Text.EndsWith(exclusiveVendor, vendorSuffixComparison)
+                    && CanIdentifySuffix(member.Identifier.Text, exclusiveVendor.Length)
+                )
             )
             {
                 // Not all enum members share the exclusive vendor
@@ -2023,7 +2189,8 @@ public partial class MixKhronosData(
                 // Trimming both would cause conflicts.
                 // Trimming one but not the other would imply one is core and the other is not.
                 var hasMultipleVersions =
-                    job.Groups.Count(x => x.Key.StartsWith(typeName[..^typeVendor.Length])) > 1;
+                    job.Groups.Count(x => x.Key.StartsWith(nativeTypeName[..^typeVendor.Length]))
+                    > 1;
                 var isSafeToTrimType = !hasMultipleVersions;
 
                 // Identify the affix for trimming if the type vendor suffix does not match the identified exclusive vendor suffix
@@ -2031,7 +2198,7 @@ public partial class MixKhronosData(
                 if (isVendorMismatch && isSafeToTrimType)
                 {
                     // Identify the affix as a non exclusive vendor since it isn't actually exclusive
-                    vendorAffixType = "KhronosNonExclusiveVendor";
+                    vendorAffixType = NameAffixes.KhronosNonExclusiveVendor;
 
                     // Assume that non exclusive vendor suffixes are trimmed
                     hasTypeSuffix = false;
@@ -2042,20 +2209,23 @@ public partial class MixKhronosData(
             {
                 // Mark the type vendor suffix as identified
                 node = node.WithAttributeLists(
-                    node.AttributeLists.AddNameSuffix(vendorAffixType, typeVendor, true)
+                    node.AttributeLists.AddNameAffix(
+                        NameAffixType.Suffix,
+                        vendorAffixType,
+                        managedTypeName[^typeVendor.Length..],
+                        true
+                    )
                 );
             }
 
             // Check if the enum contains unsuffixed members
             var containsUnsuffixedMembers = node.Members.Any(member =>
             {
-                var memberName = member.AttributeLists.GetNativeNameOrDefault(member.Identifier);
-                if (job.Vendors.FirstOrDefault(memberName.EndsWith) == null)
-                {
-                    return true;
-                }
-
-                return false;
+                var memberName = member.Identifier.Text;
+                return !job.Vendors.Any(vendor =>
+                    memberName.EndsWith(vendor, vendorSuffixComparison)
+                    && CanIdentifySuffix(memberName, vendor.Length)
+                );
             });
 
             // We should not identify member suffixes for trimming if the enum type already contains unsuffixed members
@@ -2077,37 +2247,37 @@ public partial class MixKhronosData(
                 && canTrimImpliedVendors
             )
             {
-                node = node.WithMembers(
-                    [
-                        .. node.Members.Select(member =>
-                        {
-                            if (
-                                member
-                                    .AttributeLists.GetNativeNameOrDefault(member.Identifier)
-                                    .EndsWith(typeVendor)
-                            )
-                            {
-                                // Identify for trimming
-                                return member.WithAttributeLists(
-                                    member.AttributeLists.AddNameSuffix(
-                                        "KhronosImpliedVendor",
-                                        typeVendor,
-                                        true
-                                    )
-                                );
-                            }
+                node = node.WithMembers([
+                    .. node.Members.Select(member =>
+                    {
+                        var memberName = member.Identifier.Text;
 
-                            // Default behavior - Identify, but not for trimming
+                        if (
+                            memberName.EndsWith(typeVendor, vendorSuffixComparison)
+                            && CanIdentifySuffix(memberName, typeVendor.Length)
+                        )
+                        {
+                            // Identify for trimming
                             return member.WithAttributeLists(
-                                ProcessAndGetNewAttributes(
-                                    member.AttributeLists,
-                                    member.Identifier,
-                                    false
+                                member.AttributeLists.AddNameAffix(
+                                    NameAffixType.Suffix,
+                                    NameAffixes.KhronosImpliedVendor,
+                                    member.Identifier.Text[^typeVendor.Length..],
+                                    true
                                 )
                             );
-                        }),
-                    ]
-                );
+                        }
+
+                        // Default behavior - Identify, but not for trimming
+                        return member.WithAttributeLists(
+                            ProcessAndGetNewAttributes(
+                                member.AttributeLists,
+                                member.Identifier,
+                                false
+                            )
+                        );
+                    }),
+                ]);
             }
             else
             {
@@ -2136,50 +2306,173 @@ public partial class MixKhronosData(
             );
     }
 
+    /// <summary>
+    /// This rewriter adds default field values for structure type members.
+    /// </summary>
+    private class RewriterPhase4(JobData job) : CSharpSyntaxRewriter
+    {
+        public override SyntaxNode VisitStructDeclaration(StructDeclarationSyntax node)
+        {
+            var structNativeName = node.AttributeLists.GetNativeNameOrDefault(node.Identifier);
+            if (
+                !job.StructureTypeMembers.TryGetValue(structNativeName, out var structureTypeMember)
+            )
+            {
+                return node;
+            }
+
+            // Structs need to have a constructor if we use field initializers
+            var hasConstructor = false;
+            var initializerAdded = false;
+            var members = new List<MemberDeclarationSyntax>();
+            foreach (var memberNode in node.Members)
+            {
+                hasConstructor |= memberNode is ConstructorDeclarationSyntax;
+                if (memberNode is not FieldDeclarationSyntax memberFieldNode)
+                {
+                    members.Add(memberNode);
+                    continue;
+                }
+
+                var memberNativeName = memberFieldNode.AttributeLists.GetNativeNameOrDefault(
+                    memberFieldNode.Declaration.Variables.First().Identifier
+                );
+
+                if (memberNativeName != structureTypeMember.Name)
+                {
+                    members.Add(memberNode);
+                    continue;
+                }
+
+                // Don't replace the default value if one is already provided
+                if (memberFieldNode.Declaration.Variables.First().Initializer != null)
+                {
+                    return node;
+                }
+
+                var initializer = EqualsValueClause(
+                    MemberAccessExpression(
+                        SyntaxKind.SimpleMemberAccessExpression,
+                        IdentifierName(structureTypeMember.Type),
+                        IdentifierName(structureTypeMember.Value)
+                    )
+                );
+
+                initializerAdded = true;
+                members.Add(
+                    memberFieldNode.WithDeclaration(
+                        memberFieldNode.Declaration.WithVariables([
+                            .. memberFieldNode.Declaration.Variables.Select(variable =>
+                                variable.WithInitializer(initializer)
+                            ),
+                        ])
+                    )
+                );
+            }
+
+            if (initializerAdded && !hasConstructor)
+            {
+                members.Add(
+                    ConstructorDeclaration(node.Identifier)
+                        .WithModifiers(TokenList(Token(SyntaxKind.PublicKeyword)))
+                        .WithBody(Block())
+                );
+            }
+
+            node = node.WithMembers([.. members]);
+
+            return node;
+        }
+    }
+
     [SuppressMessage("ReSharper", "MoveLocalFunctionAfterJumpStatement")]
     internal void ReadGroups(XDocument doc, JobData data, HashSet<string> vendors)
     {
+        // For reference:
+        // Khronos XMLs specify enums in the following format
+        // <registry> - Top level element.
+        //   <enums> - Main enum group.
+        //     <enum> - Enum member.
+        //
+        // Each API has slight variations in how the XML is structured.
+        //
+        // Main enum group:
+        // Either has the "group" and "namespace" properties (OpenGL-style).
+        // Or has the "name" property.
+        //
+        // Enum member:
+        // The "group" property specifies a list of additional OpenGL-style groups the enum member belongs to.
+
         // Designed to be compatible with OpenGL, EGL, WGL, GLX, and OpenCL.
-        // This will work for Vulkan as well, but for Vulkan the enums are actually "typedef enum"s in the headers and
-        // therefore the result of this function will go mostly ignored.
+        // This will work for Vulkan as well, but for Vulkan the enums are actually "typedef enum"s in the headers.
+        // This means that for Vulkan, this means that instead of using this information to directly generate the enums
+        // this information will mostly be used to enhance the enums scraped from the headers (eg: native name and bitmask information).
         var anyNamespaced =
             doc.Element("registry")?.Elements("enums").Attributes("namespace").Any() ?? false;
-        var anyGLStyleGroups =
-            doc.Element("registry")?.Elements("enums").Elements("enum").Attributes("group").Any()
-            ?? false;
-        var likelyOpenCL = false; // OpenCL specific
+        var isLikelyOpenCL = false; // OpenCL specific
         var topLevelIntentionalExclusions = new HashSet<string>(); // OpenCL specific
+
+        // Parse enum groups
         foreach (var block in doc.Element("registry")?.Elements("enums") ?? [])
         {
             // Is it a bitmask?
             var isBitmask = block.Attribute("type")?.Value == "bitmask";
 
             // OpenGL/EGL/WGL/GLX namespace
-            var enumNamespace = block.Attribute("namespace")?.Value;
-            var groupName =
-                enumNamespace is not null && !enumNamespace.All(char.IsUpper)
-                    ? enumNamespace
-                    : null;
+            var groupName = block.Attribute("group")?.Value;
             var nativeName = groupName;
+            var enumNamespace = block.Attribute("namespace")?.Value;
+            var baseType = enumNamespace != null ? $"{enumNamespace}enum" : null;
 
-            // Create an ungrouped group as well i.e. GLEnum, WGLEnum, etc
-            if (enumNamespace is not null)
+            string? namespaceGroupName = null;
+            string? namespaceGroupNativeName = null;
+            if (enumNamespace != null)
             {
-                groupName ??= $"{enumNamespace}Enum";
-                nativeName ??= enumNamespace;
+                if (!enumNamespace.All(char.IsUpper))
+                {
+                    // Use the namespace name directly if it is not all uppercase
+                    // Eg: WGLLayerPlaneMask
+                    namespaceGroupName = enumNamespace;
+                    namespaceGroupNativeName = enumNamespace;
+                }
+                else
+                {
+                    // Otherwise, suffix the name with -Enum
+                    // Eg: GLEnum, ALEnum, WGLEnum
+                    namespaceGroupName = $"{enumNamespace}Enum";
+                    namespaceGroupNativeName = $"{enumNamespace}enum";
+                }
             }
 
-            // OpenCL enum name
+            // Create a group for the namespace as well i.e. GLEnum, WGLEnum, etc
+            if (
+                namespaceGroupName != null
+                && namespaceGroupNativeName != null
+                && !data.Groups.ContainsKey(namespaceGroupNativeName)
+            )
+            {
+                data.Groups[namespaceGroupNativeName] = new EnumGroup()
+                {
+                    Name = namespaceGroupName,
+                    NativeName = namespaceGroupNativeName,
+                    BaseType = baseType,
+                    Namespace = enumNamespace,
+                };
+            }
+
+            // Vulkan/OpenXR/OpenCL enum name
             if (!anyNamespaced)
             {
                 groupName ??= block.Attribute("name")?.Value;
             }
 
             // Vulkan/OpenXR enum name
-            nativeName ??= groupName;
             groupName = groupName?.Replace("FlagBits", "Flags");
+            nativeName ??= groupName;
 
-            // Skip Vulkan API Constants since it is not an enum
+            // Skip constants since these aren't enums
+            // This was originally added to handle Vulkan's "API Constants" block
+            // Apparently OpenXR does not use any special annotation, so this misses that
             if (block.Attribute("type")?.Value == "constants")
             {
                 continue;
@@ -2191,7 +2484,9 @@ public partial class MixKhronosData(
             // skip over the block. We continue on in the top-level case to permanently prevent any group operations
             // from occurring on the top-level intentional exclusions because they're special numbers/constants.
             var topLevelIntentionalExclusion =
-                groupName is not null && IsIntentionalExclusion(groupName);
+                groupName != null
+                && namespaceGroupNativeName == null
+                && IsIntentionalExclusion(groupName);
             static bool IsIntentionalExclusion(string groupName) =>
                 groupName.StartsWith("Constants") // these are constants
                 || groupName is "MiscNumbers" or "SpecialNumbers";
@@ -2204,29 +2499,59 @@ public partial class MixKhronosData(
             // https://github.com/dotnet/Silk.NET/blob/d8919600/src/Core/Silk.NET.BuildTools/Converters/Readers/OpenCLReader.cs#L855-L870
             if (!anyNamespaced && groupName is not null && !topLevelIntentionalExclusion)
             {
-                FixupGroupNameForOpenCL(ref groupName, ref likelyOpenCL, ref isBitmask);
+                FixupGroupNameForOpenCL(
+                    ref groupName,
+                    ref nativeName,
+                    ref isLikelyOpenCL,
+                    ref isBitmask
+                );
             }
 
-            // Mark the enums
-            foreach (var @enum in block.Elements("enum"))
+            // Initialize the group before enum members are parsed below
+            // This ensures 3 things:
+            // 1. The native name is correct
+            // 2. Whether the enum is a bitmask is correct
+            // 3. Empty groups are recorded properly
+            nativeName ??= groupName;
+            if (groupName != null && nativeName != null && !IsUngroupable(nativeName))
             {
-                var enumName =
-                    @enum.Attribute("name")?.Value
+                data.Groups[nativeName] = data.Groups.TryGetValue(nativeName, out var group)
+                    ? group with
+                    {
+                        IsDefinitelyBitmask = isBitmask,
+                    }
+                    : new EnumGroup()
+                    {
+                        Name = groupName,
+                        NativeName = nativeName,
+                        BaseType = baseType,
+
+                        IsDefinitelyBitmask = isBitmask,
+                        ExclusiveVendor = VendorFromEnumName(groupName, vendors),
+                        Namespace = enumNamespace,
+                    };
+            }
+
+            // Parse enum members
+            foreach (var member in block.Elements("enum"))
+            {
+                var memberName =
+                    member.Attribute("name")?.Value
                     ?? throw new InvalidDataException("Expected \"name\" attribute on <enum>.");
                 if (topLevelIntentionalExclusion)
                 {
-                    topLevelIntentionalExclusions.Add(enumName);
+                    topLevelIntentionalExclusions.Add(memberName);
                     continue;
                 }
 
                 // Get the group hash set for this enum.
-                if (!data.EnumsToGroups.TryGetValue(enumName, out var enumToGroups))
+                if (!data.EnumsToGroups.TryGetValue(memberName, out var enumToGroups))
                 {
-                    data.EnumsToGroups[enumName] = enumToGroups = [];
+                    data.EnumsToGroups[memberName] = enumToGroups = [];
                 }
 
-                // OpenGL-style groups
-                var glGroups = @enum
+                // Parse OpenGL-style groups
+                var additionalGroups = member
                     .Attribute("group")
                     ?.Value.Split(
                         _listSeparators,
@@ -2234,65 +2559,63 @@ public partial class MixKhronosData(
                     );
 
                 // Get the vendor (if the enum name ends with a vendor that is).
-                var thisVendor = VendorFromString(enumName, vendors);
+                var memberVendor = VendorFromEnumName(memberName, vendors);
 
-                foreach (
-                    var group in (groupName is null ? Enumerable.Empty<string>() : [groupName])
-                        .Concat(glGroups ?? [])
-                        .Concat(block.Attribute("group")?.Value is { Length: > 0 } g ? [g] : [])
-                        .Distinct()
-                )
+                // Add the enum member to the namespace enum, the main enum group, and its additional OpenGL-style groups
+                var memberGroupNames = new HashSet<string>();
+                if (namespaceGroupNativeName != null)
                 {
-                    if (IsUngroupable(group))
+                    memberGroupNames.Add(namespaceGroupNativeName);
+                }
+
+                if (groupName != null)
+                {
+                    memberGroupNames.Add(nativeName ?? groupName);
+                }
+
+                if (additionalGroups != null)
+                {
+                    memberGroupNames.UnionWith(additionalGroups);
+                }
+
+                foreach (var memberGroupName in memberGroupNames)
+                {
+                    if (IsUngroupable(memberGroupName))
                     {
                         continue;
                     }
 
                     // Update the group info.
-                    data.Groups[group] = data.Groups.TryGetValue(group, out var groupInfo)
-                        ? groupInfo with
+                    data.Groups[memberGroupName] = data.Groups.TryGetValue(
+                        memberGroupName,
+                        out var memberGroup
+                    )
+                        ? memberGroup with
                         {
-                            KnownBitmask = isBitmask && groupInfo.KnownBitmask,
+                            IsMaybeBitmask = isBitmask && memberGroup.IsMaybeBitmask,
                             ExclusiveVendor =
-                                thisVendor is not null && groupInfo.ExclusiveVendor == thisVendor
-                                    ? thisVendor
+                                memberVendor is not null
+                                && memberGroup.ExclusiveVendor == memberVendor
+                                    ? memberVendor
                                     : null,
                             Namespace =
-                                enumNamespace is not null && groupInfo.Namespace == enumNamespace
+                                enumNamespace is not null && memberGroup.Namespace == enumNamespace
                                     ? enumNamespace
                                     : null,
                         }
-                        : new EnumGroup(
-                            group,
-                            group,
-                            anyGLStyleGroups ? "GLenum" : null,
-                            [],
-                            isBitmask,
-                            thisVendor,
-                            enumNamespace
-                        );
+                        : new EnumGroup()
+                        {
+                            Name = memberGroupName,
+                            NativeName = memberGroupName,
+                            BaseType = baseType,
+                            IsMaybeBitmask = isBitmask,
+                            ExclusiveVendor = memberVendor,
+                            Namespace = enumNamespace,
+                        };
 
                     // Mark this enum.
-                    enumToGroups.Add(group);
+                    enumToGroups.Add(memberGroupName);
                 }
-            }
-
-            // Some enum groups don't have members, meaning that the code above won't catch them
-            if (
-                groupName != null
-                && !IsUngroupable(groupName)
-                && !data.Groups.ContainsKey(groupName)
-            )
-            {
-                data.Groups[groupName] = new EnumGroup(
-                    groupName,
-                    nativeName,
-                    null,
-                    [],
-                    isBitmask,
-                    VendorFromString(groupName, vendors),
-                    enumNamespace
-                );
             }
         }
 
@@ -2306,6 +2629,30 @@ public partial class MixKhronosData(
                     .Concat(x.Attribute("name")?.Value is { Length: > 0 } alias ? [alias] : [])
             )
             .ToHashSet();
+
+        // Gather symbol data for symbol lookups when reading function annotations
+        // This was added to handle OpenXR's XML spec
+        var symbolMap = new Dictionary<string, string>();
+        {
+            var nodes = doc.Elements("registry").Elements("enums").Elements("enum");
+            nodes = nodes.Concat(
+                doc.Elements("registry")
+                    .Elements("extensions")
+                    .Elements("extension")
+                    .Elements("require")
+                    .Elements("enum")
+            );
+
+            foreach (var node in nodes)
+            {
+                var name = node.Attribute("name")?.Value;
+                var value = node.Attribute("value")?.Value;
+                if (name != null && value != null)
+                {
+                    symbolMap[name] = value;
+                }
+            }
+        }
 
         // Read the annotations from the functions
         foreach (var func in doc.Elements("registry").Elements("commands").Elements("command"))
@@ -2366,7 +2713,7 @@ public partial class MixKhronosData(
                 var indirection = element?.Value.AsSpan().GetIndirectionLevels() ?? 0;
                 Span<bool> mutability = stackalloc bool[indirection + 1];
                 var outerCount = 0;
-                element?.Value.AsSpan().GetTypeDetails(mutability, out outerCount);
+                element?.Value.AsSpan().GetTypeDetails(mutability, out outerCount, symbolMap);
                 if (
                     (grp is not null && data.Groups.ContainsKey(grp))
                     || handle is not null
@@ -2414,71 +2761,40 @@ public partial class MixKhronosData(
         }
 
         // The relative sanity of the other specs stops here.
-        if (!likelyOpenCL)
+        data.IsLikelyOpenCL = isLikelyOpenCL;
+        if (!isLikelyOpenCL)
         {
             return;
         }
 
-        // Add empty enums that are defined in the C headers but have no members (yet).
-        // This is also used as a type hinting stage.
-        foreach (
-            var @enum in doc.Elements("registry")
-                .Elements("types")
-                .Elements("type")
-                .Where(e =>
-                    e.Elements("type").SingleOrDefault()?.Value is "cl_bitfield" or "cl_properties"
-                )
-                .Elements("name")
-        )
+        // Update enum type information
+        // This also adds enum defined in the XML, but do not have members yet
+        foreach (var typeNode in doc.Elements("registry").Elements("types").Elements("type"))
         {
-            // We don't have to do horrible string manipulation here because this ends up in the actual C header, so
-            // it's actually correct for once.
-            if (!data.Groups.ContainsKey(@enum.Value))
+            var name = typeNode.Element("name")?.Value;
+            var baseType = typeNode.Element("type")?.Value;
+            if (name is null || (baseType != "cl_bitfield" && baseType != "cl_properties"))
             {
-                data.Groups[@enum.Value] = new EnumGroup(
-                    @enum.Value,
-                    @enum.Value,
-                    // cl_properties and cl_bitfield are both cl_ulong which is ulong
-                    "ulong",
-                    [],
-                    @enum.Parent?.Element("type")?.Value == "cl_bitfield",
-                    VendorFromString(@enum.Value, vendors),
-                    null
-                );
-            }
-        }
-
-        void FixupGroupNameForOpenCL(
-            ref string groupName,
-            ref bool isLikelyOpenCL,
-            ref bool isBitmask
-        )
-        {
-            if (groupName.StartsWith("ErrorCodes") && groupName.Contains('.'))
-            {
-                groupName = "ErrorCodes";
-                isLikelyOpenCL = true;
-            }
-            else if (groupName.EndsWith(".flags"))
-            {
-                // NOTE: I've actually gone ahead and disagreed with the original code here because why do we want to
-                // strip flags out of the name? There are only three instances of this in the spec currently:
-                // cl_arm_svm_alloc.flags, cl_arm_device_svm_capabilities.flags, and
-                // cl_intel_advanced_motion_estimation.flags
-                //groupName = groupName[..^".flags".Length];
-                isBitmask = true;
-                isLikelyOpenCL = true;
+                continue;
             }
 
-            if (groupName.Contains('.'))
-            {
-                logger.LogDebug(
-                    "OpenCL-style group name syntax: \"{}\" (replacing '.' with '_')",
-                    groupName
-                );
-                groupName = groupName.Replace('.', '_');
-                isLikelyOpenCL = true;
-            }
+            // These type names are the same in the XML as they are in the C header, so no string manipulation required
+            data.Groups[name] = data.Groups.TryGetValue(name, out var existing)
+                ? existing with
+                {
+                    BaseType = existing.BaseType ?? baseType,
+                    IsDefinitelyBitmask = existing.IsDefinitelyBitmask || baseType == "cl_bitfield",
+                    ExclusiveVendor = existing.ExclusiveVendor ?? VendorFromEnumName(name, vendors),
+                }
+                : new EnumGroup()
+                {
+                    Name = name,
+                    NativeName = name,
+                    BaseType = baseType,
+
+                    IsDefinitelyBitmask = baseType == "cl_bitfield",
+                    ExclusiveVendor = VendorFromEnumName(name, vendors),
+                };
         }
 
         // Okay so this bit is absolutely freaking bonkers. We're using the <require comment="..."> attribute for
@@ -2500,7 +2816,7 @@ public partial class MixKhronosData(
                     "Expected \"name\" attribute on <enum> in <require> tag."
                 );
 
-            var thisVendor = VendorFromString(enumName, vendors);
+            var thisVendor = VendorFromEnumName(enumName, vendors);
 
             // If we've already intentionally excluded this enum, don't change that now. L880
             if (topLevelIntentionalExclusions.Contains(enumName))
@@ -2588,29 +2904,37 @@ public partial class MixKhronosData(
             {
                 // Just in case.
                 var tempVar = false;
-                var groupStr = group;
-                FixupGroupNameForOpenCL(ref groupStr, ref likelyOpenCL, ref tempVar);
+                var groupName = group;
+                var nativeName = group;
+                FixupGroupNameForOpenCL(
+                    ref groupName,
+                    ref nativeName,
+                    ref isLikelyOpenCL,
+                    ref tempVar
+                );
+
+                nativeName ??= groupName;
 
                 // Update the group info if it doesn't exist.
-                if (data.Groups.TryGetValue(groupStr, out var groupInfo))
+                if (data.Groups.TryGetValue(nativeName, out var groupInfo))
                 {
                     if (thisVendor is not null && groupInfo.ExclusiveVendor != thisVendor)
                     {
-                        data.Groups[groupStr] = groupInfo with { ExclusiveVendor = null };
+                        data.Groups[nativeName] = groupInfo with { ExclusiveVendor = null };
                     }
                 }
                 else
                 {
-                    data.Groups[groupStr] = new EnumGroup(
-                        groupStr,
-                        groupStr,
-                        null,
-                        [],
-                        (typeStr is not null && typeStr.Contains("bitfield"))
+                    data.Groups[nativeName] = new EnumGroup()
+                    {
+                        Name = nativeName,
+                        NativeName = nativeName,
+
+                        IsDefinitelyBitmask =
+                            (typeStr is not null && typeStr.Contains("bitfield"))
                             || group.Contains("flags"),
-                        thisVendor,
-                        null
-                    );
+                        ExclusiveVendor = thisVendor,
+                    };
                 }
 
                 // Get the group hash set for this enum.
@@ -2620,16 +2944,148 @@ public partial class MixKhronosData(
                 }
 
                 // Mark this enum.
-                enumToGroups.Add(groupStr);
+                enumToGroups.Add(nativeName);
+            }
+        }
+
+        // Post-process the OpenCL group names
+        //
+        // This targets names like cl_intel_advanced_motion_estimation.cl_motion_detect_desc_intel,
+        // which becomes cl_advanced_motion_estimation_motion_detect_desc_intel after transformation.
+        //
+        // We can do this transformation here because these enum types
+        // will never be output by ClangScraper due to the naming scheme.
+        // This has the benefit of avoiding a symbol-based rename later.
+        {
+            // Hardcoding because we know this is OpenCL
+            // We also make a lot of assumptions about the format of the relevant names
+            const string globalPrefix = "cl_";
+
+            // Filter for relevant names
+            var groups = data
+                .Groups.Values.Where(group =>
+                    group.NativeName.Contains('.')
+                    && group.NativeName.StartsWith(globalPrefix)
+                    && group.NativeName.All(c => !char.IsUpper(c))
+                )
+                .ToList();
+
+            // Mapping from native name to new managed name
+            var groupsToRename = new Dictionary<string, string>();
+
+            foreach (var group in groups)
+            {
+                // Split into sections
+                var sections = group.NativeName.Split('.');
+
+                // Remove global prefix from each section
+                for (var i = 0; i < sections.Length; i++)
+                {
+                    ref var section = ref sections[i];
+                    if (section.StartsWith(globalPrefix))
+                    {
+                        section = section[globalPrefix.Length..];
+                    }
+                }
+
+                // Look for vendor prefixes/suffixes in each section and remove them
+                // Assume that names will not have two different vendors
+                string? identifiedVendor = null;
+                foreach (var vendor in data.Vendors)
+                {
+                    var lowercaseVendor = vendor.ToLower();
+                    for (var i = 0; i < sections.Length; i++)
+                    {
+                        ref var section = ref sections[i];
+                        if (section.StartsWith(lowercaseVendor))
+                        {
+                            identifiedVendor = vendor;
+                            section = section[(lowercaseVendor.Length + 1)..];
+                        }
+
+                        if (section.EndsWith(lowercaseVendor))
+                        {
+                            identifiedVendor = vendor;
+                            section = section[..^(lowercaseVendor.Length + 1)];
+                        }
+                    }
+                }
+
+                // Assemble new name
+                var newName = $"{globalPrefix}{string.Join('_', sections)}";
+                if (identifiedVendor != null)
+                {
+                    newName = $"{newName}_{identifiedVendor.ToLowerInvariant()}";
+                }
+
+                groupsToRename[group.NativeName] = newName;
+            }
+
+            // Apply renames
+            foreach (var (nativeName, newManagedName) in groupsToRename)
+            {
+                data.Groups[nativeName] = data.Groups[nativeName] with { Name = newManagedName };
             }
         }
     }
 
-    private static string? VendorFromString(string str, HashSet<string> vendors) =>
-        str.LastIndexOf('_') is > 0 and var idx
-        && idx < str.Length
-        && str[idx..].ToUpper() is var vend
-        && vendors.Contains(vend)
-            ? vend
+    /// <summary>
+    /// This normalizes some inconsistencies that the OpenCL group names have compared to the other Khronos XML specs.
+    /// </summary>
+    /// <remarks>
+    /// Currently only intended to be used by <see cref="ReadGroups"/>.
+    /// </remarks>
+    private void FixupGroupNameForOpenCL(
+        ref string groupName,
+        ref string? nativeName,
+        ref bool isLikelyOpenCL,
+        ref bool isBitmask
+    )
+    {
+        // Merge all ErrorCodes blocks
+        if (groupName.StartsWith("ErrorCodes") && groupName.Contains('.'))
+        {
+            groupName = "ErrorCodes";
+            nativeName = "ErrorCodes";
+            isLikelyOpenCL = true;
+        }
+
+        if (groupName.EndsWith(".flags"))
+        {
+            // NOTE from Perksey: I've actually gone ahead and disagreed with the original code here because why do we want to
+            // strip flags out of the name? There are only three instances of this in the spec currently:
+            // cl_arm_svm_alloc.flags, cl_arm_device_svm_capabilities.flags, and
+            // cl_intel_advanced_motion_estimation.flags
+
+            // groupName = groupName[..^".flags".Length];
+            isBitmask = true;
+            isLikelyOpenCL = true;
+        }
+
+        if (groupName.Contains('.'))
+        {
+            logger.LogDebug(
+                "OpenCL-style group name syntax: \"{}\" (replacing '.' with '_')",
+                groupName
+            );
+            groupName = groupName.Replace('.', '_');
+            isLikelyOpenCL = true;
+        }
+    }
+
+    /// <summary>
+    /// Extracts the vendor suffix from an enum type or enum member name.
+    /// </summary>
+    /// <remarks>
+    /// Also handles OpenCL-style names, which are in lower snake case instead of upper snake case.
+    /// <para/>
+    /// Currently only intended to be used by <see cref="ReadGroups"/>.
+    /// <see cref="RewriterPhase3"/> has an implementation that works for both enum and non-enum names, but behaves differently.
+    /// </remarks>
+    private static string? VendorFromEnumName(string name, HashSet<string> vendors) =>
+        name.LastIndexOf('_') is > 0 and var idx
+        && name[idx..].ToUpper() is var vendor
+        && vendors.Contains(vendor)
+            ? vendor
             : null;
 }

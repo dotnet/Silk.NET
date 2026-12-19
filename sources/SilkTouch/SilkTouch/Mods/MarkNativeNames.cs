@@ -2,7 +2,9 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Silk.NET.SilkTouch.Clang;
 
 namespace Silk.NET.SilkTouch.Mods;
 
@@ -11,8 +13,8 @@ namespace Silk.NET.SilkTouch.Mods;
 /// </summary>
 /// <remarks>
 /// This mod is currently kept pretty dumb and just applies [NativeName] attributes to almost everything.
-/// Syntax nodes not output by ClangSharp are intentionally not processed.
-/// This mod is best placed directly after ClangScraper.
+/// Syntax nodes not output by <see cref="ClangScraper"/> are intentionally not processed.
+/// This mod is best placed directly after <see cref="ClangScraper"/>.
 /// </remarks>
 public class MarkNativeNames : IMod
 {
@@ -20,10 +22,6 @@ public class MarkNativeNames : IMod
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
         var proj = ctx.SourceProject;
-        if (proj == null)
-        {
-            return;
-        }
 
         var compilation = await proj.GetCompilationAsync(ct);
         if (compilation == null)
@@ -37,7 +35,7 @@ public class MarkNativeNames : IMod
             var doc =
                 proj.GetDocument(docId) ?? throw new InvalidOperationException("Document missing");
             proj = doc.WithSyntaxRoot(
-                rewriter.Visit(await doc.GetSyntaxRootAsync(ct))?.NormalizeWhitespace()
+                rewriter.Visit(await doc.GetSyntaxRootAsync(ct))
                     ?? throw new InvalidOperationException("Visit returned null.")
             ).Project;
         }
@@ -45,7 +43,7 @@ public class MarkNativeNames : IMod
         ctx.SourceProject = proj;
     }
 
-    private class Rewriter : ModCSharpSyntaxRewriter
+    private class Rewriter : CSharpSyntaxRewriter
     {
         private SyntaxList<AttributeListSyntax> TryAddNativeNameAttribute(
             SyntaxList<AttributeListSyntax> attributeLists,

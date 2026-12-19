@@ -68,7 +68,8 @@ public static class AttributeUtils
                                 && (
                                     y.ArgumentList?.Arguments.All(z =>
                                         z.NameEquals?.Name.ToString() != "EntryPoint"
-                                    ) ?? true
+                                    )
+                                    ?? true
                                 )
                                     ? y.AddArgumentListArguments(
                                         AttributeArgument(
@@ -204,69 +205,6 @@ public static class AttributeUtils
     }
 
     /// <summary>
-    /// Adds a name prefix attribute to the given attribute list.
-    /// </summary>
-    /// <param name="attributeLists">The attribute lists to add the attribute to.</param>
-    /// <param name="category">The affix category.</param>
-    /// <param name="prefix">The value of the affix.</param>
-    /// <param name="addToInner">
-    /// Use true if the affix comes from the inside of the name.
-    /// Use false if not (outside or appended to end).
-    /// True means that the attribute is added to the start of the attribute list, meaning that the affix is re-appended earlier.
-    /// </param>
-    public static SyntaxList<AttributeListSyntax> AddNamePrefix(
-        this IEnumerable<AttributeListSyntax> attributeLists,
-        string category,
-        string prefix,
-        bool addToInner = false
-    ) => attributeLists.AddNamePrefixOrSuffix("Prefix", category, prefix, addToInner);
-
-    /// <summary>
-    /// Adds a name suffix attribute to the given attribute list.
-    /// </summary>
-    /// <param name="attributeLists">The attribute lists to add the attribute to.</param>
-    /// <param name="category">The affix category.</param>
-    /// <param name="suffix">The value of the affix.</param>
-    /// <param name="addToInner">
-    /// Use true if the affix comes from the inside of the name.
-    /// Use false if not (outside or appended to end).
-    /// True means that the attribute is added to the start of the attribute list, meaning that the affix is re-appended earlier.
-    /// </param>
-    public static SyntaxList<AttributeListSyntax> AddNameSuffix(
-        this IEnumerable<AttributeListSyntax> attributeLists,
-        string category,
-        string suffix,
-        bool addToInner = false
-    ) => attributeLists.AddNamePrefixOrSuffix("Suffix", category, suffix, addToInner);
-
-    private static SyntaxList<AttributeListSyntax> AddNamePrefixOrSuffix(
-        this IEnumerable<AttributeListSyntax> attributeLists,
-        string type,
-        string category,
-        string affix,
-        bool addToInner = false
-    )
-    {
-        var typeArgument = AttributeArgument(
-            LiteralExpression(SyntaxKind.StringLiteralExpression, Literal($"\"{type}\"", type))
-        );
-        var categoryArgument = AttributeArgument(
-            LiteralExpression(
-                SyntaxKind.StringLiteralExpression,
-                Literal($"\"{category}\"", category)
-            )
-        );
-        var affixArgument = AttributeArgument(
-            LiteralExpression(SyntaxKind.StringLiteralExpression, Literal($"\"{affix}\"", affix))
-        );
-        var argumentList = AttributeArgumentList([typeArgument, categoryArgument, affixArgument]);
-
-        var attribute = AttributeList([Attribute(IdentifierName("NameAffix"), argumentList)]);
-
-        return addToInner ? [attribute, .. attributeLists] : [.. attributeLists, attribute];
-    }
-
-    /// <summary>
     /// Gets the native name or returns the specified default.
     /// </summary>
     /// <remarks>
@@ -328,6 +266,48 @@ public static class AttributeUtils
     }
 
     /// <summary>
+    /// Ensures the attribute list contains the [Flags] attribute.
+    /// </summary>
+    public static SyntaxList<AttributeListSyntax> WithFlags(
+        this IEnumerable<AttributeListSyntax> attributeLists,
+        bool add = true
+    )
+    {
+        if (add)
+        {
+            var list = List([.. attributeLists]);
+            if (list.ContainsAttribute("System.Flags"))
+            {
+                return list;
+            }
+
+            return list.Add(
+                AttributeList(SingletonSeparatedList(Attribute(IdentifierName("Flags"))))
+            );
+        }
+        else
+        {
+            return List(
+                attributeLists
+                    .Select(list =>
+                    {
+                        var attributes = list.Attributes;
+                        attributes =
+                        [
+                            .. attributes.Where(attribute =>
+                                !attribute.IsAttribute("System.Flags")
+                            ),
+                        ];
+
+                        return attributes.Count == 0 ? null : list.WithAttributes(attributes);
+                    })
+                    .Where(list => list != null)
+                    .Cast<AttributeListSyntax>()
+            );
+        }
+    }
+
+    /// <summary>
     /// Sets or replaces the native name attribute in the given attribute list.
     /// </summary>
     public static SyntaxList<AttributeListSyntax> WithNativeName(
@@ -335,23 +315,22 @@ public static class AttributeUtils
         string nativeName
     )
     {
-        var nativeNameAttribute = AttributeList(
-            [
-                Attribute(
-                    IdentifierName("NativeName"),
-                    AttributeArgumentList(
-                        [
-                            AttributeArgument(
-                                LiteralExpression(
-                                    SyntaxKind.StringLiteralExpression,
-                                    Literal($"\"{nativeName}\"", nativeName)
-                                )
-                            ),
-                        ]
-                    )
-                ),
-            ]
-        );
+        // C/C++ names can't start with @ and C# names starting with @ are represented without them in the semantic model
+        nativeName = nativeName.TrimStart('@');
+
+        var nativeNameAttribute = AttributeList([
+            Attribute(
+                IdentifierName("NativeName"),
+                AttributeArgumentList([
+                    AttributeArgument(
+                        LiteralExpression(
+                            SyntaxKind.StringLiteralExpression,
+                            Literal($"\"{nativeName}\"", nativeName)
+                        )
+                    ),
+                ])
+            ),
+        ]);
 
         return List(
             attributeLists
@@ -377,16 +356,19 @@ public static class AttributeUtils
     /// Retrieves the native type name within the given attribute list.
     /// </summary>
     /// <param name="attrs">The attributes.</param>
-    /// <param name="requireContext">The required attribute target/context.</param>
+    /// <param name="requiredTargetSpecifier">
+    /// The required attribute target specifier.
+    /// Eg: <see cref="SyntaxKind.ReturnKeyword"/> for <c>[return: Attribute]</c>.
+    /// </param>
     /// <returns>The native type name.</returns>
     public static string? GetNativeTypeName(
         this IEnumerable<AttributeListSyntax> attrs,
-        SyntaxKind? requireContext = null
+        SyntaxKind? requiredTargetSpecifier = null
     ) =>
         attrs
             .SelectMany(x =>
-                (x.Target is null && requireContext is null)
-                || (requireContext is { } rc && (x.Target?.Identifier.IsKind(rc) ?? false))
+                (x.Target is null && requiredTargetSpecifier is null)
+                || (requiredTargetSpecifier is { } rc && (x.Target?.Identifier.IsKind(rc) ?? false))
                     ? x.Attributes
                     : []
             )
@@ -404,16 +386,21 @@ public static class AttributeUtils
     /// </summary>
     /// <param name="attrs">The attributes.</param>
     /// <param name="info">The parsed native type info. Invalid if this method returns false.</param>
+    /// <param name="requiredTargetSpecifier">
+    /// The required attribute target specifier.
+    /// Eg: <see cref="SyntaxKind.ReturnKeyword"/> for <c>[return: Attribute]</c>.
+    /// </param>
     /// <returns>Whether the type name was successfully parsed.</returns>
     /// <remarks>
     /// This does not handle all of the possible cases.
     /// </remarks>
     public static bool TryParseNativeTypeName(
         this IEnumerable<AttributeListSyntax> attrs,
-        out NativeTypeNameInfo info
+        out NativeTypeNameInfo info,
+        SyntaxKind? requiredTargetSpecifier = null
     )
     {
-        var nativeTypeNameString = attrs.GetNativeTypeName();
+        var nativeTypeNameString = attrs.GetNativeTypeName(requiredTargetSpecifier);
         var nativeTypeName = nativeTypeNameString.AsSpan();
         if (nativeTypeName.Length == 0)
         {
@@ -547,5 +534,12 @@ public static class AttributeUtils
                     )
                 )
         )
+    );
+
+    /// <summary>
+    /// Gets an attribute list representing a <see cref="System.Diagnostics.CodeAnalysis.UnscopedRefAttribute"/>.
+    /// </summary>
+    public static readonly AttributeListSyntax UnscopedRef = AttributeList(
+        SingletonSeparatedList(Attribute(IdentifierName("UnscopedRef")))
     );
 }

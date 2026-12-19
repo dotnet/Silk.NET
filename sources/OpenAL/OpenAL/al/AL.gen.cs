@@ -5,8 +5,11 @@
 // being header-derived only, implementations of the headers may have a less permissive license.
 using System;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Silk.NET.Core.Loader;
 
 namespace Silk.NET.OpenAL;
 
@@ -1208,6 +1211,17 @@ public unsafe partial class AL : IAL, IAL.Static
         public static void DeleteAuxiliaryEffectSlot(uint effectslots) =>
             DeleteAuxiliaryEffectSlots(1, (uint*)&effectslots);
 
+        [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
+        public static void DeleteAuxiliaryEffectSlotDirect(
+            ContextHandle context,
+            uint effectslots
+        ) => DeleteAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
+
         [NativeName("alDeleteAuxiliaryEffectSlots")]
         [DllImport("openal", ExactSpelling = true, EntryPoint = "alDeleteAuxiliaryEffectSlots")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -1264,17 +1278,6 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
-        public static void DeleteAuxiliaryEffectSlotsDirect(
-            ContextHandle context,
-            uint effectslots
-        ) => DeleteAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
-
         [NativeName("alDeleteBuffers")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alDeleteBuffers")]
@@ -1329,6 +1332,15 @@ public unsafe partial class AL : IAL, IAL.Static
         [NativeFunction("openal", EntryPoint = "alDeleteEffects")]
         public static void DeleteEffect(uint effects) => DeleteEffects(1, (uint*)&effects);
 
+        [NativeName("alDeleteEffectsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
+        public static void DeleteEffectDirect(ContextHandle context, uint effects) =>
+            DeleteEffectsDirect(context, 1, (uint*)&effects);
+
         [NativeName("alDeleteEffects")]
         [DllImport("openal", ExactSpelling = true, EntryPoint = "alDeleteEffects")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -1373,19 +1385,19 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alDeleteEffectsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
-        public static void DeleteEffectsDirect(ContextHandle context, uint effects) =>
-            DeleteEffectsDirect(context, 1, (uint*)&effects);
-
         [NativeName("alDeleteFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alDeleteFilters")]
         public static void DeleteFilter(uint filters) => DeleteFilters(1, (uint*)&filters);
+
+        [NativeName("alDeleteFiltersDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
+        public static void DeleteFilterDirect(ContextHandle context, uint filters) =>
+            DeleteFiltersDirect(context, 1, (uint*)&filters);
 
         [NativeName("alDeleteFilters")]
         [DllImport("openal", ExactSpelling = true, EntryPoint = "alDeleteFilters")]
@@ -1431,19 +1443,19 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alDeleteFiltersDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
-        public static void DeleteFiltersDirect(ContextHandle context, uint filters) =>
-            DeleteFiltersDirect(context, 1, (uint*)&filters);
-
         [NativeName("alDeleteSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alDeleteSources")]
         public static void DeleteSource(uint sources) => DeleteSources(1, (uint*)&sources);
+
+        [NativeName("alDeleteSourcesDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
+        public static void DeleteSourceDirect(ContextHandle context, uint sources) =>
+            DeleteSourcesDirect(context, 1, (uint*)&sources);
 
         [NativeName("alDeleteSources")]
         [DllImport("openal", ExactSpelling = true, EntryPoint = "alDeleteSources")]
@@ -1488,15 +1500,6 @@ public unsafe partial class AL : IAL, IAL.Static
                 DeleteSourcesDirect(context, n, __dsl_sources);
             }
         }
-
-        [NativeName("alDeleteSourcesDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
-        public static void DeleteSourcesDirect(ContextHandle context, uint sources) =>
-            DeleteSourcesDirect(context, 1, (uint*)&sources);
 
         [NativeName("alDisable")]
         [DllImport("openal", ExactSpelling = true, EntryPoint = "alDisable")]
@@ -2172,6 +2175,19 @@ public unsafe partial class AL : IAL, IAL.Static
             return effectslots;
         }
 
+        [NativeName("alGenAuxiliaryEffectSlotsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
+        public static uint GenAuxiliaryEffectSlotDirect(ContextHandle context)
+        {
+            uint effectslots = default;
+            GenAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
+            return effectslots;
+        }
+
         [NativeName("alGenAuxiliaryEffectSlots")]
         [DllImport("openal", ExactSpelling = true, EntryPoint = "alGenAuxiliaryEffectSlots")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -2222,19 +2238,6 @@ public unsafe partial class AL : IAL, IAL.Static
             {
                 GenAuxiliaryEffectSlotsDirect(context, n, __dsl_effectslots);
             }
-        }
-
-        [NativeName("alGenAuxiliaryEffectSlotsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
-        public static uint GenAuxiliaryEffectSlotsDirect(ContextHandle context)
-        {
-            uint effectslots = default;
-            GenAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
-            return effectslots;
         }
 
         [NativeName("alGenBuffers")]
@@ -2301,6 +2304,19 @@ public unsafe partial class AL : IAL, IAL.Static
             return effects;
         }
 
+        [NativeName("alGenEffectsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
+        public static uint GenEffectDirect(ContextHandle context)
+        {
+            uint effects = default;
+            GenEffectsDirect(context, 1, (uint*)&effects);
+            return effects;
+        }
+
         [NativeName("alGenEffects")]
         [DllImport("openal", ExactSpelling = true, EntryPoint = "alGenEffects")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -2345,19 +2361,6 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alGenEffectsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
-        public static uint GenEffectsDirect(ContextHandle context)
-        {
-            uint effects = default;
-            GenEffectsDirect(context, 1, (uint*)&effects);
-            return effects;
-        }
-
         [NativeName("alGenFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alGenFilters")]
@@ -2365,6 +2368,19 @@ public unsafe partial class AL : IAL, IAL.Static
         {
             uint filters = default;
             GenFilters(1, (uint*)&filters);
+            return filters;
+        }
+
+        [NativeName("alGenFiltersDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
+        public static uint GenFilterDirect(ContextHandle context)
+        {
+            uint filters = default;
+            GenFiltersDirect(context, 1, (uint*)&filters);
             return filters;
         }
 
@@ -2412,19 +2428,6 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alGenFiltersDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
-        public static uint GenFiltersDirect(ContextHandle context)
-        {
-            uint filters = default;
-            GenFiltersDirect(context, 1, (uint*)&filters);
-            return filters;
-        }
-
         [NativeName("alGenSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alGenSources")]
@@ -2432,6 +2435,19 @@ public unsafe partial class AL : IAL, IAL.Static
         {
             uint sources = default;
             GenSources(1, (uint*)&sources);
+            return sources;
+        }
+
+        [NativeName("alGenSourcesDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
+        public static uint GenSourceDirect(ContextHandle context)
+        {
+            uint sources = default;
+            GenSourcesDirect(context, 1, (uint*)&sources);
             return sources;
         }
 
@@ -2477,19 +2493,6 @@ public unsafe partial class AL : IAL, IAL.Static
             {
                 GenSourcesDirect(context, n, __dsl_sources);
             }
-        }
-
-        [NativeName("alGenSourcesDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
-        public static uint GenSourcesDirect(ContextHandle context)
-        {
-            uint sources = default;
-            GenSourcesDirect(context, 1, (uint*)&sources);
-            return sources;
         }
 
         [NativeName("alGetAuxiliaryEffectSlotf")]
@@ -8203,7 +8206,7 @@ public unsafe partial class AL : IAL, IAL.Static
             SupportedApiProfile("al", ["AL_EXT_direct_context"]),
             SupportedApiProfile("alc", ["AL_EXT_direct_context"])
         ]
-        public static extern int EAXGetBufferModeDirect(
+        public static extern int EaxGetBufferModeDirect(
             ContextHandle context,
             uint buffer,
             int* pReserved
@@ -8218,7 +8221,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXGetBufferModeDirect(
+        public static int EaxGetBufferModeDirect(
             ContextHandle context,
             uint buffer,
             Ref<int> pReserved
@@ -8226,7 +8229,7 @@ public unsafe partial class AL : IAL, IAL.Static
         {
             fixed (int* __dsl_pReserved = pReserved)
             {
-                return (int)EAXGetBufferModeDirect(context, buffer, __dsl_pReserved);
+                return (int)EaxGetBufferModeDirect(context, buffer, __dsl_pReserved);
             }
         }
 
@@ -8236,7 +8239,7 @@ public unsafe partial class AL : IAL, IAL.Static
             SupportedApiProfile("al", ["AL_EXT_direct_context"]),
             SupportedApiProfile("alc", ["AL_EXT_direct_context"])
         ]
-        public static extern int EAXGetDirect(
+        public static extern int EaxGetDirect(
             ContextHandle context,
             System.Guid* property_set_id,
             uint property_id,
@@ -8254,7 +8257,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXGetDirect(
+        public static int EaxGetDirect(
             ContextHandle context,
             Ref<System.Guid> property_set_id,
             uint property_id,
@@ -8266,7 +8269,7 @@ public unsafe partial class AL : IAL, IAL.Static
             fixed (void* __dsl_value = value)
             fixed (System.Guid* __dsl_property_set_id = property_set_id)
             {
-                return (int)EAXGetDirect(
+                return (int)EaxGetDirect(
                     context,
                     __dsl_property_set_id,
                     property_id,
@@ -8283,7 +8286,7 @@ public unsafe partial class AL : IAL, IAL.Static
             SupportedApiProfile("al", ["AL_EXT_direct_context"]),
             SupportedApiProfile("alc", ["AL_EXT_direct_context"])
         ]
-        public static extern sbyte EAXSetBufferModeDirect(
+        public static extern sbyte EaxSetBufferModeDirect(
             ContextHandle context,
             int n,
             uint* buffers,
@@ -8299,7 +8302,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static MaybeBool<sbyte> EAXSetBufferModeDirect(
+        public static MaybeBool<sbyte> EaxSetBufferModeDirect(
             ContextHandle context,
             int n,
             Ref<uint> buffers,
@@ -8309,7 +8312,7 @@ public unsafe partial class AL : IAL, IAL.Static
             fixed (uint* __dsl_buffers = buffers)
             {
                 return (MaybeBool<sbyte>)
-                    (sbyte)EAXSetBufferModeDirect(context, n, __dsl_buffers, value);
+                    (sbyte)EaxSetBufferModeDirect(context, n, __dsl_buffers, value);
             }
         }
 
@@ -8319,7 +8322,7 @@ public unsafe partial class AL : IAL, IAL.Static
             SupportedApiProfile("al", ["AL_EXT_direct_context"]),
             SupportedApiProfile("alc", ["AL_EXT_direct_context"])
         ]
-        public static extern int EAXSetDirect(
+        public static extern int EaxSetDirect(
             ContextHandle context,
             System.Guid* property_set_id,
             uint property_id,
@@ -8337,7 +8340,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXSetDirect(
+        public static int EaxSetDirect(
             ContextHandle context,
             Ref<System.Guid> property_set_id,
             uint property_id,
@@ -8349,7 +8352,7 @@ public unsafe partial class AL : IAL, IAL.Static
             fixed (void* __dsl_value = value)
             fixed (System.Guid* __dsl_property_set_id = property_set_id)
             {
-                return (int)EAXSetDirect(
+                return (int)EaxSetDirect(
                     context,
                     __dsl_property_set_id,
                     property_id,
@@ -9459,6 +9462,18 @@ public unsafe partial class AL : IAL, IAL.Static
         public void DeleteAuxiliaryEffectSlot(uint effectslots) =>
             T.DeleteAuxiliaryEffectSlot(effectslots);
 
+        [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void DeleteAuxiliaryEffectSlotDirect(ContextHandle context, uint effectslots) =>
+            T.DeleteAuxiliaryEffectSlotDirect(context, effectslots);
+
         [NativeName("alDeleteAuxiliaryEffectSlots")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlots")]
@@ -9506,18 +9521,6 @@ public unsafe partial class AL : IAL, IAL.Static
             int n,
             Ref<uint> effectslots
         ) => T.DeleteAuxiliaryEffectSlotsDirect(context, n, effectslots);
-
-        [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public void DeleteAuxiliaryEffectSlotsDirect(ContextHandle context, uint effectslots) =>
-            T.DeleteAuxiliaryEffectSlotsDirect(context, effectslots);
 
         [NativeName("alDeleteBuffers")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -9575,6 +9578,18 @@ public unsafe partial class AL : IAL, IAL.Static
         )]
         public void DeleteEffect(uint effects) => T.DeleteEffect(effects);
 
+        [NativeName("alDeleteEffectsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void DeleteEffectDirect(ContextHandle context, uint effects) =>
+            T.DeleteEffectDirect(context, effects);
+
         [NativeName("alDeleteEffects")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alDeleteEffects")]
@@ -9615,18 +9630,6 @@ public unsafe partial class AL : IAL, IAL.Static
         public void DeleteEffectsDirect(ContextHandle context, int n, Ref<uint> effects) =>
             T.DeleteEffectsDirect(context, n, effects);
 
-        [NativeName("alDeleteEffectsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public void DeleteEffectsDirect(ContextHandle context, uint effects) =>
-            T.DeleteEffectsDirect(context, effects);
-
         [NativeName("alDeleteFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alDeleteFilters")]
@@ -9634,6 +9637,18 @@ public unsafe partial class AL : IAL, IAL.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void DeleteFilter(uint filters) => T.DeleteFilter(filters);
+
+        [NativeName("alDeleteFiltersDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void DeleteFilterDirect(ContextHandle context, uint filters) =>
+            T.DeleteFilterDirect(context, filters);
 
         [NativeName("alDeleteFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -9675,18 +9690,6 @@ public unsafe partial class AL : IAL, IAL.Static
         public void DeleteFiltersDirect(ContextHandle context, int n, Ref<uint> filters) =>
             T.DeleteFiltersDirect(context, n, filters);
 
-        [NativeName("alDeleteFiltersDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public void DeleteFiltersDirect(ContextHandle context, uint filters) =>
-            T.DeleteFiltersDirect(context, filters);
-
         [NativeName("alDeleteSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alDeleteSources")]
@@ -9694,6 +9697,18 @@ public unsafe partial class AL : IAL, IAL.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void DeleteSource(uint sources) => T.DeleteSource(sources);
+
+        [NativeName("alDeleteSourcesDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public void DeleteSourceDirect(ContextHandle context, uint sources) =>
+            T.DeleteSourceDirect(context, sources);
 
         [NativeName("alDeleteSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -9734,18 +9749,6 @@ public unsafe partial class AL : IAL, IAL.Static
         )]
         public void DeleteSourcesDirect(ContextHandle context, int n, Ref<uint> sources) =>
             T.DeleteSourcesDirect(context, n, sources);
-
-        [NativeName("alDeleteSourcesDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public void DeleteSourcesDirect(ContextHandle context, uint sources) =>
-            T.DeleteSourcesDirect(context, sources);
 
         [NativeName("alDisable")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -10458,6 +10461,18 @@ public unsafe partial class AL : IAL, IAL.Static
         )]
         public uint GenAuxiliaryEffectSlot() => T.GenAuxiliaryEffectSlot();
 
+        [NativeName("alGenAuxiliaryEffectSlotsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public uint GenAuxiliaryEffectSlotDirect(ContextHandle context) =>
+            T.GenAuxiliaryEffectSlotDirect(context);
+
         [NativeName("alGenAuxiliaryEffectSlots")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlots")]
@@ -10505,18 +10520,6 @@ public unsafe partial class AL : IAL, IAL.Static
             int n,
             Ref<uint> effectslots
         ) => T.GenAuxiliaryEffectSlotsDirect(context, n, effectslots);
-
-        [NativeName("alGenAuxiliaryEffectSlotsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public uint GenAuxiliaryEffectSlotsDirect(ContextHandle context) =>
-            T.GenAuxiliaryEffectSlotsDirect(context);
 
         [NativeName("alGenBuffers")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -10574,6 +10577,17 @@ public unsafe partial class AL : IAL, IAL.Static
         )]
         public uint GenEffect() => T.GenEffect();
 
+        [NativeName("alGenEffectsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public uint GenEffectDirect(ContextHandle context) => T.GenEffectDirect(context);
+
         [NativeName("alGenEffects")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alGenEffects")]
@@ -10614,17 +10628,6 @@ public unsafe partial class AL : IAL, IAL.Static
         public void GenEffectsDirect(ContextHandle context, int n, Ref<uint> effects) =>
             T.GenEffectsDirect(context, n, effects);
 
-        [NativeName("alGenEffectsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public uint GenEffectsDirect(ContextHandle context) => T.GenEffectsDirect(context);
-
         [NativeName("alGenFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alGenFilters")]
@@ -10632,6 +10635,17 @@ public unsafe partial class AL : IAL, IAL.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public uint GenFilter() => T.GenFilter();
+
+        [NativeName("alGenFiltersDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public uint GenFilterDirect(ContextHandle context) => T.GenFilterDirect(context);
 
         [NativeName("alGenFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -10673,17 +10687,6 @@ public unsafe partial class AL : IAL, IAL.Static
         public void GenFiltersDirect(ContextHandle context, int n, Ref<uint> filters) =>
             T.GenFiltersDirect(context, n, filters);
 
-        [NativeName("alGenFiltersDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public uint GenFiltersDirect(ContextHandle context) => T.GenFiltersDirect(context);
-
         [NativeName("alGenSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alGenSources")]
@@ -10691,6 +10694,17 @@ public unsafe partial class AL : IAL, IAL.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public uint GenSource() => T.GenSource();
+
+        [NativeName("alGenSourcesDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public uint GenSourceDirect(ContextHandle context) => T.GenSourceDirect(context);
 
         [NativeName("alGenSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -10731,17 +10745,6 @@ public unsafe partial class AL : IAL, IAL.Static
         )]
         public void GenSourcesDirect(ContextHandle context, int n, Ref<uint> sources) =>
             T.GenSourcesDirect(context, n, sources);
-
-        [NativeName("alGenSourcesDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public uint GenSourcesDirect(ContextHandle context) => T.GenSourcesDirect(context);
 
         [NativeName("alGetAuxiliaryEffectSlotf")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -16286,8 +16289,8 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int EAXGetBufferModeDirect(ContextHandle context, uint buffer, int* pReserved) =>
-            T.EAXGetBufferModeDirect(context, buffer, pReserved);
+        public int EaxGetBufferModeDirect(ContextHandle context, uint buffer, int* pReserved) =>
+            T.EaxGetBufferModeDirect(context, buffer, pReserved);
 
         [NativeName("EAXGetBufferModeDirect")]
         [
@@ -16298,8 +16301,8 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int EAXGetBufferModeDirect(ContextHandle context, uint buffer, Ref<int> pReserved) =>
-            T.EAXGetBufferModeDirect(context, buffer, pReserved);
+        public int EaxGetBufferModeDirect(ContextHandle context, uint buffer, Ref<int> pReserved) =>
+            T.EaxGetBufferModeDirect(context, buffer, pReserved);
 
         [NativeName("EAXGetDirect")]
         [
@@ -16310,14 +16313,14 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int EAXGetDirect(
+        public int EaxGetDirect(
             ContextHandle context,
             System.Guid* property_set_id,
             uint property_id,
             uint source_id,
             void* value,
             uint value_size
-        ) => T.EAXGetDirect(context, property_set_id, property_id, source_id, value, value_size);
+        ) => T.EaxGetDirect(context, property_set_id, property_id, source_id, value, value_size);
 
         [NativeName("EAXGetDirect")]
         [
@@ -16328,14 +16331,14 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int EAXGetDirect(
+        public int EaxGetDirect(
             ContextHandle context,
             Ref<System.Guid> property_set_id,
             uint property_id,
             uint source_id,
             Ref value,
             uint value_size
-        ) => T.EAXGetDirect(context, property_set_id, property_id, source_id, value, value_size);
+        ) => T.EaxGetDirect(context, property_set_id, property_id, source_id, value, value_size);
 
         [NativeName("EAXSetBufferModeDirect")]
         [
@@ -16346,12 +16349,12 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public sbyte EAXSetBufferModeDirect(
+        public sbyte EaxSetBufferModeDirect(
             ContextHandle context,
             int n,
             uint* buffers,
             int value
-        ) => T.EAXSetBufferModeDirect(context, n, buffers, value);
+        ) => T.EaxSetBufferModeDirect(context, n, buffers, value);
 
         [NativeName("EAXSetBufferModeDirect")]
         [
@@ -16362,12 +16365,12 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public MaybeBool<sbyte> EAXSetBufferModeDirect(
+        public MaybeBool<sbyte> EaxSetBufferModeDirect(
             ContextHandle context,
             int n,
             Ref<uint> buffers,
             int value
-        ) => T.EAXSetBufferModeDirect(context, n, buffers, value);
+        ) => T.EaxSetBufferModeDirect(context, n, buffers, value);
 
         [NativeName("EAXSetDirect")]
         [
@@ -16378,14 +16381,14 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int EAXSetDirect(
+        public int EaxSetDirect(
             ContextHandle context,
             System.Guid* property_set_id,
             uint property_id,
             uint source_id,
             void* value,
             uint value_size
-        ) => T.EAXSetDirect(context, property_set_id, property_id, source_id, value, value_size);
+        ) => T.EaxSetDirect(context, property_set_id, property_id, source_id, value, value_size);
 
         [NativeName("EAXSetDirect")]
         [
@@ -16396,14 +16399,14 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public int EAXSetDirect(
+        public int EaxSetDirect(
             ContextHandle context,
             Ref<System.Guid> property_set_id,
             uint property_id,
             uint source_id,
             Ref value,
             uint value_size
-        ) => T.EAXSetDirect(context, property_set_id, property_id, source_id, value, value_size);
+        ) => T.EaxSetDirect(context, property_set_id, property_id, source_id, value, value_size);
     }
 
     public partial class ThisThread
@@ -17789,6 +17792,20 @@ public unsafe partial class AL : IAL, IAL.Static
         public static void DeleteAuxiliaryEffectSlot(uint effectslots) =>
             Underlying.Value!.DeleteAuxiliaryEffectSlot(effectslots);
 
+        [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static void DeleteAuxiliaryEffectSlotDirect(
+            ContextHandle context,
+            uint effectslots
+        ) => Underlying.Value!.DeleteAuxiliaryEffectSlotDirect(context, effectslots);
+
         [NativeName("alDeleteAuxiliaryEffectSlots")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlots")]
@@ -17847,20 +17864,6 @@ public unsafe partial class AL : IAL, IAL.Static
                 DeleteAuxiliaryEffectSlotsDirect(context, n, __dsl_effectslots);
             }
         }
-
-        [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public static void DeleteAuxiliaryEffectSlotsDirect(
-            ContextHandle context,
-            uint effectslots
-        ) => Underlying.Value!.DeleteAuxiliaryEffectSlotsDirect(context, effectslots);
 
         [NativeName("alDeleteBuffers")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -17930,6 +17933,18 @@ public unsafe partial class AL : IAL, IAL.Static
         )]
         public static void DeleteEffect(uint effects) => Underlying.Value!.DeleteEffect(effects);
 
+        [NativeName("alDeleteEffectsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static void DeleteEffectDirect(ContextHandle context, uint effects) =>
+            Underlying.Value!.DeleteEffectDirect(context, effects);
+
         [NativeName("alDeleteEffects")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alDeleteEffects")]
@@ -17982,18 +17997,6 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alDeleteEffectsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public static void DeleteEffectsDirect(ContextHandle context, uint effects) =>
-            Underlying.Value!.DeleteEffectsDirect(context, effects);
-
         [NativeName("alDeleteFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alDeleteFilters")]
@@ -18001,6 +18004,18 @@ public unsafe partial class AL : IAL, IAL.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void DeleteFilter(uint filters) => Underlying.Value!.DeleteFilter(filters);
+
+        [NativeName("alDeleteFiltersDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static void DeleteFilterDirect(ContextHandle context, uint filters) =>
+            Underlying.Value!.DeleteFilterDirect(context, filters);
 
         [NativeName("alDeleteFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -18054,18 +18069,6 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alDeleteFiltersDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public static void DeleteFiltersDirect(ContextHandle context, uint filters) =>
-            Underlying.Value!.DeleteFiltersDirect(context, filters);
-
         [NativeName("alDeleteSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alDeleteSources")]
@@ -18073,6 +18076,18 @@ public unsafe partial class AL : IAL, IAL.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void DeleteSource(uint sources) => Underlying.Value!.DeleteSource(sources);
+
+        [NativeName("alDeleteSourcesDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+        ]
+        [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static void DeleteSourceDirect(ContextHandle context, uint sources) =>
+            Underlying.Value!.DeleteSourceDirect(context, sources);
 
         [NativeName("alDeleteSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -18125,18 +18140,6 @@ public unsafe partial class AL : IAL, IAL.Static
                 DeleteSourcesDirect(context, n, __dsl_sources);
             }
         }
-
-        [NativeName("alDeleteSourcesDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-        ]
-        [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public static void DeleteSourcesDirect(ContextHandle context, uint sources) =>
-            Underlying.Value!.DeleteSourcesDirect(context, sources);
 
         [NativeName("alDisable")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -18965,6 +18968,22 @@ public unsafe partial class AL : IAL, IAL.Static
             return effectslots;
         }
 
+        [NativeName("alGenAuxiliaryEffectSlotsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static uint GenAuxiliaryEffectSlotDirect(ContextHandle context)
+        {
+            uint effectslots = default;
+            GenAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
+            return effectslots;
+        }
+
         [NativeName("alGenAuxiliaryEffectSlots")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlots")]
@@ -19022,22 +19041,6 @@ public unsafe partial class AL : IAL, IAL.Static
             {
                 GenAuxiliaryEffectSlotsDirect(context, n, __dsl_effectslots);
             }
-        }
-
-        [NativeName("alGenAuxiliaryEffectSlotsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public static uint GenAuxiliaryEffectSlotsDirect(ContextHandle context)
-        {
-            uint effectslots = default;
-            GenAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
-            return effectslots;
         }
 
         [NativeName("alGenBuffers")]
@@ -19118,6 +19121,22 @@ public unsafe partial class AL : IAL, IAL.Static
             return effects;
         }
 
+        [NativeName("alGenEffectsDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static uint GenEffectDirect(ContextHandle context)
+        {
+            uint effects = default;
+            GenEffectsDirect(context, 1, (uint*)&effects);
+            return effects;
+        }
+
         [NativeName("alGenEffects")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alGenEffects")]
@@ -19170,22 +19189,6 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alGenEffectsDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public static uint GenEffectsDirect(ContextHandle context)
-        {
-            uint effects = default;
-            GenEffectsDirect(context, 1, (uint*)&effects);
-            return effects;
-        }
-
         [NativeName("alGenFilters")]
         [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
         [NativeFunction("openal", EntryPoint = "alGenFilters")]
@@ -19196,6 +19199,22 @@ public unsafe partial class AL : IAL, IAL.Static
         {
             uint filters = default;
             GenFilters(1, (uint*)&filters);
+            return filters;
+        }
+
+        [NativeName("alGenFiltersDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static uint GenFilterDirect(ContextHandle context)
+        {
+            uint filters = default;
+            GenFiltersDirect(context, 1, (uint*)&filters);
             return filters;
         }
 
@@ -19251,22 +19270,6 @@ public unsafe partial class AL : IAL, IAL.Static
             }
         }
 
-        [NativeName("alGenFiltersDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public static uint GenFiltersDirect(ContextHandle context)
-        {
-            uint filters = default;
-            GenFiltersDirect(context, 1, (uint*)&filters);
-            return filters;
-        }
-
         [NativeName("alGenSources")]
         [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
         [NativeFunction("openal", EntryPoint = "alGenSources")]
@@ -19277,6 +19280,22 @@ public unsafe partial class AL : IAL, IAL.Static
         {
             uint sources = default;
             GenSources(1, (uint*)&sources);
+            return sources;
+        }
+
+        [NativeName("alGenSourcesDirect")]
+        [
+            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+        ]
+        [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static uint GenSourceDirect(ContextHandle context)
+        {
+            uint sources = default;
+            GenSourcesDirect(context, 1, (uint*)&sources);
             return sources;
         }
 
@@ -19330,22 +19349,6 @@ public unsafe partial class AL : IAL, IAL.Static
             {
                 GenSourcesDirect(context, n, __dsl_sources);
             }
-        }
-
-        [NativeName("alGenSourcesDirect")]
-        [
-            SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-            SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-        ]
-        [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
-        [MethodImpl(
-            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
-        )]
-        public static uint GenSourcesDirect(ContextHandle context)
-        {
-            uint sources = default;
-            GenSourcesDirect(context, 1, (uint*)&sources);
-            return sources;
         }
 
         [NativeName("alGetAuxiliaryEffectSlotf")]
@@ -25946,11 +25949,11 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXGetBufferModeDirect(
+        public static int EaxGetBufferModeDirect(
             ContextHandle context,
             uint buffer,
             int* pReserved
-        ) => Underlying.Value!.EAXGetBufferModeDirect(context, buffer, pReserved);
+        ) => Underlying.Value!.EaxGetBufferModeDirect(context, buffer, pReserved);
 
         [NativeName("EAXGetBufferModeDirect")]
         [
@@ -25961,7 +25964,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXGetBufferModeDirect(
+        public static int EaxGetBufferModeDirect(
             ContextHandle context,
             uint buffer,
             Ref<int> pReserved
@@ -25969,7 +25972,7 @@ public unsafe partial class AL : IAL, IAL.Static
         {
             fixed (int* __dsl_pReserved = pReserved)
             {
-                return (int)EAXGetBufferModeDirect(context, buffer, __dsl_pReserved);
+                return (int)EaxGetBufferModeDirect(context, buffer, __dsl_pReserved);
             }
         }
 
@@ -25982,7 +25985,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXGetDirect(
+        public static int EaxGetDirect(
             ContextHandle context,
             System.Guid* property_set_id,
             uint property_id,
@@ -25990,7 +25993,7 @@ public unsafe partial class AL : IAL, IAL.Static
             void* value,
             uint value_size
         ) =>
-            Underlying.Value!.EAXGetDirect(
+            Underlying.Value!.EaxGetDirect(
                 context,
                 property_set_id,
                 property_id,
@@ -26008,7 +26011,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXGetDirect(
+        public static int EaxGetDirect(
             ContextHandle context,
             Ref<System.Guid> property_set_id,
             uint property_id,
@@ -26020,7 +26023,7 @@ public unsafe partial class AL : IAL, IAL.Static
             fixed (void* __dsl_value = value)
             fixed (System.Guid* __dsl_property_set_id = property_set_id)
             {
-                return (int)EAXGetDirect(
+                return (int)EaxGetDirect(
                     context,
                     __dsl_property_set_id,
                     property_id,
@@ -26040,12 +26043,12 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static sbyte EAXSetBufferModeDirect(
+        public static sbyte EaxSetBufferModeDirect(
             ContextHandle context,
             int n,
             uint* buffers,
             int value
-        ) => Underlying.Value!.EAXSetBufferModeDirect(context, n, buffers, value);
+        ) => Underlying.Value!.EaxSetBufferModeDirect(context, n, buffers, value);
 
         [NativeName("EAXSetBufferModeDirect")]
         [
@@ -26056,7 +26059,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static MaybeBool<sbyte> EAXSetBufferModeDirect(
+        public static MaybeBool<sbyte> EaxSetBufferModeDirect(
             ContextHandle context,
             int n,
             Ref<uint> buffers,
@@ -26066,7 +26069,7 @@ public unsafe partial class AL : IAL, IAL.Static
             fixed (uint* __dsl_buffers = buffers)
             {
                 return (MaybeBool<sbyte>)
-                    (sbyte)EAXSetBufferModeDirect(context, n, __dsl_buffers, value);
+                    (sbyte)EaxSetBufferModeDirect(context, n, __dsl_buffers, value);
             }
         }
 
@@ -26079,7 +26082,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXSetDirect(
+        public static int EaxSetDirect(
             ContextHandle context,
             System.Guid* property_set_id,
             uint property_id,
@@ -26087,7 +26090,7 @@ public unsafe partial class AL : IAL, IAL.Static
             void* value,
             uint value_size
         ) =>
-            Underlying.Value!.EAXSetDirect(
+            Underlying.Value!.EaxSetDirect(
                 context,
                 property_set_id,
                 property_id,
@@ -26105,7 +26108,7 @@ public unsafe partial class AL : IAL, IAL.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static int EAXSetDirect(
+        public static int EaxSetDirect(
             ContextHandle context,
             Ref<System.Guid> property_set_id,
             uint property_id,
@@ -26117,7 +26120,7 @@ public unsafe partial class AL : IAL, IAL.Static
             fixed (void* __dsl_value = value)
             fixed (System.Guid* __dsl_property_set_id = property_set_id)
             {
-                return (int)EAXSetDirect(
+                return (int)EaxSetDirect(
                     context,
                     __dsl_property_set_id,
                     property_id,
@@ -26129,9 +26132,965 @@ public unsafe partial class AL : IAL, IAL.Static
         }
     }
 
+    [NativeName("AL_LOWPASS_MIN_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float LowpassMinGain = 0.0f;
+
+    [NativeName("AL_LOWPASS_MAX_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float LowpassMaxGain = 1.0f;
+
+    [NativeName("AL_LOWPASS_DEFAULT_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float LowpassDefaultGain = 1.0f;
+
+    [NativeName("AL_LOWPASS_MIN_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float LowpassMinGainhf = 0.0f;
+
+    [NativeName("AL_LOWPASS_MAX_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float LowpassMaxGainhf = 1.0f;
+
+    [NativeName("AL_LOWPASS_DEFAULT_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float LowpassDefaultGainhf = 1.0f;
+
+    [NativeName("AL_HIGHPASS_MIN_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float HighpassMinGain = 0.0f;
+
+    [NativeName("AL_HIGHPASS_MAX_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float HighpassMaxGain = 1.0f;
+
+    [NativeName("AL_HIGHPASS_DEFAULT_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float HighpassDefaultGain = 1.0f;
+
+    [NativeName("AL_HIGHPASS_MIN_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float HighpassMinGainlf = 0.0f;
+
+    [NativeName("AL_HIGHPASS_MAX_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float HighpassMaxGainlf = 1.0f;
+
+    [NativeName("AL_HIGHPASS_DEFAULT_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float HighpassDefaultGainlf = 1.0f;
+
+    [NativeName("AL_BANDPASS_MIN_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassMinGain = 0.0f;
+
+    [NativeName("AL_BANDPASS_MAX_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassMaxGain = 1.0f;
+
+    [NativeName("AL_BANDPASS_DEFAULT_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassDefaultGain = 1.0f;
+
+    [NativeName("AL_BANDPASS_MIN_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassMinGainhf = 0.0f;
+
+    [NativeName("AL_BANDPASS_MAX_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassMaxGainhf = 1.0f;
+
+    [NativeName("AL_BANDPASS_DEFAULT_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassDefaultGainhf = 1.0f;
+
+    [NativeName("AL_BANDPASS_MIN_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassMinGainlf = 0.0f;
+
+    [NativeName("AL_BANDPASS_MAX_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassMaxGainlf = 1.0f;
+
+    [NativeName("AL_BANDPASS_DEFAULT_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float BandpassDefaultGainlf = 1.0f;
+
+    [NativeName("AL_REVERB_MIN_DENSITY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinDensity = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_DENSITY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxDensity = 1.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_DENSITY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultDensity = 1.0f;
+
+    [NativeName("AL_REVERB_MIN_DIFFUSION")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinDiffusion = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_DIFFUSION")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxDiffusion = 1.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_DIFFUSION")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultDiffusion = 1.0f;
+
+    [NativeName("AL_REVERB_MIN_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinGain = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxGain = 1.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultGain = 0.32f;
+
+    [NativeName("AL_REVERB_MIN_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinGainhf = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxGainhf = 1.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultGainhf = 0.89f;
+
+    [NativeName("AL_REVERB_MIN_DECAY_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinDecayTime = 0.1f;
+
+    [NativeName("AL_REVERB_MAX_DECAY_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxDecayTime = 20.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_DECAY_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultDecayTime = 1.49f;
+
+    [NativeName("AL_REVERB_MIN_DECAY_HFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinDecayHfratio = 0.1f;
+
+    [NativeName("AL_REVERB_MAX_DECAY_HFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxDecayHfratio = 2.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_DECAY_HFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultDecayHfratio = 0.83f;
+
+    [NativeName("AL_REVERB_MIN_REFLECTIONS_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinReflectionsGain = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_REFLECTIONS_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxReflectionsGain = 3.16f;
+
+    [NativeName("AL_REVERB_DEFAULT_REFLECTIONS_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultReflectionsGain = 0.05f;
+
+    [NativeName("AL_REVERB_MIN_REFLECTIONS_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinReflectionsDelay = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_REFLECTIONS_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxReflectionsDelay = 0.3f;
+
+    [NativeName("AL_REVERB_DEFAULT_REFLECTIONS_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultReflectionsDelay = 0.007f;
+
+    [NativeName("AL_REVERB_MIN_LATE_REVERB_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinLateReverbGain = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_LATE_REVERB_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxLateReverbGain = 10.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_LATE_REVERB_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultLateReverbGain = 1.26f;
+
+    [NativeName("AL_REVERB_MIN_LATE_REVERB_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinLateReverbDelay = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_LATE_REVERB_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxLateReverbDelay = 0.1f;
+
+    [NativeName("AL_REVERB_DEFAULT_LATE_REVERB_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultLateReverbDelay = 0.011f;
+
+    [NativeName("AL_REVERB_MIN_AIR_ABSORPTION_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinAirAbsorptionGainhf = 0.892f;
+
+    [NativeName("AL_REVERB_MAX_AIR_ABSORPTION_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxAirAbsorptionGainhf = 1.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_AIR_ABSORPTION_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultAirAbsorptionGainhf = 0.994f;
+
+    [NativeName("AL_REVERB_MIN_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMinRoomRolloffFactor = 0.0f;
+
+    [NativeName("AL_REVERB_MAX_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbMaxRoomRolloffFactor = 10.0f;
+
+    [NativeName("AL_REVERB_DEFAULT_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ReverbDefaultRoomRolloffFactor = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_DENSITY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinDensity = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_DENSITY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxDensity = 1.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_DENSITY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultDensity = 1.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_DIFFUSION")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinDiffusion = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_DIFFUSION")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxDiffusion = 1.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_DIFFUSION")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultDiffusion = 1.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinGain = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxGain = 1.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultGain = 0.32f;
+
+    [NativeName("AL_EAXREVERB_MIN_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinGainhf = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxGainhf = 1.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultGainhf = 0.89f;
+
+    [NativeName("AL_EAXREVERB_MIN_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinGainlf = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxGainlf = 1.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_GAINLF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultGainlf = 1.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_DECAY_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinDecayTime = 0.1f;
+
+    [NativeName("AL_EAXREVERB_MAX_DECAY_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxDecayTime = 20.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_DECAY_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultDecayTime = 1.49f;
+
+    [NativeName("AL_EAXREVERB_MIN_DECAY_HFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinDecayHfratio = 0.1f;
+
+    [NativeName("AL_EAXREVERB_MAX_DECAY_HFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxDecayHfratio = 2.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_DECAY_HFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultDecayHfratio = 0.83f;
+
+    [NativeName("AL_EAXREVERB_MIN_DECAY_LFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinDecayLfratio = 0.1f;
+
+    [NativeName("AL_EAXREVERB_MAX_DECAY_LFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxDecayLfratio = 2.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_DECAY_LFRATIO")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultDecayLfratio = 1.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_REFLECTIONS_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinReflectionsGain = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_REFLECTIONS_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxReflectionsGain = 3.16f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_REFLECTIONS_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultReflectionsGain = 0.05f;
+
+    [NativeName("AL_EAXREVERB_MIN_REFLECTIONS_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinReflectionsDelay = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_REFLECTIONS_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxReflectionsDelay = 0.3f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_REFLECTIONS_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultReflectionsDelay = 0.007f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_REFLECTIONS_PAN_XYZ")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultReflectionsPanXyz = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_LATE_REVERB_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinLateReverbGain = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_LATE_REVERB_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxLateReverbGain = 10.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_LATE_REVERB_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultLateReverbGain = 1.26f;
+
+    [NativeName("AL_EAXREVERB_MIN_LATE_REVERB_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinLateReverbDelay = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_LATE_REVERB_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxLateReverbDelay = 0.1f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_LATE_REVERB_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultLateReverbDelay = 0.011f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_LATE_REVERB_PAN_XYZ")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultLateReverbPanXyz = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_ECHO_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinEchoTime = 0.075f;
+
+    [NativeName("AL_EAXREVERB_MAX_ECHO_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxEchoTime = 0.25f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_ECHO_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultEchoTime = 0.25f;
+
+    [NativeName("AL_EAXREVERB_MIN_ECHO_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinEchoDepth = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_ECHO_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxEchoDepth = 1.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_ECHO_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultEchoDepth = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_MODULATION_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinModulationTime = 0.04f;
+
+    [NativeName("AL_EAXREVERB_MAX_MODULATION_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxModulationTime = 4.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_MODULATION_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultModulationTime = 0.25f;
+
+    [NativeName("AL_EAXREVERB_MIN_MODULATION_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinModulationDepth = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_MODULATION_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxModulationDepth = 1.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_MODULATION_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultModulationDepth = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_AIR_ABSORPTION_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinAirAbsorptionGainhf = 0.892f;
+
+    [NativeName("AL_EAXREVERB_MAX_AIR_ABSORPTION_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxAirAbsorptionGainhf = 1.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_AIR_ABSORPTION_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultAirAbsorptionGainhf = 0.994f;
+
+    [NativeName("AL_EAXREVERB_MIN_HFREFERENCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinHfreference = 1000.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_HFREFERENCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxHfreference = 20000.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_HFREFERENCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultHfreference = 5000.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_LFREFERENCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinLfreference = 20.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_LFREFERENCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxLfreference = 1000.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_LFREFERENCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultLfreference = 250.0f;
+
+    [NativeName("AL_EAXREVERB_MIN_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMinRoomRolloffFactor = 0.0f;
+
+    [NativeName("AL_EAXREVERB_MAX_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbMaxRoomRolloffFactor = 10.0f;
+
+    [NativeName("AL_EAXREVERB_DEFAULT_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EaxreverbDefaultRoomRolloffFactor = 0.0f;
+
+    [NativeName("AL_CHORUS_MIN_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusMinRate = 0.0f;
+
+    [NativeName("AL_CHORUS_MAX_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusMaxRate = 10.0f;
+
+    [NativeName("AL_CHORUS_DEFAULT_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusDefaultRate = 1.1f;
+
+    [NativeName("AL_CHORUS_MIN_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusMinDepth = 0.0f;
+
+    [NativeName("AL_CHORUS_MAX_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusMaxDepth = 1.0f;
+
+    [NativeName("AL_CHORUS_DEFAULT_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusDefaultDepth = 0.1f;
+
+    [NativeName("AL_CHORUS_MIN_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusMinFeedback = -1.0f;
+
+    [NativeName("AL_CHORUS_MAX_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusMaxFeedback = 1.0f;
+
+    [NativeName("AL_CHORUS_DEFAULT_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusDefaultFeedback = 0.25f;
+
+    [NativeName("AL_CHORUS_MIN_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusMinDelay = 0.0f;
+
+    [NativeName("AL_CHORUS_MAX_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusMaxDelay = 0.016f;
+
+    [NativeName("AL_CHORUS_DEFAULT_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float ChorusDefaultDelay = 0.016f;
+
+    [NativeName("AL_DISTORTION_MIN_EDGE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMinEdge = 0.0f;
+
+    [NativeName("AL_DISTORTION_MAX_EDGE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMaxEdge = 1.0f;
+
+    [NativeName("AL_DISTORTION_DEFAULT_EDGE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionDefaultEdge = 0.2f;
+
+    [NativeName("AL_DISTORTION_MIN_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMinGain = 0.01f;
+
+    [NativeName("AL_DISTORTION_MAX_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMaxGain = 1.0f;
+
+    [NativeName("AL_DISTORTION_DEFAULT_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionDefaultGain = 0.05f;
+
+    [NativeName("AL_DISTORTION_MIN_LOWPASS_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMinLowpassCutoff = 80.0f;
+
+    [NativeName("AL_DISTORTION_MAX_LOWPASS_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMaxLowpassCutoff = 24000.0f;
+
+    [NativeName("AL_DISTORTION_DEFAULT_LOWPASS_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionDefaultLowpassCutoff = 8000.0f;
+
+    [NativeName("AL_DISTORTION_MIN_EQCENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMinEqcenter = 80.0f;
+
+    [NativeName("AL_DISTORTION_MAX_EQCENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMaxEqcenter = 24000.0f;
+
+    [NativeName("AL_DISTORTION_DEFAULT_EQCENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionDefaultEqcenter = 3600.0f;
+
+    [NativeName("AL_DISTORTION_MIN_EQBANDWIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMinEqbandwidth = 80.0f;
+
+    [NativeName("AL_DISTORTION_MAX_EQBANDWIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionMaxEqbandwidth = 24000.0f;
+
+    [NativeName("AL_DISTORTION_DEFAULT_EQBANDWIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DistortionDefaultEqbandwidth = 3600.0f;
+
+    [NativeName("AL_ECHO_MIN_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMinDelay = 0.0f;
+
+    [NativeName("AL_ECHO_MAX_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMaxDelay = 0.207f;
+
+    [NativeName("AL_ECHO_DEFAULT_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoDefaultDelay = 0.1f;
+
+    [NativeName("AL_ECHO_MIN_LRDELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMinLrdelay = 0.0f;
+
+    [NativeName("AL_ECHO_MAX_LRDELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMaxLrdelay = 0.404f;
+
+    [NativeName("AL_ECHO_DEFAULT_LRDELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoDefaultLrdelay = 0.1f;
+
+    [NativeName("AL_ECHO_MIN_DAMPING")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMinDamping = 0.0f;
+
+    [NativeName("AL_ECHO_MAX_DAMPING")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMaxDamping = 0.99f;
+
+    [NativeName("AL_ECHO_DEFAULT_DAMPING")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoDefaultDamping = 0.5f;
+
+    [NativeName("AL_ECHO_MIN_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMinFeedback = 0.0f;
+
+    [NativeName("AL_ECHO_MAX_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMaxFeedback = 1.0f;
+
+    [NativeName("AL_ECHO_DEFAULT_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoDefaultFeedback = 0.5f;
+
+    [NativeName("AL_ECHO_MIN_SPREAD")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMinSpread = -1.0f;
+
+    [NativeName("AL_ECHO_MAX_SPREAD")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoMaxSpread = 1.0f;
+
+    [NativeName("AL_ECHO_DEFAULT_SPREAD")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EchoDefaultSpread = -1.0f;
+
+    [NativeName("AL_FLANGER_MIN_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerMinRate = 0.0f;
+
+    [NativeName("AL_FLANGER_MAX_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerMaxRate = 10.0f;
+
+    [NativeName("AL_FLANGER_DEFAULT_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerDefaultRate = 0.27f;
+
+    [NativeName("AL_FLANGER_MIN_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerMinDepth = 0.0f;
+
+    [NativeName("AL_FLANGER_MAX_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerMaxDepth = 1.0f;
+
+    [NativeName("AL_FLANGER_DEFAULT_DEPTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerDefaultDepth = 1.0f;
+
+    [NativeName("AL_FLANGER_MIN_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerMinFeedback = -1.0f;
+
+    [NativeName("AL_FLANGER_MAX_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerMaxFeedback = 1.0f;
+
+    [NativeName("AL_FLANGER_DEFAULT_FEEDBACK")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerDefaultFeedback = -0.5f;
+
+    [NativeName("AL_FLANGER_MIN_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerMinDelay = 0.0f;
+
+    [NativeName("AL_FLANGER_MAX_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerMaxDelay = 0.004f;
+
+    [NativeName("AL_FLANGER_DEFAULT_DELAY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FlangerDefaultDelay = 0.002f;
+
+    [NativeName("AL_FREQUENCY_SHIFTER_MIN_FREQUENCY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FrequencyShifterMinFrequency = 0.0f;
+
+    [NativeName("AL_FREQUENCY_SHIFTER_MAX_FREQUENCY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FrequencyShifterMaxFrequency = 24000.0f;
+
+    [NativeName("AL_FREQUENCY_SHIFTER_DEFAULT_FREQUENCY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float FrequencyShifterDefaultFrequency = 0.0f;
+
+    [NativeName("AL_VOCAL_MORPHER_MIN_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float VocalMorpherMinRate = 0.0f;
+
+    [NativeName("AL_VOCAL_MORPHER_MAX_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float VocalMorpherMaxRate = 10.0f;
+
+    [NativeName("AL_VOCAL_MORPHER_DEFAULT_RATE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float VocalMorpherDefaultRate = 1.41f;
+
+    [NativeName("AL_RING_MODULATOR_MIN_FREQUENCY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float RingModulatorMinFrequency = 0.0f;
+
+    [NativeName("AL_RING_MODULATOR_MAX_FREQUENCY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float RingModulatorMaxFrequency = 8000.0f;
+
+    [NativeName("AL_RING_MODULATOR_DEFAULT_FREQUENCY")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float RingModulatorDefaultFrequency = 440.0f;
+
+    [NativeName("AL_RING_MODULATOR_MIN_HIGHPASS_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float RingModulatorMinHighpassCutoff = 0.0f;
+
+    [NativeName("AL_RING_MODULATOR_MAX_HIGHPASS_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float RingModulatorMaxHighpassCutoff = 24000.0f;
+
+    [NativeName("AL_RING_MODULATOR_DEFAULT_HIGHPASS_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float RingModulatorDefaultHighpassCutoff = 800.0f;
+
+    [NativeName("AL_AUTOWAH_MIN_ATTACK_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahMinAttackTime = 0.0001f;
+
+    [NativeName("AL_AUTOWAH_MAX_ATTACK_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahMaxAttackTime = 1.0f;
+
+    [NativeName("AL_AUTOWAH_DEFAULT_ATTACK_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahDefaultAttackTime = 0.06f;
+
+    [NativeName("AL_AUTOWAH_MIN_RELEASE_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahMinReleaseTime = 0.0001f;
+
+    [NativeName("AL_AUTOWAH_MAX_RELEASE_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahMaxReleaseTime = 1.0f;
+
+    [NativeName("AL_AUTOWAH_DEFAULT_RELEASE_TIME")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahDefaultReleaseTime = 0.06f;
+
+    [NativeName("AL_AUTOWAH_MIN_RESONANCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahMinResonance = 2.0f;
+
+    [NativeName("AL_AUTOWAH_MAX_RESONANCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahMaxResonance = 1000.0f;
+
+    [NativeName("AL_AUTOWAH_DEFAULT_RESONANCE")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahDefaultResonance = 1000.0f;
+
+    [NativeName("AL_AUTOWAH_MIN_PEAK_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahMinPeakGain = 0.00003f;
+
+    [NativeName("AL_AUTOWAH_MAX_PEAK_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahMaxPeakGain = 31621.0f;
+
+    [NativeName("AL_AUTOWAH_DEFAULT_PEAK_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float AutowahDefaultPeakGain = 11.22f;
+
+    [NativeName("AL_EQUALIZER_MIN_LOW_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinLowGain = 0.126f;
+
+    [NativeName("AL_EQUALIZER_MAX_LOW_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxLowGain = 7.943f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_LOW_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultLowGain = 1.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_LOW_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinLowCutoff = 50.0f;
+
+    [NativeName("AL_EQUALIZER_MAX_LOW_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxLowCutoff = 800.0f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_LOW_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultLowCutoff = 200.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_MID1_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinMid1Gain = 0.126f;
+
+    [NativeName("AL_EQUALIZER_MAX_MID1_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxMid1Gain = 7.943f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_MID1_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultMid1Gain = 1.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_MID1_CENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinMid1Center = 200.0f;
+
+    [NativeName("AL_EQUALIZER_MAX_MID1_CENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxMid1Center = 3000.0f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_MID1_CENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultMid1Center = 500.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_MID1_WIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinMid1Width = 0.01f;
+
+    [NativeName("AL_EQUALIZER_MAX_MID1_WIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxMid1Width = 1.0f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_MID1_WIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultMid1Width = 1.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_MID2_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinMid2Gain = 0.126f;
+
+    [NativeName("AL_EQUALIZER_MAX_MID2_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxMid2Gain = 7.943f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_MID2_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultMid2Gain = 1.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_MID2_CENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinMid2Center = 1000.0f;
+
+    [NativeName("AL_EQUALIZER_MAX_MID2_CENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxMid2Center = 8000.0f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_MID2_CENTER")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultMid2Center = 3000.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_MID2_WIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinMid2Width = 0.01f;
+
+    [NativeName("AL_EQUALIZER_MAX_MID2_WIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxMid2Width = 1.0f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_MID2_WIDTH")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultMid2Width = 1.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_HIGH_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinHighGain = 0.126f;
+
+    [NativeName("AL_EQUALIZER_MAX_HIGH_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxHighGain = 7.943f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_HIGH_GAIN")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultHighGain = 1.0f;
+
+    [NativeName("AL_EQUALIZER_MIN_HIGH_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMinHighCutoff = 4000.0f;
+
+    [NativeName("AL_EQUALIZER_MAX_HIGH_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerMaxHighCutoff = 16000.0f;
+
+    [NativeName("AL_EQUALIZER_DEFAULT_HIGH_CUTOFF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float EqualizerDefaultHighCutoff = 6000.0f;
+
+    [NativeName("AL_MIN_AIR_ABSORPTION_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float MinAirAbsorptionFactor = 0.0f;
+
+    [NativeName("AL_MAX_AIR_ABSORPTION_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float MaxAirAbsorptionFactor = 10.0f;
+
+    [NativeName("AL_DEFAULT_AIR_ABSORPTION_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DefaultAirAbsorptionFactor = 0.0f;
+
+    [NativeName("AL_MIN_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float MinRoomRolloffFactor = 0.0f;
+
+    [NativeName("AL_MAX_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float MaxRoomRolloffFactor = 10.0f;
+
+    [NativeName("AL_DEFAULT_ROOM_ROLLOFF_FACTOR")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DefaultRoomRolloffFactor = 0.0f;
+
+    [NativeName("AL_MIN_CONE_OUTER_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float MinConeOuterGainhf = 0.0f;
+
+    [NativeName("AL_MAX_CONE_OUTER_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float MaxConeOuterGainhf = 1.0f;
+
+    [NativeName("AL_DEFAULT_CONE_OUTER_GAINHF")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DefaultConeOuterGainhf = 1.0f;
+
+    [NativeName("AL_MIN_METERS_PER_UNIT")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float MinMetersPerUnit = 1.175494351e-38F;
+
+    [NativeName("AL_MAX_METERS_PER_UNIT")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float MaxMetersPerUnit = 3.402823466e+38F;
+
+    [NativeName("AL_DEFAULT_METERS_PER_UNIT")]
+    [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
+    public const float DefaultMetersPerUnit = 1.0f;
+
     [NativeName("AL_EXT_FOLDBACK_NAME")]
     [SupportedApiProfile("al", ["AL_EXT_FOLDBACK"])]
-    public static ReadOnlySpan<byte> ExtFoldbackName => "AL_EXT_FOLDBACK"u8;
+    public static Utf8String ExtFoldbackName => "AL_EXT_FOLDBACK"u8;
 
     [NativeName("alAuxiliaryEffectSlotf")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -28604,6 +29563,26 @@ public unsafe partial class AL : IAL, IAL.Static
     public static void DeleteAuxiliaryEffectSlot(uint effectslots) =>
         ThisThread.DeleteAuxiliaryEffectSlot(effectslots);
 
+    [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    void IAL.DeleteAuxiliaryEffectSlotDirect(ContextHandle context, uint effectslots) =>
+        ((IAL)this).DeleteAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
+
+    [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static void DeleteAuxiliaryEffectSlotDirect(ContextHandle context, uint effectslots) =>
+        ThisThread.DeleteAuxiliaryEffectSlotDirect(context, effectslots);
+
     [NativeName("alDeleteAuxiliaryEffectSlots")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
     [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlots")]
@@ -28705,26 +29684,6 @@ public unsafe partial class AL : IAL, IAL.Static
         int n,
         Ref<uint> effectslots
     ) => ThisThread.DeleteAuxiliaryEffectSlotsDirect(context, n, effectslots);
-
-    [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAL.DeleteAuxiliaryEffectSlotsDirect(ContextHandle context, uint effectslots) =>
-        ((IAL)this).DeleteAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
-
-    [NativeName("alDeleteAuxiliaryEffectSlotsDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alDeleteAuxiliaryEffectSlotsDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DeleteAuxiliaryEffectSlotsDirect(ContextHandle context, uint effectslots) =>
-        ThisThread.DeleteAuxiliaryEffectSlotsDirect(context, effectslots);
 
     [NativeName("alDeleteBuffers")]
     [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -28839,6 +29798,26 @@ public unsafe partial class AL : IAL, IAL.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void DeleteEffect(uint effects) => ThisThread.DeleteEffect(effects);
 
+    [NativeName("alDeleteEffectsDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    void IAL.DeleteEffectDirect(ContextHandle context, uint effects) =>
+        ((IAL)this).DeleteEffectsDirect(context, 1, (uint*)&effects);
+
+    [NativeName("alDeleteEffectsDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static void DeleteEffectDirect(ContextHandle context, uint effects) =>
+        ThisThread.DeleteEffectDirect(context, effects);
+
     [NativeName("alDeleteEffects")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
     [NativeFunction("openal", EntryPoint = "alDeleteEffects")]
@@ -28928,26 +29907,6 @@ public unsafe partial class AL : IAL, IAL.Static
     public static void DeleteEffectsDirect(ContextHandle context, int n, Ref<uint> effects) =>
         ThisThread.DeleteEffectsDirect(context, n, effects);
 
-    [NativeName("alDeleteEffectsDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAL.DeleteEffectsDirect(ContextHandle context, uint effects) =>
-        ((IAL)this).DeleteEffectsDirect(context, 1, (uint*)&effects);
-
-    [NativeName("alDeleteEffectsDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alDeleteEffectsDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DeleteEffectsDirect(ContextHandle context, uint effects) =>
-        ThisThread.DeleteEffectsDirect(context, effects);
-
     [NativeName("alDeleteFilters")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
     [NativeFunction("openal", EntryPoint = "alDeleteFilters")]
@@ -28959,6 +29918,26 @@ public unsafe partial class AL : IAL, IAL.Static
     [NativeFunction("openal", EntryPoint = "alDeleteFilters")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void DeleteFilter(uint filters) => ThisThread.DeleteFilter(filters);
+
+    [NativeName("alDeleteFiltersDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    void IAL.DeleteFilterDirect(ContextHandle context, uint filters) =>
+        ((IAL)this).DeleteFiltersDirect(context, 1, (uint*)&filters);
+
+    [NativeName("alDeleteFiltersDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static void DeleteFilterDirect(ContextHandle context, uint filters) =>
+        ThisThread.DeleteFilterDirect(context, filters);
 
     [NativeName("alDeleteFilters")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -29049,26 +30028,6 @@ public unsafe partial class AL : IAL, IAL.Static
     public static void DeleteFiltersDirect(ContextHandle context, int n, Ref<uint> filters) =>
         ThisThread.DeleteFiltersDirect(context, n, filters);
 
-    [NativeName("alDeleteFiltersDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAL.DeleteFiltersDirect(ContextHandle context, uint filters) =>
-        ((IAL)this).DeleteFiltersDirect(context, 1, (uint*)&filters);
-
-    [NativeName("alDeleteFiltersDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alDeleteFiltersDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DeleteFiltersDirect(ContextHandle context, uint filters) =>
-        ThisThread.DeleteFiltersDirect(context, filters);
-
     [NativeName("alDeleteSources")]
     [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
     [NativeFunction("openal", EntryPoint = "alDeleteSources")]
@@ -29080,6 +30039,26 @@ public unsafe partial class AL : IAL, IAL.Static
     [NativeFunction("openal", EntryPoint = "alDeleteSources")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void DeleteSource(uint sources) => ThisThread.DeleteSource(sources);
+
+    [NativeName("alDeleteSourcesDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+    ]
+    [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    void IAL.DeleteSourceDirect(ContextHandle context, uint sources) =>
+        ((IAL)this).DeleteSourcesDirect(context, 1, (uint*)&sources);
+
+    [NativeName("alDeleteSourcesDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+    ]
+    [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static void DeleteSourceDirect(ContextHandle context, uint sources) =>
+        ThisThread.DeleteSourceDirect(context, sources);
 
     [NativeName("alDeleteSources")]
     [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -29169,26 +30148,6 @@ public unsafe partial class AL : IAL, IAL.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void DeleteSourcesDirect(ContextHandle context, int n, Ref<uint> sources) =>
         ThisThread.DeleteSourcesDirect(context, n, sources);
-
-    [NativeName("alDeleteSourcesDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-    ]
-    [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IAL.DeleteSourcesDirect(ContextHandle context, uint sources) =>
-        ((IAL)this).DeleteSourcesDirect(context, 1, (uint*)&sources);
-
-    [NativeName("alDeleteSourcesDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-    ]
-    [NativeFunction("openal", EntryPoint = "alDeleteSourcesDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DeleteSourcesDirect(ContextHandle context, uint sources) =>
-        ThisThread.DeleteSourcesDirect(context, sources);
 
     [NativeName("alDisable")]
     [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -30552,6 +31511,30 @@ public unsafe partial class AL : IAL, IAL.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static uint GenAuxiliaryEffectSlot() => ThisThread.GenAuxiliaryEffectSlot();
 
+    [NativeName("alGenAuxiliaryEffectSlotsDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    uint IAL.GenAuxiliaryEffectSlotDirect(ContextHandle context)
+    {
+        uint effectslots = default;
+        ((IAL)this).GenAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
+        return effectslots;
+    }
+
+    [NativeName("alGenAuxiliaryEffectSlotsDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static uint GenAuxiliaryEffectSlotDirect(ContextHandle context) =>
+        ThisThread.GenAuxiliaryEffectSlotDirect(context);
+
     [NativeName("alGenAuxiliaryEffectSlots")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
     [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlots")]
@@ -30650,30 +31633,6 @@ public unsafe partial class AL : IAL, IAL.Static
         int n,
         Ref<uint> effectslots
     ) => ThisThread.GenAuxiliaryEffectSlotsDirect(context, n, effectslots);
-
-    [NativeName("alGenAuxiliaryEffectSlotsDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint IAL.GenAuxiliaryEffectSlotsDirect(ContextHandle context)
-    {
-        uint effectslots = default;
-        ((IAL)this).GenAuxiliaryEffectSlotsDirect(context, 1, (uint*)&effectslots);
-        return effectslots;
-    }
-
-    [NativeName("alGenAuxiliaryEffectSlotsDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alGenAuxiliaryEffectSlotsDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static uint GenAuxiliaryEffectSlotsDirect(ContextHandle context) =>
-        ThisThread.GenAuxiliaryEffectSlotsDirect(context);
 
     [NativeName("alGenBuffers")]
     [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -30797,6 +31756,30 @@ public unsafe partial class AL : IAL, IAL.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static uint GenEffect() => ThisThread.GenEffect();
 
+    [NativeName("alGenEffectsDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    uint IAL.GenEffectDirect(ContextHandle context)
+    {
+        uint effects = default;
+        ((IAL)this).GenEffectsDirect(context, 1, (uint*)&effects);
+        return effects;
+    }
+
+    [NativeName("alGenEffectsDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static uint GenEffectDirect(ContextHandle context) =>
+        ThisThread.GenEffectDirect(context);
+
     [NativeName("alGenEffects")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
     [NativeFunction("openal", EntryPoint = "alGenEffects")]
@@ -30885,30 +31868,6 @@ public unsafe partial class AL : IAL, IAL.Static
     public static void GenEffectsDirect(ContextHandle context, int n, Ref<uint> effects) =>
         ThisThread.GenEffectsDirect(context, n, effects);
 
-    [NativeName("alGenEffectsDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint IAL.GenEffectsDirect(ContextHandle context)
-    {
-        uint effects = default;
-        ((IAL)this).GenEffectsDirect(context, 1, (uint*)&effects);
-        return effects;
-    }
-
-    [NativeName("alGenEffectsDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alGenEffectsDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static uint GenEffectsDirect(ContextHandle context) =>
-        ThisThread.GenEffectsDirect(context);
-
     [NativeName("alGenFilters")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
     [NativeFunction("openal", EntryPoint = "alGenFilters")]
@@ -30925,6 +31884,30 @@ public unsafe partial class AL : IAL, IAL.Static
     [NativeFunction("openal", EntryPoint = "alGenFilters")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static uint GenFilter() => ThisThread.GenFilter();
+
+    [NativeName("alGenFiltersDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    uint IAL.GenFilterDirect(ContextHandle context)
+    {
+        uint filters = default;
+        ((IAL)this).GenFiltersDirect(context, 1, (uint*)&filters);
+        return filters;
+    }
+
+    [NativeName("alGenFiltersDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
+    ]
+    [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static uint GenFilterDirect(ContextHandle context) =>
+        ThisThread.GenFilterDirect(context);
 
     [NativeName("alGenFilters")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -31014,30 +31997,6 @@ public unsafe partial class AL : IAL, IAL.Static
     public static void GenFiltersDirect(ContextHandle context, int n, Ref<uint> filters) =>
         ThisThread.GenFiltersDirect(context, n, filters);
 
-    [NativeName("alGenFiltersDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint IAL.GenFiltersDirect(ContextHandle context)
-    {
-        uint filters = default;
-        ((IAL)this).GenFiltersDirect(context, 1, (uint*)&filters);
-        return filters;
-    }
-
-    [NativeName("alGenFiltersDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context", "ALC_EXT_EFX"], RequireAll = true)
-    ]
-    [NativeFunction("openal", EntryPoint = "alGenFiltersDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static uint GenFiltersDirect(ContextHandle context) =>
-        ThisThread.GenFiltersDirect(context);
-
     [NativeName("alGenSources")]
     [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
     [NativeFunction("openal", EntryPoint = "alGenSources")]
@@ -31054,6 +32013,30 @@ public unsafe partial class AL : IAL, IAL.Static
     [NativeFunction("openal", EntryPoint = "alGenSources")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static uint GenSource() => ThisThread.GenSource();
+
+    [NativeName("alGenSourcesDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+    ]
+    [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    uint IAL.GenSourceDirect(ContextHandle context)
+    {
+        uint sources = default;
+        ((IAL)this).GenSourcesDirect(context, 1, (uint*)&sources);
+        return sources;
+    }
+
+    [NativeName("alGenSourcesDirect")]
+    [
+        SupportedApiProfile("al", ["AL_EXT_direct_context"]),
+        SupportedApiProfile("alc", ["AL_EXT_direct_context"])
+    ]
+    [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static uint GenSourceDirect(ContextHandle context) =>
+        ThisThread.GenSourceDirect(context);
 
     [NativeName("alGenSources")]
     [SupportedApiProfile("al", ["AL_VERSION_1_0", "AL_VERSION_1_1"], MinVersion = "1.0")]
@@ -31142,30 +32125,6 @@ public unsafe partial class AL : IAL, IAL.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GenSourcesDirect(ContextHandle context, int n, Ref<uint> sources) =>
         ThisThread.GenSourcesDirect(context, n, sources);
-
-    [NativeName("alGenSourcesDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-    ]
-    [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint IAL.GenSourcesDirect(ContextHandle context)
-    {
-        uint sources = default;
-        ((IAL)this).GenSourcesDirect(context, 1, (uint*)&sources);
-        return sources;
-    }
-
-    [NativeName("alGenSourcesDirect")]
-    [
-        SupportedApiProfile("al", ["AL_EXT_direct_context"]),
-        SupportedApiProfile("alc", ["AL_EXT_direct_context"])
-    ]
-    [NativeFunction("openal", EntryPoint = "alGenSourcesDirect")]
-    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static uint GenSourcesDirect(ContextHandle context) =>
-        ThisThread.GenSourcesDirect(context);
 
     [NativeName("alGetAuxiliaryEffectSlotf")]
     [SupportedApiProfile("al", ["ALC_EXT_EFX"]), SupportedApiProfile("alc", ["ALC_EXT_EFX"])]
@@ -42711,7 +43670,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXGetBufferModeDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAL.EAXGetBufferModeDirect(ContextHandle context, uint buffer, int* pReserved) =>
+    int IAL.EaxGetBufferModeDirect(ContextHandle context, uint buffer, int* pReserved) =>
         (
             (delegate* unmanaged<ContextHandle, uint, int*, int>)(
                 _slots[293] is not null and var loadedFnPtr
@@ -42727,8 +43686,8 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXGetBufferModeDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int EAXGetBufferModeDirect(ContextHandle context, uint buffer, int* pReserved) =>
-        ThisThread.EAXGetBufferModeDirect(context, buffer, pReserved);
+    public static int EaxGetBufferModeDirect(ContextHandle context, uint buffer, int* pReserved) =>
+        ThisThread.EaxGetBufferModeDirect(context, buffer, pReserved);
 
     [NativeName("EAXGetBufferModeDirect")]
     [
@@ -42737,11 +43696,11 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXGetBufferModeDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAL.EAXGetBufferModeDirect(ContextHandle context, uint buffer, Ref<int> pReserved)
+    int IAL.EaxGetBufferModeDirect(ContextHandle context, uint buffer, Ref<int> pReserved)
     {
         fixed (int* __dsl_pReserved = pReserved)
         {
-            return (int)((IAL)this).EAXGetBufferModeDirect(context, buffer, __dsl_pReserved);
+            return (int)((IAL)this).EaxGetBufferModeDirect(context, buffer, __dsl_pReserved);
         }
     }
 
@@ -42752,11 +43711,11 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXGetBufferModeDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int EAXGetBufferModeDirect(
+    public static int EaxGetBufferModeDirect(
         ContextHandle context,
         uint buffer,
         Ref<int> pReserved
-    ) => ThisThread.EAXGetBufferModeDirect(context, buffer, pReserved);
+    ) => ThisThread.EaxGetBufferModeDirect(context, buffer, pReserved);
 
     [NativeName("EAXGetDirect")]
     [
@@ -42765,7 +43724,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXGetDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAL.EAXGetDirect(
+    int IAL.EaxGetDirect(
         ContextHandle context,
         System.Guid* property_set_id,
         uint property_id,
@@ -42788,7 +43747,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXGetDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int EAXGetDirect(
+    public static int EaxGetDirect(
         ContextHandle context,
         System.Guid* property_set_id,
         uint property_id,
@@ -42796,7 +43755,7 @@ public unsafe partial class AL : IAL, IAL.Static
         void* value,
         uint value_size
     ) =>
-        ThisThread.EAXGetDirect(
+        ThisThread.EaxGetDirect(
             context,
             property_set_id,
             property_id,
@@ -42812,7 +43771,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXGetDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAL.EAXGetDirect(
+    int IAL.EaxGetDirect(
         ContextHandle context,
         Ref<System.Guid> property_set_id,
         uint property_id,
@@ -42825,7 +43784,7 @@ public unsafe partial class AL : IAL, IAL.Static
         fixed (System.Guid* __dsl_property_set_id = property_set_id)
         {
             return (int)
-                ((IAL)this).EAXGetDirect(
+                ((IAL)this).EaxGetDirect(
                     context,
                     __dsl_property_set_id,
                     property_id,
@@ -42843,7 +43802,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXGetDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int EAXGetDirect(
+    public static int EaxGetDirect(
         ContextHandle context,
         Ref<System.Guid> property_set_id,
         uint property_id,
@@ -42851,7 +43810,7 @@ public unsafe partial class AL : IAL, IAL.Static
         Ref value,
         uint value_size
     ) =>
-        ThisThread.EAXGetDirect(
+        ThisThread.EaxGetDirect(
             context,
             property_set_id,
             property_id,
@@ -42867,7 +43826,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXSetBufferModeDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    sbyte IAL.EAXSetBufferModeDirect(ContextHandle context, int n, uint* buffers, int value) =>
+    sbyte IAL.EaxSetBufferModeDirect(ContextHandle context, int n, uint* buffers, int value) =>
         (
             (delegate* unmanaged<ContextHandle, int, uint*, int, sbyte>)(
                 _slots[295] is not null and var loadedFnPtr
@@ -42883,12 +43842,12 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXSetBufferModeDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static sbyte EAXSetBufferModeDirect(
+    public static sbyte EaxSetBufferModeDirect(
         ContextHandle context,
         int n,
         uint* buffers,
         int value
-    ) => ThisThread.EAXSetBufferModeDirect(context, n, buffers, value);
+    ) => ThisThread.EaxSetBufferModeDirect(context, n, buffers, value);
 
     [NativeName("EAXSetBufferModeDirect")]
     [
@@ -42897,7 +43856,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXSetBufferModeDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    MaybeBool<sbyte> IAL.EAXSetBufferModeDirect(
+    MaybeBool<sbyte> IAL.EaxSetBufferModeDirect(
         ContextHandle context,
         int n,
         Ref<uint> buffers,
@@ -42907,7 +43866,7 @@ public unsafe partial class AL : IAL, IAL.Static
         fixed (uint* __dsl_buffers = buffers)
         {
             return (MaybeBool<sbyte>)
-                (sbyte)((IAL)this).EAXSetBufferModeDirect(context, n, __dsl_buffers, value);
+                (sbyte)((IAL)this).EaxSetBufferModeDirect(context, n, __dsl_buffers, value);
         }
     }
 
@@ -42918,12 +43877,12 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXSetBufferModeDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static MaybeBool<sbyte> EAXSetBufferModeDirect(
+    public static MaybeBool<sbyte> EaxSetBufferModeDirect(
         ContextHandle context,
         int n,
         Ref<uint> buffers,
         int value
-    ) => ThisThread.EAXSetBufferModeDirect(context, n, buffers, value);
+    ) => ThisThread.EaxSetBufferModeDirect(context, n, buffers, value);
 
     [NativeName("EAXSetDirect")]
     [
@@ -42932,7 +43891,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXSetDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAL.EAXSetDirect(
+    int IAL.EaxSetDirect(
         ContextHandle context,
         System.Guid* property_set_id,
         uint property_id,
@@ -42955,7 +43914,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXSetDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int EAXSetDirect(
+    public static int EaxSetDirect(
         ContextHandle context,
         System.Guid* property_set_id,
         uint property_id,
@@ -42963,7 +43922,7 @@ public unsafe partial class AL : IAL, IAL.Static
         void* value,
         uint value_size
     ) =>
-        ThisThread.EAXSetDirect(
+        ThisThread.EaxSetDirect(
             context,
             property_set_id,
             property_id,
@@ -42979,7 +43938,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXSetDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    int IAL.EAXSetDirect(
+    int IAL.EaxSetDirect(
         ContextHandle context,
         Ref<System.Guid> property_set_id,
         uint property_id,
@@ -42992,7 +43951,7 @@ public unsafe partial class AL : IAL, IAL.Static
         fixed (System.Guid* __dsl_property_set_id = property_set_id)
         {
             return (int)
-                ((IAL)this).EAXSetDirect(
+                ((IAL)this).EaxSetDirect(
                     context,
                     __dsl_property_set_id,
                     property_id,
@@ -43010,7 +43969,7 @@ public unsafe partial class AL : IAL, IAL.Static
     ]
     [NativeFunction("openal", EntryPoint = "EAXSetDirect")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static int EAXSetDirect(
+    public static int EaxSetDirect(
         ContextHandle context,
         Ref<System.Guid> property_set_id,
         uint property_id,
@@ -43018,7 +43977,7 @@ public unsafe partial class AL : IAL, IAL.Static
         Ref value,
         uint value_size
     ) =>
-        ThisThread.EAXSetDirect(
+        ThisThread.EaxSetDirect(
             context,
             property_set_id,
             property_id,

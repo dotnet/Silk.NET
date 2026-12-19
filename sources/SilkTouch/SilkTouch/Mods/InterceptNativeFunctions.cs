@@ -4,7 +4,7 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.Extensions.Options;
+using Silk.NET.SilkTouch.Naming;
 using static Microsoft.CodeAnalysis.CSharp.SyntaxFactory;
 
 namespace Silk.NET.SilkTouch.Mods;
@@ -14,11 +14,7 @@ namespace Silk.NET.SilkTouch.Mods;
 /// to intercept the function call with custom logic. The original implementation is available with an <c>Internal</c>
 /// suffix.
 /// </summary>
-/// <param name="options">The configuration for the mod.</param>
-[ModConfiguration<Configuration>]
-public class InterceptNativeFunctions(
-    IOptionsSnapshot<InterceptNativeFunctions.Configuration> options
-) : IMod
+public class InterceptNativeFunctions(InterceptNativeFunctions.Configuration config) : IMod
 {
     /// <summary>
     /// The configuration for the <see cref="InterceptNativeFunctions"/> mod.
@@ -34,20 +30,19 @@ public class InterceptNativeFunctions(
     /// <inheritdoc />
     public async Task ExecuteAsync(IModContext ctx, CancellationToken ct = default)
     {
-        var cfg = options.Get(ctx.JobKey);
-        if (cfg.NativeFunctionNames is not { Count: > 0 })
+        if (config.NativeFunctionNames is not { Count: > 0 })
         {
             return;
         }
 
-        var rewriter = new Rewriter(cfg);
+        var rewriter = new Rewriter(config);
         var proj = ctx.SourceProject;
-        foreach (var docId in proj?.DocumentIds ?? [])
+        foreach (var docId in proj.DocumentIds)
         {
             var doc =
-                proj!.GetDocument(docId) ?? throw new InvalidOperationException("Document missing");
+                proj.GetDocument(docId) ?? throw new InvalidOperationException("Document missing");
             proj = doc.WithSyntaxRoot(
-                rewriter.Visit(await doc.GetSyntaxRootAsync(ct))?.NormalizeWhitespace()
+                rewriter.Visit(await doc.GetSyntaxRootAsync(ct))
                     ?? throw new InvalidOperationException("Visit returned null.")
             ).Project;
         }
@@ -55,7 +50,7 @@ public class InterceptNativeFunctions(
         ctx.SourceProject = proj;
     }
 
-    class Rewriter(Configuration cfg) : CSharpSyntaxRewriter
+    private class Rewriter(Configuration cfg) : CSharpSyntaxRewriter
     {
         private List<MethodDeclarationSyntax> _newMethods = [];
 
@@ -71,7 +66,7 @@ public class InterceptNativeFunctions(
             return ret;
         }
 
-        public override SyntaxNode? VisitMethodDeclaration(MethodDeclarationSyntax node)
+        public override SyntaxNode VisitMethodDeclaration(MethodDeclarationSyntax node)
         {
             if (
                 (
@@ -104,34 +99,34 @@ public class InterceptNativeFunctions(
                         )
                     )
                     .AddNativeFunction(node)
-                    .WithModifiers(
-                        [
-                            .. node.Modifiers.Where(x => x.Kind() is not SyntaxKind.ExternKeyword),
-                            Token(SyntaxKind.PartialKeyword),
-                        ]
-                    )
+                    .WithModifiers([
+                        .. node.Modifiers.Where(x => x.Kind() is not SyntaxKind.ExternKeyword),
+                        Token(SyntaxKind.PartialKeyword),
+                    ])
                     .WithSemicolonToken(Token(SyntaxKind.SemicolonToken))
             );
 
             node = node.WithRenameSafeAttributeLists()
                 .WithIdentifier(Identifier($"{node.Identifier}Internal"))
-                .WithModifiers(
-                    [
-                        Token(SyntaxKind.PrivateKeyword),
-                        .. node.Modifiers.Where(x =>
-                            x.Kind()
-                                is not (
-                                    SyntaxKind.PrivateKeyword
-                                    or SyntaxKind.PublicKeyword
-                                    or SyntaxKind.InternalKeyword
-                                    or SyntaxKind.ProtectedKeyword
-                                )
-                        ),
-                    ]
-                );
+                .WithModifiers([
+                    Token(SyntaxKind.PrivateKeyword),
+                    .. node.Modifiers.Where(x =>
+                        x.Kind()
+                            is not (
+                                SyntaxKind.PrivateKeyword
+                                or SyntaxKind.PublicKeyword
+                                or SyntaxKind.InternalKeyword
+                                or SyntaxKind.ProtectedKeyword
+                            )
+                    ),
+                ]);
 
             return node.WithAttributeLists(
-                node.AttributeLists.AddNameSuffix("InterceptedFunction", "Internal")
+                node.AttributeLists.AddNameAffix(
+                    NameAffixType.Suffix,
+                    NameAffixes.InterceptedFunction,
+                    "Internal"
+                )
             );
         }
     }

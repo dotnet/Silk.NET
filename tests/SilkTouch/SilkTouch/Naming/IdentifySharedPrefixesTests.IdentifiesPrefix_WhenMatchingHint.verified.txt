@@ -1,0 +1,5 @@
+﻿// VkPresentModeKHR.gen.cs
+[NameAffix("Prefix", "SharedPrefix", "Vk")]
+public enum VkPresentModeKHR
+{
+}

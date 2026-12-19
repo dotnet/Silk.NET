@@ -10,9 +10,15 @@ Please read [the Contributions Guide](CONTRIBUTING.md) before writing release no
 
 Silk.NET 3.0 Preview 1
 
-- Added SDL3 bindings using the 3.0 bindings style.
 - Added combined OpenGL bindings using the 3.0 bindings style.
+- Added Assimp bindings using the 3.0 bindings style.
+- Added OpenAL bindings using the 3.0 bindings style.
+- Added OpenCL bindings using the 3.0 bindings style.
+- Added OpenXR bindings using the 3.0 bindings style.
+- Added SDL3 bindings using the 3.0 bindings style.
+- Added Vulkan bindings using the 3.0 bindings style.
 - Improved the bindings style to be more accessible, IDE-friendly, and AOT-friendly. Learn more at **TODO ADD A LINK TO DOCUMENTATION HERE**.
+- Improved Silk.NET.Maths by using .NET 7+ Generic Maths
 - Removed SDL2 bindings.
 
 This is the first preview of the rewritten Silk.NET 3.0 - the latest and greatest Silk.NET, laser-focused on addressing
