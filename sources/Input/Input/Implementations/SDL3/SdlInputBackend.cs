@@ -25,6 +25,13 @@ internal partial class SdlInputBackend : IInputBackend
     private WindowHandle? _focusedWindow;
     private bool _devicesPopulated;
 
+    /// <summary>
+    /// SDL's id for the mouse it reports the application's mouse events as: SDL sends every mouse event under this
+    /// id, unless relative mode is on, in which case the event carries the id of the physical mouse it came from
+    /// (SDL_mouse.h: "The mouse instance id in relative mode, SDL_TOUCH_MOUSEID for touch events, or 0").
+    /// </summary>
+    internal const uint GlobalMouseId = 0;
+
 
     private const uint _sdlInitFlags =
         SDL.Sdl.InitJoystick | SDL.Sdl.InitGamepad | SDL.Sdl.InitEvents | SDL.Sdl.InitHaptic | SDL.Sdl.InitSensor;
@@ -50,7 +57,13 @@ internal partial class SdlInputBackend : IInputBackend
             }
 
             // set our context ID according to our unique event filter handle
-            Id = (nint)_inputSubscriptionEventPtr.Handle;
+            // we require the unchecked statement because we get overflow exceptions without it
+            // after merging in develop/3.0
+            // ReSharper disable once RedundantOverflowCheckingContext
+            unchecked
+            {
+                Id = (nint)_inputSubscriptionEventPtr.Handle;
+            }
         }
 
         // todo - manage clock drift by semi-regularly recalculating this time basis
@@ -207,30 +220,25 @@ internal partial class SdlInputBackend : IInputBackend
             var count = 0;
 
             var keyboards = Sdl.GetKeyboards(&count);
-            Populate<SdlKeyboard>(keyboards, count);
+            var acceptAll = static (uint id) => true;
+            Populate<SdlKeyboard>(keyboards, count, acceptAll);
 
             var mice = Sdl.GetMice(&count);
-            Populate<SdlMouse>(mice, count);
+            Populate<SdlMouse>(mice, count, static id => !IsEmulatedMouseId(id));
+
+            // SDL reports the mices' events under one global mouse id,
+            // regardless of the physical mouse they came from, unless relative mode is on.
+            _ = TryGetOrCreateDevice<SdlMouse>(GlobalMouseId, timestamp, out _);
 
             // joysticks before gamepads so gamepads can resolve their joysticks
             var joysticks = Sdl.GetJoysticks(&count);
-            Populate<SdlJoystick>(joysticks, count);
+            Populate<SdlJoystick>(joysticks, count, acceptAll);
 
             var gamepads = Sdl.GetGamepads(&count);
-            Populate<SdlGamepad>(gamepads, count);
+            Populate<SdlGamepad>(gamepads, count, acceptAll);
 
-            var potemtialTouchScreens = Sdl.GetTouchDevices(&count);
-            for (var index = 0; index < count; index++)
-            {
-                var touchScreen = potemtialTouchScreens[index];
-                if (touchScreen is Silk.NET.SDL.Sdl.MouseTouchid or Silk.NET.SDL.Sdl.PenTouchid)
-                {
-                    // not a real touch device - emulated by sdl
-                    continue;
-                }
-
-                TryGetOrCreateDevice<SdlTouchSurface>(touchScreen, timestamp, out _);
-            }
+            var potentialTouchScreens = Sdl.GetTouchDevices(&count);
+            PopulateLong<SdlTouchSurface>(potentialTouchScreens, count, static id => !IsEmulatedTouchId(id));
 
             var windows = Sdl.GetWindows(&count);
             for (var index = 0; index < count; index++)
@@ -240,16 +248,47 @@ internal partial class SdlInputBackend : IInputBackend
 
             return;
 
-            void Populate<T>(uint* deviceIds, int deviceCount)
+            // todo - ugly
+
+            void Populate<T>(uint* deviceIds, int deviceCount, Func<uint, bool> accept)
                 where T : SdlDevice, ISdlDevice<T>
             {
                 for (var index = 0; index < deviceCount; index++)
                 {
-                    TryGetOrCreateDevice<T>(deviceIds[index], timestamp, out _);
+                    var id = deviceIds[index];
+
+                    if (!accept(id))
+                    {
+                        continue;
+                    }
+
+                    TryGetOrCreateDevice<T>(id, timestamp, out _);
+                }
+            }
+
+            void PopulateLong<T>(ulong* deviceIds, int deviceCount, Func<ulong, bool> accept)
+                where T : SdlDevice, ISdlDevice<T>
+            {
+                for (var index = 0; index < deviceCount; index++)
+                {
+                    var id = deviceIds[index];
+
+                    if (!accept(id))
+                    {
+                        continue;
+                    }
+
+                    TryGetOrCreateDevice<T>(id, timestamp, out _);
                 }
             }
         }
     }
+
+    private static bool IsEmulatedMouseId(uint sdlMouseId) =>
+        sdlMouseId is Silk.NET.SDL.Sdl.TouchMouseid or Silk.NET.SDL.Sdl.PenMouseid;
+
+    private static bool IsEmulatedTouchId(ulong sdlTouchId) =>
+        sdlTouchId is Silk.NET.SDL.Sdl.MouseTouchid or Silk.NET.SDL.Sdl.PenTouchid;
 
 
     // ?? [UnmanagedFunctionPointer()]
@@ -347,7 +386,7 @@ internal partial class SdlInputBackend : IInputBackend
 
                 if (kbEvt.updateEvent is not null)
                 {
-                    // text events are window-scoped: broadcast them to every keyboard device
+                    // text events are window-scoped - broadcast them to every keyboard device (todo - bad idea?)
                     if (kbEvt.id == 0)
                     {
                         for (var index = 0; index < backend.Devices.Count; index++)
@@ -451,26 +490,40 @@ internal partial class SdlInputBackend : IInputBackend
                     _ => (0u, 0u, null)
                 };
 
-                if (mouseEvt.updateEvent is not null)
+                // only if the mouse is not emulated - this may warrant further discussion, but the device list
+                // seems most intuitive for consumers if we forego forwarding events for sdl-emulated devices,
+                // letting our IPointerDevice interface carry that weight.
+                if (mouseEvt.updateEvent is not null && !IsEmulatedMouseId(mouseEvt.id))
                 {
-                    _ = backend.TryAddPointerInputEvent(mouseEvt.id, mouseEvt.windowId, timestamp, in evt, mouseEvt.updateEvent, requireWindow: false);
+                    _ = backend.TryAddPointerInputEvent(GlobalMouseId, mouseEvt.windowId, timestamp, in evt,
+                        mouseEvt.updateEvent, requireWindow: false);
                 }
+
+                break;
+
+            }
+
+            // Pen events - pen proximity
+            case EventType.PenProximityIn or EventType.PenProximityOut:
+            {
+                var proximityIn = type == EventType.PenProximityIn;
+                PointerEventUpdateMethod<SdlPen> proximityUpdate = proximityIn
+                    ? static (p, time, ref readonly e, _, target) =>
+                        p.ProximityEvent(in e.Pproximity, target, proximityIn: true, time)
+                    : static (p, time, ref readonly e, _, target) =>
+                        p.ProximityEvent(in e.Pproximity, target, proximityIn: false, time);
+
+                _ = backend.TryAddPointerInputEvent(evt.Pproximity.Which, evt.Pproximity.WindowID, timestamp, in evt,
+                    proximityUpdate, requireWindow: false);
 
                 break;
             }
 
-            // Pen events
-            case >= EventType.PenProximityIn and <= EventType.PenAxis:
+            // Pen events - the rest
+            case >= EventType.PenDown and <= EventType.PenAxis:
             {
+                // todo - target nullability specifically with SDL pens
                 (uint id, uint windowId, PointerEventUpdateMethod<SdlPen>? updateEvent) ptrEvt = type switch {
-                    EventType.PenProximityIn => (evt.Pproximity.Which, evt.Pproximity.WindowID,
-                        static (p, time, ref readonly e, _, target) =>
-                            p.ProximityEvent(in e.Pproximity, target, proximityIn: true, time)),
-
-                    EventType.PenProximityOut => (evt.Pproximity.Which, evt.Pproximity.WindowID,
-                        static (p, time, ref readonly e, _, target) =>
-                            p.ProximityEvent(in e.Pproximity, target, proximityIn: false, time)),
-
                     EventType.PenDown => (evt.Ptouch.Which, evt.Ptouch.WindowID,
                         static (p, time, ref readonly e, _, target) =>
                             p.UpDownEvent(in e.Ptouch, target, time)),
@@ -512,7 +565,8 @@ internal partial class SdlInputBackend : IInputBackend
                 // todo - should we use the window id as a proxy ID for the touch device here?
                 var finger = evt.Tfinger;
                 var device = finger.TouchID;
-                if (!backend.TryGetOrCreateDevice<SdlTouchSurface>(device, timestamp, out var touchDevice))
+                if (IsEmulatedTouchId(device) ||
+                    !backend.TryGetOrCreateDevice<SdlTouchSurface>(device, timestamp, out var touchDevice))
                 {
                     return;
                 }

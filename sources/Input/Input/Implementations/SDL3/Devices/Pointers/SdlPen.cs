@@ -169,25 +169,36 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
         }
     }
 
-    // ReSharper disable once ArrangeMethodOrOperatorBody
-    public void ProximityEvent(ref readonly PenProximityEvent evt, IPointerTarget target, bool proximityIn, long timestamp)
+    public void ProximityEvent(ref readonly PenProximityEvent evt, IPointerTarget? target, bool proximityIn, long timestamp)
     {
-        // quoting the documentation:
+        // ensure the tip is properly released
+        AddButtonEvent(PointerButton.Primary,
+            timestamp,
+            isDown: false,
+            pressure01: 0);
 
+        // quoting the documentation:
         // "Not all platforms have a window associated with the pen during proximity events.
         // Some wait until motion/button/etc events to offer this info."
-        // for the sake of uniformity of logic across platforms, we will simply ignore the window provided by this
-        // proximity event
+        var currentTarget = StatePoints.Count > 0 ? StatePoints[0].Target : null;
+        var pointTarget = target ?? currentTarget;
+        if (pointTarget is null)
+        {
+            return;
+        }
 
-        // we also don't really need to do anything here since there's no useful information provided by this event
-        // aside from that window information
+        AddOrUpdatePoint(touchId: null,
+            target: pointTarget,
+            pos: null,
+            pressure: 0,
+            isDown: null,
+            ray: null,
+            timestamp: timestamp);
 
-        // as a result, the only consequence of this event being raised is that we will have guaranteed that we have
-        // a pen device to handle subsequent input events
-
-        // however, we will store the proximity state of this device for future reference / debugging purposes
-
-        // update my latest point to be not-looking-at
-        SetPointLookAtTarget(null, target, proximityIn, timestamp);
+        // update my latest point to be not-looking-at-target
+        SetPointLookAtTarget(null,
+            pointTarget,
+            proximityIn,
+            timestamp);
     }
 }

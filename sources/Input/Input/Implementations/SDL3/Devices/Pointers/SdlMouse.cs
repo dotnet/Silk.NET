@@ -3,6 +3,7 @@
 
 using System.Diagnostics;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using Silk.NET.Input.SDL3.Extensions;
 using Silk.NET.Input.SDL3.Devices.Pointers.Targets;
 using Silk.NET.SDL;
@@ -50,13 +51,32 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
     public static SdlMouse CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend,
         SdlInputEventContext sdlInputEvents)
     {
-        var deviceName = backend.Sdl.GetMouseNameForID((uint)sdlDeviceId);
+        // formulate deterministic id
+        ReadOnlySpan<byte> name;
+        string nameStr;
+
+        if (sdlDeviceId == SdlInputBackend.GlobalMouseId)
+        {
+            name = "Global Mouse"u8;
+            nameStr = "Global Mouse";
+        }
+        else
+        {
+            unsafe
+            {
+                var namePtr = backend.Sdl.GetMouseNameForID((uint)sdlDeviceId);
+                name = MemoryMarshal.CreateReadOnlySpanFromNullTerminated((byte*)namePtr);
+                nameStr = namePtr.ReadToString();
+            }
+        }
+
         nint uniqueId = 0;
-        if (!backend.TryCreateUniqueId(deviceName, ref uniqueId))
+        if (!backend.TryCreateUniqueId(name, ref uniqueId))
         {
             uniqueId = SdlInputBackend.FallbackUniqueId<SdlMouse>(sdlDeviceId, uniqueId);
         }
 
+        // prepare cursor if necessary
         if (_sdlCursor is null)
         {
             _sdlCursor = new SdlCursor(backend.Sdl);
@@ -64,7 +84,8 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
             OnCursorModeChange(null, _sdlCursor.Mode);
         }
 
-        return new SdlMouse(sdlDeviceId, uniqueId, backend, _sdlCursor) {
+        // create mouse object
+        return new SdlMouse(sdlDeviceId, uniqueId, nameStr, backend, _sdlCursor) {
             ScrollEvents = sdlInputEvents.MouseScrollEvents,
             PointEvents = sdlInputEvents.PointChangedEvents,
             ClickEvents = sdlInputEvents.PointerClickEvents,
@@ -132,12 +153,12 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         }
     }
 
-    private SdlMouse(ulong sdlDeviceId, nint uniqueId, SdlInputBackend backend, ICursorConfiguration cursor)
+    private SdlMouse(ulong sdlDeviceId, nint uniqueId, string name, SdlInputBackend backend, ICursorConfiguration cursor)
         : base(backend, uniqueId, sdlDeviceId)
     {
         _state = new MouseState(Buttons, StatePoints, Vector2.Zero);
         Cursor = cursor;
-        Name = NativeBackend.GetMouseNameForID((uint)SdlDeviceId).ReadToString();
+        Name = name;
         _mice.Add(this);
     }
 
