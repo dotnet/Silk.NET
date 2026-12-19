@@ -82,26 +82,6 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
         }
     }
 
-    protected float GetCurrentPressure(
-        uint? touchId,
-        IPointerTarget target,
-        long timestamp,
-        float x,
-        float y
-    )
-    {
-        ref var point = ref CreateOrUpdateTargetPoint(
-            target: target,
-            timestamp: timestamp,
-            touchId: ValidateTouchId(touchId),
-            positionOnTarget: new Vector3(x, y, 0),
-            ray: null,
-            pressure: null,
-            oldPoint: out _
-        );
-        return point.Pressure;
-    }
-
     public abstract PointerState State { get; }
 
     public IReadOnlyList<IPointerTarget> Targets => _myPointerTargets;
