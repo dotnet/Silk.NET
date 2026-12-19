@@ -286,7 +286,7 @@ public class PrettifyNames(ILogger<PrettifyNames> logger, PrettifyNames.Configur
     /// <param name="Affixes">The affixes declared for the name.</param>
     /// <param name="Declarations">The declaration syntaxes for the member.</param>
     private record struct MemberData(
-        NameAffix[] Affixes,
+        List<NameAffix> Affixes,
         List<MemberDeclarationSyntax> Declarations
     );
 
@@ -577,9 +577,9 @@ public class PrettifyNames(ILogger<PrettifyNames> logger, PrettifyNames.Configur
         /// </summary>
         /// <param name="candidateNames">The current candidate names.</param>
         /// <param name="affixes">The affixes declared for the original name.</param>
-        private CandidateNames StripAffixes(CandidateNames candidateNames, NameAffix[] affixes)
+        private CandidateNames StripAffixes(CandidateNames candidateNames, List<NameAffix> affixes)
         {
-            if (affixes.Length == 0)
+            if (affixes.Count == 0)
             {
                 return candidateNames;
             }
@@ -788,11 +788,11 @@ public class PrettifyNames(ILogger<PrettifyNames> logger, PrettifyNames.Configur
         private CandidateNames ApplyAffixes(
             string scope,
             CandidateNames candidateNames,
-            NameAffix[] affixes,
+            List<NameAffix> affixes,
             NameProcessorContext context
         )
         {
-            if (affixes.Length == 0)
+            if (affixes.Count == 0)
             {
                 return candidateNames;
             }
@@ -829,7 +829,7 @@ public class PrettifyNames(ILogger<PrettifyNames> logger, PrettifyNames.Configur
             // Process each group of affixes
             var hasProcessedNonDiscriminator = false;
             var currentPriority = int.MaxValue;
-            for (var affixI = 0; affixI < affixes.Length; affixI++)
+            for (var affixI = 0; affixI < affixes.Count; affixI++)
             {
                 var affix = affixes[affixI];
                 if (!GetConfiguration(affix).IsDiscriminator)
@@ -846,12 +846,7 @@ public class PrettifyNames(ILogger<PrettifyNames> logger, PrettifyNames.Configur
                     hasProcessedNonDiscriminator = true;
                     currentPriority = GetConfiguration(affix).DiscriminatorPriority;
                     OutputName(
-                        CreateName(
-                            scope,
-                            candidateNames.Primary,
-                            affixes.AsSpan()[..affixI],
-                            context
-                        )
+                        CreateName(scope, candidateNames.Primary, affixes[..affixI], context)
                     );
                 }
             }
@@ -890,7 +885,7 @@ public class PrettifyNames(ILogger<PrettifyNames> logger, PrettifyNames.Configur
         private string CreateName(
             string scope,
             string baseName,
-            Span<NameAffix> affixes,
+            List<NameAffix> affixes,
             NameProcessorContext context
         )
         {

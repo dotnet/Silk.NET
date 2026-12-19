@@ -23,4 +23,11 @@ public unsafe partial struct EnumerateInstanceVersionChain
     [NativeName("pNextLink")]
     [SupportedApiProfile("vulkan")]
     public EnumerateInstanceVersionChain* PNextLink;
+
+    [NativeName("CallDown")]
+    [SupportedApiProfile("vulkan")]
+    public readonly Result CallDown(uint* pApiVersion)
+    {
+        return PfnNextLayer.Handle(PNextLink, pApiVersion);
+    }
 }

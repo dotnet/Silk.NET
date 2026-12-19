@@ -1,0 +1,3 @@
+@../../shared/remap-stdint.rsp
+
+@../../shared/remap-spirv-to-silk.rsp

@@ -16,6 +16,10 @@ Silk.NET 3.0 Preview 1
 - Added OpenCL bindings using the 3.0 bindings style.
 - Added OpenXR bindings using the 3.0 bindings style.
 - Added SDL3 bindings using the 3.0 bindings style.
+- Added SPIRV bindings using the 3.0 bindings style.
+- Added SPIRV Cross bindings using the 3.0 bindings style.
+- Added SPIRV Reflect bindings using the 3.0 bindings style.
+- Added SPIRV Tools bindings using the 3.0 bindings style.
 - Added Vulkan bindings using the 3.0 bindings style.
 - Improved the bindings style to be more accessible, IDE-friendly, and AOT-friendly. Learn more at **TODO ADD A LINK TO DOCUMENTATION HERE**.
 - Improved Silk.NET.Maths by using .NET 7+ Generic Maths

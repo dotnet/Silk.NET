@@ -1,6 +1,6 @@
 ﻿// GLEnum.gen.cs
-[NativeName("GLenum")]
 [NameAffix("Prefix", "KhronosNamespaceEnum", "GL")]
+[NativeName("GLenum")]
 public enum GLEnum
 {
 }

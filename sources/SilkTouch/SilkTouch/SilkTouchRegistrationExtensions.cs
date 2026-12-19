@@ -188,6 +188,19 @@ public static class SilkTouchRegistrationExtensions
         }
 
         /// <summary>
+        /// Registers the <see cref="IdentifyAffixes"/> mod.
+        /// </summary>
+        public SilkTouchRegistrationContext IdentifyAffixes(
+            IdentifyAffixes.Configuration? config = null
+        )
+        {
+            context.Services.AddSingletonAsHierarchyAndInterfaces<IdentifyAffixes>([
+                config ?? new(),
+            ]);
+            return context;
+        }
+
+        /// <summary>
         /// Registers the <see cref="IdentifySharedPrefixes"/> mod.
         /// </summary>
         public SilkTouchRegistrationContext IdentifySharedPrefixes(
