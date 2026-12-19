@@ -11,4 +11,7 @@
     <PackageReference Include="System.CommandLine" />
     <PackageReference Include="AsmResolver.DotNet" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Shadow\Silk.NET.Shadow.csproj" />
+  </ItemGroup>
 </Project>

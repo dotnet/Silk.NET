@@ -3,6 +3,7 @@
 
 using System.CommandLine;
 using AsmResolver.DotNet;
+using Silk.NET.Shadow;
 
 var baseFileArg = new Argument<FileInfo>("base")
 {
@@ -104,7 +105,7 @@ static HashSet<string> GetSymbols(FileInfo file) =>
             .FromFile(file.FullName)
             .GetAllTypes()
             .Where(IsVisible)
-            .SelectMany(Describe),
+            .SelectMany(x => MemberDiscriminators.GetAll(x)),
     ];
 
 static bool IsVisible(TypeDefinition type) =>
@@ -112,22 +113,3 @@ static bool IsVisible(TypeDefinition type) =>
         ? (type.IsNestedPublic || type.IsNestedFamily || type.IsNestedFamilyOrAssembly)
             && IsVisible(parent)
         : type.IsPublic;
-
-static IEnumerable<string> Describe(TypeDefinition type)
-{
-    yield return $"{type.FullName} -> {(type.IsInterface ? "interface" : type.IsEnum ? "enum" : type.IsValueType ? "struct" : "class")}";
-
-    foreach (var f in type.Fields.Where(f => f.IsPublic || f.IsFamily || f.IsFamilyOrAssembly))
-    {
-        yield return $"{(f.IsLiteral ? "const " : f.IsStatic ? "static " : "")}{type.FullName}.{f.Name}"
-            + $"{(f.Constant is { } c ? $" = {c.InterpretData() ?? "null"}" : "")} -> {f.Signature!.FieldType}";
-    }
-
-    // Property and event accessors are methods, so they are covered here too.
-    foreach (var m in type.Methods.Where(m => m.IsPublic || m.IsFamily || m.IsFamilyOrAssembly))
-    {
-        yield return $"{(m.IsStatic ? "static " : "")}{type.FullName}.{m.Name}"
-            + $"{(m.GenericParameters.Count is > 0 and var n ? $"``{n}" : "")}"
-            + $"({string.Join(", ", m.Signature!.ParameterTypes)}) -> {m.Signature.ReturnType}";
-    }
-}
