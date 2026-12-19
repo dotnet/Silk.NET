@@ -157,6 +157,25 @@ namespace Silk.NET.OpenGL.Legacy.Extensions.ImGui
         {
             var io = ImGuiNET.ImGui.GetIO();
             var imGuiKey = TranslateInputKeyToImGuiKey(keycode);
+            switch (keycode)
+            {
+                case Key.ControlLeft:
+                case Key.ControlRight:
+                    io.AddKeyEvent(ImGuiKey.ModCtrl, down);
+                    break;
+                case Key.AltLeft:
+                case Key.AltRight:
+                    io.AddKeyEvent(ImGuiKey.ModAlt, down);
+                    break;
+                case Key.ShiftLeft:
+                case Key.ShiftRight:
+                    io.AddKeyEvent(ImGuiKey.ModShift, down);
+                    break;
+                case Key.SuperLeft:
+                case Key.SuperRight:
+                    io.AddKeyEvent(ImGuiKey.ModSuper, down);
+                    break;
+            }
             io.AddKeyEvent(imGuiKey, down);
             io.SetKeyEventNativeData(imGuiKey, (int) keycode, scancode);
         }
