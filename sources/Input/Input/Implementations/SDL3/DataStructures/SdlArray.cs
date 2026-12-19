@@ -15,7 +15,8 @@ namespace Silk.NET.Input.SDL3.DataStructures;
 /// Represents an array of values produced by SDL.
 /// </summary>
 /// <typeparam name="T">The type of values in the array - usually SDL struct types.</typeparam>
-internal readonly unsafe ref struct SdlArray<T> : IDisposable, IEquatable<SdlArray<T>> where T : unmanaged
+internal readonly unsafe ref struct SdlArray<T> : IDisposable, IEquatable<SdlArray<T>>
+    where T : unmanaged
 {
     private readonly T* _ptr;
     public int Count { get; }
@@ -46,9 +47,9 @@ internal readonly unsafe ref struct SdlArray<T> : IDisposable, IEquatable<SdlArr
     {
         if (!CanDispose)
         {
-            #if DEBUG
+#if DEBUG
             InputLog.Error("SdlArray disposal attempt without permission");
-            #endif
+#endif
             return;
         }
 
@@ -61,18 +62,25 @@ internal readonly unsafe ref struct SdlArray<T> : IDisposable, IEquatable<SdlArr
     }
 
     public static implicit operator Ptr<T>(SdlArray<T> array) => array._ptr;
+
     public static implicit operator Span<T>(SdlArray<T> array) => array.AsSpan();
+
     public static implicit operator ReadOnlySpan<T>(SdlArray<T> array) => array.AsReadOnlySpan();
 
     // equality operators against null and other collections
-    public static bool operator ==(SdlArray<T> left, SdlArray<T> right) => left._sdl == right._sdl && left._ptr == right._ptr;
-    public static bool operator !=(SdlArray<T> left, SdlArray<T> right) => left._sdl != right._sdl || left._ptr != right._ptr;
+    public static bool operator ==(SdlArray<T> left, SdlArray<T> right) =>
+        left._sdl == right._sdl && left._ptr == right._ptr;
+
+    public static bool operator !=(SdlArray<T> left, SdlArray<T> right) =>
+        left._sdl != right._sdl || left._ptr != right._ptr;
+
     public static bool operator ==(SdlArray<T> left, NullPtr right) => left._ptr == right;
+
     public static bool operator !=(SdlArray<T> left, NullPtr right) => left._ptr != right;
+
     public static bool operator ==(NullPtr left, SdlArray<T> right) => left == right._ptr;
+
     public static bool operator !=(NullPtr left, SdlArray<T> right) => left != right._ptr;
-
-
 
     public bool IsNull => _ptr == null;
 
@@ -80,7 +88,8 @@ internal readonly unsafe ref struct SdlArray<T> : IDisposable, IEquatable<SdlArr
     public Span<T> AsSpan() => _ptr == null ? default : new Span<T>(_ptr, Count);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public ReadOnlySpan<T> AsReadOnlySpan() => _ptr == null ? default : new ReadOnlySpan<T>(_ptr, Count);
+    public ReadOnlySpan<T> AsReadOnlySpan() =>
+        _ptr == null ? default : new ReadOnlySpan<T>(_ptr, Count);
 
     public ref T this[int index]
     {
@@ -111,5 +120,6 @@ internal readonly unsafe ref struct SdlArray<T> : IDisposable, IEquatable<SdlArr
     public bool Equals(SdlArray<T> other) => this == other;
 
     public override bool Equals(object? obj) => obj == null && _ptr == null;
+
     public override int GetHashCode() => HashCode.Combine((nuint)_ptr, Count, _sdl);
 }

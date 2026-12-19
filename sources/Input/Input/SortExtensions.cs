@@ -6,7 +6,8 @@ namespace Silk.NET.Input;
 
 internal static class SortExtensions
 {
-    extension<T>(Span<T> span) where T : struct
+    extension<T>(Span<T> span)
+        where T : struct
     {
         /// <summary>
         /// Sorts the given span of items using the given comparison, using merge sort.
@@ -69,7 +70,13 @@ internal static class SortExtensions
                 MergeRange(in span, 0, mid, span.Length, comparison);
                 return;
 
-                static void MergeRange(ref readonly Span<T> span, int start, int mid, int end, Comparison<T> comparison)
+                static void MergeRange(
+                    ref readonly Span<T> span,
+                    int start,
+                    int mid,
+                    int end,
+                    Comparison<T> comparison
+                )
                 {
                     while (true)
                     {
@@ -105,7 +112,13 @@ internal static class SortExtensions
                         else
                         {
                             var secondCut = mid + (rightLen >> 1);
-                            var firstCut = UpperBound(span, start, mid, span[secondCut], comparison);
+                            var firstCut = UpperBound(
+                                span,
+                                start,
+                                mid,
+                                span[secondCut],
+                                comparison
+                            );
                             var newMid = firstCut + (secondCut - mid);
 
                             Rotate(in span, firstCut, mid, secondCut);
@@ -116,8 +129,13 @@ internal static class SortExtensions
 
                         continue;
 
-
-                        static int LowerBound(in Span<T> span, int start, int end, in T value, Comparison<T> comparison)
+                        static int LowerBound(
+                            in Span<T> span,
+                            int start,
+                            int end,
+                            in T value,
+                            Comparison<T> comparison
+                        )
                         {
                             while (start < end)
                             {
@@ -135,7 +153,13 @@ internal static class SortExtensions
                             return start;
                         }
 
-                        static int UpperBound(in Span<T> span, int start, int end, in T value, Comparison<T> comparison)
+                        static int UpperBound(
+                            in Span<T> span,
+                            int start,
+                            int end,
+                            in T value,
+                            Comparison<T> comparison
+                        )
                         {
                             while (start < end)
                             {
@@ -153,8 +177,12 @@ internal static class SortExtensions
                             return start;
                         }
 
-
-                        static void Rotate(ref readonly Span<T> span, int first, int middle, int last)
+                        static void Rotate(
+                            ref readonly Span<T> span,
+                            int first,
+                            int middle,
+                            int last
+                        )
                         {
                             Reverse(in span, first, middle);
                             Reverse(in span, middle, last);

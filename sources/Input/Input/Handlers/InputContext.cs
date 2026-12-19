@@ -119,7 +119,6 @@ public partial class InputContext
         _gamepads?.HandleDeviceConnectionChanged(evt);
         _keyboards?.HandleDeviceConnectionChanged(evt);
 
-
         if (evt.IsConnected)
         {
             if (!_devices.Contains(evt.Device))

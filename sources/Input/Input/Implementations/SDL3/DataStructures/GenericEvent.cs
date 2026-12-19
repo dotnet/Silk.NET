@@ -8,5 +8,6 @@ namespace Silk.NET.Input.SDL3.DataStructures;
 internal readonly record struct GenericEvent(object Queue, int Index, SdlEventDiscriminator Type)
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public ref readonly T Value<T>() where T : struct => ref ((SdlInputEventQueue<T>)Queue).UnsafeGetRef(Index);
+    public ref readonly T Value<T>()
+        where T : struct => ref ((SdlInputEventQueue<T>)Queue).UnsafeGetRef(Index);
 }

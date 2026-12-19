@@ -12,7 +12,6 @@ public readonly struct DualReadOnlyList<T> : IReadOnlyList<T>
     /// <summary>
     /// Represents a list that has exactly two elements.
     /// </summary>
-
     public DualReadOnlyList(Func<T> getLeft, Func<T> getRight)
     {
         _getLeft = getLeft;
@@ -37,7 +36,6 @@ public readonly struct DualReadOnlyList<T> : IReadOnlyList<T>
         get => _getRight();
     }
 
-
     /// <inheritdoc />
     public IEnumerator<T> GetEnumerator()
     {
@@ -58,7 +56,6 @@ public readonly struct DualReadOnlyList<T> : IReadOnlyList<T>
             1 => _getRight(),
             _ => throw new IndexOutOfRangeException(),
         };
-
 
     private readonly Func<T> _getLeft;
     private readonly Func<T> _getRight;

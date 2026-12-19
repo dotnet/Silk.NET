@@ -108,5 +108,5 @@ internal enum SdlEventDiscriminator : byte
     JoystickAxisMove,
     JoystickHatMove,
     KeyChar,
-    MouseScroll
+    MouseScroll,
 }

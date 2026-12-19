@@ -259,7 +259,10 @@ public sealed class Pointers
         long timestamp
     )
     {
-        if ((_clicks is null && !_doubleClickEventHandler.Any() && !_clickEventHandler.Any()) || point.Target is null)
+        if (
+            (_clicks is null && !_doubleClickEventHandler.Any() && !_clickEventHandler.Any())
+            || point.Target is null
+        )
         {
             return;
         }
@@ -277,7 +280,9 @@ public sealed class Pointers
             )
             {
                 // Only the mouse buttons differ so treat last click as a single click.
-                _clickEventHandler.Invoke(new PointerClickEvent(device, clickTime, click.FirstClickPosition, prevBtn));
+                _clickEventHandler.Invoke(
+                    new PointerClickEvent(device, clickTime, click.FirstClickPosition, prevBtn)
+                );
             }
         }
         else
@@ -290,7 +295,9 @@ public sealed class Pointers
                 if (!click.HasMovedTooFar(_doubleClickRange, point.Position))
                 {
                     // Second click was in time and in range -> double click.
-                    _doubleClickEventHandler?.Invoke(new PointerClickEvent(device, timestamp, point, button));
+                    _doubleClickEventHandler?.Invoke(
+                        new PointerClickEvent(device, timestamp, point, button)
+                    );
 
                     // SAFETY: Must not use the click ref from now on! Returning instantly.
                     _clicks.RemoveAt(idx);
@@ -336,7 +343,9 @@ public sealed class Pointers
     {
         if (click is { FirstClickButton: { } fcb, FirstClickTime: { } fct })
         {
-            _clickEventHandler.Invoke(new PointerClickEvent(click.Device, fct, click.FirstClickPosition, fcb));
+            _clickEventHandler.Invoke(
+                new PointerClickEvent(click.Device, fct, click.FirstClickPosition, fcb)
+            );
         }
 
         click.FirstClickTime = null;
@@ -355,7 +364,10 @@ public sealed class Pointers
         for (var i = 0; i < clicks.Length; i++)
         {
             ref var click = ref clicks[i];
-            if (click.FirstClickTime is not { } firstTime || updateTime - firstTime <= _doubleClickTime)
+            if (
+                click.FirstClickTime is not { } firstTime
+                || updateTime - firstTime <= _doubleClickTime
+            )
             {
                 continue;
             }
@@ -393,7 +405,11 @@ public sealed class Pointers
     private readonly InputContextEventHandler<PointerClickEvent> _doubleClickEventHandler = new();
     private readonly InputContextEventHandler<PointChangedEvent> _pointChangedEventHandler = new();
     private readonly InputContextEventHandler<MouseScrollEvent> _mouseScrollEventHandler = new();
-    private readonly InputContextEventHandler<PointerTargetChangedEvent> _targetChangedEventHandler = new();
-    private readonly InputContextEventHandler<PointerGripChangedEvent> _gripChangedEventHandler = new();
-    private readonly InputContextEventHandler<ButtonChangedEvent<PointerButton>> _buttonChangedEventHandler = new();
+    private readonly InputContextEventHandler<PointerTargetChangedEvent> _targetChangedEventHandler =
+        new();
+    private readonly InputContextEventHandler<PointerGripChangedEvent> _gripChangedEventHandler =
+        new();
+    private readonly InputContextEventHandler<
+        ButtonChangedEvent<PointerButton>
+    > _buttonChangedEventHandler = new();
 }

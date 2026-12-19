@@ -25,8 +25,13 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
     public static ulong FallbackIdSalt => 6UL;
 
     // todo - touch surfaces need to stick around forever?
-    public static SdlTouchSurface CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated,
-        SdlInputBackend backend, SdlInputEventContext sdlInputEvents)
+    public static SdlTouchSurface CreateDevice(
+        ulong sdlDeviceId,
+        long timestamp,
+        bool isSimulated,
+        SdlInputBackend backend,
+        SdlInputEventContext sdlInputEvents
+    )
     {
         var namePtr = backend.Sdl.GetTouchDeviceName(sdlDeviceId);
 
@@ -52,15 +57,17 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
             // SDL would probably return Invalid itself since our simulated devices are providing fake IDs.
             // that being said, it feels like code smell to ask SDL about something it knows nothing about, so if
             // we're simulated (all-C#-side), we just don't bother asking SDL.
-            var deviceType = isSimulated ? TouchDeviceType.Invalid : backend.Sdl.GetTouchDeviceType(sdlDeviceId);
-            return new SdlTouchSurface(sdlDeviceId, uniqueId, backend, deviceType,
-                isSimulated) {
+            var deviceType = isSimulated
+                ? TouchDeviceType.Invalid
+                : backend.Sdl.GetTouchDeviceType(sdlDeviceId);
+            return new SdlTouchSurface(sdlDeviceId, uniqueId, backend, deviceType, isSimulated)
+            {
                 ScrollEvents = sdlInputEvents.MouseScrollEvents,
                 PointEvents = sdlInputEvents.PointChangedEvents,
                 ClickEvents = sdlInputEvents.PointerClickEvents,
                 ButtonEvents = sdlInputEvents.PointerButtonEvents,
                 GripEvents = sdlInputEvents.PointerGripChangedEvents,
-                TargetEvents = sdlInputEvents.PointerTargetChangedEvents
+                TargetEvents = sdlInputEvents.PointerTargetChangedEvents,
             };
         }
     }
@@ -82,10 +89,7 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
         }
     }
 
-
-    protected internal override void Initialize(long timestamp)
-    {
-    }
+    protected internal override void Initialize(long timestamp) { }
 
     protected override void Release() =>
         InputLog.Debug("Releasing touch device, but touch devices have no special release logic.");
@@ -95,8 +99,14 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
     protected override bool OnePointOnly => false;
     private readonly TouchDeviceType _type;
 
-    private SdlTouchSurface(ulong sdlDeviceId, nint uniqueId, SdlInputBackend backend,
-        TouchDeviceType type, bool isSimulated) : base(backend, uniqueId, sdlDeviceId)
+    private SdlTouchSurface(
+        ulong sdlDeviceId,
+        nint uniqueId,
+        SdlInputBackend backend,
+        TouchDeviceType type,
+        bool isSimulated
+    )
+        : base(backend, uniqueId, sdlDeviceId)
     {
         _type = type;
         IsSimulated = isSimulated;
@@ -109,7 +119,12 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void Event(in TouchFingerEvent finger, IPointerTarget target, SdlInputBackend.FingerEventType fingerType, long timestamp)
+    public void Event(
+        in TouchFingerEvent finger,
+        IPointerTarget target,
+        SdlInputBackend.FingerEventType fingerType,
+        long timestamp
+    )
     {
         var position = NormalizedToTargetPixels(new Vector3(finger.X, finger.Y, 0), target);
 
@@ -119,18 +134,25 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
             position: position,
             eventType: fingerType,
             pressure: finger.Pressure,
-            timestamp: timestamp);
+            timestamp: timestamp
+        );
     }
 
     /// <summary>
     /// Converts a normalised position into target space.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static Vector3 NormalizedToTargetPixels(Vector3 position01, IPointerTarget target)
-        => position01 * target.Bounds.Size.ToSystem();
+    internal static Vector3 NormalizedToTargetPixels(Vector3 position01, IPointerTarget target) =>
+        position01 * target.Bounds.Size.ToSystem();
 
-    public void Event(uint fingerId, IPointerTarget target, Vector3 position, SdlInputBackend.FingerEventType eventType,
-        float pressure, long timestamp)
+    public void Event(
+        uint fingerId,
+        IPointerTarget target,
+        Vector3 position,
+        SdlInputBackend.FingerEventType eventType,
+        float pressure,
+        long timestamp
+    )
     {
         switch (eventType)
         {

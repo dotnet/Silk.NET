@@ -9,13 +9,22 @@ using Silk.NET.SDL;
 
 namespace Silk.NET.Input.SDL3.Devices.Joysticks;
 
-internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDevice<SdlJoystick>, IOrderedDevice
+internal sealed unsafe partial class SdlJoystick
+    : SdlDevice,
+        IJoystick,
+        ISdlDevice<SdlJoystick>,
+        IOrderedDevice
 {
     public JoystickState State { get; private set; }
     public static ulong FallbackIdSalt => 3UL;
 
-    public static SdlJoystick CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend,
-        SdlInputEventContext sdlInputEvents)
+    public static SdlJoystick CreateDevice(
+        ulong sdlDeviceId,
+        long timestamp,
+        bool isSimulated,
+        SdlInputBackend backend,
+        SdlInputEventContext sdlInputEvents
+    )
     {
         nint uniqueId = 0;
 
@@ -46,18 +55,24 @@ internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDev
         uniqueId = SdlInputBackend.FallbackUniqueId<SdlJoystick>(sdlDeviceId, uniqueId);
         return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
 
-        static SdlJoystick CreatePls(SdlInputBackend sdlInputBackend, nint uniqueId, ulong sdlDeviceId,
-            SdlInputEventContext context)
+        static SdlJoystick CreatePls(
+            SdlInputBackend sdlInputBackend,
+            nint uniqueId,
+            ulong sdlDeviceId,
+            SdlInputEventContext context
+        )
         {
-            return new SdlJoystick(sdlDeviceId, uniqueId, sdlInputBackend) {
+            return new SdlJoystick(sdlDeviceId, uniqueId, sdlInputBackend)
+            {
                 ButtonEvents = context.JoyButtonChangedEvents,
                 AxisEvents = context.JoystickAxisMoveEvents,
-                HatEvents = context.JoystickHatMoveEvents
+                HatEvents = context.JoystickHatMoveEvents,
             };
         }
     }
 
-    public override string Name => NativeBackend.GetJoystickNameForID((uint)SdlDeviceId).ReadToString();
+    public override string Name =>
+        NativeBackend.GetJoystickNameForID((uint)SdlDeviceId).ReadToString();
 
     /// <summary>
     /// We need to override this property due to input device ordering that's specific to joysticks / gamepads.
@@ -69,22 +84,28 @@ internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDev
     }
 
     ///<inheritdoc cref="JoystickButtonReadOnlyList.PairGamepad"/>
-    internal void PairGamepad(IReadOnlyList<Button<JoystickButton>> buttons) => _buttonList.PairGamepad(buttons);
+    internal void PairGamepad(IReadOnlyList<Button<JoystickButton>> buttons) =>
+        _buttonList.PairGamepad(buttons);
 
     ///<inheritdoc cref="JoystickButtonReadOnlyList.UnpairGamepad"/>
     internal void UnpairGamepad(IReadOnlyList<Button<JoystickButton>> buttons) =>
         _buttonList.UnpairGamepad(buttons);
 
-    private SdlJoystick(ulong sdlDeviceId, nint uniqueId, SdlInputBackend backend) : base(backend, uniqueId,
-        sdlDeviceId)
+    private SdlJoystick(ulong sdlDeviceId, nint uniqueId, SdlInputBackend backend)
+        : base(backend, uniqueId, sdlDeviceId)
     {
         _sdlDeviceId = sdlDeviceId;
     }
 
     #region Sdl Events
 
-    public void AddBallEvent(byte ballIdx, short ballEventXrel, short ballEventYrel, ulong ballEventTimestamp,
-        long timestamp)
+    public void AddBallEvent(
+        byte ballIdx,
+        short ballEventXrel,
+        short ballEventYrel,
+        ulong ballEventTimestamp,
+        long timestamp
+    )
     {
         // TODO - implement ball events.
         //  There are two options for implementation:
@@ -116,8 +137,11 @@ internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDev
         static Vector2 GetHatVector(HatState state)
         {
             return new Vector2(
-                x: (HasFlag(state, HatState.Right) ? 1f : 0f) - (HasFlag(state, HatState.Left) ? 1f : 0f),
-                y: (HasFlag(state, HatState.Up) ? 1f : 0f) - (HasFlag(state, HatState.Down) ? 1f : 0f));
+                x: (HasFlag(state, HatState.Right) ? 1f : 0f)
+                    - (HasFlag(state, HatState.Left) ? 1f : 0f),
+                y: (HasFlag(state, HatState.Up) ? 1f : 0f)
+                    - (HasFlag(state, HatState.Down) ? 1f : 0f)
+            );
 
             static bool HasFlag(HatState state, HatState test)
             {
@@ -143,7 +167,9 @@ internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDev
     {
         if (sdlButtonId >= (uint)_buttonStates.Length)
         {
-            InputLog.Error($"Joystick button {sdlButtonId} out of bounds for {_buttonStates.Length} buttons");
+            InputLog.Error(
+                $"Joystick button {sdlButtonId} out of bounds for {_buttonStates.Length} buttons"
+            );
             return;
         }
 
@@ -199,12 +225,8 @@ internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDev
             AddHatEvent(i, hatInput, timestamp);
         }
 
-        State = new JoystickState(
-            axes: _axisStates,
-            buttons: _buttonList,
-            hats: _hatStates);
+        State = new JoystickState(axes: _axisStates, buttons: _buttonList, hats: _hatStates);
     }
-
 
     /// <summary>
     /// Raises the event for the given joystick axis when its value has changed from the given one.
@@ -221,18 +243,25 @@ internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDev
     /// <summary>
     /// Raises the event for the joystick's own button when it has changed from the given one.
     /// </summary>
-    private void RaiseButtonChanged(int sdlButton, in Button<JoystickButton> previous, long timestamp)
+    private void RaiseButtonChanged(
+        int sdlButton,
+        in Button<JoystickButton> previous,
+        long timestamp
+    )
     {
         var current = _buttonList[sdlButton];
         if (previous != current)
         {
-            ButtonEvents.Enqueue(new ButtonChangedEvent<JoystickButton>(this, timestamp, current, previous));
+            ButtonEvents.Enqueue(
+                new ButtonChangedEvent<JoystickButton>(this, timestamp, current, previous)
+            );
         }
     }
 
     protected override void Release() => NativeBackend.CloseJoystick(_joystickHandle);
 
     public void RefreshSdlId() => _sdlDeviceId = NativeBackend.GetJoystickID(_joystickHandle);
+
     private ulong _sdlDeviceId;
 
     private JoystickType _joystickType;
@@ -245,11 +274,14 @@ internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDev
     private JoystickButtonReadOnlyList _buttonList = null!;
 
     // events
-    internal required SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> ButtonEvents { get; init; }
+    internal required SdlInputEventQueue<
+        ButtonChangedEvent<JoystickButton>
+    > ButtonEvents { get; init; }
     internal required SdlInputEventQueue<JoystickAxisMoveEvent> AxisEvents { get; init; }
     internal required SdlInputEventQueue<JoystickHatMoveEvent> HatEvents { get; init; }
 
     ButtonReadOnlyList<JoystickButton> IButtonDevice<JoystickButton>.State => State.Buttons;
+
     private readonly record struct ButtonState(bool IsDown, float Pressure);
 
     [Flags]
@@ -263,6 +295,6 @@ internal sealed unsafe partial class SdlJoystick : SdlDevice, IJoystick, ISdlDev
         LeftUp = (byte)Sdl.HatLeftup,
         RightUp = (byte)Sdl.HatRightup,
         LeftDown = (byte)Sdl.HatLeftdown,
-        RightDown = (byte)Sdl.HatRightdown
+        RightDown = (byte)Sdl.HatRightdown,
     }
 }

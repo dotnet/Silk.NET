@@ -9,8 +9,14 @@ namespace Silk.NET.Input.SDL3;
 
 internal partial class SdlInputBackend
 {
-
-    private bool TryAddPointerInputEvent<T>(uint deviceId, uint windowId, long timestamp, ref readonly Event evt, PointerEventUpdateMethod<T> addEventMethod, bool requireWindow)
+    private bool TryAddPointerInputEvent<T>(
+        uint deviceId,
+        uint windowId,
+        long timestamp,
+        ref readonly Event evt,
+        PointerEventUpdateMethod<T> addEventMethod,
+        bool requireWindow
+    )
         where T : SdlDevice, ISdlDevice<T>
     {
         if (!TryGetOrCreateDevice<T>(deviceId, timestamp, out var device))
@@ -20,7 +26,7 @@ internal partial class SdlInputBackend
 
         if (!TryGetOrCreatePointerTargetForWindow(windowId, out var target))
         {
-            if(requireWindow)
+            if (requireWindow)
             {
 #if DEBUG
                 InputLog.Error("Failed to get or create pointer target for window ID: " + windowId);
@@ -34,14 +40,19 @@ internal partial class SdlInputBackend
             addEventMethod(device, timestamp, in evt, this, target);
             return true;
         }
-        catch(Exception e)
+        catch (Exception e)
         {
             InputLog.Error(e.ToString());
             return false;
         }
     }
 
-    private bool TryAddInputEvent<T>(ulong deviceId, long timestamp, ref readonly Event evt, InputEventUpdateMethod<T> addEventMethod)
+    private bool TryAddInputEvent<T>(
+        ulong deviceId,
+        long timestamp,
+        ref readonly Event evt,
+        InputEventUpdateMethod<T> addEventMethod
+    )
         where T : SdlDevice, ISdlDevice<T>
     {
         if (!TryGetOrCreateDevice<T>(deviceId, timestamp, out var device))
@@ -54,14 +65,19 @@ internal partial class SdlInputBackend
             addEventMethod(device, timestamp, in evt, backend: this);
             return true;
         }
-        catch(Exception e)
+        catch (Exception e)
         {
             InputLog.Error(e.ToString());
             return false;
         }
     }
 
-    internal bool TryGetOrCreateDevice<T>(ulong id, long timestamp, [NotNullWhen(true)] out T? device, bool isSimulated = false)
+    internal bool TryGetOrCreateDevice<T>(
+        ulong id,
+        long timestamp,
+        [NotNullWhen(true)] out T? device,
+        bool isSimulated = false
+    )
         where T : SdlDevice, ISdlDevice<T>
     {
         // If we already have a device with this ID, return it.
@@ -109,13 +125,14 @@ internal partial class SdlInputBackend
             _sdlInputEvents.ConnectionEvents.Enqueue(new ConnectionEvent(device, timestamp, true));
         }
 
-        #if DEBUG
+#if DEBUG
         InputLog.Debug($"DEVICE ADDED: {typeof(T)} (sdl ID: {id})");
-        #endif
+#endif
         return true;
     }
 
-    private bool RemoveDevice<T>(uint id, long timestamp) where T : SdlDevice, ISdlDevice<T>
+    private bool RemoveDevice<T>(uint id, long timestamp)
+        where T : SdlDevice, ISdlDevice<T>
     {
         if (_deviceRegistry.RemoveDevice<T>(id, out var device))
         {
@@ -157,11 +174,14 @@ internal partial class SdlInputBackend
         /// <param name="sdlDevices">A list of sdl devices. If not provided, a new list will be allocated.</param>
         public DeviceRegistry(List<SdlDevice>? sdlDevices = null) => _devices = sdlDevices ?? [];
 
-        public bool AddDevice<T>(T device) where T : SdlDevice, ISdlDevice<T>
+        public bool AddDevice<T>(T device)
+            where T : SdlDevice, ISdlDevice<T>
         {
             if (!_deviceRegistry.Add(device.Id))
             {
-                InputLog.Error($"Tried to add device with id {device.Id} that was already registered");
+                InputLog.Error(
+                    $"Tried to add device with id {device.Id} that was already registered"
+                );
                 return false;
             }
 
@@ -187,7 +207,9 @@ internal partial class SdlInputBackend
             // note - registration is handled in the device ID creation process
             if (!_deviceRegistry.Remove(device.Id))
             {
-                InputLog.Error($"Tried to unregister device with id {device.Id} that was not registered");
+                InputLog.Error(
+                    $"Tried to unregister device with id {device.Id} that was not registered"
+                );
                 return false;
             }
 

@@ -11,13 +11,15 @@ internal sealed partial class SdlJoystick
     /// The buttons a joystick presents: its own raw buttons by index, and the buttons of the gamepad it is paired
     /// with by name.
     /// </summary>
-    private sealed class JoystickButtonReadOnlyList : IReadOnlyList<Button<JoystickButton>>,
-        IButtonNameResolver<JoystickButton>
+    private sealed class JoystickButtonReadOnlyList
+        : IReadOnlyList<Button<JoystickButton>>,
+            IButtonNameResolver<JoystickButton>
     {
         private readonly ButtonState[] _buttonStates;
         private IReadOnlyList<Button<JoystickButton>>? _gamepadButtons;
 
-        public JoystickButtonReadOnlyList(ButtonState[] buttonStates) => _buttonStates = buttonStates;
+        public JoystickButtonReadOnlyList(ButtonState[] buttonStates) =>
+            _buttonStates = buttonStates;
 
         /// <summary>
         /// Sets the reference button map
@@ -49,9 +51,8 @@ internal sealed partial class SdlJoystick
         public int Count => _buttonStates.Length;
 
         /// <inheritdoc />
-        public Button<JoystickButton> this[int index] => index >= 0 && index < _buttonStates.Length
-            ? RawButton(index)
-            : default;
+        public Button<JoystickButton> this[int index] =>
+            index >= 0 && index < _buttonStates.Length ? RawButton(index) : default;
 
         /// <inheritdoc />
         public IEnumerator<Button<JoystickButton>> GetEnumerator()
@@ -104,7 +105,11 @@ internal sealed partial class SdlJoystick
         private Button<JoystickButton> RawButton(int buttonIndex)
         {
             ref readonly var state = ref _buttonStates[buttonIndex];
-            return new Button<JoystickButton>((JoystickButton)buttonIndex, state.IsDown, state.Pressure);
+            return new Button<JoystickButton>(
+                (JoystickButton)buttonIndex,
+                state.IsDown,
+                state.Pressure
+            );
         }
     }
 }

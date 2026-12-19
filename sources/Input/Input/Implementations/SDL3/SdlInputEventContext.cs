@@ -51,8 +51,10 @@ internal sealed class SdlInputEventContext : IDisposable
 
     public void RaiseEvents(params Span<IInputHandler> handlers)
     {
-        var genericEvents = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_orderedSdlEvents);
-        if(!handlers.IsEmpty)
+        var genericEvents = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(
+            _orderedSdlEvents
+        );
+        if (!handlers.IsEmpty)
         {
             RaiseEvents(in handlers, genericEvents);
         }
@@ -76,7 +78,10 @@ internal sealed class SdlInputEventContext : IDisposable
         PointerButtonEvents.ResetCount();
     }
 
-    private static void RaiseEvents(ref readonly Span<IInputHandler> handlers, Span<GenericEvent> genericEvents)
+    private static void RaiseEvents(
+        ref readonly Span<IInputHandler> handlers,
+        Span<GenericEvent> genericEvents
+    )
     {
         for (var index = 0; index < genericEvents.Length; index++)
         {
@@ -289,7 +294,6 @@ internal sealed class SdlInputEventContext : IDisposable
 
         return;
     }
-
 
     public void Dispose()
     {

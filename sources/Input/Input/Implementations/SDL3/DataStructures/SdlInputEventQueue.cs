@@ -5,16 +5,20 @@ using System.Runtime.CompilerServices;
 
 namespace Silk.NET.Input.SDL3.DataStructures;
 
-internal sealed class SdlInputEventQueue<T> where T : struct
+internal sealed class SdlInputEventQueue<T>
+    where T : struct
 {
-    private static readonly SdlEventDiscriminator _typeDiscriminator = InputEventKinds.Get(typeof(T));
+    private static readonly SdlEventDiscriminator _typeDiscriminator = InputEventKinds.Get(
+        typeof(T)
+    );
 
     /// <summary>
     /// The "master" list of events we append each of our events to
     /// </summary>
     private readonly List<GenericEvent> _genericEvents;
 
-    public SdlInputEventQueue(List<GenericEvent> genericEventQueue) => _genericEvents = genericEventQueue;
+    public SdlInputEventQueue(List<GenericEvent> genericEventQueue) =>
+        _genericEvents = genericEventQueue;
 
     public void Enqueue(in T item)
     {
@@ -31,7 +35,6 @@ internal sealed class SdlInputEventQueue<T> where T : struct
     /// <inheritdoc cref="PinnedGcMemory{T}.UnsafeGetRef"/>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ref readonly T UnsafeGetRef(int index) => ref _events.UnsafeGetRef(index);
-
 
     public void Dispose()
     {

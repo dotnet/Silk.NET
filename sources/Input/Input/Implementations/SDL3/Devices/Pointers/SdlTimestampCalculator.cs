@@ -71,7 +71,7 @@ internal static class SdlTimestampCalculator
         {
             var sdlRef = Int128.Zero;
             var timestampRef = Int128.Zero;
-            for(var i = 0; i < calibrations.Length; i++)
+            for (var i = 0; i < calibrations.Length; i++)
             {
                 ref readonly var calibration = ref calibrations[i];
                 sdlRef += calibration.SdlRef;
@@ -89,7 +89,8 @@ internal static class SdlTimestampCalculator
         var deltaNs = unchecked((long)(sdlTime - basis.SdlRef));
         var (wholeTicks, remainder) = Int128.DivRem(
             left: deltaNs * _stopwatchFrequency128,
-            right: _sdlTicksPerSecond128);
+            right: _sdlTicksPerSecond128
+        );
 
         var timestampTruncated = basis.TimestampRef + (long)wholeTicks;
         var fraction = (long)remainder * _inverseSdlTicksPerSecond;

@@ -7,9 +7,16 @@ namespace Silk.NET.Input.SDL3;
 /// An interface defining a generic "constructor" for managed SDL devices.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-internal interface ISdlDevice<out T> : IInputDevice where T : SdlDevice
+internal interface ISdlDevice<out T> : IInputDevice
+    where T : SdlDevice
 {
-    public static abstract T? CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend, SdlInputEventContext context);
+    public static abstract T? CreateDevice(
+        ulong sdlDeviceId,
+        long timestamp,
+        bool isSimulated,
+        SdlInputBackend backend,
+        SdlInputEventContext context
+    );
 
     /// <summary>
     /// A salt value used to generate fallback device IDs in a way that is runtime-independent and deterministic.

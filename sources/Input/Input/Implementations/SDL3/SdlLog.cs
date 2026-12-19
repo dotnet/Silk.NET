@@ -8,27 +8,30 @@ namespace Silk.NET.Input.SDL3;
 
 internal static class SdlLog
 {
-    public static void Error(string? message = null,
+    public static void Error(
+        string? message = null,
         [CallerFilePath] string? path = null,
         [CallerLineNumber] int line = 0,
-        [CallerMemberName] string? member = null)
+        [CallerMemberName] string? member = null
+    )
     {
         var log = GenerateLog(message);
         InputLog.Error(log, path, line, member);
     }
 
-
-    public static void Debug(string? message = null,
+    public static void Debug(
+        string? message = null,
         [CallerFilePath] string? path = null,
         [CallerLineNumber] int line = 0,
-        [CallerMemberName] string? member = null)
+        [CallerMemberName] string? member = null
+    )
     {
-        #if DEBUG
+#if DEBUG
         var log = GenerateLog(message);
         InputLog.Debug(log, path, line, member);
-        #else
+#else
         Sdl.ClearError();
-        #endif
+#endif
     }
 
     private static unsafe string GenerateLog(string? message)

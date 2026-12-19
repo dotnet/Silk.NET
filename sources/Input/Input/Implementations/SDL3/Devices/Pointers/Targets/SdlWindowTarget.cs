@@ -11,7 +11,8 @@ internal sealed class SdlWindowTarget : SdlBoundedPointerTarget
     public uint Id { get; }
     private readonly WindowHandle _handle;
 
-    private SdlWindowTarget(ISdl backend, uint id, WindowHandle handle) : base(backend)
+    private SdlWindowTarget(ISdl backend, uint id, WindowHandle handle)
+        : base(backend)
     {
         Id = id;
         _handle = handle;
@@ -28,7 +29,8 @@ internal sealed class SdlWindowTarget : SdlBoundedPointerTarget
 
         bounds = new Box3D<float>(
             new Vector3D<float>(bounds2D.Min.X, bounds2D.Min.Y, 0),
-            new Vector3D<float>(bounds2D.Max.X, bounds2D.Max.Y, 0));
+            new Vector3D<float>(bounds2D.Max.X, bounds2D.Max.Y, 0)
+        );
 
         return true;
     }

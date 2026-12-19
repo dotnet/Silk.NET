@@ -10,8 +10,8 @@ namespace Silk.NET.Input.SDL3.Devices.Pointers;
 
 internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
 {
-    private SdlPen(SdlInputBackend backend, nint silkId, ulong sdlDeviceId, string name) :
-        base(backend, silkId, sdlDeviceId)
+    private SdlPen(SdlInputBackend backend, nint silkId, ulong sdlDeviceId, string name)
+        : base(backend, silkId, sdlDeviceId)
     {
         Name = name;
         State = new PointerState(Buttons, StatePoints);
@@ -19,7 +19,13 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
 
     public static ulong FallbackIdSalt => 5UL;
 
-    public static SdlPen CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend, SdlInputEventContext sdlInputEvents)
+    public static SdlPen CreateDevice(
+        ulong sdlDeviceId,
+        long timestamp,
+        bool isSimulated,
+        SdlInputBackend backend,
+        SdlInputEventContext sdlInputEvents
+    )
     {
         // SDL exposes no name for pens
         var name = $"Pen {sdlDeviceId}";
@@ -35,39 +41,29 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
         uniqueId = SdlInputBackend.FallbackUniqueId<SdlPen>(sdlDeviceId, uniqueId);
         return Create();
 
-
         SdlPen Create()
         {
-            return new SdlPen(backend, uniqueId, sdlDeviceId, name) {
+            return new SdlPen(backend, uniqueId, sdlDeviceId, name)
+            {
                 ScrollEvents = sdlInputEvents.MouseScrollEvents,
                 PointEvents = sdlInputEvents.PointChangedEvents,
                 ClickEvents = sdlInputEvents.PointerClickEvents,
                 ButtonEvents = sdlInputEvents.PointerButtonEvents,
                 GripEvents = sdlInputEvents.PointerGripChangedEvents,
-                TargetEvents = sdlInputEvents.PointerTargetChangedEvents
+                TargetEvents = sdlInputEvents.PointerTargetChangedEvents,
             };
         }
     }
 
-    public override PointerState State
-    {
-        get;
-    }
+    public override PointerState State { get; }
 
     protected override bool OnePointOnly => true;
 
-    public override string Name
-    {
-        get;
-    }
+    public override string Name { get; }
 
-    protected internal override void Initialize(long timestamp)
-    {
-    }
+    protected internal override void Initialize(long timestamp) { }
 
-    protected override void Release()
-    {
-    }
+    protected override void Release() { }
 
     public void UpDownEvent(ref readonly PenTouchEvent evt, IPointerTarget target, long timestamp)
     {
@@ -83,9 +79,12 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
         }
     }
 
-
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void MotionEvent(ref readonly PenMotionEvent evt, IPointerTarget target, long timestamp) => MotionEvent(target, evt.X, evt.Y, timestamp);
+    public void MotionEvent(
+        ref readonly PenMotionEvent evt,
+        IPointerTarget target,
+        long timestamp
+    ) => MotionEvent(target, evt.X, evt.Y, timestamp);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private TargetPoint MotionEvent(IPointerTarget target, float x, float y, long timestamp) =>
@@ -96,18 +95,20 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
             pressure: null,
             isDown: null,
             ray: null,
-            timestamp: timestamp);
+            timestamp: timestamp
+        );
 
     public void ButtonEvent(ref readonly PenButtonEvent evt, long timestamp)
     {
         var button = (SdlPenButton)evt.Button;
-        var pointerButton = button switch {
+        var pointerButton = button switch
+        {
             SdlPenButton.Button1 => PointerButton.Primary,
             SdlPenButton.Button2 => PointerButton.Secondary,
             SdlPenButton.Button3 => PointerButton.MiddleButton,
             SdlPenButton.Button4 => PointerButton.Button4,
             SdlPenButton.Button5 => PointerButton.Button5,
-            _ => throw new ArgumentOutOfRangeException(nameof(button), button, null)
+            _ => throw new ArgumentOutOfRangeException(nameof(button), button, null),
         };
 
         AddButtonEvent(pointerButton, timestamp, evt.Down > 0, evt.Down > 0 ? 1 : 0);
@@ -128,7 +129,15 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
         {
             case PenAxis.Pressure:
             {
-                AddOrUpdatePoint(null, target, new Vector3(evt.X, evt.Y, 0), evt.Value, null, null, timestamp);
+                AddOrUpdatePoint(
+                    null,
+                    target,
+                    new Vector3(evt.X, evt.Y, 0),
+                    evt.Value,
+                    null,
+                    null,
+                    timestamp
+                );
                 break;
             }
             case PenAxis.Xtilt:
@@ -169,13 +178,15 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
         }
     }
 
-    public void ProximityEvent(ref readonly PenProximityEvent evt, IPointerTarget? target, bool proximityIn, long timestamp)
+    public void ProximityEvent(
+        ref readonly PenProximityEvent evt,
+        IPointerTarget? target,
+        bool proximityIn,
+        long timestamp
+    )
     {
         // ensure the tip is properly released
-        AddButtonEvent(PointerButton.Primary,
-            timestamp,
-            isDown: false,
-            pressure01: 0);
+        AddButtonEvent(PointerButton.Primary, timestamp, isDown: false, pressure01: 0);
 
         // quoting the documentation:
         // "Not all platforms have a window associated with the pen during proximity events.
@@ -187,18 +198,17 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
             return;
         }
 
-        AddOrUpdatePoint(touchId: null,
+        AddOrUpdatePoint(
+            touchId: null,
             target: pointTarget,
             pos: null,
             pressure: 0,
             isDown: null,
             ray: null,
-            timestamp: timestamp);
+            timestamp: timestamp
+        );
 
         // update my latest point to be not-looking-at-target
-        SetPointLookAtTarget(null,
-            pointTarget,
-            proximityIn,
-            timestamp);
+        SetPointLookAtTarget(null, pointTarget, proximityIn, timestamp);
     }
 }

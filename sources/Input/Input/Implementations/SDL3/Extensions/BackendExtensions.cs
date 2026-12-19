@@ -19,15 +19,16 @@ internal static unsafe class BackendExtensions
             where T : SdlDevice, ISdlDevice<T>
         {
             InputLog.Warn(
-                $"Failed to create a deterministically unique identifier for device {backendDeviceId} ({typeof(T).Name}).");
-
+                $"Failed to create a deterministically unique identifier for device {backendDeviceId} ({typeof(T).Name})."
+            );
             unchecked
             {
                 // constants from wyhash's _wyp[0..2]
                 // The Unlicense, public domain, https://github.com/wangyi-fudan/wyhash
-                var seed = ((ulong)uniqueId * 0x2D358DCCAA6C78A5UL)
-                           ^ (backendDeviceId * 0x8BB84B93962EACC9UL)
-                           ^ (T.FallbackIdSalt * 0x4B33A62ED433D4A3UL);
+                var seed =
+                    ((ulong)uniqueId * 0x2D358DCCAA6C78A5UL)
+                    ^ (backendDeviceId * 0x8BB84B93962EACC9UL)
+                    ^ (T.FallbackIdSalt * 0x4B33A62ED433D4A3UL);
 
                 // David Stafford's "Mix13" (2011), "Better Bit Mixing - Improving on MurmurHash3's 64-bit Finalizer"
                 // http://zimbry.blogspot.com/2011/09/better-bit-mixing-improving-on.html

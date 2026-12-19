@@ -133,13 +133,15 @@ public static class JoystickButtonExtensions
         return button > JoystickButton.Unknown;
 #else
         var isIdentified = button > JoystickButton.Unknown;
-        System.Diagnostics.Debug.Assert(isIdentified == EnumInfo<JoystickButton>.HasValue((int)button));
+        System.Diagnostics.Debug.Assert(
+            isIdentified == EnumInfo<JoystickButton>.HasValue((int)button)
+        );
         return isIdentified;
 #endif
     }
 
     /// <inheritdoc cref="EnumInfo{T}.ValueIndexOf(T)"/>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static int Index<T>(this T value) where T : unmanaged, Enum => EnumInfo<T>.ValueIndexOf(value);
+    public static int Index<T>(this T value)
+        where T : unmanaged, Enum => EnumInfo<T>.ValueIndexOf(value);
 }
-

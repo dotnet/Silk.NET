@@ -41,10 +41,11 @@ internal abstract class SdlDevice : IInputDevice, IDisposable
     public override bool Equals(object? obj) => obj is SdlDevice device && Equals(device);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private bool Equals(SdlDevice? other) => other != null &&
-                                             Id == other.Id &&
-                                             GetType() == other.GetType() &&
-                                             NativeBackend == other.NativeBackend;
+    private bool Equals(SdlDevice? other) =>
+        other != null
+        && Id == other.Id
+        && GetType() == other.GetType()
+        && NativeBackend == other.NativeBackend;
 
     protected internal abstract void Initialize(long timestamp);
 
@@ -62,7 +63,9 @@ internal abstract class SdlDevice : IInputDevice, IDisposable
     {
         if (!_isDisposed)
         {
-            InputLog.Error($"Failed to properly dispose {GetType().Name} {Id} (sdl ID: {SdlDeviceId}).");
+            InputLog.Error(
+                $"Failed to properly dispose {GetType().Name} {Id} (sdl ID: {SdlDeviceId})."
+            );
         }
 
         _isDisposed = true;

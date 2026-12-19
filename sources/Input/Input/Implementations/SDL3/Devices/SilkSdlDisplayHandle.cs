@@ -8,7 +8,8 @@ namespace Silk.NET.Input.SDL3.Devices.Pointers.Targets;
 [StructLayout(LayoutKind.Explicit, Size = sizeof(uint), Pack = 1)]
 internal readonly struct SilkSdlDisplayHandle
 {
-    [FieldOffset(0)] public readonly uint Id;
+    [FieldOffset(0)]
+    public readonly uint Id;
 
     private SilkSdlDisplayHandle(uint id) => Id = id;
 

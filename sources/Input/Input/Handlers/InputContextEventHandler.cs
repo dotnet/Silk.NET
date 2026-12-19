@@ -6,7 +6,8 @@ using System.Runtime.CompilerServices;
 
 namespace Silk.NET.Input;
 
-internal class InputContextEventHandler<T> where T : struct
+internal class InputContextEventHandler<T>
+    where T : struct
 {
     private readonly List<Action<T>> _handlers = [];
     private readonly Lock _lock = new();
@@ -41,7 +42,9 @@ internal class InputContextEventHandler<T> where T : struct
             }
             catch (Exception e)
             {
-                InputLog.Error($"Exception in connection changed event `{handler}`: {e.Message}\n{e.StackTrace}");
+                InputLog.Error(
+                    $"Exception in connection changed event `{handler}`: {e.Message}\n{e.StackTrace}"
+                );
             }
         }
 
@@ -83,7 +86,6 @@ internal class InputContextEventHandler<T> where T : struct
 
         return removed;
     }
-
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool Any() => Interlocked.Read(ref _handlerCountLive) > 0;

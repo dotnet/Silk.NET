@@ -16,7 +16,9 @@ public partial class InputContext
         IReadOnlyList<IInputBackend>
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IButtonInputHandler<JoystickButton>.HandleButtonChanged(ButtonChangedEvent<JoystickButton> @event)
+    void IButtonInputHandler<JoystickButton>.HandleButtonChanged(
+        ButtonChangedEvent<JoystickButton> @event
+    )
     {
         // Both gamepads and joysticks use ButtonChangedEvent<JoystickButton>; dispatch by the source device.
         if (@event.Device is IGamepad)
@@ -30,49 +32,60 @@ public partial class InputContext
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IJoystickInputHandler.HandleAxisMove(JoystickAxisMoveEvent @event) => _joysticks?.HandleAxisMove(@event);
+    void IJoystickInputHandler.HandleAxisMove(JoystickAxisMoveEvent @event) =>
+        _joysticks?.HandleAxisMove(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IJoystickInputHandler.HandleHatMove(JoystickHatMoveEvent @event) => _joysticks?.HandleHatMove(@event);
+    void IJoystickInputHandler.HandleHatMove(JoystickHatMoveEvent @event) =>
+        _joysticks?.HandleHatMove(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     void IGamepadInputHandler.HandleThumbstickMove(GamepadThumbstickMoveEvent @event) =>
         _gamepads?.HandleThumbstickMove(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IGamepadInputHandler.HandleTriggerMove(GamepadTriggerMoveEvent @event) => _gamepads?.HandleTriggerMove(@event);
+    void IGamepadInputHandler.HandleTriggerMove(GamepadTriggerMoveEvent @event) =>
+        _gamepads?.HandleTriggerMove(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IButtonInputHandler<PointerButton>.HandleButtonChanged(ButtonChangedEvent<PointerButton> @event) =>
-        _pointers?.HandleButtonChanged(@event);
+    void IButtonInputHandler<PointerButton>.HandleButtonChanged(
+        ButtonChangedEvent<PointerButton> @event
+    ) => _pointers?.HandleButtonChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IMouseInputHandler.HandleScroll(MouseScrollEvent @event) => _pointers?.HandleScroll(@event);
+    void IMouseInputHandler.HandleScroll(MouseScrollEvent @event) =>
+        _pointers?.HandleScroll(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     void IPointerInputHandler.HandleTargetChanged(PointerTargetChangedEvent @event) =>
         _pointers?.HandleTargetChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IPointerInputHandler.HandlePointChanged(PointChangedEvent @event) => _pointers?.HandlePointChanged(@event);
+    void IPointerInputHandler.HandlePointChanged(PointChangedEvent @event) =>
+        _pointers?.HandlePointChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IPointerInputHandler.HandleGripChanged(PointerGripChangedEvent @event) => _pointers?.HandleGripChanged(@event);
+    void IPointerInputHandler.HandleGripChanged(PointerGripChangedEvent @event) =>
+        _pointers?.HandleGripChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     void IButtonInputHandler<KeyName>.HandleButtonChanged(ButtonChangedEvent<KeyName> @event) =>
         _keyboards?.HandleButtonChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IKeyboardInputHandler.HandleKeyChanged(KeyChangedEvent @event) => _keyboards?.HandleKeyChanged(@event);
+    void IKeyboardInputHandler.HandleKeyChanged(KeyChangedEvent @event) =>
+        _keyboards?.HandleKeyChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IKeyboardInputHandler.HandleKeyChar(KeyCharEvent @event) => _keyboards?.HandleKeyChar(@event);
+    void IKeyboardInputHandler.HandleKeyChar(KeyCharEvent @event) =>
+        _keyboards?.HandleKeyChar(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IInputHandler.HandleDeviceConnectionChanged(ConnectionEvent @event) => HandleDeviceConnectionChanged(@event);
+    void IInputHandler.HandleDeviceConnectionChanged(ConnectionEvent @event) =>
+        HandleDeviceConnectionChanged(@event);
 
-    IEnumerator<IInputBackend> IEnumerable<IInputBackend>.GetEnumerator() => _backends.GetEnumerator();
+    IEnumerator<IInputBackend> IEnumerable<IInputBackend>.GetEnumerator() =>
+        _backends.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => _backends.GetEnumerator();
 
@@ -95,7 +108,8 @@ public partial class InputContext
 
     bool ICollection<IInputBackend>.Contains(IInputBackend item) => _backends.Contains(item);
 
-    void ICollection<IInputBackend>.CopyTo(IInputBackend[] array, int arrayIndex) => _backends.CopyTo(array, arrayIndex);
+    void ICollection<IInputBackend>.CopyTo(IInputBackend[] array, int arrayIndex) =>
+        _backends.CopyTo(array, arrayIndex);
 
     /// <remarks>
     /// Note: this does not dispose of the given backend, as the <see cref="InputContext"/> does not own backends

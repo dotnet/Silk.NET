@@ -19,7 +19,9 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
     /// False otherwise - e.g., a multitouch screen.
     /// </summary>
     protected abstract bool OnePointOnly { get; }
-    private readonly List<Button<PointerButton>> _buttons = new(EnumInfo<PointerButton>.DistinctCount);
+    private readonly List<Button<PointerButton>> _buttons = new(
+        EnumInfo<PointerButton>.DistinctCount
+    );
     protected ButtonReadOnlyList<PointerButton> Buttons => new(_buttons);
     protected InputReadOnlyList<TargetPoint> StatePoints => new(other: _actualPoints);
 
@@ -31,12 +33,20 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
     internal required SdlInputEventQueue<MouseScrollEvent> ScrollEvents { private get; init; }
     internal required SdlInputEventQueue<PointChangedEvent> PointEvents { private get; init; }
     internal required SdlInputEventQueue<PointerClickEvent> ClickEvents { private get; init; }
-    internal required SdlInputEventQueue<ButtonChangedEvent<PointerButton>> ButtonEvents { private get; init; }
+    internal required SdlInputEventQueue<ButtonChangedEvent<PointerButton>> ButtonEvents
+    {
+        private get;
+        init;
+    }
     internal required SdlInputEventQueue<PointerGripChangedEvent> GripEvents { private get; init; }
-    internal required SdlInputEventQueue<PointerTargetChangedEvent> TargetEvents { private get; init; }
+    internal required SdlInputEventQueue<PointerTargetChangedEvent> TargetEvents
+    {
+        private get;
+        init;
+    }
 
-    protected SdlPointerDevice(SdlInputBackend backend, nint silkId,
-        ulong sdlDeviceId) : base(backend, silkId, sdlDeviceId)
+    protected SdlPointerDevice(SdlInputBackend backend, nint silkId, ulong sdlDeviceId)
+        : base(backend, silkId, sdlDeviceId)
     {
         for (var i = 0; i < EnumInfo<PointerButton>.DistinctCount; i++)
         {
@@ -45,7 +55,12 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
         }
     }
 
-    protected void AddButtonEvent(PointerButton button, long timestamp, bool isDown, float pressure01)
+    protected void AddButtonEvent(
+        PointerButton button,
+        long timestamp,
+        bool isDown,
+        float pressure01
+    )
     {
         var idx = button.Index();
 
@@ -61,11 +76,19 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
 
         if (myButton != original)
         {
-            ButtonEvents.Enqueue(new ButtonChangedEvent<PointerButton>(this, timestamp, myButton, original));
+            ButtonEvents.Enqueue(
+                new ButtonChangedEvent<PointerButton>(this, timestamp, myButton, original)
+            );
         }
     }
 
-    protected float GetCurrentPressure(uint? touchId, IPointerTarget target, long timestamp, float x, float y)
+    protected float GetCurrentPressure(
+        uint? touchId,
+        IPointerTarget target,
+        long timestamp,
+        float x,
+        float y
+    )
     {
         ref var point = ref CreateOrUpdateTargetPoint(
             target: target,
@@ -74,16 +97,22 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
             positionOnTarget: new Vector3(x, y, 0),
             ray: null,
             pressure: null,
-            oldPoint: out _);
+            oldPoint: out _
+        );
         return point.Pressure;
     }
-
 
     public abstract PointerState State { get; }
 
     public IReadOnlyList<IPointerTarget> Targets => _myPointerTargets;
 
-    protected void AddMouseScrollEvent(Vector2 scrollWheelPosition, Vector2 scrollWheelDelta, Vector3 mousePos, IPointerTarget target, long timestamp)
+    protected void AddMouseScrollEvent(
+        Vector2 scrollWheelPosition,
+        Vector2 scrollWheelDelta,
+        Vector3 mousePos,
+        IPointerTarget target,
+        long timestamp
+    )
     {
         if (this is not IMouse mouse)
         {
@@ -97,14 +126,18 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
             positionOnTarget: mousePos,
             ray: null,
             pressure: null,
-            oldPoint: out _);
+            oldPoint: out _
+        );
 
-        ScrollEvents.Enqueue(new MouseScrollEvent(
-            Mouse: mouse,
-            Timestamp: timestamp,
-            Point: point,
-            WheelPosition: scrollWheelPosition,
-            Delta: scrollWheelDelta));
+        ScrollEvents.Enqueue(
+            new MouseScrollEvent(
+                Mouse: mouse,
+                Timestamp: timestamp,
+                Point: point,
+                WheelPosition: scrollWheelPosition,
+                Delta: scrollWheelDelta
+            )
+        );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -113,11 +146,14 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
         // todo (LOW PRIO) -
         //  use only the given events to update the state of each input device later based on their event queues?
         //  is that possible? keyboard character input would probably be a problem..
-        GripEvents.Enqueue(new PointerGripChangedEvent(this, timestamp, pressure, pressure - State.GripPressure));
+        GripEvents.Enqueue(
+            new PointerGripChangedEvent(this, timestamp, pressure, pressure - State.GripPressure)
+        );
 
         State.GripPressure = pressure;
     }
 
-    public ISimulatedPointerTarget ApplySimulatedTarget(Func<ISdl, ISimulatedPointerTarget> createTarget) =>
-        _falseTarget ??= createTarget(NativeBackend);
+    public ISimulatedPointerTarget ApplySimulatedTarget(
+        Func<ISdl, ISimulatedPointerTarget> createTarget
+    ) => _falseTarget ??= createTarget(NativeBackend);
 }

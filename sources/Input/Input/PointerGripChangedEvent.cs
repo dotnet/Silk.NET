@@ -15,4 +15,9 @@ namespace Silk.NET.Input;
 /// device and <c>1.0</c> is the maximum amount of pressure measurable by the device.
 /// </param>
 /// <param name="Delta">The change in <see cref="GripPressure"/> from its previous value.</param>
-public readonly record struct PointerGripChangedEvent(IPointerDevice Pointer, long Timestamp, float GripPressure, float Delta);
+public readonly record struct PointerGripChangedEvent(
+    IPointerDevice Pointer,
+    long Timestamp,
+    float GripPressure,
+    float Delta
+);

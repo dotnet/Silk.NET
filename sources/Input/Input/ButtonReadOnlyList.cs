@@ -64,7 +64,6 @@ public readonly record struct ButtonReadOnlyList<T> : IReadOnlyList<Button<T>>
     /// <inheritdoc />
     public int Count => _list.Count;
 
-
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal IReadOnlyList<Button<T>> CreateListCopy() => _list.ToArray();
 }

@@ -8,6 +8,7 @@ public enum KeyModifiers
 {
     /// <summary>No modifier keys are active.</summary>
     None = 0,
+
     /// <summary>The left "shift" key.</summary>
     ShiftLeft = 1 << 0,
 
@@ -36,5 +37,5 @@ public enum KeyModifiers
     NumLock = 1 << 8,
 
     /// <summary>The "caps lock" key.</summary>
-    CapsLock = 1 << 9
+    CapsLock = 1 << 9,
 }

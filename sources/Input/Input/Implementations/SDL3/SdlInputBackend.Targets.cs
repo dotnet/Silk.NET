@@ -194,8 +194,13 @@ internal unsafe partial class SdlInputBackend
 
     */
 
-    public bool TryGetVirtualTouchpad(nint ownerId, int touchpadId, long timestamp,
-        [NotNullWhen(true)] out SdlTouchSurface? device, [NotNullWhen(true)] out ISimulatedPointerTarget? target)
+    public bool TryGetVirtualTouchpad(
+        nint ownerId,
+        int touchpadId,
+        long timestamp,
+        [NotNullWhen(true)] out SdlTouchSurface? device,
+        [NotNullWhen(true)] out ISimulatedPointerTarget? target
+    )
     {
         var hash = HashCode.Combine(ownerId, touchpadId);
         ulong id = Unsafe.As<int, uint>(ref hash);
@@ -218,9 +223,10 @@ internal unsafe partial class SdlInputBackend
             new SimulatedPointerTarget(backend);
     }
 
-
-    internal bool TryGetOrCreatePointerTargetForWindow(WindowHandle window,
-        [NotNullWhen(true)] out SdlWindowTarget? target)
+    internal bool TryGetOrCreatePointerTargetForWindow(
+        WindowHandle window,
+        [NotNullWhen(true)] out SdlWindowTarget? target
+    )
     {
         if (window.Handle is null)
         {
@@ -246,8 +252,10 @@ internal unsafe partial class SdlInputBackend
         return true;
     }
 
-    private bool TryGetOrCreatePointerTargetForWindow(uint windowId,
-        [NotNullWhen(true)] out SdlWindowTarget? target)
+    private bool TryGetOrCreatePointerTargetForWindow(
+        uint windowId,
+        [NotNullWhen(true)] out SdlWindowTarget? target
+    )
     {
         if (TryGetPointerTargetForWindowId(windowId, _sdlWindowTargets, out target))
         {
@@ -262,7 +270,6 @@ internal unsafe partial class SdlInputBackend
             return false;
         }
 
-
         var handle = Sdl.GetWindowFromID(windowId);
         if (handle.Handle is null)
         {
@@ -275,8 +282,12 @@ internal unsafe partial class SdlInputBackend
         return true;
     }
 
-    private static SdlWindowTarget AddWindowTargetWithId(ISdl backend, List<SdlWindowTarget> targets,
-        uint id, WindowHandle window)
+    private static SdlWindowTarget AddWindowTargetWithId(
+        ISdl backend,
+        List<SdlWindowTarget> targets,
+        uint id,
+        WindowHandle window
+    )
     {
         var newTarget = SdlWindowTarget.Create(backend, id, window);
         newTarget.UpdateBounds();
@@ -284,8 +295,11 @@ internal unsafe partial class SdlInputBackend
         return newTarget;
     }
 
-    private static bool TryGetPointerTargetForWindowId(uint id, List<SdlWindowTarget> targets,
-        [NotNullWhen(true)] out SdlWindowTarget? target)
+    private static bool TryGetPointerTargetForWindowId(
+        uint id,
+        List<SdlWindowTarget> targets,
+        [NotNullWhen(true)] out SdlWindowTarget? target
+    )
     {
         if (id == 0)
         {
@@ -306,7 +320,6 @@ internal unsafe partial class SdlInputBackend
         target = null;
         return false;
     }
-
 
     private void OnWindowMove(in WindowEvent evt, long timestamp)
     {
@@ -331,7 +344,6 @@ internal unsafe partial class SdlInputBackend
             }
         }
     }
-
 
     private void OnWindowDestroyed(in WindowEvent evt, long timestamp)
     {

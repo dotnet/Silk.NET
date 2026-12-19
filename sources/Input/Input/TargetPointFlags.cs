@@ -17,5 +17,5 @@ public enum TargetPointFlags
     /// <summary>
     /// Indicates that this <see cref="TargetPoint"/> is pointing at <see cref="TargetPoint.Target"/>
     /// </summary>
-    PointingAtTarget = 1 << 0
+    PointingAtTarget = 1 << 0,
 }

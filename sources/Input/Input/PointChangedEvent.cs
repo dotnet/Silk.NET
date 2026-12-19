@@ -47,7 +47,7 @@ public static class PointChangedEventExtensions
         {
             get
             {
-                if(evt.OldPoint is not { } oldPt || evt.NewPoint is not { } newPt)
+                if (evt.OldPoint is not { } oldPt || evt.NewPoint is not { } newPt)
                 {
                     return Vector3.Zero;
                 }

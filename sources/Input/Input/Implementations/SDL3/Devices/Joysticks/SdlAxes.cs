@@ -22,24 +22,28 @@ internal static class SdlAxes
     /// Converts a raw SDL gamepad axis value
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static float AxisToNormalized(GamepadAxis axis, int value) => axis switch {
-        GamepadAxis.Leftx or GamepadAxis.Rightx => AxisToSignedNormalized(value),
-        GamepadAxis.Lefty or GamepadAxis.Righty => -AxisToSignedNormalized(value), // flip Y since sdl is '+Y = down'
-        GamepadAxis.LeftTrigger or GamepadAxis.RightTrigger => value * _positiveDivision,
-        _ => throw new ArgumentOutOfRangeException(nameof(axis), axis, null)
-    };
+    public static float AxisToNormalized(GamepadAxis axis, int value) =>
+        axis switch
+        {
+            GamepadAxis.Leftx or GamepadAxis.Rightx => AxisToSignedNormalized(value),
+            GamepadAxis.Lefty or GamepadAxis.Righty => -AxisToSignedNormalized(value), // flip Y since sdl is '+Y = down'
+            GamepadAxis.LeftTrigger or GamepadAxis.RightTrigger => value * _positiveDivision,
+            _ => throw new ArgumentOutOfRangeException(nameof(axis), axis, null),
+        };
 
     /// <summary>
     /// Translates an SDL gamepad axis to the joystick axis it presents.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static JoystickAxis ToJoystickAxis(GamepadAxis axis) => axis switch {
-        GamepadAxis.Leftx => JoystickAxis.LeftX,
-        GamepadAxis.Lefty => JoystickAxis.LeftY,
-        GamepadAxis.Rightx => JoystickAxis.RightX,
-        GamepadAxis.Righty => JoystickAxis.RightY,
-        GamepadAxis.LeftTrigger => JoystickAxis.LeftTrigger,
-        GamepadAxis.RightTrigger => JoystickAxis.RightTrigger,
-        _ => throw new ArgumentOutOfRangeException(nameof(axis), axis, null)
-    };
+    public static JoystickAxis ToJoystickAxis(GamepadAxis axis) =>
+        axis switch
+        {
+            GamepadAxis.Leftx => JoystickAxis.LeftX,
+            GamepadAxis.Lefty => JoystickAxis.LeftY,
+            GamepadAxis.Rightx => JoystickAxis.RightX,
+            GamepadAxis.Righty => JoystickAxis.RightY,
+            GamepadAxis.LeftTrigger => JoystickAxis.LeftTrigger,
+            GamepadAxis.RightTrigger => JoystickAxis.RightTrigger,
+            _ => throw new ArgumentOutOfRangeException(nameof(axis), axis, null),
+        };
 }

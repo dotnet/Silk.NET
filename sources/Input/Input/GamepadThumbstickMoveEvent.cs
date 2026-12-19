@@ -18,4 +18,9 @@ namespace Silk.NET.Input;
 /// TODO: this should probably include a thumbstick/axis identifier, right? At least left/right?
 ///  see <see cref="GamepadTriggerMoveEvent"/>, which has an Axis field
 /// </remarks>
-public readonly record struct GamepadThumbstickMoveEvent(IGamepad Gamepad, long Timestamp, Vector2 Value, Vector2 Delta);
+public readonly record struct GamepadThumbstickMoveEvent(
+    IGamepad Gamepad,
+    long Timestamp,
+    Vector2 Value,
+    Vector2 Delta
+);

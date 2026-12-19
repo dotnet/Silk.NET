@@ -15,11 +15,15 @@ namespace Silk.NET.Input.SDL3;
 internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INeedCompletionEachFrame
 {
     public KeyboardState State { get; }
-    public override string Name => NativeBackend.GetKeyboardNameForID((uint)SdlDeviceId).ReadToString();
+    public override string Name =>
+        NativeBackend.GetKeyboardNameForID((uint)SdlDeviceId).ReadToString();
 
     public string? ClipboardText
     {
-        get => NativeBackend.HasClipboardText() ? NativeBackend.GetClipboardText().ReadToString() : null;
+        get =>
+            NativeBackend.HasClipboardText()
+                ? NativeBackend.GetClipboardText().ReadToString()
+                : null;
         set => NativeBackend.SetClipboardText(value);
     }
 
@@ -27,8 +31,13 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
 
     public static ulong FallbackIdSalt => 2UL;
 
-    public static SdlKeyboard CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated,
-        SdlInputBackend backend, SdlInputEventContext sdlInputEvents)
+    public static SdlKeyboard CreateDevice(
+        ulong sdlDeviceId,
+        long timestamp,
+        bool isSimulated,
+        SdlInputBackend backend,
+        SdlInputEventContext sdlInputEvents
+    )
     {
         var namePtr = backend.Sdl.GetKeyboardNameForID((uint)sdlDeviceId);
 
@@ -41,20 +50,24 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
         {
             if (backend.TryCreateUniqueId(namePtr, ref uniqueId))
             {
-                return new SdlKeyboard(sdlDeviceId, uniqueId, backend) {
-                    KeyChangedEvents = sdlInputEvents.KeyChangedEvents, KeyCharEvents = sdlInputEvents.KeyCharEvents
+                return new SdlKeyboard(sdlDeviceId, uniqueId, backend)
+                {
+                    KeyChangedEvents = sdlInputEvents.KeyChangedEvents,
+                    KeyCharEvents = sdlInputEvents.KeyCharEvents,
                 };
             }
         }
 
         uniqueId = SdlInputBackend.FallbackUniqueId<SdlKeyboard>(sdlDeviceId, uniqueId);
-        return new SdlKeyboard(sdlDeviceId, uniqueId, backend) {
-            KeyChangedEvents = sdlInputEvents.KeyChangedEvents, KeyCharEvents = sdlInputEvents.KeyCharEvents
+        return new SdlKeyboard(sdlDeviceId, uniqueId, backend)
+        {
+            KeyChangedEvents = sdlInputEvents.KeyChangedEvents,
+            KeyCharEvents = sdlInputEvents.KeyCharEvents,
         };
     }
 
-    private SdlKeyboard(ulong sdlDeviceId, nint uniqueId, SdlInputBackend backend) : base(backend, uniqueId,
-        sdlDeviceId)
+    private SdlKeyboard(ulong sdlDeviceId, nint uniqueId, SdlInputBackend backend)
+        : base(backend, uniqueId, sdlDeviceId)
     {
         _modState = NativeBackend.GetModState();
         _keyStates = new ButtonStates();
@@ -62,16 +75,13 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
         State = new KeyboardState(
             keys: _keyStates,
             capsLockActive: () => (_modState & Sdl.KmodCaps) == Sdl.KmodCaps,
-            numLockActive: () => (_modState & Sdl.KmodNum) == Sdl.KmodNum);
+            numLockActive: () => (_modState & Sdl.KmodNum) == Sdl.KmodNum
+        );
     }
 
-    protected internal override void Initialize(long timestamp)
-    {
-    }
+    protected internal override void Initialize(long timestamp) { }
 
-    protected override void Release()
-    {
-    }
+    protected override void Release() { }
 
     public bool TryGetKeyName(KeyName key, [NotNullWhen(true)] out string? name)
     {
@@ -116,10 +126,12 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
 
     private void BeginRecordingSdl(WindowHandle sdlWindow)
     {
-        if (!NativeBackend.HasKeyboard() &&
-            NativeBackend.HasScreenKeyboardSupport() &&
-            !NativeBackend.ScreenKeyboardShown(sdlWindow) &&
-            NativeBackend.GetGrabbedWindow() != sdlWindow)
+        if (
+            !NativeBackend.HasKeyboard()
+            && NativeBackend.HasScreenKeyboardSupport()
+            && !NativeBackend.ScreenKeyboardShown(sdlWindow)
+            && NativeBackend.GetGrabbedWindow() != sdlWindow
+        )
         {
             NativeBackend.SetWindowKeyboardGrab(sdlWindow, (byte)0x1);
         }
@@ -165,7 +177,8 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
 
     public void AddKeyEvent(in KeyboardEvent key, long timestamp)
     {
-        _hasUpdates = true;        var keyName = SdlKeyConversions.ScancodeToKeyName(key.Scancode); // SdlToKeyName(key.Which);
+        _hasUpdates = true;
+        var keyName = SdlKeyConversions.ScancodeToKeyName(key.Scancode); // SdlToKeyName(key.Which);
 
         var isDown = key.Down != 0;
         var button = _keyStates[keyName];
@@ -173,8 +186,9 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
         var isRepeat = key.Repeat != 0;
         _keyStates.SetKeyState(keyName, key.Down);
 
-        var shouldRecord = _textRecordState != TextRecorderState.None &&
-                           ((stateChanged && isDown) || (!stateChanged && isRepeat));
+        var shouldRecord =
+            _textRecordState != TextRecorderState.None
+            && ((stateChanged && isDown) || (!stateChanged && isRepeat));
         if (shouldRecord)
         {
             _textRecorder ??= new TextRecorder(null);
@@ -184,24 +198,30 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
             }
             else
             {
-                KeyChangedEvents.Enqueue(new KeyChangedEvent(
+                KeyChangedEvents.Enqueue(
+                    new KeyChangedEvent(
+                        Keyboard: this,
+                        Timestamp: timestamp,
+                        Key: _keyStates[keyName],
+                        Previous: button,
+                        Modifiers: State.Modifiers,
+                        IsRepeat: isRepeat
+                    )
+                );
+            }
+        }
+        else
+        {
+            KeyChangedEvents.Enqueue(
+                new KeyChangedEvent(
                     Keyboard: this,
                     Timestamp: timestamp,
                     Key: _keyStates[keyName],
                     Previous: button,
                     Modifiers: State.Modifiers,
-                    IsRepeat: isRepeat));
-            }
-        }
-        else
-        {
-            KeyChangedEvents.Enqueue(new KeyChangedEvent(
-                Keyboard: this,
-                Timestamp: timestamp,
-                Key: _keyStates[keyName],
-                Previous: button,
-                Modifiers: State.Modifiers,
-                IsRepeat: isRepeat));
+                    IsRepeat: isRepeat
+                )
+            );
         }
     }
 
@@ -219,8 +239,10 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
         }
         else if (evt.WindowID != NativeBackend.GetWindowID(_textEntryWindow.Value))
         {
-            InputLog.Error("Received text editing event for a different window than the " +
-                           "one we're recording text for.");
+            InputLog.Error(
+                "Received text editing event for a different window than the "
+                    + "one we're recording text for."
+            );
         }
 
         _textRecorder ??= new TextRecorder(null);
@@ -270,10 +292,11 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
         }
         else if (evt.WindowID != NativeBackend.GetWindowID(_textEntryWindow.Value))
         {
-            InputLog.Error("Received text input event for a different window than the " +
-                           "one we're recording text for.");
+            InputLog.Error(
+                "Received text input event for a different window than the "
+                    + "one we're recording text for."
+            );
         }
-
 
         var str = evt.Text == null ? "" : new Ptr<sbyte>(evt.Text).ReadToString();
 
@@ -281,11 +304,15 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
         _textRecorder.InsertText(str);
     }
 
-
     private WindowHandle? _textEntryWindow;
     private TextRecorder? _textRecorder;
 
-    private enum TextRecorderState { None, RecordingNoSdl, RecordingSdl }
+    private enum TextRecorderState
+    {
+        None,
+        RecordingNoSdl,
+        RecordingSdl,
+    }
 
     private TextRecorderState _textRecordState;
     private ushort _modState;
@@ -328,7 +355,8 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
             get => _keyPressures.Length;
         }
 
-        public Button<KeyName> this[int index] => GetButton(EnumInfo<KeyName>.ValueOfIndex(index), index);
+        public Button<KeyName> this[int index] =>
+            GetButton(EnumInfo<KeyName>.ValueOfIndex(index), index);
 
         public Button<KeyName> this[KeyName key] => GetButton(key, key.Index());
 

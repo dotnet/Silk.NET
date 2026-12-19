@@ -28,7 +28,8 @@ internal static class SdlKeyConversions
     /// <returns>The associated key name</returns>
     public static KeyName SdlToKeyName(uint key) =>
         // * indicates a shifted key
-        key switch {
+        key switch
+        {
             Sdl.KApplication => KeyName.Application,
 
             >= Sdl.K1 and <= Sdl.K9 => (KeyName)(key - _numKeyDiff),
@@ -78,7 +79,7 @@ internal static class SdlKeyConversions
             Sdl.KPipe => KeyName.Backslash, // *
             Sdl.KRightbrace => KeyName.RightBracket, // *
             Sdl.KTilde => KeyName.Grave, // *
-            _ => (KeyName)key
+            _ => (KeyName)key,
         };
 
     /// <summary>
@@ -95,7 +96,12 @@ internal static class SdlKeyConversions
     /// could it being true interfere with localization of inputs?
     /// Documentation: <see href="https://wiki.libsdl.org/SDL3/SDL_GetKeyFromScancode#remarks"/>
     /// </remarks>
-    public static uint KeyNameToSdl(KeyName key, ISdl sdl, bool applyModifiers, ushort? modState = null)
+    public static uint KeyNameToSdl(
+        KeyName key,
+        ISdl sdl,
+        bool applyModifiers,
+        ushort? modState = null
+    )
     {
         modState ??= sdl.GetModState();
         var scanCode = (uint)key;

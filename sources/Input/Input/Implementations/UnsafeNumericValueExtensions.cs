@@ -16,7 +16,8 @@ internal static class UnsafeNumericValueExtensions
 {
     /// <param name="value"></param>
     /// <typeparam name="T"></typeparam>
-    extension<T>(T value) where T : unmanaged
+    extension<T>(T value)
+        where T : unmanaged
     {
         /// <summary>
         /// Reinterprets the raw bytes of <typeparamref name="T"/> as <typeparamref name="TTo"/>.
@@ -39,17 +40,25 @@ internal static class UnsafeNumericValueExtensions
         /// <throws> <see cref="ArgumentException"/>if the types are based on floating-point values</throws>
         //[Experimental(diagnosticId: "ST0009",
         //    UrlFormat = "https://dotnet.github.io/Silk.NET/docs/v3/silk.net/diagnostics/{0}")]
-        public unsafe TTo ConvertBitwiseUnsafe<TTo>() where TTo : unmanaged
+        public unsafe TTo ConvertBitwiseUnsafe<TTo>()
+            where TTo : unmanaged
         {
 #if DEBUG
-            if (typeof(T) == typeof(float) || typeof(T) == typeof(double) ||
-                typeof(TTo) == typeof(float) || typeof(TTo) == typeof(double))
+            if (
+                typeof(T) == typeof(float)
+                || typeof(T) == typeof(double)
+                || typeof(TTo) == typeof(float)
+                || typeof(TTo) == typeof(double)
+            )
             {
                 throw new ArgumentException("Floating-point types are not supported");
             }
 #endif
 
-            if (sizeof(T) == sizeof(TTo) || (BitConverter.IsLittleEndian && sizeof(TTo) < sizeof(T)))
+            if (
+                sizeof(T) == sizeof(TTo)
+                || (BitConverter.IsLittleEndian && sizeof(TTo) < sizeof(T))
+            )
             {
                 return Unsafe.ReadUnaligned<TTo>(&value);
             }
@@ -71,9 +80,11 @@ internal static class UnsafeNumericValueExtensions
         }
     }
 
-    extension<T>(T value) where T : unmanaged, Enum
+    extension<T>(T value)
+        where T : unmanaged, Enum
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool EnumEquals(T other) => value.ConvertBitwiseUnsafe<T, ulong>() == other.ConvertBitwiseUnsafe<T, ulong>();
+        public bool EnumEquals(T other) =>
+            value.ConvertBitwiseUnsafe<T, ulong>() == other.ConvertBitwiseUnsafe<T, ulong>();
     }
 }

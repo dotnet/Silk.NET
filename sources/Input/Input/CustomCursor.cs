@@ -25,10 +25,11 @@ public readonly ref struct CustomCursor : IEquatable<CustomCursor>
     /// Value-based equality operator
     /// </summary>
     /// <remarks>Note that this operator does not consider reference equality</remarks>
-    public static bool operator ==(CustomCursor left, CustomCursor right) => left.Width == right.Width &&
-                                                                             left.Height == right.Height &&
-                                                                             left.Data.Length == right.Data.Length &&
-                                                                             left.Data.SequenceEqual(right.Data);
+    public static bool operator ==(CustomCursor left, CustomCursor right) =>
+        left.Width == right.Width
+        && left.Height == right.Height
+        && left.Data.Length == right.Data.Length
+        && left.Data.SequenceEqual(right.Data);
 
     /// <summary>
     /// Value-based inequality operator
@@ -41,7 +42,8 @@ public readonly ref struct CustomCursor : IEquatable<CustomCursor>
     /// </summary>
     /// <param name="other"></param>
     /// <returns></returns>
-    public bool Equals(CustomCursor other) => Width == other.Width && Height == other.Height && Data.SequenceEqual(other.Data);
+    public bool Equals(CustomCursor other) =>
+        Width == other.Width && Height == other.Height && Data.SequenceEqual(other.Data);
 
     /// <summary>
     /// Value-based hashcode

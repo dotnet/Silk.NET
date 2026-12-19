@@ -16,9 +16,8 @@ internal unsafe partial class SdlCursor
         public bool Exists => _cursorHandle != default;
         public CursorHandle CursorHandle => _cursorHandle;
 
-        public ReadOnlySpan<int> ImageData => _imagePtr == null
-            ? default
-            : new ReadOnlySpan<int>(_imagePtr, Width * Height);
+        public ReadOnlySpan<int> ImageData =>
+            _imagePtr == null ? default : new ReadOnlySpan<int>(_imagePtr, Width * Height);
 
         private Surface* _surface;
         private int* _imagePtr;
@@ -59,16 +58,20 @@ internal unsafe partial class SdlCursor
             var pixelsUser = userCursor.Data;
             if (pixelsUser.Length < pixelCount)
             {
-                InputLog.Error($"Custom cursor image of size ({width}, {height}) " +
-                                            $"must be at least {pixelCount} pixels long, " +
-                                            $"got {pixelsUser.Length} pixels instead");
+                InputLog.Error(
+                    $"Custom cursor image of size ({width}, {height}) "
+                        + $"must be at least {pixelCount} pixels long, "
+                        + $"got {pixelsUser.Length} pixels instead"
+                );
                 return false;
             }
 
             if (pixelsUser.Length > pixelCount)
             {
-                InputLog.Warn("Provided more cursor pixels than width/height suggests. Expect rendering issues if this " +
-                              "was not intentional.");
+                InputLog.Warn(
+                    "Provided more cursor pixels than width/height suggests. Expect rendering issues if this "
+                        + "was not intentional."
+                );
             }
 
             if (!EnsureSurfaceCreated(sdl, width, height, in _surface, out var newSurface))
@@ -120,7 +123,12 @@ internal unsafe partial class SdlCursor
 
             return true;
 
-            static Span<int> Allocate(int width, int height, ref int allocCapacity, ref int* imagePtr)
+            static Span<int> Allocate(
+                int width,
+                int height,
+                ref int allocCapacity,
+                ref int* imagePtr
+            )
             {
                 var necessaryPixelCount = height * width;
 
@@ -143,9 +151,19 @@ internal unsafe partial class SdlCursor
                 return new Span<int>(imagePtr, width * height);
             }
 
-            static bool EnsureSurfaceCreated(ISdl sdl, int width, int height, in Surface* currentSurface, out Surface* newSurface)
+            static bool EnsureSurfaceCreated(
+                ISdl sdl,
+                int width,
+                int height,
+                in Surface* currentSurface,
+                out Surface* newSurface
+            )
             {
-                if (currentSurface != null && currentSurface->H == height && currentSurface->W == width)
+                if (
+                    currentSurface != null
+                    && currentSurface->H == height
+                    && currentSurface->W == width
+                )
                 {
                     // we can reuse the same surface
                     newSurface = currentSurface;

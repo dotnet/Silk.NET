@@ -14,16 +14,16 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
     private CursorHandle _systemCursorHandle;
 
     private static readonly FrozenDictionary<CursorStyles, SystemCursor> _cursorStyles =
-        new Dictionary<CursorStyles, SystemCursor> {
+        new Dictionary<CursorStyles, SystemCursor>
+        {
             [CursorStyles.Default] = SystemCursor.Default,
             [CursorStyles.Arrow] = SystemCursor.Default,
             [CursorStyles.IBeam] = SystemCursor.Text,
             [CursorStyles.Crosshair] = SystemCursor.Crosshair,
             [CursorStyles.Hand] = SystemCursor.Pointer,
             [CursorStyles.HResize] = SystemCursor.EwResize,
-            [CursorStyles.VResize] = SystemCursor.NsResize
+            [CursorStyles.VResize] = SystemCursor.NsResize,
         }.ToFrozenDictionary();
-
 
     public SdlCursor(ISdl sdl)
     {
@@ -120,13 +120,20 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
             }
         }
 
-
-        static CursorStyles TestCursorStyles(ISdl sdl, FrozenDictionary<CursorStyles, SystemCursor> styles)
+        static CursorStyles TestCursorStyles(
+            ISdl sdl,
+            FrozenDictionary<CursorStyles, SystemCursor> styles
+        )
         {
             // check cursor style availability
-            ReadOnlySpan<CursorStyles> mainStyles = [
-                CursorStyles.Arrow, CursorStyles.IBeam, CursorStyles.Crosshair, CursorStyles.Hand, CursorStyles.HResize,
-                CursorStyles.VResize
+            ReadOnlySpan<CursorStyles> mainStyles =
+            [
+                CursorStyles.Arrow,
+                CursorStyles.IBeam,
+                CursorStyles.Crosshair,
+                CursorStyles.Hand,
+                CursorStyles.HResize,
+                CursorStyles.VResize,
             ];
 
             // QUESTION: is it necessary to check for the Default style? can some platforms just not support any cursor?
@@ -181,7 +188,6 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
         }
     }
 
-
     public event EventHandler<CursorModes>? ModeChanged;
 
     public CursorStyles SupportedStyles { get; }
@@ -202,7 +208,9 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
 
             if ((SupportedModes & value) != value)
             {
-                throw new PlatformNotSupportedException("The provided mode is not supported on this platform");
+                throw new PlatformNotSupportedException(
+                    "The provided mode is not supported on this platform"
+                );
             }
 
             if (BitOperations.PopCount(*(uint*)&value) > 1)
@@ -234,14 +242,15 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
 
             if ((SupportedStyles & value) != value)
             {
-                throw new PlatformNotSupportedException("The provided style is not supported on this platform");
+                throw new PlatformNotSupportedException(
+                    "The provided style is not supported on this platform"
+                );
             }
 
             if (BitOperations.PopCount(*(uint*)&value) > 1)
             {
                 throw new InvalidOperationException("Multi-bit styles are not supported");
             }
-
 
             var wasHidden = field == CursorStyles.Hidden;
             if (value == CursorStyles.Hidden)
@@ -260,7 +269,9 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
                 var handle = _customCursorSdl.CursorHandle;
                 if (handle == default)
                 {
-                    throw new InvalidOperationException("Custom cursors must be set via the Image property");
+                    throw new InvalidOperationException(
+                        "Custom cursors must be set via the Image property"
+                    );
                 }
 
                 if (!_sdl.SetCursor(_customCursorSdl.CursorHandle))
@@ -277,7 +288,7 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
                 var handle = _sdl.CreateSystemCursor(_cursorStyles[value]);
                 if (_sdl.SetCursor(handle))
                 {
-                    if(_systemCursorHandle != default)
+                    if (_systemCursorHandle != default)
                     {
                         _sdl.DestroyCursor(_systemCursorHandle);
                     }
@@ -313,7 +324,6 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
         }
     }
 
-
     public CustomCursor Image
     {
         get
@@ -328,14 +338,16 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
             {
                 Width = _customCursorSdl.Width,
                 Height = _customCursorSdl.Height,
-                Data = _customCursorSdl.ImageData
+                Data = _customCursorSdl.ImageData,
             };
         }
         set
         {
             if ((SupportedStyles & CursorStyles.Custom) != CursorStyles.Custom)
             {
-                throw new PlatformNotSupportedException("Custom cursors are not supported on this platform");
+                throw new PlatformNotSupportedException(
+                    "Custom cursors are not supported on this platform"
+                );
             }
 
             if (value == default)

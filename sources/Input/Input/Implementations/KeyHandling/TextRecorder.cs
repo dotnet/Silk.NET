@@ -38,7 +38,11 @@ internal sealed class TextRecorder
     /// </summary>
     /// <param name="name">The keystroke to add</param>
     /// <param name="keyboard">The keyboard whose state we are recording</param>
-    public bool AddKeyStroke(KeyName name, IKeyboard keyboard, [NotNullWhen(true)] out char? newChar)
+    public bool AddKeyStroke(
+        KeyName name,
+        IKeyboard keyboard,
+        [NotNullWhen(true)] out char? newChar
+    )
     {
         var isChar = name.IsChar();
         var isDeletion = name.IsDeletion();
@@ -349,7 +353,8 @@ internal sealed class TextRecorder
     /// Selection length is not affected.
     /// </summary>
     /// <param name="newPosition"></param>
-    private void SetCursorPositionRaw(int newPosition) => _cursorStart = Math.Clamp(newPosition, 0, _sb.Count);
+    private void SetCursorPositionRaw(int newPosition) =>
+        _cursorStart = Math.Clamp(newPosition, 0, _sb.Count);
 
     /// <summary>
     /// Fills a span with current buffer contents. Will fill the given span up to the length of the contents or the
@@ -388,7 +393,6 @@ internal sealed class TextRecorder
         return maxCount;
     }
 
-
     /// <summary>
     /// Clears the buffer and resets the cursor and selection positions.
     /// </summary>
@@ -399,7 +403,7 @@ internal sealed class TextRecorder
         _selectionLength = 0;
     }
 
-
-    private int _cursorStart, _selectionLength;
+    private int _cursorStart,
+        _selectionLength;
     private readonly List<char> _sb = new();
 }

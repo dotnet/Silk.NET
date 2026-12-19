@@ -4,15 +4,14 @@
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.InteropServices;
-using Silk.NET.Input.SDL3.Extensions;
 using Silk.NET.Input.SDL3.Devices.Pointers.Targets;
+using Silk.NET.Input.SDL3.Extensions;
 using Silk.NET.SDL;
 
 namespace Silk.NET.Input.SDL3.Devices.Pointers;
 
 internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>, INeedPreUpdate
 {
-
     public override PointerState State => _state;
     public ICursorConfiguration Cursor { get; }
 
@@ -48,8 +47,13 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
 
     public static ulong FallbackIdSalt => 1UL;
 
-    public static SdlMouse CreateDevice(ulong sdlDeviceId, long timestamp, bool isSimulated, SdlInputBackend backend,
-        SdlInputEventContext sdlInputEvents)
+    public static SdlMouse CreateDevice(
+        ulong sdlDeviceId,
+        long timestamp,
+        bool isSimulated,
+        SdlInputBackend backend,
+        SdlInputEventContext sdlInputEvents
+    )
     {
         // formulate deterministic id
         ReadOnlySpan<byte> name;
@@ -85,20 +89,23 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         }
 
         // create mouse object
-        return new SdlMouse(sdlDeviceId, uniqueId, nameStr, backend, _sdlCursor) {
+        return new SdlMouse(sdlDeviceId, uniqueId, nameStr, backend, _sdlCursor)
+        {
             ScrollEvents = sdlInputEvents.MouseScrollEvents,
             PointEvents = sdlInputEvents.PointChangedEvents,
             ClickEvents = sdlInputEvents.PointerClickEvents,
             ButtonEvents = sdlInputEvents.PointerButtonEvents,
             GripEvents = sdlInputEvents.PointerGripChangedEvents,
-            TargetEvents = sdlInputEvents.PointerTargetChangedEvents
+            TargetEvents = sdlInputEvents.PointerTargetChangedEvents,
         };
 
         void OnCursorModeChange(object? sender, CursorModes cursorMode)
         {
             if (!backend.TryGetFocusedWindowHandle(out var window))
             {
-                InputLog.Error("No window handle found - a window handle is required for changing cursor modes.");
+                InputLog.Error(
+                    "No window handle found - a window handle is required for changing cursor modes."
+                );
                 return;
             }
 
@@ -109,12 +116,22 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
                 // it is a [Flags] after all...
                 case CursorModes.Normal:
                 {
-                    SetGrabbed(sdl: backend.Sdl, window: in window, grabbed: false, relativeMode: false);
+                    SetGrabbed(
+                        sdl: backend.Sdl,
+                        window: in window,
+                        grabbed: false,
+                        relativeMode: false
+                    );
                     return;
                 }
                 case CursorModes.Confined:
                 {
-                    SetGrabbed(sdl: backend.Sdl, window: in window, grabbed: true, relativeMode: false);
+                    SetGrabbed(
+                        sdl: backend.Sdl,
+                        window: in window,
+                        grabbed: true,
+                        relativeMode: false
+                    );
                     break;
                 }
                 case CursorModes.Unbounded:
@@ -124,7 +141,12 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
                         mouse._rawMousePositionSdl = Vector3.Zero;
                     }
 
-                    SetGrabbed(sdl: backend.Sdl, window: in window, grabbed: false, relativeMode: true);
+                    SetGrabbed(
+                        sdl: backend.Sdl,
+                        window: in window,
+                        grabbed: false,
+                        relativeMode: true
+                    );
                     break;
                 }
                 default:
@@ -133,7 +155,12 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
 
             return;
 
-            static bool SetGrabbed(ISdl sdl, ref readonly WindowHandle window, bool grabbed, bool relativeMode)
+            static bool SetGrabbed(
+                ISdl sdl,
+                ref readonly WindowHandle window,
+                bool grabbed,
+                bool relativeMode
+            )
             {
                 var onlySuccess = true;
                 if (!sdl.SetWindowMouseGrab(window, grabbed))
@@ -153,7 +180,13 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         }
     }
 
-    private SdlMouse(ulong sdlDeviceId, nint uniqueId, string name, SdlInputBackend backend, ICursorConfiguration cursor)
+    private SdlMouse(
+        ulong sdlDeviceId,
+        nint uniqueId,
+        string name,
+        SdlInputBackend backend,
+        ICursorConfiguration cursor
+    )
         : base(backend, uniqueId, sdlDeviceId)
     {
         _state = new MouseState(Buttons, StatePoints, Vector2.Zero);
@@ -164,7 +197,8 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
 
     protected internal override void Initialize(long timestamp)
     {
-        float x = 0, y = 0;
+        float x = 0,
+            y = 0;
         var mouseInputFlags = (SdlMouseInputFlags)NativeBackend.GetMouseState(x.AsRef(), y.AsRef());
         foreach (var pointerButtonName in EnumInfo<PointerButton>.UniqueNamedValues)
         {
@@ -186,15 +220,30 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
             const bool downState = true;
             if (NativeBackend.GetWindowRelativeMouseMode(handle))
             {
-                AddOrUpdatePoint(null, _rawMouseTarget, _rawMousePositionSdl, 1, downState, null, timestamp);
+                AddOrUpdatePoint(
+                    null,
+                    _rawMouseTarget,
+                    _rawMousePositionSdl,
+                    1,
+                    downState,
+                    null,
+                    timestamp
+                );
             }
             else if (Backend.TryGetOrCreatePointerTargetForWindow(handle, out var target))
             {
-                AddOrUpdatePoint(null, target, _lastMousePositionSdl, 1, downState, null, timestamp);
+                AddOrUpdatePoint(
+                    null,
+                    target,
+                    _lastMousePositionSdl,
+                    1,
+                    downState,
+                    null,
+                    timestamp
+                );
             }
         }
     }
-
 
     protected override void Release()
     {
@@ -236,11 +285,19 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         // make sure we get pumped mouse events for setting the position this way
         if (!_hintsAsEvents)
         {
-            var currentHintVal = NativeBackend.GetHintBoolean(Sdl.HintMouseRelativeWarpMotion, new MaybeBool<byte>(0));
+            var currentHintVal = NativeBackend.GetHintBoolean(
+                Sdl.HintMouseRelativeWarpMotion,
+                new MaybeBool<byte>(0)
+            );
             if (currentHintVal == 0)
             {
                 sbyte hintVal = 1;
-                if (NativeBackend.SetHint(Sdl.HintMouseRelativeWarpMotion, new Ref<sbyte>(ref hintVal)))
+                if (
+                    NativeBackend.SetHint(
+                        Sdl.HintMouseRelativeWarpMotion,
+                        new Ref<sbyte>(ref hintVal)
+                    )
+                )
                 {
                     _hintsAsEvents = true;
                 }
@@ -257,7 +314,6 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         return true;
     }
 
-
     /// <summary>
     /// Handles an SDL mouse motion event, routing the resulting point to the correct target.
     /// </summary>
@@ -273,7 +329,11 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
     /// proposal, raw mouse input is reported against the mouse's "unbounded" pointer target, with an accumulated
     /// relative position, rather than against the window target.<br/><br/>
     /// </remarks>
-    public void AddMotion(ref readonly MouseMotionEvent evtMotion, IPointerTarget? windowTarget, long timestamp)
+    public void AddMotion(
+        ref readonly MouseMotionEvent evtMotion,
+        IPointerTarget? windowTarget,
+        long timestamp
+    )
     {
         if (IsRawMotion(evtMotion.WindowID, windowTarget, NativeBackend))
         {
@@ -318,19 +378,20 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         //var button = PointerButton.Primary + (evtButton.Button - 1);
         var down = evtButton.Down > 0;
         AddButtonEvent(
-            button: evtButton.Button switch {
+            button: evtButton.Button switch
+            {
                 1 => PointerButton.Primary,
                 2 => PointerButton.MiddleButton,
                 3 => PointerButton.Secondary,
                 4 => PointerButton.Button4,
                 5 => PointerButton.Button5,
-                _ => PointerButton.Button5 + evtButton.Button - 5
+                _ => PointerButton.Button5 + evtButton.Button - 5,
             },
             timestamp: timestamp,
             isDown: down,
-            pressure01: down ? 1 : 0);
+            pressure01: down ? 1 : 0
+        );
     }
-
 
     /// <summary>
     /// Handles an SDL mouse wheel event.
@@ -342,7 +403,11 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
     /// it cannot be attributed to the unbounded target.
     /// </param>
     /// <param name="timestamp">The event timestamp.</param>
-    public void AddWheelEvent(ref readonly MouseWheelEvent evtWheel, IPointerTarget? target, long timestamp)
+    public void AddWheelEvent(
+        ref readonly MouseWheelEvent evtWheel,
+        IPointerTarget? target,
+        long timestamp
+    )
     {
         if (target is null)
         {
@@ -357,7 +422,8 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
             scrollWheelDelta: delta,
             target: target,
             mousePos: new Vector3(evtWheel.MouseX, evtWheel.MouseY, 0),
-            timestamp: timestamp);
+            timestamp: timestamp
+        );
     }
 
     public void PreUpdate() => _state.WheelPosition = Vector2.Zero;

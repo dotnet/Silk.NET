@@ -9,10 +9,10 @@ public class GamepadState
 {
     private static readonly int _leftTriggerIndex = JoystickAxis.LeftTrigger.Index();
     private static readonly int _rightTriggerIndex = JoystickAxis.RightTrigger.Index();
-    private static readonly int _stickLeftXIndex =  JoystickAxis.LeftX.Index();
-    private static readonly int _stickLeftYIndex =  JoystickAxis.LeftY.Index();
-    private static readonly int _stickRightXIndex =  JoystickAxis.RightX.Index();
-    private static readonly int _stickRightYIndex =  JoystickAxis.RightY.Index();
+    private static readonly int _stickLeftXIndex = JoystickAxis.LeftX.Index();
+    private static readonly int _stickLeftYIndex = JoystickAxis.LeftY.Index();
+    private static readonly int _stickRightXIndex = JoystickAxis.RightX.Index();
+    private static readonly int _stickRightYIndex = JoystickAxis.RightY.Index();
 
     ///  <summary>
     ///  The constructor for a new GamepadState object
@@ -24,16 +24,23 @@ public class GamepadState
     ///  </remarks>
     ///  <exception cref="ArgumentException"></exception>
     ///  <exception cref="ArgumentOutOfRangeException"></exception>
-    public GamepadState(IReadOnlyList<Button<JoystickButton>> buttons, IReadOnlyList<float> axisStates)
+    public GamepadState(
+        IReadOnlyList<Button<JoystickButton>> buttons,
+        IReadOnlyList<float> axisStates
+    )
     {
         _axisStates = axisStates;
         Buttons = new ButtonReadOnlyList<JoystickButton>(buttons);
         Triggers = new DualReadOnlyList<float>(
             getLeft: () => _axisStates[_leftTriggerIndex],
-            getRight: () => _axisStates[_rightTriggerIndex]);
+            getRight: () => _axisStates[_rightTriggerIndex]
+        );
         Thumbsticks = new DualReadOnlyList<Vector2>(
-            getLeft: () => new Vector2(_axisStates[_stickLeftXIndex], _axisStates[_stickLeftYIndex]),
-            getRight: () => new Vector2(_axisStates[_stickRightXIndex], _axisStates[_stickRightYIndex]));
+            getLeft: () =>
+                new Vector2(_axisStates[_stickLeftXIndex], _axisStates[_stickLeftYIndex]),
+            getRight: () =>
+                new Vector2(_axisStates[_stickRightXIndex], _axisStates[_stickRightYIndex])
+        );
     }
 
     /// <summary>

@@ -14,14 +14,22 @@ internal abstract partial class SdlPointerDevice
     private ISimulatedPointerTarget? _falseTarget;
     private readonly List<IPointerTarget> _myPointerTargets = new();
 
-    private unsafe ref TargetPoint CreateOrUpdateTargetPoint(IPointerTarget target, long timestamp, uint touchId,
-        in Vector3? positionOnTarget, Ray3D<float>? ray, float? pressure, out TargetPoint? oldPoint)
+    private unsafe ref TargetPoint CreateOrUpdateTargetPoint(
+        IPointerTarget target,
+        long timestamp,
+        uint touchId,
+        in Vector3? positionOnTarget,
+        Ray3D<float>? ray,
+        float? pressure,
+        out TargetPoint? oldPoint
+    )
     {
         if (touchId != 0 && OnePointOnly)
         {
             throw new InvalidOperationException(
-                "A single-point device cannot have multiple points per-target, so the " +
-                "provided touchId must be 0.");
+                "A single-point device cannot have multiple points per-target, so the "
+                    + "provided touchId must be 0."
+            );
         }
 
         // handle new pointer target:
@@ -43,12 +51,15 @@ internal abstract partial class SdlPointerDevice
             _myPointerTargets.Add(target);
             var bounds = target.Bounds;
             TargetEvents.Enqueue(
-                item: new PointerTargetChangedEvent(Pointer: this,
+                item: new PointerTargetChangedEvent(
+                    Pointer: this,
                     Timestamp: timestamp,
                     Target: target,
                     IsAdded: true,
                     OldBounds: default,
-                    NewBounds: bounds));
+                    NewBounds: bounds
+                )
+            );
         }
 
         // now handle the point:
@@ -127,7 +138,8 @@ internal abstract partial class SdlPointerDevice
             var worldPos = GetWorldPosition(target, pos);
             effectiveRay = new Ray3D<float>(
                 origin: new Vector3D<float>(worldPos.X, worldPos.Y, worldPos.Z),
-                direction: new Vector3D<float>(0, 0, 1));
+                direction: new Vector3D<float>(0, 0, 1)
+            );
         }
         else
         {
@@ -136,10 +148,12 @@ internal abstract partial class SdlPointerDevice
             var zOffset = point.Pointer.Origin.Z - oldWorldPos.Z;
             effectiveRay = new Ray3D<float>(
                 origin: new Vector3D<float>(newWorldPos.X, newWorldPos.Y, newWorldPos.Z + zOffset),
-                direction: point.Pointer.Direction);
+                direction: point.Pointer.Direction
+            );
         }
 
-        point = new TargetPoint(*(int*)&touchId,
+        point = new TargetPoint(
+            *(int*)&touchId,
             Flags: TargetPointFlags.PointingAtTarget,
             Position: pos,
             NormalizedPosition: NormalizeOnTarget(pos, target.Bounds),
@@ -151,7 +165,11 @@ internal abstract partial class SdlPointerDevice
         return ref point;
     }
 
-    private bool Matches(ref readonly TargetPoint candidatePoint, uint touchId, IPointerTarget target) =>
+    private bool Matches(
+        ref readonly TargetPoint candidatePoint,
+        uint touchId,
+        IPointerTarget target
+    ) =>
         OnePointOnly
             ? candidatePoint.Id == touchId
             : candidatePoint.Target == target && candidatePoint.Id == touchId;
@@ -178,7 +196,8 @@ internal abstract partial class SdlPointerDevice
 
         // Per-axis validity: IsFinite yields an all-bits-set mask per valid component.
         // then we mask-select non-zero sizes.
-        var valid = Vector3.IsFinite(min) & Vector3.IsFinite(max) & ~Vector3.Equals(size, Vector3.Zero);
+        var valid =
+            Vector3.IsFinite(min) & Vector3.IsFinite(max) & ~Vector3.Equals(size, Vector3.Zero);
 
         // Substitute 1.0 on invalid axes so the divide never produces NaN
         var divisor = Vector3.ConditionalSelect(valid, size, Vector3.One);
@@ -186,7 +205,12 @@ internal abstract partial class SdlPointerDevice
         return (posOnTarget / divisor) & valid;
     }
 
-    protected void SetPointLookAtTarget(uint? touchId, IPointerTarget target, bool lookAt, long timestamp)
+    protected void SetPointLookAtTarget(
+        uint? touchId,
+        IPointerTarget target,
+        bool lookAt,
+        long timestamp
+    )
     {
         touchId = ValidateTouchId(touchId);
         ref var point = ref CreateOrUpdateTargetPoint(
@@ -196,9 +220,13 @@ internal abstract partial class SdlPointerDevice
             positionOnTarget: null,
             ray: null,
             pressure: null,
-            oldPoint: out _);
-        point = point with {
-            Flags = lookAt ? TargetPointFlags.PointingAtTarget : TargetPointFlags.NotPointingAtTarget
+            oldPoint: out _
+        );
+        point = point with
+        {
+            Flags = lookAt
+                ? TargetPointFlags.PointingAtTarget
+                : TargetPointFlags.NotPointingAtTarget,
         };
     }
 
@@ -213,8 +241,15 @@ internal abstract partial class SdlPointerDevice
     /// <param name="ray">The ray - set null if has not changed or is simply computed in 2D without extra calculation</param>
     /// <param name="timestamp"></param>
     /// <exception cref="InvalidOperationException"></exception>
-    protected TargetPoint AddOrUpdatePoint(uint? touchId, IPointerTarget target, in Vector3? pos,
-        float? pressure, bool? isDown, Ray3D<float>? ray, long timestamp)
+    protected TargetPoint AddOrUpdatePoint(
+        uint? touchId,
+        IPointerTarget target,
+        in Vector3? pos,
+        float? pressure,
+        bool? isDown,
+        Ray3D<float>? ray,
+        long timestamp
+    )
     {
         if (pos == null && pressure == null && isDown == null && ray == null)
         {
@@ -230,9 +265,12 @@ internal abstract partial class SdlPointerDevice
             positionOnTarget: pos,
             ray: ray,
             pressure: pressure,
-            oldPoint: out var oldPoint);
+            oldPoint: out var oldPoint
+        );
 
-        PointEvents.Enqueue(new PointChangedEvent(this, timestamp, OldPoint: oldPoint, NewPoint: updatedPoint));
+        PointEvents.Enqueue(
+            new PointChangedEvent(this, timestamp, OldPoint: oldPoint, NewPoint: updatedPoint)
+        );
 
         if (isDown is false)
         {
@@ -241,7 +279,9 @@ internal abstract partial class SdlPointerDevice
                     Pointer: this,
                     Timestamp: timestamp,
                     OldPoint: updatedPoint,
-                    NewPoint: null)); // null NewPoint indicates removal
+                    NewPoint: null
+                )
+            ); // null NewPoint indicates removal
 
             var actualPoints = CollectionsMarshal.AsSpan(_actualPoints);
             for (var i = 0; i < actualPoints.Length; i++)
@@ -263,15 +303,24 @@ internal abstract partial class SdlPointerDevice
         {
             return touchId != null
                 ? throw new InvalidOperationException(
-                    "A single-point device cannot have a touchId - it must be null.")
+                    "A single-point device cannot have a touchId - it must be null."
+                )
                 : 0u;
         }
 
-        return touchId ?? throw new ArgumentNullException($"TouchId cannot be null for device {this}.");
+        return touchId
+            ?? throw new ArgumentNullException($"TouchId cannot be null for device {this}.");
     }
 
-    protected void UpdatePointRay(uint? touchId, IPointerTarget target, float? xTilt, float? yTilt, float? zTwist,
-        float? distance, long timestamp)
+    protected void UpdatePointRay(
+        uint? touchId,
+        IPointerTarget target,
+        float? xTilt,
+        float? yTilt,
+        float? zTwist,
+        float? distance,
+        long timestamp
+    )
     {
         if (xTilt == null && yTilt == null && zTwist == null && distance == null)
         {
@@ -287,7 +336,8 @@ internal abstract partial class SdlPointerDevice
             positionOnTarget: null,
             ray: null,
             pressure: null,
-            oldPoint: out var oldPoint);
+            oldPoint: out var oldPoint
+        );
 
         var ray = point.Pointer;
         xTilt ??= ray.Direction.X;
@@ -297,14 +347,17 @@ internal abstract partial class SdlPointerDevice
         var worldPos = GetWorldPosition(target, point.Position);
         var zDistance = distance ?? (ray.Origin.Z - worldPos.Z);
 
-        point = point with {
+        point = point with
+        {
             Pointer = new Ray3D<float>(
                 origin: new Vector3D<float>(worldPos.X, worldPos.Y, worldPos.Z + zDistance),
-                direction: new Vector3D<float>(xTilt.Value, yTilt.Value, zTwist.Value))
+                direction: new Vector3D<float>(xTilt.Value, yTilt.Value, zTwist.Value)
+            ),
         };
 
-        PointEvents.Enqueue(new PointChangedEvent(this, timestamp, OldPoint: oldPoint,
-            NewPoint: point));
+        PointEvents.Enqueue(
+            new PointChangedEvent(this, timestamp, OldPoint: oldPoint, NewPoint: point)
+        );
     }
 
     public void TargetDestroyed(IPointerTarget target, long timestamp)
@@ -312,23 +365,26 @@ internal abstract partial class SdlPointerDevice
         if (_myPointerTargets.Remove(target))
         {
             var bounds = target.Bounds;
-            TargetEvents.Enqueue(new PointerTargetChangedEvent(this, timestamp, target, false, bounds, bounds));
+            TargetEvents.Enqueue(
+                new PointerTargetChangedEvent(this, timestamp, target, false, bounds, bounds)
+            );
         }
     }
-
 
     public void TargetChanged(SdlWindowTarget target, long timestamp, in Box3D<float> oldBounds)
     {
         if (_myPointerTargets.Contains(target))
         {
-            TargetEvents.Enqueue(new PointerTargetChangedEvent(
+            TargetEvents.Enqueue(
+                new PointerTargetChangedEvent(
                     Pointer: this,
                     Timestamp: timestamp,
                     Target: target,
                     IsAdded: null,
                     OldBounds: oldBounds,
-                    NewBounds: target.Bounds));
+                    NewBounds: target.Bounds
+                )
+            );
         }
     }
-
 }

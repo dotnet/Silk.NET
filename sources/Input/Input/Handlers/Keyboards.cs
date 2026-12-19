@@ -6,9 +6,7 @@ namespace Silk.NET.Input;
 public sealed class Keyboards : InputContextDeviceList<IKeyboard>, IKeyboardInputHandler
 {
     internal Keyboards(InputContext ctx)
-        : base(ctx)
-    {
-    }
+        : base(ctx) { }
 
     /// <summary>
     /// Raised when state pertaining to a pushable key on the keyboard changes (e.g. key up, key down, key repeat).
@@ -28,7 +26,8 @@ public sealed class Keyboards : InputContextDeviceList<IKeyboard>, IKeyboardInpu
         remove => _keyCharEventHandler.Remove(value);
     }
 
-    internal void HandleKeyChanged(KeyChangedEvent @event) => _keyChangedEventHandler.Invoke(@event);
+    internal void HandleKeyChanged(KeyChangedEvent @event) =>
+        _keyChangedEventHandler.Invoke(@event);
 
     void IKeyboardInputHandler.HandleKeyChanged(KeyChangedEvent @event) => HandleKeyChanged(@event);
 
@@ -36,12 +35,15 @@ public sealed class Keyboards : InputContextDeviceList<IKeyboard>, IKeyboardInpu
 
     void IKeyboardInputHandler.HandleKeyChar(KeyCharEvent @event) => HandleKeyChar(@event);
 
-    internal void HandleButtonChanged(ButtonChangedEvent<KeyName> @event) => _buttonChangedEventHandler.Invoke(@event);
+    internal void HandleButtonChanged(ButtonChangedEvent<KeyName> @event) =>
+        _buttonChangedEventHandler.Invoke(@event);
 
     void IButtonInputHandler<KeyName>.HandleButtonChanged(ButtonChangedEvent<KeyName> @event) =>
         HandleButtonChanged(@event);
 
     private readonly InputContextEventHandler<KeyChangedEvent> _keyChangedEventHandler = new();
     private readonly InputContextEventHandler<KeyCharEvent> _keyCharEventHandler = new();
-    private readonly InputContextEventHandler<ButtonChangedEvent<KeyName>> _buttonChangedEventHandler = new();
+    private readonly InputContextEventHandler<
+        ButtonChangedEvent<KeyName>
+    > _buttonChangedEventHandler = new();
 }

@@ -9,12 +9,12 @@ namespace Silk.NET.Input;
 /// A simple wrapper struct to house a pinned array
 /// </summary>
 /// <typeparam name="T">The type of elements in the array</typeparam>
-internal struct PinnedGcMemory<T> : IDisposable where T : struct
+internal struct PinnedGcMemory<T> : IDisposable
+    where T : struct
 {
     private T[] _array;
     private int _capacity;
     private int _actualCount;
-
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Span<T> AsSpan() => new(_array, 0, _actualCount);

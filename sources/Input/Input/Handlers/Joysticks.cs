@@ -52,7 +52,8 @@ public sealed class Joysticks : InputContextDeviceList<IJoystick>, IJoystickInpu
     ) => HandleButtonChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal void HandleAxisMove(JoystickAxisMoveEvent @event) => _axisMoveEventHandler.Invoke(@event);
+    internal void HandleAxisMove(JoystickAxisMoveEvent @event) =>
+        _axisMoveEventHandler.Invoke(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     void IJoystickInputHandler.HandleAxisMove(JoystickAxisMoveEvent @event) =>
@@ -64,7 +65,9 @@ public sealed class Joysticks : InputContextDeviceList<IJoystick>, IJoystickInpu
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     void IJoystickInputHandler.HandleHatMove(JoystickHatMoveEvent @event) => HandleHatMove(@event);
 
-    private readonly InputContextEventHandler<ButtonChangedEvent<JoystickButton>> _buttonChangedEventHandler = new();
+    private readonly InputContextEventHandler<
+        ButtonChangedEvent<JoystickButton>
+    > _buttonChangedEventHandler = new();
     private readonly InputContextEventHandler<JoystickAxisMoveEvent> _axisMoveEventHandler = new();
     private readonly InputContextEventHandler<JoystickHatMoveEvent> _hatMoveEventHandler = new();
 }

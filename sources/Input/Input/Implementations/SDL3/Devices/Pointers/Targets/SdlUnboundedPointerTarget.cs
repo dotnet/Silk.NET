@@ -13,14 +13,24 @@ internal sealed class SdlUnboundedPointerTarget : IPointerTarget
     public Box3D<float> Bounds
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => new(
-            new Vector3D<float>(float.NegativeInfinity, float.NegativeInfinity, float.NegativeInfinity),
-            new Vector3D<float>(float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity)
-        );
+        get =>
+            new(
+                new Vector3D<float>(
+                    float.NegativeInfinity,
+                    float.NegativeInfinity,
+                    float.NegativeInfinity
+                ),
+                new Vector3D<float>(
+                    float.PositiveInfinity,
+                    float.PositiveInfinity,
+                    float.PositiveInfinity
+                )
+            );
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public int GetPointCount(IPointerDevice pointer) => PointerTargetExtensions.GetPointCount(this, pointer);
+    public int GetPointCount(IPointerDevice pointer) =>
+        PointerTargetExtensions.GetPointCount(this, pointer);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public TargetPoint GetPoint(IPointerDevice pointer, int pointIdx) =>

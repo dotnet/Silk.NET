@@ -13,6 +13,7 @@ public interface IPointerDevice : IButtonDevice<PointerButton>
     /// </remarks>
     new PointerState State { get; }
     ButtonReadOnlyList<PointerButton> IButtonDevice<PointerButton>.State => State.Buttons;
+
     /// <summary>
     /// Gets the targets at which the user can point with their pointer.
     /// </summary>

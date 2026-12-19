@@ -13,6 +13,7 @@ public interface IGamepad : IButtonDevice<JoystickButton>
     /// </remarks>
     new GamepadState State { get; }
     ButtonReadOnlyList<JoystickButton> IButtonDevice<JoystickButton>.State => State.Buttons;
+
     /// <summary>
     /// Gets a collection enumerating the vibration motors available to the application to enable haptics.
     /// </summary>

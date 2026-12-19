@@ -12,7 +12,8 @@ internal unsafe class SdlRumble : IReadOnlyList<IMotor>
     public IMotor this[int index] => _motors[index];
     public int Count => _motors.Length;
 
-    public static SdlRumble Create<T>(void* handle, ISdl sdl, int count) where T : unmanaged
+    public static SdlRumble Create<T>(void* handle, ISdl sdl, int count)
+        where T : unmanaged
     {
         SetRumbleDelegate setRumble;
         if (typeof(T) == typeof(GamepadHandle))
@@ -49,7 +50,9 @@ internal unsafe class SdlRumble : IReadOnlyList<IMotor>
         }
     }
 
-    IEnumerator<IMotor> IEnumerable<IMotor>.GetEnumerator() => (IEnumerator<IMotor>)_motors.GetEnumerator();
+    IEnumerator<IMotor> IEnumerable<IMotor>.GetEnumerator() =>
+        (IEnumerator<IMotor>)_motors.GetEnumerator();
+
     IEnumerator IEnumerable.GetEnumerator() => _motors.GetEnumerator();
 
     private float GetRumble01(int motor) => _motorFrequencies[motor] * _toFloat;
@@ -60,7 +63,7 @@ internal unsafe class SdlRumble : IReadOnlyList<IMotor>
 
     public void ExecuteRumble()
     {
-        for(var i = 0; i < _rumbleRequests.Count; i++)
+        for (var i = 0; i < _rumbleRequests.Count; i++)
         {
             var request = _rumbleRequests[i];
             _setRumble(_nativeBackend, _handle, request.Left, request.Right);
@@ -113,6 +116,7 @@ internal unsafe class SdlRumble : IReadOnlyList<IMotor>
     }
 
     private readonly record struct RumbleRequest(ushort Left, ushort Right);
+
     private readonly List<RumbleRequest> _rumbleRequests = new();
 
     private readonly SetRumbleDelegate _setRumble;
@@ -123,8 +127,12 @@ internal unsafe class SdlRumble : IReadOnlyList<IMotor>
     private const float _toFloat = 1f / ushort.MaxValue;
     private const uint _durationMs = uint.MaxValue;
 
-
-    private delegate void SetRumbleDelegate(ISdl nativeBackend, void* handle, ushort left, ushort right);
+    private delegate void SetRumbleDelegate(
+        ISdl nativeBackend,
+        void* handle,
+        ushort left,
+        ushort right
+    );
 
     private class Motor : IMotor
     {
@@ -144,4 +152,3 @@ internal unsafe class SdlRumble : IReadOnlyList<IMotor>
         }
     }
 }
-

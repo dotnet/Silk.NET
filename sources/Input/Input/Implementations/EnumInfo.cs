@@ -1,7 +1,6 @@
 ﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 
@@ -17,7 +16,8 @@ namespace Silk.NET.Input;
 /// negative enum values.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-internal static class EnumInfo<T> where T : unmanaged, Enum
+internal static class EnumInfo<T>
+    where T : unmanaged, Enum
 {
     /// <summary>
     /// All enum values with distinct numerical values sorted in increasing order.
@@ -49,9 +49,11 @@ internal static class EnumInfo<T> where T : unmanaged, Enum
         {
             if (attr.AttributeType == typeof(FlagsAttribute))
             {
-                throw new InvalidOperationException($"Enums with a {nameof(FlagsAttribute)} cannot be used with " +
-                                                    $"{nameof(EnumInfo<>)} as they are semantically incompatible with " +
-                                                    $"index-based operations.");
+                throw new InvalidOperationException(
+                    $"Enums with a {nameof(FlagsAttribute)} cannot be used with "
+                        + $"{nameof(EnumInfo<>)} as they are semantically incompatible with "
+                        + $"index-based operations."
+                );
             }
 
             if (attr.AttributeType == typeof(OrderedIndexUsageAttribute))
@@ -62,44 +64,59 @@ internal static class EnumInfo<T> where T : unmanaged, Enum
 
         var underlyingType = typeof(T).GetEnumUnderlyingType();
         var all = Enum.GetValues<T>().Where(x => !IsIgnored(x)).ToArray();
-        var numericallyDistinct = all.DistinctBy(UnsafeNumericValueExtensions.ConvertBitwiseUnsafe<T, ulong>).ToArray();
+        var numericallyDistinct = all.DistinctBy(
+                UnsafeNumericValueExtensions.ConvertBitwiseUnsafe<T, ulong>
+            )
+            .ToArray();
         if (underlyingType == typeof(int))
         {
             SortValues<int>(numericallyDistinct);
-            _allEnumValuesDistinctRaw = numericallyDistinct.Select(x => (ulong)*(uint*)&x).ToArray();
+            _allEnumValuesDistinctRaw = numericallyDistinct
+                .Select(x => (ulong)*(uint*)&x)
+                .ToArray();
             SortValues<int>(all);
             _isSignedBackingType = true;
         }
         else if (underlyingType == typeof(uint))
         {
             SortValues<uint>(numericallyDistinct);
-            _allEnumValuesDistinctRaw = numericallyDistinct.Select(x => (ulong)*(uint*)&x).ToArray();
+            _allEnumValuesDistinctRaw = numericallyDistinct
+                .Select(x => (ulong)*(uint*)&x)
+                .ToArray();
             SortValues<uint>(all);
         }
         else if (underlyingType == typeof(sbyte))
         {
             SortValues<sbyte>(numericallyDistinct);
-            _allEnumValuesDistinctRaw = numericallyDistinct.Select(x => (ulong)*(byte*)&x).ToArray();
+            _allEnumValuesDistinctRaw = numericallyDistinct
+                .Select(x => (ulong)*(byte*)&x)
+                .ToArray();
             SortValues<sbyte>(all);
             _isSignedBackingType = true;
         }
         else if (underlyingType == typeof(byte))
         {
             SortValues<byte>(numericallyDistinct);
-            _allEnumValuesDistinctRaw = numericallyDistinct.Select(x => (ulong)*(byte*)&x).ToArray();
+            _allEnumValuesDistinctRaw = numericallyDistinct
+                .Select(x => (ulong)*(byte*)&x)
+                .ToArray();
             SortValues<byte>(all);
         }
         else if (underlyingType == typeof(short))
         {
             SortValues<short>(numericallyDistinct);
-            _allEnumValuesDistinctRaw = numericallyDistinct.Select(x => (ulong)*(ushort*)&x).ToArray();
+            _allEnumValuesDistinctRaw = numericallyDistinct
+                .Select(x => (ulong)*(ushort*)&x)
+                .ToArray();
             SortValues<short>(all);
             _isSignedBackingType = true;
         }
         else if (underlyingType == typeof(ushort))
         {
             SortValues<ushort>(numericallyDistinct);
-            _allEnumValuesDistinctRaw = numericallyDistinct.Select(x => (ulong)*(ushort*)&x).ToArray();
+            _allEnumValuesDistinctRaw = numericallyDistinct
+                .Select(x => (ulong)*(ushort*)&x)
+                .ToArray();
             SortValues<ushort>(all);
         }
         else if (underlyingType == typeof(long))
@@ -122,7 +139,8 @@ internal static class EnumInfo<T> where T : unmanaged, Enum
 
         var dict = new ConcurrentDictionary<T, int>(
             concurrencyLevel: -1, // defaults to Environment.ProcessorCount at time of writing
-            capacity: numericallyDistinct.Length);
+            capacity: numericallyDistinct.Length
+        );
 
         for (var index = 0; index < numericallyDistinct.Length; index++)
         {
@@ -132,7 +150,6 @@ internal static class EnumInfo<T> where T : unmanaged, Enum
 #else
             _ = dict.TryAdd(enumVal, index);
 #endif
-
         }
 
         UniqueNamedValues = numericallyDistinct;
@@ -145,18 +162,24 @@ internal static class EnumInfo<T> where T : unmanaged, Enum
         static bool IsIgnored(T value)
         {
             var field = value.GetType().GetField(value.ToString());
-            return field is not null &&
-                   System.Reflection.CustomAttributeExtensions.GetCustomAttribute<OrderedIndexIgnoreAttribute>(field) is not
-                       null;
+            return field is not null
+                && System.Reflection.CustomAttributeExtensions.GetCustomAttribute<OrderedIndexIgnoreAttribute>(
+                    field
+                )
+                    is not null;
         }
 
         // sort by increasing order
-        static void SortValues<TNumber>(T[] allValues) where TNumber : unmanaged, IComparable<TNumber> =>
-            allValues.StableSort((a, b) => {
-                var aNumber = a.ConvertBitwiseUnsafe<T, TNumber>();
-                var bNumber = b.ConvertBitwiseUnsafe<T, TNumber>();
-                return aNumber.CompareTo(bNumber);
-            });
+        static void SortValues<TNumber>(T[] allValues)
+            where TNumber : unmanaged, IComparable<TNumber> =>
+            allValues.StableSort(
+                (a, b) =>
+                {
+                    var aNumber = a.ConvertBitwiseUnsafe<T, TNumber>();
+                    var bNumber = b.ConvertBitwiseUnsafe<T, TNumber>();
+                    return aNumber.CompareTo(bNumber);
+                }
+            );
     }
 
 #pragma warning disable ST0006 ST0007 ST0008 ST0009
@@ -209,7 +232,6 @@ internal static class EnumInfo<T> where T : unmanaged, Enum
         return idx;
     }
 
-
 #pragma warning restore ST0006 ST0007 ST0008 ST0009
 
     /// <summary>
@@ -225,7 +247,7 @@ internal static class EnumInfo<T> where T : unmanaged, Enum
         }
 
         ulong value;
-        if(index >= DistinctCount)
+        if (index >= DistinctCount)
         {
             unchecked
             {

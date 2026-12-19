@@ -5,8 +5,12 @@ namespace Silk.NET.Input;
 
 internal enum JoystickAxis
 {
-    LeftX, LeftY, RightX, RightY,
-    LeftTrigger, RightTrigger,
+    LeftX,
+    LeftY,
+    RightX,
+    RightY,
+    LeftTrigger,
+    RightTrigger,
 
     // todo - sensor components, e.g. gyro and accelerometer
 }

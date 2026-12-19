@@ -32,10 +32,12 @@ internal partial class SdlInputBackend : IInputBackend
     /// </summary>
     internal const uint GlobalMouseId = 0;
 
-
     private const uint _sdlInitFlags =
-        SDL.Sdl.InitJoystick | SDL.Sdl.InitGamepad | SDL.Sdl.InitEvents | SDL.Sdl.InitHaptic | SDL.Sdl.InitSensor;
-
+        SDL.Sdl.InitJoystick
+        | SDL.Sdl.InitGamepad
+        | SDL.Sdl.InitEvents
+        | SDL.Sdl.InitHaptic
+        | SDL.Sdl.InitSensor;
 
     public SdlInputBackend(SdlPlatformInfo info)
     {
@@ -55,7 +57,6 @@ internal partial class SdlInputBackend : IInputBackend
             {
                 Sdl.ThrowError();
             }
-
             // set our context ID according to our unique event filter handle
             // we require the unchecked statement because we get overflow exceptions without it
             // after merging in develop/3.0
@@ -72,7 +73,6 @@ internal partial class SdlInputBackend : IInputBackend
         // create our event queue
         _sdlInputEvents = new SdlInputEventContext();
 
-
         if (info.Window == nullptr)
         {
             var focusedWindow = Sdl.GetMouseFocus();
@@ -83,7 +83,10 @@ internal partial class SdlInputBackend : IInputBackend
 
             if (focusedWindow == nullptr)
             {
-                throw new ArgumentNullException(nameof(info), "No window was provided and no window had focus.");
+                throw new ArgumentNullException(
+                    nameof(info),
+                    "No window was provided and no window had focus."
+                );
             }
 
             _focusedWindow = focusedWindow;
@@ -187,7 +190,6 @@ internal partial class SdlInputBackend : IInputBackend
             }
         }
 
-
         // actually process the events
         for (var i = 0; i < rawEvents.Length; ++i)
         {
@@ -238,7 +240,11 @@ internal partial class SdlInputBackend : IInputBackend
             Populate<SdlGamepad>(gamepads, count, acceptAll);
 
             var potentialTouchScreens = Sdl.GetTouchDevices(&count);
-            PopulateLong<SdlTouchSurface>(potentialTouchScreens, count, static id => !IsEmulatedTouchId(id));
+            PopulateLong<SdlTouchSurface>(
+                potentialTouchScreens,
+                count,
+                static id => !IsEmulatedTouchId(id)
+            );
 
             var windows = Sdl.GetWindows(&count);
             for (var index = 0; index < count; index++)
@@ -290,7 +296,6 @@ internal partial class SdlInputBackend : IInputBackend
     private static bool IsEmulatedTouchId(ulong sdlTouchId) =>
         sdlTouchId is Silk.NET.SDL.Sdl.MouseTouchid or Silk.NET.SDL.Sdl.PenTouchid;
 
-
     // ?? [UnmanagedFunctionPointer()]
     private unsafe byte OnEvent(void* arg0, Event* arg1)
     {
@@ -303,7 +308,12 @@ internal partial class SdlInputBackend : IInputBackend
     /// <param name="focusedWindow"></param>
     /// <param name="backend"></param>
     /// <seealso href="https://wiki.libsdl.org/SDL3/SDL_EventType"/>
-    private static void ProcessEvent(ref readonly Event evt, long timestamp, ref WindowHandle? focusedWindow, SdlInputBackend backend)
+    private static void ProcessEvent(
+        ref readonly Event evt,
+        long timestamp,
+        ref WindowHandle? focusedWindow,
+        SdlInputBackend backend
+    )
     {
         // ReSharper disable once SwitchStatementMissingSomeEnumCasesNoDefault
         var type = (EventType)evt.Common.Type;
@@ -355,15 +365,22 @@ internal partial class SdlInputBackend : IInputBackend
             // IME text editing - SdlKeyboard
             case EventType.TextEditingCandidates:
             {
-                (uint id, InputEventUpdateMethod<SdlKeyboard> updateEvent) candidatesEvt = (0u,
-                    static (k, _, ref readonly e, _) => k.AddTextCandidatesEvent(e.EditCandidates));
+                (uint id, InputEventUpdateMethod<SdlKeyboard> updateEvent) candidatesEvt = (
+                    0u,
+                    static (k, _, ref readonly e, _) => k.AddTextCandidatesEvent(e.EditCandidates)
+                );
 
                 // text events are window-scoped: broadcast them to every keyboard device
                 for (var index = 0; index < backend.Devices.Count; index++)
                 {
                     if (backend.Devices[index] is SdlKeyboard keyboard)
                     {
-                        _ = backend.TryAddInputEvent(keyboard.SdlDeviceId, timestamp, in evt, candidatesEvt.updateEvent);
+                        _ = backend.TryAddInputEvent(
+                            keyboard.SdlDeviceId,
+                            timestamp,
+                            in evt,
+                            candidatesEvt.updateEvent
+                        );
                     }
                 }
 
@@ -371,17 +388,31 @@ internal partial class SdlInputBackend : IInputBackend
             }
 
             // Keyboard events & IME text editing - SdlKeyboard
-            case >= EventType.KeyDown and <= EventType.TextInput:
+            case >= EventType.KeyDown
+            and <= EventType.TextInput:
             {
-                (uint id, InputEventUpdateMethod<SdlKeyboard>? updateEvent) kbEvt = type switch {
-                    EventType.KeyDown => (evt.Key.Which, static (k, time, ref readonly e, _) => k.AddKeyEvent(e.Key, time)),
-                    EventType.KeyUp => (evt.Key.Which, static (k, time, ref readonly e, _) => k.AddKeyEvent(e.Key, time)),
+                (uint id, InputEventUpdateMethod<SdlKeyboard>? updateEvent) kbEvt = type switch
+                {
+                    EventType.KeyDown => (
+                        evt.Key.Which,
+                        static (k, time, ref readonly e, _) => k.AddKeyEvent(e.Key, time)
+                    ),
+                    EventType.KeyUp => (
+                        evt.Key.Which,
+                        static (k, time, ref readonly e, _) => k.AddKeyEvent(e.Key, time)
+                    ),
 
                     // text events are routed to every keyboard, as they are associated with the window, not a device
-                    EventType.TextEditing => (0u, static (k, _, ref readonly e, _) => k.AddTextEditingEvent(e.Edit)),
-                    EventType.TextInput => (0u, static (k, _, ref readonly e, _) => k.AddTextInputEvent(e.Text)),
+                    EventType.TextEditing => (
+                        0u,
+                        static (k, _, ref readonly e, _) => k.AddTextEditingEvent(e.Edit)
+                    ),
+                    EventType.TextInput => (
+                        0u,
+                        static (k, _, ref readonly e, _) => k.AddTextInputEvent(e.Text)
+                    ),
 
-                    _ => (0u, null)
+                    _ => (0u, null),
                 };
 
                 if (kbEvt.updateEvent is not null)
@@ -393,17 +424,25 @@ internal partial class SdlInputBackend : IInputBackend
                         {
                             if (backend.Devices[index] is SdlKeyboard keyboard)
                             {
-                                _ = backend.TryAddInputEvent(keyboard.SdlDeviceId, timestamp, in evt, kbEvt.updateEvent);
+                                _ = backend.TryAddInputEvent(
+                                    keyboard.SdlDeviceId,
+                                    timestamp,
+                                    in evt,
+                                    kbEvt.updateEvent
+                                );
                             }
                         }
                     }
                     else
                     {
-                        _ = backend.TryAddInputEvent(kbEvt.id, timestamp, in evt, kbEvt.updateEvent);
+                        _ = backend.TryAddInputEvent(
+                            kbEvt.id,
+                            timestamp,
+                            in evt,
+                            kbEvt.updateEvent
+                        );
                     }
                 }
-
-
 
                 break;
             }
@@ -411,24 +450,49 @@ internal partial class SdlInputBackend : IInputBackend
             #region Joysticks
 
             // Gamepad events - SdlGamepad
-            case >= EventType.GamepadAxisMotion and <= EventType.GamepadSteamHandleUpdated:
+            case >= EventType.GamepadAxisMotion
+            and <= EventType.GamepadSteamHandleUpdated:
             {
-                (uint id, InputEventUpdateMethod<SdlGamepad>? updateEvent) gameEvt = type switch {
-                    EventType.GamepadRemapped => (evt.Gdevice.Which,
-                        static (g, time, ref readonly _, _) => g.SyncGamepadState(time)),
-                    EventType.GamepadTouchpadDown  => (evt.Gtouchpad.Which, static (g, time, ref readonly e, _) =>
-                        g.AddTouchpadEvent(e.Gtouchpad, down: true, time)),
-                    EventType.GamepadTouchpadUp => (evt.Gtouchpad.Which, static (g, time, ref readonly e, _) =>
-                        g.AddTouchpadEvent(e.Gtouchpad, down: false, time)),
-                    EventType.GamepadTouchpadMotion => (evt.Gtouchpad.Which, static (g, time, ref readonly e, _) =>
-                        g.AddTouchpadEvent(e.Gtouchpad, down: null, time)),
-                    EventType.GamepadSensorUpdate => (evt.Gsensor.Which, static (g, time, ref readonly e, _) =>
-                        g.AddSensorEvent(e.Gsensor, time)),
+                (uint id, InputEventUpdateMethod<SdlGamepad>? updateEvent) gameEvt = type switch
+                {
+                    EventType.GamepadRemapped => (
+                        evt.Gdevice.Which,
+                        static (g, time, ref readonly _, _) => g.SyncGamepadState(time)
+                    ),
+                    EventType.GamepadTouchpadDown => (
+                        evt.Gtouchpad.Which,
+                        static (g, time, ref readonly e, _) =>
+                            g.AddTouchpadEvent(e.Gtouchpad, down: true, time)
+                    ),
+                    EventType.GamepadTouchpadUp => (
+                        evt.Gtouchpad.Which,
+                        static (g, time, ref readonly e, _) =>
+                            g.AddTouchpadEvent(e.Gtouchpad, down: false, time)
+                    ),
+                    EventType.GamepadTouchpadMotion => (
+                        evt.Gtouchpad.Which,
+                        static (g, time, ref readonly e, _) =>
+                            g.AddTouchpadEvent(e.Gtouchpad, down: null, time)
+                    ),
+                    EventType.GamepadSensorUpdate => (
+                        evt.Gsensor.Which,
+                        static (g, time, ref readonly e, _) => g.AddSensorEvent(e.Gsensor, time)
+                    ),
 
-                    EventType.GamepadAxisMotion => (evt.Gaxis.Which, static (g, time, ref readonly e, _) =>
-                        g.AddAxisEvent((GamepadAxis)e.Gaxis.Axis, e.Gaxis.Value, time)),
-                    EventType.GamepadButtonDown or EventType.GamepadButtonUp => (evt.Gbutton.Which, static (g, time, ref readonly e, _) =>
-                        g.AddButtonEvent((GamepadButton)e.Gbutton.Button, e.Gbutton.Down != 0, time)),
+                    EventType.GamepadAxisMotion => (
+                        evt.Gaxis.Which,
+                        static (g, time, ref readonly e, _) =>
+                            g.AddAxisEvent((GamepadAxis)e.Gaxis.Axis, e.Gaxis.Value, time)
+                    ),
+                    EventType.GamepadButtonDown or EventType.GamepadButtonUp => (
+                        evt.Gbutton.Which,
+                        static (g, time, ref readonly e, _) =>
+                            g.AddButtonEvent(
+                                (GamepadButton)e.Gbutton.Button,
+                                e.Gbutton.Down != 0,
+                                time
+                            )
+                    ),
                     EventType.GamepadUpdateComplete => (evt.Gdevice.Which, null),
 
                     // not sure what to do with this at the moment..
@@ -437,29 +501,57 @@ internal partial class SdlInputBackend : IInputBackend
                     // todo: pending updated SDL3 bindings?
                     // EventType.GamepadCapsenseTouch:
                     // EventType.GamepadCapsenseRelease:
-                    _ => (0u, null)
+                    _ => (0u, null),
                 };
 
                 if (gameEvt.updateEvent is not null)
                 {
-                    _ = backend.TryAddInputEvent(gameEvt.id, timestamp, in evt, gameEvt.updateEvent);
+                    _ = backend.TryAddInputEvent(
+                        gameEvt.id,
+                        timestamp,
+                        in evt,
+                        gameEvt.updateEvent
+                    );
                 }
 
                 break;
             }
 
             // Joystick events - SdlJoystick
-            case >= EventType.JoystickAxisMotion and <= EventType.JoystickUpdateComplete:
+            case >= EventType.JoystickAxisMotion
+            and <= EventType.JoystickUpdateComplete:
             {
-
-                (uint id, InputEventUpdateMethod<SdlJoystick>? updateMethod) joyEvt = type switch {
-                    EventType.JoystickAxisMotion => (evt.Jaxis.Which, static (j, time, ref readonly e, _) => j.AddAxisEvent(e.Jaxis.Axis, e.Jaxis.Value, time)),
-                    EventType.JoystickBallMotion => (evt.Jball.Which, static (j, time, ref readonly e, _) => j.AddBallEvent(e.Jball.Ball, e.Jball.Xrel, e.Jball.Yrel, e.Jball.Timestamp, time)),
-                    EventType.JoystickHatMotion => (evt.Jhat.Which, static (j, time, ref readonly e, _) => j.AddHatEvent(e.Jhat.Hat, e.Jhat.Value, time)),
-                    EventType.JoystickButtonDown or EventType.JoystickButtonUp => (evt.Jbutton.Which, static (j, time, ref readonly e, _) => j.AddButtonEvent(e.Jbutton.Button, e.Jbutton.Down, time)),
+                (uint id, InputEventUpdateMethod<SdlJoystick>? updateMethod) joyEvt = type switch
+                {
+                    EventType.JoystickAxisMotion => (
+                        evt.Jaxis.Which,
+                        static (j, time, ref readonly e, _) =>
+                            j.AddAxisEvent(e.Jaxis.Axis, e.Jaxis.Value, time)
+                    ),
+                    EventType.JoystickBallMotion => (
+                        evt.Jball.Which,
+                        static (j, time, ref readonly e, _) =>
+                            j.AddBallEvent(
+                                e.Jball.Ball,
+                                e.Jball.Xrel,
+                                e.Jball.Yrel,
+                                e.Jball.Timestamp,
+                                time
+                            )
+                    ),
+                    EventType.JoystickHatMotion => (
+                        evt.Jhat.Which,
+                        static (j, time, ref readonly e, _) =>
+                            j.AddHatEvent(e.Jhat.Hat, e.Jhat.Value, time)
+                    ),
+                    EventType.JoystickButtonDown or EventType.JoystickButtonUp => (
+                        evt.Jbutton.Which,
+                        static (j, time, ref readonly e, _) =>
+                            j.AddButtonEvent(e.Jbutton.Button, e.Jbutton.Down, time)
+                    ),
                     EventType.JoystickBatteryUpdated => (evt.Jdevice.Which, null),
                     EventType.JoystickUpdateComplete => (evt.Jdevice.Which, null),
-                    _ => (0u, null)
+                    _ => (0u, null),
                 };
 
                 if (joyEvt.updateMethod is not null)
@@ -475,36 +567,57 @@ internal partial class SdlInputBackend : IInputBackend
             #region Pointers
 
             // Mouse events - SdlMouse
-            case >= EventType.MouseMotion and < EventType.MouseAdded:
+            case >= EventType.MouseMotion
+            and < EventType.MouseAdded:
             {
-                (uint id, uint windowId, PointerEventUpdateMethod<SdlMouse>? updateEvent) mouseEvt = type switch {
-                    EventType.MouseMotion => (evt.Motion.Which, evt.Motion.WindowID,
-                        static (m, time, ref readonly e, _, target) => m.AddMotion(in e.Motion, target, time)),
-                    EventType.MouseWheel => (evt.Wheel.Which, evt.Wheel.WindowID,
-                        static (m, time, ref readonly e, _, target) => m.AddWheelEvent(in e.Wheel, target, time)),
+                (uint id, uint windowId, PointerEventUpdateMethod<SdlMouse>? updateEvent) mouseEvt =
+                    type switch
+                    {
+                        EventType.MouseMotion => (
+                            evt.Motion.Which,
+                            evt.Motion.WindowID,
+                            static (m, time, ref readonly e, _, target) =>
+                                m.AddMotion(in e.Motion, target, time)
+                        ),
+                        EventType.MouseWheel => (
+                            evt.Wheel.Which,
+                            evt.Wheel.WindowID,
+                            static (m, time, ref readonly e, _, target) =>
+                                m.AddWheelEvent(in e.Wheel, target, time)
+                        ),
 
-                    // button events are device-scoped: no pointer target required
-                    EventType.MouseButtonDown or EventType.MouseButtonUp =>
-                        (evt.Button.Which, evt.Button.WindowID, static (m, time, ref readonly e, _, _) => m.AddMouseButtonEvent(in e.Button, time)),
+                        // button events are device-scoped: no pointer target required
+                        EventType.MouseButtonDown or EventType.MouseButtonUp => (
+                            evt.Button.Which,
+                            evt.Button.WindowID,
+                            static (m, time, ref readonly e, _, _) =>
+                                m.AddMouseButtonEvent(in e.Button, time)
+                        ),
 
-                    _ => (0u, 0u, null)
-                };
+                        _ => (0u, 0u, null),
+                    };
 
                 // only if the mouse is not emulated - this may warrant further discussion, but the device list
                 // seems most intuitive for consumers if we forego forwarding events for sdl-emulated devices,
                 // letting our IPointerDevice interface carry that weight.
                 if (mouseEvt.updateEvent is not null && !IsEmulatedMouseId(mouseEvt.id))
                 {
-                    _ = backend.TryAddPointerInputEvent(GlobalMouseId, mouseEvt.windowId, timestamp, in evt,
-                        mouseEvt.updateEvent, requireWindow: false);
+                    _ = backend.TryAddPointerInputEvent(
+                        GlobalMouseId,
+                        mouseEvt.windowId,
+                        timestamp,
+                        in evt,
+                        mouseEvt.updateEvent,
+                        requireWindow: false
+                    );
                 }
 
                 break;
-
             }
 
             // Pen events - pen proximity
-            case EventType.PenProximityIn or EventType.PenProximityOut:
+            case EventType.PenProximityIn
+            or EventType.PenProximityOut:
             {
                 var proximityIn = type == EventType.PenProximityIn;
                 PointerEventUpdateMethod<SdlPen> proximityUpdate = proximityIn
@@ -513,67 +626,118 @@ internal partial class SdlInputBackend : IInputBackend
                     : static (p, time, ref readonly e, _, target) =>
                         p.ProximityEvent(in e.Pproximity, target, proximityIn: false, time);
 
-                _ = backend.TryAddPointerInputEvent(evt.Pproximity.Which, evt.Pproximity.WindowID, timestamp, in evt,
-                    proximityUpdate, requireWindow: false);
+                _ = backend.TryAddPointerInputEvent(
+                    evt.Pproximity.Which,
+                    evt.Pproximity.WindowID,
+                    timestamp,
+                    in evt,
+                    proximityUpdate,
+                    requireWindow: false
+                );
 
                 break;
             }
 
             // Pen events - the rest
-            case >= EventType.PenDown and <= EventType.PenAxis:
+            case >= EventType.PenDown
+            and <= EventType.PenAxis:
             {
                 // todo - target nullability specifically with SDL pens
-                (uint id, uint windowId, PointerEventUpdateMethod<SdlPen>? updateEvent) ptrEvt = type switch {
-                    EventType.PenDown => (evt.Ptouch.Which, evt.Ptouch.WindowID,
-                        static (p, time, ref readonly e, _, target) =>
-                            p.UpDownEvent(in e.Ptouch, target, time)),
+                (uint id, uint windowId, PointerEventUpdateMethod<SdlPen>? updateEvent) ptrEvt =
+                    type switch
+                    {
+                        EventType.PenDown => (
+                            evt.Ptouch.Which,
+                            evt.Ptouch.WindowID,
+                            static (p, time, ref readonly e, _, target) =>
+                                p.UpDownEvent(in e.Ptouch, target, time)
+                        ),
 
-                    EventType.PenUp => (evt.Ptouch.Which, evt.Ptouch.WindowID,
-                        static (p, time, ref readonly e, _, target) =>
-                            p.UpDownEvent(in e.Ptouch, target, time)),
+                        EventType.PenUp => (
+                            evt.Ptouch.Which,
+                            evt.Ptouch.WindowID,
+                            static (p, time, ref readonly e, _, target) =>
+                                p.UpDownEvent(in e.Ptouch, target, time)
+                        ),
 
-                    EventType.PenButtonDown => (evt.Pbutton.Which, evt.Pbutton.WindowID,
-                        static (p, time, ref readonly e, _, _) =>
-                            p.ButtonEvent(in e.Pbutton, time)),
+                        EventType.PenButtonDown => (
+                            evt.Pbutton.Which,
+                            evt.Pbutton.WindowID,
+                            static (p, time, ref readonly e, _, _) =>
+                                p.ButtonEvent(in e.Pbutton, time)
+                        ),
 
-                    EventType.PenButtonUp => (evt.Pbutton.Which, evt.Pbutton.WindowID,
-                        static (p, time, ref readonly e, _, _) =>
-                            p.ButtonEvent(in e.Pbutton, time)),
+                        EventType.PenButtonUp => (
+                            evt.Pbutton.Which,
+                            evt.Pbutton.WindowID,
+                            static (p, time, ref readonly e, _, _) =>
+                                p.ButtonEvent(in e.Pbutton, time)
+                        ),
 
-                    EventType.PenMotion => (evt.Pmotion.Which, evt.Pmotion.WindowID,
-                        static (p, time, ref readonly e, _, target) =>
-                            p.MotionEvent(in e.Pmotion, target, time)),
+                        EventType.PenMotion => (
+                            evt.Pmotion.Which,
+                            evt.Pmotion.WindowID,
+                            static (p, time, ref readonly e, _, target) =>
+                                p.MotionEvent(in e.Pmotion, target, time)
+                        ),
 
-                    EventType.PenAxis => (evt.Paxis.Which, evt.Paxis.WindowID,
-                        static (p, time, ref readonly e, _, target) =>
-                            p.AxisEvent(in e.Paxis, target, time)),
+                        EventType.PenAxis => (
+                            evt.Paxis.Which,
+                            evt.Paxis.WindowID,
+                            static (p, time, ref readonly e, _, target) =>
+                                p.AxisEvent(in e.Paxis, target, time)
+                        ),
 
-                    _ => (0u, 0u, null)
-                };
+                        _ => (0u, 0u, null),
+                    };
 
                 if (ptrEvt.updateEvent is not null)
                 {
-                    _ = backend.TryAddPointerInputEvent(ptrEvt.id, ptrEvt.windowId, timestamp, in evt, ptrEvt.updateEvent, requireWindow: true);
+                    _ = backend.TryAddPointerInputEvent(
+                        ptrEvt.id,
+                        ptrEvt.windowId,
+                        timestamp,
+                        in evt,
+                        ptrEvt.updateEvent,
+                        requireWindow: true
+                    );
                 }
 
                 break;
             }
 
             // Touch events
-            case >= EventType.FingerDown and <= EventType.FingerCanceled:
+            case >= EventType.FingerDown
+            and <= EventType.FingerCanceled:
             {
                 // todo - should we use the window id as a proxy ID for the touch device here?
                 var finger = evt.Tfinger;
                 var device = finger.TouchID;
-                if (IsEmulatedTouchId(device) ||
-                    !backend.TryGetOrCreateDevice<SdlTouchSurface>(device, timestamp, out var touchDevice))
+                if (
+                    IsEmulatedTouchId(device)
+                    || !backend.TryGetOrCreateDevice<SdlTouchSurface>(
+                        device,
+                        timestamp,
+                        out var touchDevice
+                    )
+                )
                 {
                     return;
                 }
 
-                if(backend.TryGetOrCreatePointerTargetForWindow(finger.WindowID, out var windowTarget))
+                if (
+                    backend.TryGetOrCreatePointerTargetForWindow(
+                        finger.WindowID,
+                        out var windowTarget
+                    )
+                )
                 {
-                    touchDevice.Event(finger, windowTarget, (FingerEventType)finger.Type, timestamp);
+                    touchDevice.Event(
+                        finger,
+                        windowTarget,
+                        (FingerEventType)finger.Type,
+                        timestamp
+                    );
                 }
                 else
                 {
@@ -655,12 +819,11 @@ internal partial class SdlInputBackend : IInputBackend
 
         static void LogFailedPointerTargetRetrieval(uint windowId)
         {
-            #if DEBUG
+#if DEBUG
             InputLog.Warn("Failed to get or create pointer target for window ID: " + windowId);
-            #endif
+#endif
         }
     }
-
 
     private void ReleaseUnmanagedResources()
     {
@@ -678,19 +841,28 @@ internal partial class SdlInputBackend : IInputBackend
         GC.SuppressFinalize(this);
     }
 
-
     ~SdlInputBackend() => ReleaseUnmanagedResources();
 
-
-    private delegate void InputEventUpdateMethod<in T>(T device, long timestamp, ref readonly Event evt, SdlInputBackend backend);
-    private delegate void PointerEventUpdateMethod<in T>(T device, long timestamp, ref readonly Event evt, SdlInputBackend backend, IPointerTarget? pointerTarget);
+    private delegate void InputEventUpdateMethod<in T>(
+        T device,
+        long timestamp,
+        ref readonly Event evt,
+        SdlInputBackend backend
+    );
+    private delegate void PointerEventUpdateMethod<in T>(
+        T device,
+        long timestamp,
+        ref readonly Event evt,
+        SdlInputBackend backend,
+        IPointerTarget? pointerTarget
+    );
 
     internal enum FingerEventType : uint
     {
         Down = EventType.FingerDown,
         Up = EventType.FingerUp,
         Motion = EventType.FingerMotion,
-        Canceled = EventType.FingerCanceled
+        Canceled = EventType.FingerCanceled,
     }
 
     private readonly DeviceRegistry _deviceRegistry = new([]);
@@ -701,7 +873,8 @@ internal partial class SdlInputBackend : IInputBackend
     private readonly EventFilter _inputSubscriptionEventPtr;
     private readonly SdlInputEventContext _sdlInputEvents;
 
-    private unsafe struct NativeMemory<T> where T : unmanaged
+    private unsafe struct NativeMemory<T>
+        where T : unmanaged
     {
         private T* _values;
         private int _count;
@@ -726,7 +899,6 @@ internal partial class SdlInputBackend : IInputBackend
                     _values = (T*)NativeMemory.Realloc(_values, (nuint)_capacity * _elementSize);
                 }
             }
-
 
             _values[_count] = value;
             _count = newCount;

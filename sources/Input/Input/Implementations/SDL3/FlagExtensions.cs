@@ -12,19 +12,28 @@ internal static class FlagExtensions
     extension(SdlMouseInputFlags flags)
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public bool Has(PointerButton button) => _pointerButtonToMouseFlags.TryGetValue(button, out var converted)
-                                                      && (flags & converted) == converted;
+        public bool Has(PointerButton button) =>
+            _pointerButtonToMouseFlags.TryGetValue(button, out var converted)
+            && (flags & converted) == converted;
     }
 
-    private static readonly FrozenDictionary<SdlMouseInputFlags, PointerButton> _mouseButtonFlagsToPointerButton =
-        new Dictionary<SdlMouseInputFlags, PointerButton> {
-            { SdlMouseInputFlags.LeftButtonDown, PointerButton.Primary },
-            { SdlMouseInputFlags.MiddleButtonDown, PointerButton.MiddleButton }, // same as PointerButton.Button3
-            { SdlMouseInputFlags.RightButtonDown, PointerButton.Secondary },
-            { SdlMouseInputFlags.XButton1Down, PointerButton.Button4 },
-            { SdlMouseInputFlags.XButton2Down, PointerButton.Button5 },
-        }.ToFrozenDictionary();
+    private static readonly FrozenDictionary<
+        SdlMouseInputFlags,
+        PointerButton
+    > _mouseButtonFlagsToPointerButton = new Dictionary<SdlMouseInputFlags, PointerButton>
+    {
+        { SdlMouseInputFlags.LeftButtonDown, PointerButton.Primary },
+        { SdlMouseInputFlags.MiddleButtonDown, PointerButton.MiddleButton }, // same as PointerButton.Button3
+        { SdlMouseInputFlags.RightButtonDown, PointerButton.Secondary },
+        { SdlMouseInputFlags.XButton1Down, PointerButton.Button4 },
+        { SdlMouseInputFlags.XButton2Down, PointerButton.Button5 },
+    }.ToFrozenDictionary();
 
-    private static readonly FrozenDictionary<PointerButton, SdlMouseInputFlags> _pointerButtonToMouseFlags =
-        _mouseButtonFlagsToPointerButton.ToFrozenDictionary(v => v.Value, v => v.Key);
+    private static readonly FrozenDictionary<
+        PointerButton,
+        SdlMouseInputFlags
+    > _pointerButtonToMouseFlags = _mouseButtonFlagsToPointerButton.ToFrozenDictionary(
+        v => v.Value,
+        v => v.Key
+    );
 }

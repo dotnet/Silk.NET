@@ -17,11 +17,23 @@ internal static class ButtonConversions
     /// <param name="timestamp">The timestamp from <see cref="InputContext"/>.</param>
     /// <param name="rawButtonState">The button state array, modified within this method</param>
     /// <param name="buttonEvents">The button event queue this method pushes events to.</param>
-    public static void UpdateFromGamepadButton(IButtonDevice<JoystickButton> device, GamepadButton button, bool isDown,
-        long timestamp, Button<JoystickButton>[] rawButtonState,
-        SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> buttonEvents)
+    public static void UpdateFromGamepadButton(
+        IButtonDevice<JoystickButton> device,
+        GamepadButton button,
+        bool isDown,
+        long timestamp,
+        Button<JoystickButton>[] rawButtonState,
+        SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> buttonEvents
+    )
     {
-        if (!TryGetJoystickButton(rawButtonState.Length, out var asJoystickButton, out var idx, button))
+        if (
+            !TryGetJoystickButton(
+                rawButtonState.Length,
+                out var asJoystickButton,
+                out var idx,
+                button
+            )
+        )
         {
             return;
         }
@@ -35,13 +47,19 @@ internal static class ButtonConversions
         // ReSharper disable once CompareOfFloatsByEqualityOperator
         if (previous.IsDown != buttonState.IsDown || previous.Pressure != buttonState.Pressure)
         {
-            buttonEvents.Enqueue(new ButtonChangedEvent<JoystickButton>(device, timestamp, buttonState, previous));
+            buttonEvents.Enqueue(
+                new ButtonChangedEvent<JoystickButton>(device, timestamp, buttonState, previous)
+            );
         }
 
         return;
 
-        static bool TryGetJoystickButton(int availableLength, out JoystickButton joystickButton, out int idx,
-            GamepadButton gamepadButton)
+        static bool TryGetJoystickButton(
+            int availableLength,
+            out JoystickButton joystickButton,
+            out int idx,
+            GamepadButton gamepadButton
+        )
         {
             joystickButton = AsSilkJoystickButton(gamepadButton);
             idx = joystickButton.Index();
@@ -53,16 +71,18 @@ internal static class ButtonConversions
 
             if (idx >= availableLength)
             {
-                InputLog.Error($"Received an out of range button index {idx} - {gamepadButton} ({joystickButton}). " +
-                               $"Available length: {availableLength}");
+                InputLog.Error(
+                    $"Received an out of range button index {idx} - {gamepadButton} ({joystickButton}). "
+                        + $"Available length: {availableLength}"
+                );
                 return false;
             }
 
             return true;
 
-
             static JoystickButton AsSilkJoystickButton(GamepadButton button) =>
-                button switch {
+                button switch
+                {
                     GamepadButton.South => JoystickButton.ButtonDown,
                     GamepadButton.East => JoystickButton.ButtonRight,
                     GamepadButton.West => JoystickButton.ButtonLeft,
@@ -78,7 +98,7 @@ internal static class ButtonConversions
                     GamepadButton.DpadDown => JoystickButton.DPadDown,
                     GamepadButton.DpadLeft => JoystickButton.DPadLeft,
                     GamepadButton.DpadRight => JoystickButton.DPadRight,
-                    _ => (JoystickButton)button
+                    _ => (JoystickButton)button,
                 };
         }
     }

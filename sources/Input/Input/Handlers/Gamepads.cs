@@ -7,9 +7,8 @@ namespace Silk.NET.Input;
 /// </summary>
 public sealed class Gamepads : InputContextDeviceList<IGamepad>, IGamepadInputHandler
 {
-    internal Gamepads(InputContext ctx) : base(ctx)
-    {
-    }
+    internal Gamepads(InputContext ctx)
+        : base(ctx) { }
 
     /// <summary>
     /// Raised when state pertaining to a pushable button on the gamepad changes (e.g. button up, button down).
@@ -68,7 +67,11 @@ public sealed class Gamepads : InputContextDeviceList<IGamepad>, IGamepadInputHa
     internal void HandleTriggerMove(GamepadTriggerMoveEvent @event) =>
         _triggerMoveEventHandler.Invoke(@event);
 
-    private readonly InputContextEventHandler<ButtonChangedEvent<JoystickButton>> _buttonChangedEventHandler = new();
-    private readonly InputContextEventHandler<GamepadThumbstickMoveEvent> _thumbstickMoveEventHandler = new();
-    private readonly InputContextEventHandler<GamepadTriggerMoveEvent> _triggerMoveEventHandler = new();
+    private readonly InputContextEventHandler<
+        ButtonChangedEvent<JoystickButton>
+    > _buttonChangedEventHandler = new();
+    private readonly InputContextEventHandler<GamepadThumbstickMoveEvent> _thumbstickMoveEventHandler =
+        new();
+    private readonly InputContextEventHandler<GamepadTriggerMoveEvent> _triggerMoveEventHandler =
+        new();
 }

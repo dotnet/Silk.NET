@@ -28,11 +28,14 @@ public class JoystickState
     /// <param name="axes"></param>
     /// <param name="buttons"></param>
     /// <param name="hats"></param>
-    public JoystickState(IReadOnlyList<float> axes, IReadOnlyList<Button<JoystickButton>> buttons, IReadOnlyList<Vector2> hats)
+    public JoystickState(
+        IReadOnlyList<float> axes,
+        IReadOnlyList<Button<JoystickButton>> buttons,
+        IReadOnlyList<Vector2> hats
+    )
     {
         Axes = new InputReadOnlyList<float>(axes);
         Buttons = new ButtonReadOnlyList<JoystickButton>(buttons);
         Hats = new InputReadOnlyList<Vector2>(hats);
-
     }
 }

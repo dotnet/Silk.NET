@@ -42,12 +42,12 @@ internal abstract class SdlBoundedPointerTarget : IPointerTarget
     protected abstract bool TryCalculateBounds(out Box3D<float> bounds);
 
     /// <inheritdoc />
-    public int GetPointCount(IPointerDevice pointer) => PointerTargetExtensions.GetPointCount(this, pointer);
+    public int GetPointCount(IPointerDevice pointer) =>
+        PointerTargetExtensions.GetPointCount(this, pointer);
 
     /// <inheritdoc />
     public TargetPoint GetPoint(IPointerDevice pointer, int point) =>
         PointerTargetExtensions.GetPoint(this, pointer, point);
-
 
     public bool Move(Vector2D<float> newPosXy)
     {
@@ -71,7 +71,6 @@ internal abstract class SdlBoundedPointerTarget : IPointerTarget
         {
             return false;
         }
-
 
         var currentPos = box3D.Min;
         var newSize = new Vector3D<float>(newSize2.X, newSize2.Y, 0);
@@ -110,7 +109,11 @@ internal abstract class SdlBoundedPointerTarget : IPointerTarget
         return totalBounds;
     }
 
-    protected static unsafe bool TryCalculateDisplayBounds(ISdl sdl, uint sdlDisplayId, out Box2D<float> bounds)
+    protected static unsafe bool TryCalculateDisplayBounds(
+        ISdl sdl,
+        uint sdlDisplayId,
+        out Box2D<float> bounds
+    )
     {
         if (sdlDisplayId == 0)
         {
