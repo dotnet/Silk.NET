@@ -1,0 +1,79 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+
+using System.Runtime.CompilerServices;
+
+namespace Silk.NET.Input;
+
+/// <summary>
+/// Some unsafe methods for comparing numeric values of simple numeric types.
+/// </summary>
+/// <remarks>
+/// WARNING: If your values come from uninitialized memory, these extension methods may return incorrect results.
+/// </remarks>
+// [Experimental(diagnosticId: "ST0006", UrlFormat = "https://dotnet.github.io/Silk.NET/docs/v3/silk.net/diagnostics/{0}")]
+internal static class UnsafeNumericValueExtensions
+{
+    /// <param name="value"></param>
+    /// <typeparam name="T"></typeparam>
+    extension<T>(T value) where T : unmanaged
+    {
+        /// <summary>
+        /// Reinterprets the raw bytes of <typeparamref name="T"/> as <typeparamref name="TTo"/>.
+        /// </summary>
+        /// <returns>
+        /// A value whose low-order bytes come from the source value's in-memory representation, reinterpreted as
+        /// <typeparamref name="TTo"/>.
+        /// </returns>
+        /// <remarks>
+        /// This method performs a raw byte reinterpretation/copy, not a cast.
+        /// As a result, <b>numeric equivalence is not guaranteed.</b><br/>
+        /// <br/>
+        /// Non-equivalent return values are caused by:<br/>
+        /// 1. Truncation when <typeparamref name="TTo"/> is smaller than <typeparamref name="T"/>.<br/>
+        /// 2. Sign changes when source and destination signedness differ.<br/>
+        /// <br/>
+        /// Widening initializes extra destination bytes to zero (zero-extension), which can change the numeric meaning
+        /// for signed source values.
+        /// </remarks>
+        /// <throws> <see cref="ArgumentException"/>if the types are based on floating-point values</throws>
+        //[Experimental(diagnosticId: "ST0009",
+        //    UrlFormat = "https://dotnet.github.io/Silk.NET/docs/v3/silk.net/diagnostics/{0}")]
+        public unsafe TTo ConvertBitwiseUnsafe<TTo>() where TTo : unmanaged
+        {
+#if DEBUG
+            if (typeof(T) == typeof(float) || typeof(T) == typeof(double) ||
+                typeof(TTo) == typeof(float) || typeof(TTo) == typeof(double))
+            {
+                throw new ArgumentException("Floating-point types are not supported");
+            }
+#endif
+
+            if (sizeof(T) == sizeof(TTo) || (BitConverter.IsLittleEndian && sizeof(TTo) < sizeof(T)))
+            {
+                return Unsafe.ReadUnaligned<TTo>(&value);
+            }
+
+            TTo result = default;
+            var dst = (byte*)&result;
+            var src = (byte*)&value;
+
+            var minSize = (uint)Math.Min(sizeof(TTo), sizeof(T));
+            if (!BitConverter.IsLittleEndian)
+            {
+                // big-endian keeps low-order bytes at the end
+                src += sizeof(T) - minSize;
+                dst += sizeof(TTo) - minSize;
+            }
+
+            Unsafe.CopyBlock(destination: dst, source: src, byteCount: minSize);
+            return result;
+        }
+    }
+
+    extension<T>(T value) where T : unmanaged, Enum
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public bool EnumEquals(T other) => value.ConvertBitwiseUnsafe<T, ulong>() == other.ConvertBitwiseUnsafe<T, ulong>();
+    }
+}

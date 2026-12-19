@@ -1,0 +1,54 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+
+using System.Runtime.CompilerServices;
+
+namespace Silk.NET.Input.SDL3.Extensions;
+
+internal static class PointerTargetExtensions
+{
+    extension(IPointerTarget target)
+    {
+        /// <summary>
+        /// A default implementation of <see cref="IPointerTarget.GetPointCount(IPointerDevice)"/>
+        /// that iterates over all points.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public int GetPointCount(IPointerDevice pointer)
+        {
+            var points = pointer.State.Points;
+            var count = 0;
+            var pointerPointsCount = points.Count;
+            for (var i = 0; i < pointerPointsCount; i++)
+            {
+                if (points[i].Target == target)
+                {
+                    ++count;
+                }
+            }
+
+            return count;
+        }
+
+        /// <summary>
+        /// A default implementation of <see cref="IPointerTarget.GetPoint(IPointerDevice, int)"/>
+        /// that iterates over all points.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public TargetPoint GetPoint(IPointerDevice pointer, int point)
+        {
+            var points = pointer.State.Points;
+            var allPtCount = points.Count;
+            for (var i = 0; i < allPtCount; i++)
+            {
+                var targetPoint = points[i];
+                if (targetPoint.Target == target && point-- == 0)
+                {
+                    return targetPoint;
+                }
+            }
+
+            return default;
+        }
+    }
+}
