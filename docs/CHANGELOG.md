@@ -22,6 +22,7 @@ Silk.NET 3.0 Preview 1
 - Added SPIRV Tools bindings using the 3.0 bindings style.
 - Added Vulkan bindings using the 3.0 bindings style.
 - Improved the bindings style to be more accessible, IDE-friendly, and AOT-friendly. Learn more at **TODO ADD A LINK TO DOCUMENTATION HERE**.
+- Improved Silk.NET.Maths by using .NET 7+ Generic Maths
 - Removed SDL2 bindings.
 
 This is the first preview of the rewritten Silk.NET 3.0 - the latest and greatest Silk.NET, laser-focused on addressing

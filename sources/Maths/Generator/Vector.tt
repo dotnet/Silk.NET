@@ -1,0 +1,684 @@
+<#@ template language="C#" #>
+<#@ import namespace="System.Reflection" #>
+<#@ import namespace="Silk.NET.Maths.Generator.Model" #>
+<#@ import namespace="static Silk.NET.Maths.Generator.Templates" #>
+<#
+    var size = model.Size;
+    var fields = Vector.VectorFieldNames.Take(size);
+    var thisType = ("Vector", model.Size);
+    var numericsName = "Vector" + model.Size;
+    var generateNumericsCast = model.NumericsTypes.Any(t => t.Name == numericsName);
+#>
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+
+// PLEASE DO NOT EDIT THE .gen.cs FILES MANUALLY!
+// Instead, edit Vector.tt and run the Silk.NET.Maths.Generator application.
+
+using System.Collections;
+using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace Silk.NET.Maths;
+
+/// <summary>A structure encapsulating a <#= size #>D vector.</summary>
+public partial struct <#= Name(thisType) #><T> :
+    IEquatable<<#= Name(thisType) #><T>>,
+    IReadOnlyList<T>,
+    IFormattable,
+    IParsable<<#= Name(thisType) #><T>>,
+    ISpanFormattable,
+    ISpanParsable<<#= Name(thisType) #><T>>,
+    IUtf8SpanFormattable,
+    IUtf8SpanParsable<<#= Name(thisType) #><T>>
+    where T : INumberBase<T>, IUtf8SpanFormattable
+{
+    /// <summary>Gets a vector whose <#= size #> elements are equal to one.</summary>
+    public static <#= Name(thisType) #><T> One
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => new(T.One);
+    }
+
+    /// <summary>Returns a vector whose <#= size #> elements are equal to zero.</summary>
+    public static <#= Name(thisType) #><T> Zero
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => new(T.Zero);
+    }
+
+    <# foreach (var i in Enumerable.Range(0, size)) { #>
+        /// <summary>Gets the vector (<# foreach (var (j, delimit) in Enumerable.Range(0, size).Delimit()) { #><# if (i == j) { #>1<# } else { #>0<# } #><#= delimit(", ") #><# } #>).</summary>
+        public static <#= Name(thisType) #><T> Unit<#= Vector.VectorFieldNames[i] #>
+        {
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            get => new(<# foreach (var (j, delimit) in Enumerable.Range(0, size).Delimit()) { #><# if (i == j) { #>T.One<# } else { #>T.Zero<# } #><#= delimit(", ") #><# } #>);
+        }
+
+    <# } #>
+    <# foreach (var f in fields) { #>
+        /// <summary>The <#= f #> component of the vector.</summary>
+        public T <#= f #>;
+
+    <# } #>
+    /// <summary>The number of elements in the vector.</summary>
+    public int Count => <#= size #>;
+
+    /// <inheritdoc/>
+    T IReadOnlyList<T>.this[int index] => this[index];
+
+    /// <summary>Gets the component at the specified index.</summary>
+    /// <param name="index">The index: <# foreach (var (i, delimit) in Enumerable.Range(0, size).Delimit()) { #><#= i #> = <#= Vector.VectorFieldNames[i] #><#= delimit(", ") #><# } #>.</param>
+    [UnscopedRef]
+    public ref T this[int index]
+    {
+        get
+        {
+            switch (index)
+            {
+                <# foreach (var i in Enumerable.Range(0, size)) { #>
+                    case <#= i #>:
+                        return ref <#= Vector.VectorFieldNames[i] #>;
+                <# } #>
+            }
+
+            ThrowHelpers.ArgumentOutOfRangeException_index();
+            return ref <#= Vector.VectorFieldNames[0] #>; // Unreachable, but required to satisfy the compiler.
+        }
+    }
+
+    /// <summary>Initializes all components of the vector to the same value.</summary>
+    /// <param name="value">The value to use for each element.</param>
+    public <#= Name(thisType) #>(T value) => (<# foreach (var (f, delimit) in fields.Delimit()) { #><#= f #><#= delimit(", ") #><# } #>) = (<# foreach (var (f, delimit) in fields.Delimit()) { #>value<#= delimit(", ") #><# } #>);
+
+    /// <summary>Initializes the vector with individual component values.</summary>
+    <# foreach (var (i, f) in fields.Select((x, i) => (i, x))) { #>
+    /// <param name="<#= f.ToLower() #>">The <#= Ordinal(i + 1) #> element.</param>
+    <# } #>
+    public <#= Name(thisType) #>(<# foreach (var (f, delimit) in fields.Delimit()) { #>T <#= f.ToLower() #><#= delimit(", ") #><# } #>) => (<# foreach (var (f, delimit) in fields.Delimit()) { #><#= f #><#= delimit(", ") #><# } #>) = (<# foreach (var (f, delimit) in fields.Delimit()) { #><#= f.ToLower() #><#= delimit(", ") #><# } #>);
+
+    <# foreach (var s in model.Sizes.Where(s => s < size)) { #>
+        <#
+            var otherType = ("Vector", s);
+        #>
+        /// <summary> Initializes the vector using a <see cref="<#= Name(otherType) #>{T}"/> for the initial elements, and the specified <# if (size - s == 1) { #>component<# } else { #>components<# } #> for the remainder. </summary>
+        public <#= Name(thisType) #>(<#= Name(otherType) #><T> other, <# foreach (var (f, delimit) in fields.Skip(s).Delimit()) { #>T <#= f.ToLower() #><#= delimit(", ") #><# } #>) => (<# foreach (var (f, delimit) in fields.Delimit()) { #><#= f #><#= delimit(", ") #><# } #>) = (<# foreach (var (i, delimit) in Enumerable.Range(0, size).Delimit()) { #><# var f = Vector.VectorFieldNames[i]; #><# if (i < s) { #>other.<#= f #><# } else { #><#= f.ToLower() #><# } #><#= delimit(", ") #><# } #>);
+
+    <# } #>
+    /// <summary>Initializes the vector from a span of <#= size #> values.</summary>
+    /// <param name="values">A span containing <#= size #> values.</param>
+    public <#= Name(thisType) #>(ReadOnlySpan<T> values)
+    {
+        if (values.Length != <#= size #>)
+            ThrowHelpers.ArgumentException_InputSpanTooSmall_<#= size #>();
+
+        <# foreach (var i in Enumerable.Range(0, size)) { #>
+            <#= Vector.VectorFieldNames[i] #> = values[<#= i #>];
+        <# } #>
+    }
+
+    /// <inheritdoc/>
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    /// <summary> Returns an enumerator that iterates through the vector components.</summary>
+    /// <returns>The enumerator.</returns>
+    public IEnumerator<T> GetEnumerator()
+    {
+        <# foreach (var field in fields) { #>
+            yield return <#= field #>;
+        <# } #>
+    }
+
+    /// <summary>Copies the components of the vector to the specified array starting at index 0.</summary>
+    /// <param name="array">The array to copy into.</param>
+    public void CopyTo(T[] array) => CopyTo(array, 0);
+
+    /// <summary>Copies the components of the vector to the specified array starting at the given index.</summary>
+    /// <param name="array">The array to copy into.</param>
+    /// <param name="startIndex">The offset within <paramref name="array" /> to copy to.</param>
+    public void CopyTo(T[] array, int startIndex)
+    {
+        if (array == null)
+            ThrowHelpers.ArgumentNullException_array();
+        if (startIndex < 0 || startIndex + <#= size #> > array.Length)
+            ThrowHelpers.ArgumentOutOfRangeException_startIndex();
+
+        <# foreach (var i in Enumerable.Range(0, size)) { #>
+            array[startIndex<# if (i != 0) { #> + <#= i #><# } #>] = <#= Vector.VectorFieldNames[i] #>;
+        <# } #>
+    }
+
+    /// <summary>Copies the components of the vector to the specified span starting at index 0.</summary>
+    /// <param name="span">The span to copy into.</param>
+    public void CopyTo(Span<T> span) => CopyTo(span, 0);
+
+    /// <summary>Copies the components of the vector to the specified span starting at the given index.</summary>
+    /// <param name="span">The span to copy into.</param>
+    /// <param name="startIndex">The offset within <paramref name="span" /> to copy to.</param>
+    public void CopyTo(Span<T> span, int startIndex)
+    {
+        if (startIndex < 0 || startIndex + <#= size #> > span.Length)
+            ThrowHelpers.ArgumentOutOfRangeException_startIndex();
+
+        <# foreach (var i in Enumerable.Range(0, size)) { #>
+            span[startIndex<# if (i != 0) { #> + <#= i #><# } #>] = <#= Vector.VectorFieldNames[i] #>;
+        <# } #>
+    }
+
+    /// <summary>Returns a span over the vector components.</summary>
+    /// <returns>A span containing exactly <#= size #> elements.</returns>
+    public Span<T> AsSpan() => MemoryMarshal.CreateSpan(ref <#= Vector.VectorFieldNames[0] #>, <#= size #>);
+
+    /// <summary>Formats the vector as a string.</summary>
+    /// <returns>The string representation.</returns>
+    public override string ToString() =>
+        $"<<# foreach (var (f, delimit) in fields.Delimit()) { #>{<#= f #>}<#= delimit(", ") #><# } #>>";
+
+    /// <summary>Formats the vector as a string using the specified format and format provider.</summary>
+    /// <param name="format">The format string to use.</param>
+    /// <param name="formatProvider">The format provider to use.</param>
+    /// <returns>The string representation.</returns>
+    public string ToString(string? format, IFormatProvider? formatProvider = null) =>
+        $"<<# foreach (var (f, delimit) in fields.Delimit()) { #>{<#= f #>.ToString(format, formatProvider)}<#= delimit(", ") #><# } #>>";
+
+    /// <summary>Parses a string to a <see cref="<#= Name(thisType) #>{T}"/> instance.</summary>
+    /// <param name="s">The string to parse.</param>
+    /// <param name="provider">The format provider to use for parsing.</param>
+    /// <returns>The parsed vector.</returns>
+    public static <#= Name(thisType) #><T> Parse(string s, IFormatProvider? provider) => Parse(s.AsSpan(), provider);
+
+    /// <summary>Parses a span to a <see cref="<#= Name(thisType) #>{T}"/> instance.</summary>
+    /// <param name="s">The string to parse.</param>
+    /// <param name="provider">The format provider to use for parsing.</param>
+    /// <returns>The parsed vector.</returns>
+    public static <#= Name(thisType) #><T> Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
+    {
+        if (!TryParse(s, provider, out var result))
+            ThrowHelpers.FormatException_InvalidFormat<#= Name(thisType) #>();
+
+        return result;
+    }
+
+    /// <summary>Formats the vector as a UTF-8 string using the specified format and format provider.</summary>
+    /// <param name="utf8Destination">The buffer to write the formatted string's bytes into.</param>
+    /// <param name="bytesWritten">The number of bytes written into <paramref name="utf8Destination" />.</param>
+    /// <param name="format">The format string to use.</param>
+    /// <param name="provider">The format provider to use.</param>
+    /// <returns>True if the string was successfully written, false otherwise.</returns>
+    public bool TryFormat(Span<byte> utf8Destination, out int bytesWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+    {
+        ValueUtf8StringBuilder vsb = new ValueUtf8StringBuilder(provider, utf8Destination);
+        if (!vsb.AppendLiteral("<"u8))
+        {
+            bytesWritten = vsb.BytesWritten;
+            return false;
+        }
+        <# foreach (var f in fields) { #>
+            if (!vsb.AppendFormatted(<#= f #>, format))
+            {
+                bytesWritten = vsb.BytesWritten;
+                return false;
+            }
+        <# if (f == fields.Last()) break; #>
+            if (!vsb.AppendLiteral(", "u8))
+            {
+                bytesWritten = vsb.BytesWritten;
+                return false;
+            }
+        <# } #>
+        if (!vsb.AppendLiteral(">"u8))
+        {
+            bytesWritten = vsb.BytesWritten;
+            return false;
+        }
+        bytesWritten = vsb.BytesWritten;
+        return true;
+    }
+
+    /// <summary>Formats the vector as a string using the specified format and format provider.</summary>
+    /// <param name="destination">The buffer to write the formatted string into.</param>
+    /// <param name="charsWritten">The number of bytes written into <paramref name="destination" />.</param>
+    /// <param name="format">The format string to use.</param>
+    /// <param name="provider">The format provider to use.</param>
+    /// <returns>True if the string was successfully written, false otherwise.</returns>
+    public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
+    {
+        ValueStringBuilder vsb = new ValueStringBuilder(provider, destination);
+        if (!vsb.AppendLiteral("<"))
+        {
+            charsWritten = vsb.CharsWritten;
+            return false;
+        }
+        <# foreach (var f in fields) { #>
+            if (!vsb.AppendFormatted(<#= f #>, format))
+            {
+                charsWritten = vsb.CharsWritten;
+                return false;
+            }
+        <# if (f == fields.Last()) break; #>
+            if (!vsb.AppendLiteral(", "))
+            {
+                charsWritten = vsb.CharsWritten;
+                return false;
+            }
+        <# } #>
+        if (!vsb.AppendLiteral(">"))
+        {
+            charsWritten = vsb.CharsWritten;
+            return false;
+        }
+        charsWritten = vsb.CharsWritten;
+        return true;
+    }
+
+    /// <summary>Tries to parse a span to a <see cref="<#= Name(thisType) #>{T}"/> instance.</summary>
+    /// <param name="s">The string to parse.</param>
+    /// <param name="provider">The format provider to use for parsing.</param>
+    /// <param name="result">The parsed vector.</param>
+    /// <returns>True if parsing was successful, false otherwise.</returns>
+    public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out <#= Name(thisType) #><T> result)
+    {
+        result = default;
+
+        s = s.Trim();
+        if (s.Length < <#= 2 + (size - 1) * 2 #> || s[0] != '<' || s[^1] != '>')
+            return false;
+
+        s = s[1..^1]; // Remove < and >
+
+        int commaX = s.IndexOf(',');
+        if (commaX < 0)
+            return false;
+        <# foreach (var i in Enumerable.Range(1, size - 2)) { #>
+
+            ReadOnlySpan<char> remainder<#= i #> = s.Slice(comma<#= Vector.VectorFieldNames[i - 1] #> + 1);
+            int comma<#= Vector.VectorFieldNames[i] #>Relative = remainder<#= i #>.IndexOf(',');
+            if (comma<#= Vector.VectorFieldNames[i] #>Relative < 0)
+                return false;
+            int comma<#= Vector.VectorFieldNames[i] #> = comma<#= Vector.VectorFieldNames[i - 1] #> + 1 + comma<#= Vector.VectorFieldNames[i] #>Relative;
+        <# } #>
+
+        ReadOnlySpan<char> xSpan = s[..commaX].Trim();
+        <# foreach (var i in Enumerable.Range(1, size - 1)) { #>
+            ReadOnlySpan<char> <#= Vector.VectorFieldNames[i].ToLower() #>Span = s[(comma<#= Vector.VectorFieldNames[i - 1] #> + 1)..<# if (i < size - 1) { #>comma<#= Vector.VectorFieldNames[i] #><# } #>].Trim();
+        <# } #>
+
+        if (<# foreach (var (f, delimit) in fields.Delimit()) { #>T.TryParse(<#= f.ToLower() #>Span, provider, out var <#= f.ToLower() #>)<#= delimit(" &&") #>
+            <# } #>)
+        {
+            result = new <#= Name(thisType) #><T>(<# foreach (var (f, delimit) in fields.Delimit()) { #><#= f.ToLower() #><#= delimit(", ") #><# } #>);
+            return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Parses a UTF-8 span to a <see cref="<#= Name(thisType) #>{T}"/> instance.</summary>
+    /// <param name="utf8Text">The UTF-8 text to parse.</param>
+    /// <param name="provider">The format provider to use for parsing.</param>
+    /// <returns>The parsed vector.</returns>
+    public static <#= Name(thisType) #><T> Parse(ReadOnlySpan<byte> utf8Text, IFormatProvider? provider)
+    {
+        int charCount = Encoding.UTF8.GetCharCount(utf8Text);
+        Span<char> charBuffer = charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
+        Encoding.UTF8.GetChars(utf8Text, charBuffer);
+        return Parse(charBuffer, provider);
+    }
+
+    /// <summary>Tries to parse a UTF-8 span to a <see cref="<#= Name(thisType) #>{T}"/> instance.</summary>
+    /// <param name="utf8Text">The UTF-8 text to parse.</param>
+    /// <param name="provider">The format provider to use for parsing.</param>
+    /// <param name="result">The parsed vector.</param>
+    /// <returns>True if parsing was successful, false otherwise.</returns>
+    public static bool TryParse(ReadOnlySpan<byte> utf8Text, IFormatProvider? provider, [MaybeNullWhen(false)] out <#= Name(thisType) #><T> result)
+    {
+        int charCount = Encoding.UTF8.GetCharCount(utf8Text);
+        Span<char> charBuffer = charCount <= 128 ? stackalloc char[charCount] : new char[charCount];
+        Encoding.UTF8.GetChars(utf8Text, charBuffer);
+        return TryParse(charBuffer, provider, out result);
+    }
+
+    /// <summary>Tries to parse a string to a <see cref="<#= Name(thisType) #>{T}"/> instance.</summary>
+    /// <param name="s">The string to parse.</param>
+    /// <param name="provider">The format provider to use for parsing.</param>
+    /// <param name="result">The parsed vector.</param>
+    /// <returns>True if parsing was successful, false otherwise.</returns>
+    public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out <#= Name(thisType) #><T> result) =>
+        TryParse(s.AsSpan(), provider, out result);
+
+    /// <inheritdoc />
+    static <#= Name(thisType) #><T> ISpanParsable<<#= Name(thisType) #><T>>.Parse(ReadOnlySpan<char> s, IFormatProvider? provider) =>
+        Parse(s, provider);
+
+    /// <inheritdoc />
+    static <#= Name(thisType) #><T> IParsable<<#= Name(thisType) #><T>>.Parse(string s, IFormatProvider? provider) =>
+        Parse(s, provider);
+
+    /// <inheritdoc />
+    static bool ISpanParsable<<#= Name(thisType) #><T>>.TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, [MaybeNullWhen(false)] out <#= Name(thisType) #><T> result) =>
+        TryParse(s, provider, out result);
+
+    /// <inheritdoc />
+    static bool IParsable<<#= Name(thisType) #><T>>.TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, [MaybeNullWhen(false)] out <#= Name(thisType) #><T> result) =>
+        TryParse(s, provider, out result);
+
+    /// <inheritdoc/>
+    public override bool Equals(object? obj) => obj is <#= Name(thisType) #><T> other && Equals(other);
+
+    /// <inheritdoc/>
+    public bool Equals(<#= Name(thisType) #><T> other) =>
+        <# foreach (var (f, delimit) in fields.Delimit()) { #><#= f #>.Equals(other.<#= f #>)<#= delimit(" &&") #>
+        <# } #>;
+
+    /// <summary>Returns a boolean indicating whether the given two vectors are equal.</summary>
+    /// <param name="left">The first vector to compare.</param>
+    /// <param name="right">The second vector to compare.</param>
+    /// <returns><c>true</c> if the given vectors are equal; <c>false</c> otherwise.</returns>
+    public static bool operator ==(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right) =>
+        <# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> == right.<#= f #><#= delimit(" &&") #>
+        <# } #>;
+
+    /// <summary>Returns a boolean indicating whether the given two vectors are not equal.</summary>
+    /// <param name="left">The first vector to compare.</param>
+    /// <param name="right">The second vector to compare.</param>
+    /// <returns><c>true</c> if the given vectors are not equal; <c>false</c> otherwise.</returns>
+    public static bool operator !=(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right) =>
+        <# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> != right.<#= f #><#= delimit(" ||") #>
+        <# } #>;
+
+    /// <inheritdoc/>
+    public override int GetHashCode() => HashCode.Combine(<# foreach (var (f, delimit) in fields.Delimit()) { #><#= f #><#= delimit(", ") #><# } #>);
+
+    /// <summary>Converts the components of this vector to another type.</summary>
+    /// <param name="source">The vector to convert.</param>
+    /// <returns>The converted vector.</returns>
+    public static <#= Name(thisType) #><T> CreateChecked<TOther>(<#= Name(thisType) #><TOther> source)
+        where TOther : INumberBase<TOther> =>
+        new(<# foreach (var (f, delimit) in fields.Delimit()) { #>T.CreateChecked(source.<#= f #>)<#= delimit(", ") #><# } #>);
+
+    /// <summary>Converts the components of this vector to another type.</summary>
+    /// <param name="source">The vector to convert.</param>
+    /// <returns>The converted vector.</returns>
+    public static <#= Name(thisType) #><T> CreateSaturating<TOther>(<#= Name(thisType) #><TOther> source)
+        where TOther : INumberBase<TOther> =>
+        new(<# foreach (var (f, delimit) in fields.Delimit()) { #>T.CreateSaturating(source.<#= f #>)<#= delimit(", ") #><# } #>);
+
+    /// <summary>Converts the components of this vector to another type.</summary>
+    /// <param name="source">The vector to convert.</param>
+    /// <returns>The converted vector.</returns>
+    public static <#= Name(thisType) #><T> CreateTruncating<TOther>(<#= Name(thisType) #><TOther> source)
+        where TOther : INumberBase<TOther> =>
+        new(<# foreach (var (f, delimit) in fields.Delimit()) { #>T.CreateTruncating(source.<#= f #>)<#= delimit(", ") #><# } #>);
+
+    /// <summary>Converts the components of this vector to another type.</summary>
+    /// <returns>The converted vector.</returns>
+    [Obsolete("Use AsChecked, AsSaturating, or AsTruncating instead.", error: false)]
+    public <#= Name(thisType) #><TOther> As<TOther>()
+        where TOther : INumberBase<TOther> =>
+        <#= Name(thisType) #><TOther>.CreateTruncating(this);
+
+    /// <summary>Converts the components of this vector to another type.</summary>
+    /// <returns>The converted vector.</returns>
+    public <#= Name(thisType) #><TOther> AsChecked<TOther>()
+        where TOther : INumberBase<TOther> =>
+        <#= Name(thisType) #><TOther>.CreateChecked(this);
+
+    /// <summary>Converts the components of this vector to another type.</summary>
+    /// <returns>The converted vector.</returns>
+    public <#= Name(thisType) #><TOther> AsSaturating<TOther>()
+        where TOther : INumberBase<TOther> =>
+        <#= Name(thisType) #><TOther>.CreateSaturating(this);
+
+    /// <summary>Converts the components of this vector to another type.</summary>
+    /// <returns>The converted vector.</returns>
+    public <#= Name(thisType) #><TOther> AsTruncating<TOther>()
+        where TOther : INumberBase<TOther> =>
+        <#= Name(thisType) #><TOther>.CreateTruncating(this);
+
+    /// <summary>Implicitly casts a <see cref="ValueTuple{<# foreach (var (f, delimit) in fields.Delimit()) { #>T<#= delimit(", ") #><# } #>}"/> to a <see cref="<#= Name(thisType) #>{T}"/>.</summary>
+    /// <param name="value">The tuple to convert.</param>
+    /// <returns>The converted vector.</returns>
+    public static implicit operator <#= Name(thisType) #><T>((<# foreach (var (f, delimit) in fields.Delimit()) { #>T <#= f #><#= delimit(", ") #><# } #>) value) =>
+        new(<# foreach (var (f, delimit) in fields.Delimit()) { #>value.<#= f #><#= delimit(", ") #><# } #>);
+
+    /// <summary>Implicitly casts a <see cref="<#= Name(thisType) #>{T}"/> to a <see cref="ValueTuple{<# foreach (var (f, delimit) in fields.Delimit()) { #>T<#= delimit(", ") #><# } #>}"/>.</summary>
+    /// <param name="value">The vector to convert.</param>
+    /// <returns>The converted tuple.</returns>
+    public static implicit operator (<# foreach (var (f, delimit) in fields.Delimit()) { #>T <#= f #><#= delimit(", ") #><# } #>)(<#= Name(thisType) #><T> value) =>
+        (<# foreach (var (f, delimit) in fields.Delimit()) { #>value.<#= f #><#= delimit(", ") #><# } #>);
+
+    <# foreach (var smaller in model.Sizes.Where(s => s < size)) { #>
+        <#
+            var smallerType = ("Vector", smaller);
+        #>
+        /// <summary>Explicitly casts a <see cref="<#= Name(thisType) #>{T}"/> to a <see cref="<#= Name(smallerType) #>{T}"/> .</summary>
+        /// <param name="value">The vector to convert.</param>
+        /// <returns>The converted vector.</returns>
+        public static explicit operator <#= Name(smallerType) #><T>(<#= Name(thisType) #><T> value) =>
+            new(<# foreach (var (f, delimit) in Vector.VectorFieldNames.Take(smaller).Delimit()) { #>value.<#= f #><#= delimit(", ") #><# } #>);
+
+        /// <summary>Explicitly casts a <see cref="<#= Name(smallerType) #>{T}"/> to a <see cref="<#= Name(thisType) #>{T}"/>.</summary>
+        /// <param name="value">The vector to convert.</param>
+        /// <returns>The converted vector.</returns>
+        public static explicit operator <#= Name(thisType) #><T>(<#= Name(smallerType) #><T> value) =>
+            new(<# foreach (var (i, delimit) in Enumerable.Range(1, size).Delimit()) { #><# if (i <= smaller) { #>value.<#= Vector.VectorFieldNames[i - 1] #><# } else { #>T.Zero<# } #><#= delimit(", ") #><# } #>);
+
+    <# } #>
+    /// <summary>Returns the given vector.</summary>
+    /// <param name="vector">The source vector.</param>
+    /// <returns>The source vector.</returns>
+    public static <#= Name(thisType) #><T> operator +(<#= Name(thisType) #><T> vector) =>
+        vector;
+
+    /// <summary>Negates a given vector.</summary>
+    /// <param name="vector">The source vector.</param>
+    /// <returns>The negated vector.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator -(<#= Name(thisType) #><T> vector)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(-Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(vector));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>-vector.<#= f #><#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator -(<#= Name(thisType) #><T> vector) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>-vector.<#= f #><#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Adds two vectors together.</summary>
+    /// <param name="left">The first source vector.</param>
+    /// <param name="right">The second source vector.</param>
+    /// <returns>The summed vector.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator +(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(left) + Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(right));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> + right.<#= f #><#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator +(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> + right.<#= f #><#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Subtracts the second vector from the first.</summary>
+    /// <param name="left">The first source vector.</param>
+    /// <param name="right">The second source vector.</param>
+    /// <returns>The difference vector.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator -(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(left) - Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(right));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> - right.<#= f #><#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator -(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> - right.<#= f #><#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Multiplies two vectors together.</summary>
+    /// <param name="left">The first source vector.</param>
+    /// <param name="right">The second source vector.</param>
+    /// <returns>The product vector.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator *(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(left) * Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(right));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> * right.<#= f #><#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator *(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> * right.<#= f #><#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Divides the first vector by the second.</summary>
+    /// <param name="left">The first source vector.</param>
+    /// <param name="right">The second source vector.</param>
+    /// <returns>The vector resulting from the division.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator /(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(left) / Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(right));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> / right.<#= f #><#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator /(<#= Name(thisType) #><T> left, <#= Name(thisType) #><T> right) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>left.<#= f #> / right.<#= f #><#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Adds a scalar to the components of a vector.</summary>
+    /// <param name="vector">The source vector.</param>
+    /// <param name="scalar">The scalar value.</param>
+    /// <returns>The offset vector.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator +(<#= Name(thisType) #><T> vector, T scalar)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(vector) + new <#= numericsName #>(Unsafe.BitCast<T, float>(scalar)));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>vector.<#= f #> + scalar<#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator +(<#= Name(thisType) #><T> vector, T scalar) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>vector.<#= f #> + scalar<#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Subtracts a scalar from the components of a vector.</summary>
+    /// <param name="vector">The source vector.</param>
+    /// <param name="scalar">The scalar value.</param>
+    /// <returns>The offset vector.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator -(<#= Name(thisType) #><T> vector, T scalar)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(vector) - new <#= numericsName #>(Unsafe.BitCast<T, float>(scalar)));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>vector.<#= f #> - scalar<#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator -(<#= Name(thisType) #><T> vector, T scalar) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>vector.<#= f #> - scalar<#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Multiplies a vector by the given scalar.</summary>
+    /// <param name="vector">The source vector.</param>
+    /// <param name="scalar">The scalar value.</param>
+    /// <returns>The scaled vector.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator *(<#= Name(thisType) #><T> vector, T scalar)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(vector) * Unsafe.BitCast<T, float>(scalar));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>vector.<#= f #> * scalar<#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator *(<#= Name(thisType) #><T> vector, T scalar) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>vector.<#= f #> * scalar<#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Multiplies a vector by the given scalar.</summary>
+    /// <param name="scalar">The scalar value.</param>
+    /// <param name="vector">The source vector.</param>
+    /// <returns>The scaled vector.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator *(T scalar, <#= Name(thisType) #><T> vector)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<T, float>(scalar) * Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(vector));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>scalar * vector.<#= f #><#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator *(T scalar, <#= Name(thisType) #><T> vector) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>scalar * vector.<#= f #><#= delimit(", ") #><# } #>);
+    <# } #>
+
+    /// <summary>Divides the vector by the given scalar.</summary>
+    /// <param name="vector">The source vector.</param>
+    /// <param name="scalar">The scalar value.</param>
+    /// <returns>The result of the division.</returns>
+    <# if (generateNumericsCast) { #>
+        [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+        public static <#= Name(thisType) #><T> operator /(<#= Name(thisType) #><T> vector, T scalar)
+        {
+            if (typeof(T) == typeof(float))
+                return Unsafe.BitCast<<#= numericsName #>, <#= Name(thisType) #><T>>(Unsafe.BitCast<<#= Name(thisType) #><T>, <#= numericsName #>>(vector) / Unsafe.BitCast<T, float>(scalar));
+            return new(<# foreach (var (f, delimit) in fields.Delimit()) { #>vector.<#= f #> / scalar<#= delimit(", ") #><# } #>);
+        }
+    <# } else { #>
+        public static <#= Name(thisType) #><T> operator /(<#= Name(thisType) #><T> vector, T scalar) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>vector.<#= f #> / scalar<#= delimit(", ") #><# } #>);
+    <# } #>
+
+    <# if (generateNumericsCast) { #>
+        /// <summary>Converts a <see cref="<#= numericsName #>"/> to a <see cref="<#= Name(thisType) #>{T}"/>.</summary>
+        public static explicit operator <#= Name(thisType) #><T>(<#= numericsName #> from) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>T.CreateTruncating(from.<#= f #>)<#= delimit(", ") #><# } #>);
+
+        /// <summary>Converts a <see cref="<#= numericsName #>"/> to a <see cref="<#= Name(thisType) #>{T}"/>.</summary>
+        public static explicit operator checked <#= Name(thisType) #><T>(<#= numericsName #> from) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>T.CreateChecked(from.<#= f #>)<#= delimit(", ") #><# } #>);
+
+        /// <summary>Converts a <see cref="<#= Name(thisType) #>{T}"/> to <see cref="<#= numericsName #>"/>.</summary>
+        public static explicit operator <#= numericsName #>(<#= Name(thisType) #><T> from) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>float.CreateTruncating(from.<#= f #>)<#= delimit(", ") #><# } #>);
+
+        /// <summary>Converts a <see cref="<#= Name(thisType) #>{T}"/> to <see cref="<#= numericsName #>"/>.</summary>
+        public static explicit operator checked <#= numericsName #>(<#= Name(thisType) #><T> from) =>
+            new(<# foreach (var (f, delimit) in fields.Delimit()) { #>float.CreateChecked(from.<#= f #>)<#= delimit(", ") #><# } #>);
+
+    <# } #>
+    <# foreach (var type in model.Casts) { #>
+        <#
+            var typeName = type.ToCSharpString();
+        #>
+        /// <summary>
+        /// Converts a vector of <typeparamref name="T"/> into one with an underlying type of <see cref="<#= typeName #>"/>.
+        /// </summary>
+        /// <param name="from">The source vector.</param>
+        /// <returns>The <see cref="<#= typeName #>"/> vector.</returns>
+        public static explicit operator <#= Name(thisType) #><<#= typeName #>>(<#= Name(thisType) #><T> from) =>
+            <#= Name(thisType) #><<#= typeName #>>.CreateTruncating(from);
+
+        /// <summary>
+        /// Converts a vector of <typeparamref name="T"/> into one with an underlying type of <see cref="<#= typeName #>"/>.
+        /// </summary>
+        /// <param name="from">The source vector.</param>
+        /// <returns>The <see cref="<#= typeName #>"/> vector.</returns>
+        public static explicit operator checked <#= Name(thisType) #><<#= typeName #>>(<#= Name(thisType) #><T> from) =>
+            <#= Name(thisType) #><<#= typeName #>>.CreateChecked(from);
+
+    <# } #>
+}
