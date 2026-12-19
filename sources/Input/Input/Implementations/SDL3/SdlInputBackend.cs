@@ -23,6 +23,7 @@ internal partial class SdlInputBackend : IInputBackend
     public IReadOnlyList<IInputDevice> Devices => _deviceRegistry.Devices;
 
     private WindowHandle? _focusedWindow;
+    private bool _devicesPopulated;
 
 
     private const uint _sdlInitFlags =
@@ -139,6 +140,12 @@ internal partial class SdlInputBackend : IInputBackend
     // (having obviously created a window beforehand but not actually polling events I guess)
     public void Update(IInputHandler? handler = null)
     {
+        if (!_devicesPopulated)
+        {
+            _devicesPopulated = true;
+            PopulateDevices();
+        }
+
         Sdl.PumpEvents();
 
         // actually process the events in-order
@@ -192,6 +199,56 @@ internal partial class SdlInputBackend : IInputBackend
         }
 
         _sdlInputEvents.RaiseEvents(handler is null ? Span<IInputHandler>.Empty : [handler]);
+        return;
+
+        unsafe void PopulateDevices()
+        {
+            var timestamp = Stopwatch.GetTimestamp();
+            var count = 0;
+
+            var keyboards = Sdl.GetKeyboards(&count);
+            Populate<SdlKeyboard>(keyboards, count);
+
+            var mice = Sdl.GetMice(&count);
+            Populate<SdlMouse>(mice, count);
+
+            // joysticks before gamepads so gamepads can resolve their joysticks
+            var joysticks = Sdl.GetJoysticks(&count);
+            Populate<SdlJoystick>(joysticks, count);
+
+            var gamepads = Sdl.GetGamepads(&count);
+            Populate<SdlGamepad>(gamepads, count);
+
+            var potemtialTouchScreens = Sdl.GetTouchDevices(&count);
+            for (var index = 0; index < count; index++)
+            {
+                var touchScreen = potemtialTouchScreens[index];
+                if (touchScreen is Silk.NET.SDL.Sdl.MouseTouchid or Silk.NET.SDL.Sdl.PenTouchid)
+                {
+                    // not a real touch device - emulated by sdl
+                    continue;
+                }
+
+                TryGetOrCreateDevice<SdlTouchSurface>(touchScreen, timestamp, out _);
+            }
+
+            var windows = Sdl.GetWindows(&count);
+            for (var index = 0; index < count; index++)
+            {
+                TryGetOrCreatePointerTargetForWindow(windows[index], out _);
+            }
+
+            return;
+
+            void Populate<T>(uint* deviceIds, int deviceCount)
+                where T : SdlDevice, ISdlDevice<T>
+            {
+                for (var index = 0; index < deviceCount; index++)
+                {
+                    TryGetOrCreateDevice<T>(deviceIds[index], timestamp, out _);
+                }
+            }
+        }
     }
 
 
