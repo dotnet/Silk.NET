@@ -74,6 +74,9 @@
         <Project Path="sources/SDL/Native/Silk.NET.SDL.Native.csproj" />
         <Project Path="sources/SDL/SDL/Silk.NET.SDL.csproj" />
     </Folder>
+    <Folder Name="/sources/Shadow/">
+        <Project Path="sources/Shadow/AbiCompare/Silk.NET.Shadow.AbiCompare.csproj" />
+    </Folder>
     <Folder Name="/sources/SPIRV/">
         <Project Path="sources/SPIRV/Cross.Native/Silk.NET.SPIRV.Cross.Native.csproj" />
         <Project Path="sources/SPIRV/Cross/Silk.NET.SPIRV.Cross.csproj" />
