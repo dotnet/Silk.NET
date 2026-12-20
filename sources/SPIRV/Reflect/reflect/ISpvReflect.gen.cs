@@ -11,7 +11,7 @@ using Silk.NET.Core.Loader;
 
 namespace Silk.NET.SPIRV.Reflect;
 
-public unsafe partial interface IReflect
+public unsafe partial interface ISpvReflect
 {
     public partial interface Static
     {

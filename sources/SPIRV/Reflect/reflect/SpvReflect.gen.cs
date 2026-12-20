@@ -11,9 +11,9 @@ using Silk.NET.Core.Loader;
 
 namespace Silk.NET.SPIRV.Reflect;
 
-public unsafe partial class Reflect : IReflect, IReflect.Static
+public unsafe partial class SpvReflect : ISpvReflect, ISpvReflect.Static
 {
-    public partial class DllImport : IReflect.Static
+    public partial class DllImport : ISpvReflect.Static
     {
         [NativeName("spvReflectBlockVariableTypeName")]
         [DllImport(
@@ -1573,8 +1573,8 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         public static extern sbyte* SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang);
     }
 
-    public partial class StaticWrapper<T> : IReflect
-        where T : IReflect.Static
+    public partial class StaticWrapper<T> : ISpvReflect
+        where T : ISpvReflect.Static
     {
         [NativeName("spvReflectBlockVariableTypeName")]
         [NativeFunction("spirv-reflect", EntryPoint = "spvReflectBlockVariableTypeName")]
@@ -4362,7 +4362,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectBlockVariableTypeName")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectBlockVariableTypeName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    sbyte* IReflect.BlockVariableTypeName(BlockVariable* p_var) =>
+    sbyte* ISpvReflect.BlockVariableTypeName(BlockVariable* p_var) =>
         (
             (delegate* unmanaged<BlockVariable*, sbyte*>)(
                 _slots[0] is not null and var loadedFnPtr
@@ -4383,11 +4383,11 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectBlockVariableTypeName")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectBlockVariableTypeName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<sbyte> IReflect.BlockVariableTypeName(Ref<BlockVariable> p_var)
+    Ptr<sbyte> ISpvReflect.BlockVariableTypeName(Ref<BlockVariable> p_var)
     {
         fixed (BlockVariable* __dsl_p_var = p_var)
         {
-            return (sbyte*)((IReflect)this).BlockVariableTypeName(__dsl_p_var);
+            return (sbyte*)((ISpvReflect)this).BlockVariableTypeName(__dsl_p_var);
         }
     }
 
@@ -4401,7 +4401,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("Renamed to spvReflectChangeDescriptorBindingNumbers")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeDescriptorBindingNumber")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeDescriptorBindingNumber(
+    Result ISpvReflect.ChangeDescriptorBindingNumber(
         ReflectShaderModule* p_module,
         DescriptorBinding* p_descriptor_binding,
         uint new_binding_number,
@@ -4439,7 +4439,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("Renamed to spvReflectChangeDescriptorBindingNumbers")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeDescriptorBindingNumber")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeDescriptorBindingNumber(
+    Result ISpvReflect.ChangeDescriptorBindingNumber(
         Ref<ReflectShaderModule> p_module,
         Ref<DescriptorBinding> p_descriptor_binding,
         uint new_binding_number,
@@ -4450,7 +4450,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).ChangeDescriptorBindingNumber(
+                ((ISpvReflect)this).ChangeDescriptorBindingNumber(
                     __dsl_p_module,
                     __dsl_p_descriptor_binding,
                     new_binding_number,
@@ -4479,7 +4479,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectChangeDescriptorBindingNumbers")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeDescriptorBindingNumbers")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeDescriptorBindingNumbers(
+    Result ISpvReflect.ChangeDescriptorBindingNumbers(
         ReflectShaderModule* p_module,
         DescriptorBinding* p_binding,
         uint new_binding_number,
@@ -4515,7 +4515,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectChangeDescriptorBindingNumbers")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeDescriptorBindingNumbers")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeDescriptorBindingNumbers(
+    Result ISpvReflect.ChangeDescriptorBindingNumbers(
         Ref<ReflectShaderModule> p_module,
         Ref<DescriptorBinding> p_binding,
         uint new_binding_number,
@@ -4526,7 +4526,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).ChangeDescriptorBindingNumbers(
+                ((ISpvReflect)this).ChangeDescriptorBindingNumbers(
                     __dsl_p_module,
                     __dsl_p_binding,
                     new_binding_number,
@@ -4554,7 +4554,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectChangeDescriptorSetNumber")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeDescriptorSetNumber")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeDescriptorSetNumber(
+    Result ISpvReflect.ChangeDescriptorSetNumber(
         ReflectShaderModule* p_module,
         DescriptorSet* p_set,
         uint new_set_number
@@ -4582,7 +4582,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectChangeDescriptorSetNumber")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeDescriptorSetNumber")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeDescriptorSetNumber(
+    Result ISpvReflect.ChangeDescriptorSetNumber(
         Ref<ReflectShaderModule> p_module,
         Ref<DescriptorSet> p_set,
         uint new_set_number
@@ -4592,7 +4592,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).ChangeDescriptorSetNumber(
+                ((ISpvReflect)this).ChangeDescriptorSetNumber(
                     __dsl_p_module,
                     __dsl_p_set,
                     new_set_number
@@ -4612,7 +4612,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectChangeInputVariableLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeInputVariableLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeInputVariableLocation(
+    Result ISpvReflect.ChangeInputVariableLocation(
         ReflectShaderModule* p_module,
         InterfaceVariable* p_input_variable,
         uint new_location
@@ -4640,7 +4640,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectChangeInputVariableLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeInputVariableLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeInputVariableLocation(
+    Result ISpvReflect.ChangeInputVariableLocation(
         Ref<ReflectShaderModule> p_module,
         Ref<InterfaceVariable> p_input_variable,
         uint new_location
@@ -4650,7 +4650,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).ChangeInputVariableLocation(
+                ((ISpvReflect)this).ChangeInputVariableLocation(
                     __dsl_p_module,
                     __dsl_p_input_variable,
                     new_location
@@ -4670,7 +4670,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectChangeOutputVariableLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeOutputVariableLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeOutputVariableLocation(
+    Result ISpvReflect.ChangeOutputVariableLocation(
         ReflectShaderModule* p_module,
         InterfaceVariable* p_output_variable,
         uint new_location
@@ -4698,7 +4698,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectChangeOutputVariableLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectChangeOutputVariableLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.ChangeOutputVariableLocation(
+    Result ISpvReflect.ChangeOutputVariableLocation(
         Ref<ReflectShaderModule> p_module,
         Ref<InterfaceVariable> p_output_variable,
         uint new_location
@@ -4708,7 +4708,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).ChangeOutputVariableLocation(
+                ((ISpvReflect)this).ChangeOutputVariableLocation(
                     __dsl_p_module,
                     __dsl_p_output_variable,
                     new_location
@@ -4728,7 +4728,11 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectCreateShaderModule")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectCreateShaderModule")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.CreateShaderModule(nuint size, void* p_code, ReflectShaderModule* p_module) =>
+    Result ISpvReflect.CreateShaderModule(
+        nuint size,
+        void* p_code,
+        ReflectShaderModule* p_module
+    ) =>
         (
             (delegate* unmanaged<nuint, void*, ReflectShaderModule*, Result>)(
                 _slots[6] is not null and var loadedFnPtr
@@ -4752,12 +4756,13 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectCreateShaderModule")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectCreateShaderModule")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.CreateShaderModule(nuint size, Ref p_code, Ref<ReflectShaderModule> p_module)
+    Result ISpvReflect.CreateShaderModule(nuint size, Ref p_code, Ref<ReflectShaderModule> p_module)
     {
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         fixed (void* __dsl_p_code = p_code)
         {
-            return (Result)((IReflect)this).CreateShaderModule(size, __dsl_p_code, __dsl_p_module);
+            return (Result)
+                ((ISpvReflect)this).CreateShaderModule(size, __dsl_p_code, __dsl_p_module);
         }
     }
 
@@ -4773,7 +4778,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectCreateShaderModule2")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectCreateShaderModule2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.CreateShaderModule2(
+    Result ISpvReflect.CreateShaderModule2(
         uint flags,
         nuint size,
         void* p_code,
@@ -4803,7 +4808,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectCreateShaderModule2")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectCreateShaderModule2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.CreateShaderModule2(
+    Result ISpvReflect.CreateShaderModule2(
         uint flags,
         nuint size,
         Ref p_code,
@@ -4814,7 +4819,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (void* __dsl_p_code = p_code)
         {
             return (Result)
-                ((IReflect)this).CreateShaderModule2(flags, size, __dsl_p_code, __dsl_p_module);
+                ((ISpvReflect)this).CreateShaderModule2(flags, size, __dsl_p_code, __dsl_p_module);
         }
     }
 
@@ -4831,7 +4836,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectDestroyShaderModule")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectDestroyShaderModule")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IReflect.DestroyShaderModule(ReflectShaderModule* p_module) =>
+    void ISpvReflect.DestroyShaderModule(ReflectShaderModule* p_module) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, void>)(
                 _slots[8] is not null and var loadedFnPtr
@@ -4852,11 +4857,11 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectDestroyShaderModule")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectDestroyShaderModule")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IReflect.DestroyShaderModule(Ref<ReflectShaderModule> p_module)
+    void ISpvReflect.DestroyShaderModule(Ref<ReflectShaderModule> p_module)
     {
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
-            ((IReflect)this).DestroyShaderModule(__dsl_p_module);
+            ((ISpvReflect)this).DestroyShaderModule(__dsl_p_module);
         }
     }
 
@@ -4869,7 +4874,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateDescriptorBindings")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateDescriptorBindings")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateDescriptorBindings(
+    Result ISpvReflect.EnumerateDescriptorBindings(
         ReflectShaderModule* p_module,
         uint* p_count,
         DescriptorBinding** pp_bindings
@@ -4897,7 +4902,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateDescriptorBindings")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateDescriptorBindings")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateDescriptorBindings(
+    Result ISpvReflect.EnumerateDescriptorBindings(
         Ref<ReflectShaderModule> p_module,
         Ref<uint> p_count,
         Ref2D<DescriptorBinding> pp_bindings
@@ -4908,7 +4913,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateDescriptorBindings(
+                ((ISpvReflect)this).EnumerateDescriptorBindings(
                     __dsl_p_module,
                     __dsl_p_count,
                     __dsl_pp_bindings
@@ -4928,7 +4933,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateDescriptorSets")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateDescriptorSets")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateDescriptorSets(
+    Result ISpvReflect.EnumerateDescriptorSets(
         ReflectShaderModule* p_module,
         uint* p_count,
         DescriptorSet** pp_sets
@@ -4956,7 +4961,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateDescriptorSets")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateDescriptorSets")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateDescriptorSets(
+    Result ISpvReflect.EnumerateDescriptorSets(
         Ref<ReflectShaderModule> p_module,
         Ref<uint> p_count,
         Ref2D<DescriptorSet> pp_sets
@@ -4967,7 +4972,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateDescriptorSets(
+                ((ISpvReflect)this).EnumerateDescriptorSets(
                     __dsl_p_module,
                     __dsl_p_count,
                     __dsl_pp_sets
@@ -4990,7 +4995,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectEnumerateEntryPointDescriptorBindings"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointDescriptorBindings(
+    Result ISpvReflect.EnumerateEntryPointDescriptorBindings(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint* p_count,
@@ -5032,7 +5037,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectEnumerateEntryPointDescriptorBindings"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointDescriptorBindings(
+    Result ISpvReflect.EnumerateEntryPointDescriptorBindings(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<uint> p_count,
@@ -5045,7 +5050,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateEntryPointDescriptorBindings(
+                ((ISpvReflect)this).EnumerateEntryPointDescriptorBindings(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_p_count,
@@ -5076,7 +5081,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateEntryPointDescriptorSets")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateEntryPointDescriptorSets")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointDescriptorSets(
+    Result ISpvReflect.EnumerateEntryPointDescriptorSets(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint* p_count,
@@ -5106,7 +5111,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateEntryPointDescriptorSets")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateEntryPointDescriptorSets")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointDescriptorSets(
+    Result ISpvReflect.EnumerateEntryPointDescriptorSets(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<uint> p_count,
@@ -5119,7 +5124,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateEntryPointDescriptorSets(
+                ((ISpvReflect)this).EnumerateEntryPointDescriptorSets(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_p_count,
@@ -5141,7 +5146,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateEntryPointInputVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateEntryPointInputVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointInputVariables(
+    Result ISpvReflect.EnumerateEntryPointInputVariables(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint* p_count,
@@ -5171,7 +5176,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateEntryPointInputVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateEntryPointInputVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointInputVariables(
+    Result ISpvReflect.EnumerateEntryPointInputVariables(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<uint> p_count,
@@ -5184,7 +5189,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateEntryPointInputVariables(
+                ((ISpvReflect)this).EnumerateEntryPointInputVariables(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_p_count,
@@ -5209,7 +5214,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectEnumerateEntryPointInterfaceVariables"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointInterfaceVariables(
+    Result ISpvReflect.EnumerateEntryPointInterfaceVariables(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint* p_count,
@@ -5251,7 +5256,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectEnumerateEntryPointInterfaceVariables"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointInterfaceVariables(
+    Result ISpvReflect.EnumerateEntryPointInterfaceVariables(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<uint> p_count,
@@ -5264,7 +5269,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateEntryPointInterfaceVariables(
+                ((ISpvReflect)this).EnumerateEntryPointInterfaceVariables(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_p_count,
@@ -5295,7 +5300,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateEntryPointOutputVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateEntryPointOutputVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointOutputVariables(
+    Result ISpvReflect.EnumerateEntryPointOutputVariables(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint* p_count,
@@ -5325,7 +5330,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateEntryPointOutputVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateEntryPointOutputVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointOutputVariables(
+    Result ISpvReflect.EnumerateEntryPointOutputVariables(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<uint> p_count,
@@ -5338,7 +5343,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateEntryPointOutputVariables(
+                ((ISpvReflect)this).EnumerateEntryPointOutputVariables(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_p_count,
@@ -5363,7 +5368,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectEnumerateEntryPointPushConstantBlocks"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointPushConstantBlocks(
+    Result ISpvReflect.EnumerateEntryPointPushConstantBlocks(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint* p_count,
@@ -5399,7 +5404,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectEnumerateEntryPointPushConstantBlocks"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateEntryPointPushConstantBlocks(
+    Result ISpvReflect.EnumerateEntryPointPushConstantBlocks(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<uint> p_count,
@@ -5412,7 +5417,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateEntryPointPushConstantBlocks(
+                ((ISpvReflect)this).EnumerateEntryPointPushConstantBlocks(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_p_count,
@@ -5437,7 +5442,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateInputVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateInputVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateInputVariables(
+    Result ISpvReflect.EnumerateInputVariables(
         ReflectShaderModule* p_module,
         uint* p_count,
         InterfaceVariable** pp_variables
@@ -5465,7 +5470,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateInputVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateInputVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateInputVariables(
+    Result ISpvReflect.EnumerateInputVariables(
         Ref<ReflectShaderModule> p_module,
         Ref<uint> p_count,
         Ref2D<InterfaceVariable> pp_variables
@@ -5476,7 +5481,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateInputVariables(
+                ((ISpvReflect)this).EnumerateInputVariables(
                     __dsl_p_module,
                     __dsl_p_count,
                     __dsl_pp_variables
@@ -5496,7 +5501,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateInterfaceVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateInterfaceVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateInterfaceVariables(
+    Result ISpvReflect.EnumerateInterfaceVariables(
         ReflectShaderModule* p_module,
         uint* p_count,
         InterfaceVariable** pp_variables
@@ -5524,7 +5529,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateInterfaceVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateInterfaceVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateInterfaceVariables(
+    Result ISpvReflect.EnumerateInterfaceVariables(
         Ref<ReflectShaderModule> p_module,
         Ref<uint> p_count,
         Ref2D<InterfaceVariable> pp_variables
@@ -5535,7 +5540,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateInterfaceVariables(
+                ((ISpvReflect)this).EnumerateInterfaceVariables(
                     __dsl_p_module,
                     __dsl_p_count,
                     __dsl_pp_variables
@@ -5555,7 +5560,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateOutputVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateOutputVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateOutputVariables(
+    Result ISpvReflect.EnumerateOutputVariables(
         ReflectShaderModule* p_module,
         uint* p_count,
         InterfaceVariable** pp_variables
@@ -5583,7 +5588,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateOutputVariables")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateOutputVariables")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateOutputVariables(
+    Result ISpvReflect.EnumerateOutputVariables(
         Ref<ReflectShaderModule> p_module,
         Ref<uint> p_count,
         Ref2D<InterfaceVariable> pp_variables
@@ -5594,7 +5599,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateOutputVariables(
+                ((ISpvReflect)this).EnumerateOutputVariables(
                     __dsl_p_module,
                     __dsl_p_count,
                     __dsl_pp_variables
@@ -5614,7 +5619,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumeratePushConstantBlocks")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumeratePushConstantBlocks")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumeratePushConstantBlocks(
+    Result ISpvReflect.EnumeratePushConstantBlocks(
         ReflectShaderModule* p_module,
         uint* p_count,
         BlockVariable** pp_blocks
@@ -5642,7 +5647,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumeratePushConstantBlocks")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumeratePushConstantBlocks")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumeratePushConstantBlocks(
+    Result ISpvReflect.EnumeratePushConstantBlocks(
         Ref<ReflectShaderModule> p_module,
         Ref<uint> p_count,
         Ref2D<BlockVariable> pp_blocks
@@ -5653,7 +5658,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumeratePushConstantBlocks(
+                ((ISpvReflect)this).EnumeratePushConstantBlocks(
                     __dsl_p_module,
                     __dsl_p_count,
                     __dsl_pp_blocks
@@ -5674,7 +5679,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectEnumeratePushConstantBlocks")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumeratePushConstants")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumeratePushConstants(
+    Result ISpvReflect.EnumeratePushConstants(
         ReflectShaderModule* p_module,
         uint* p_count,
         BlockVariable** pp_blocks
@@ -5704,7 +5709,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectEnumeratePushConstantBlocks")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumeratePushConstants")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumeratePushConstants(
+    Result ISpvReflect.EnumeratePushConstants(
         Ref<ReflectShaderModule> p_module,
         Ref<uint> p_count,
         Ref2D<BlockVariable> pp_blocks
@@ -5715,7 +5720,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumeratePushConstants(
+                ((ISpvReflect)this).EnumeratePushConstants(
                     __dsl_p_module,
                     __dsl_p_count,
                     __dsl_pp_blocks
@@ -5736,7 +5741,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateSpecializationConstants")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateSpecializationConstants")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateSpecializationConstants(
+    Result ISpvReflect.EnumerateSpecializationConstants(
         ReflectShaderModule* p_module,
         uint* p_count,
         SpecializationConstant** pp_constants
@@ -5764,7 +5769,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectEnumerateSpecializationConstants")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectEnumerateSpecializationConstants")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.EnumerateSpecializationConstants(
+    Result ISpvReflect.EnumerateSpecializationConstants(
         Ref<ReflectShaderModule> p_module,
         Ref<uint> p_count,
         Ref2D<SpecializationConstant> pp_constants
@@ -5775,7 +5780,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (Result)
-                ((IReflect)this).EnumerateSpecializationConstants(
+                ((ISpvReflect)this).EnumerateSpecializationConstants(
                     __dsl_p_module,
                     __dsl_p_count,
                     __dsl_pp_constants
@@ -5795,7 +5800,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetCode")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetCode")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint* IReflect.GetCode(ReflectShaderModule* p_module) =>
+    uint* ISpvReflect.GetCode(ReflectShaderModule* p_module) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, uint*>)(
                 _slots[23] is not null and var loadedFnPtr
@@ -5812,11 +5817,11 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetCode")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetCode")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<uint> IReflect.GetCode(Ref<ReflectShaderModule> p_module)
+    Ptr<uint> ISpvReflect.GetCode(Ref<ReflectShaderModule> p_module)
     {
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
-            return (uint*)((IReflect)this).GetCode(__dsl_p_module);
+            return (uint*)((ISpvReflect)this).GetCode(__dsl_p_module);
         }
     }
 
@@ -5829,7 +5834,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetCodeSize")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetCodeSize")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint IReflect.GetCodeSize(ReflectShaderModule* p_module) =>
+    uint ISpvReflect.GetCodeSize(ReflectShaderModule* p_module) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, uint>)(
                 _slots[24] is not null and var loadedFnPtr
@@ -5850,11 +5855,11 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetCodeSize")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetCodeSize")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint IReflect.GetCodeSize(Ref<ReflectShaderModule> p_module)
+    uint ISpvReflect.GetCodeSize(Ref<ReflectShaderModule> p_module)
     {
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
-            return (uint)((IReflect)this).GetCodeSize(__dsl_p_module);
+            return (uint)((ISpvReflect)this).GetCodeSize(__dsl_p_module);
         }
     }
 
@@ -5867,7 +5872,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetDescriptorBinding")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetDescriptorBinding")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    DescriptorBinding* IReflect.GetDescriptorBinding(
+    DescriptorBinding* ISpvReflect.GetDescriptorBinding(
         ReflectShaderModule* p_module,
         uint binding_number,
         uint set_number,
@@ -5897,7 +5902,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetDescriptorBinding")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetDescriptorBinding")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<DescriptorBinding> IReflect.GetDescriptorBinding(
+    Ptr<DescriptorBinding> ISpvReflect.GetDescriptorBinding(
         Ref<ReflectShaderModule> p_module,
         uint binding_number,
         uint set_number,
@@ -5908,7 +5913,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (DescriptorBinding*)
-                ((IReflect)this).GetDescriptorBinding(
+                ((ISpvReflect)this).GetDescriptorBinding(
                     __dsl_p_module,
                     binding_number,
                     set_number,
@@ -5930,7 +5935,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetDescriptorSet")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetDescriptorSet")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    DescriptorSet* IReflect.GetDescriptorSet(
+    DescriptorSet* ISpvReflect.GetDescriptorSet(
         ReflectShaderModule* p_module,
         uint set_number,
         Result* p_result
@@ -5958,7 +5963,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetDescriptorSet")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetDescriptorSet")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<DescriptorSet> IReflect.GetDescriptorSet(
+    Ptr<DescriptorSet> ISpvReflect.GetDescriptorSet(
         Ref<ReflectShaderModule> p_module,
         uint set_number,
         Ref<Result> p_result
@@ -5968,7 +5973,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (DescriptorSet*)
-                ((IReflect)this).GetDescriptorSet(__dsl_p_module, set_number, __dsl_p_result);
+                ((ISpvReflect)this).GetDescriptorSet(__dsl_p_module, set_number, __dsl_p_result);
         }
     }
 
@@ -5984,7 +5989,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPoint")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPoint")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    EntryPoint* IReflect.GetEntryPoint(ReflectShaderModule* p_module, sbyte* entry_point) =>
+    EntryPoint* ISpvReflect.GetEntryPoint(ReflectShaderModule* p_module, sbyte* entry_point) =>
         (
             (delegate* unmanaged<ReflectShaderModule*, sbyte*, EntryPoint*>)(
                 _slots[27] is not null and var loadedFnPtr
@@ -6005,7 +6010,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPoint")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPoint")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<EntryPoint> IReflect.GetEntryPoint(
+    Ptr<EntryPoint> ISpvReflect.GetEntryPoint(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point
     )
@@ -6013,7 +6018,8 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (sbyte* __dsl_entry_point = entry_point)
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
-            return (EntryPoint*)((IReflect)this).GetEntryPoint(__dsl_p_module, __dsl_entry_point);
+            return (EntryPoint*)
+                ((ISpvReflect)this).GetEntryPoint(__dsl_p_module, __dsl_entry_point);
         }
     }
 
@@ -6028,7 +6034,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointDescriptorBinding")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointDescriptorBinding")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    DescriptorBinding* IReflect.GetEntryPointDescriptorBinding(
+    DescriptorBinding* ISpvReflect.GetEntryPointDescriptorBinding(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint binding_number,
@@ -6073,7 +6079,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointDescriptorBinding")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointDescriptorBinding")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<DescriptorBinding> IReflect.GetEntryPointDescriptorBinding(
+    Ptr<DescriptorBinding> ISpvReflect.GetEntryPointDescriptorBinding(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         uint binding_number,
@@ -6086,7 +6092,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (DescriptorBinding*)
-                ((IReflect)this).GetEntryPointDescriptorBinding(
+                ((ISpvReflect)this).GetEntryPointDescriptorBinding(
                     __dsl_p_module,
                     __dsl_entry_point,
                     binding_number,
@@ -6117,7 +6123,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointDescriptorSet")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointDescriptorSet")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    DescriptorSet* IReflect.GetEntryPointDescriptorSet(
+    DescriptorSet* ISpvReflect.GetEntryPointDescriptorSet(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint set_number,
@@ -6147,7 +6153,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointDescriptorSet")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointDescriptorSet")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<DescriptorSet> IReflect.GetEntryPointDescriptorSet(
+    Ptr<DescriptorSet> ISpvReflect.GetEntryPointDescriptorSet(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         uint set_number,
@@ -6159,7 +6165,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (DescriptorSet*)
-                ((IReflect)this).GetEntryPointDescriptorSet(
+                ((ISpvReflect)this).GetEntryPointDescriptorSet(
                     __dsl_p_module,
                     __dsl_entry_point,
                     set_number,
@@ -6181,7 +6187,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointInputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointInputVariableByLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetEntryPointInputVariableByLocation(
+    InterfaceVariable* ISpvReflect.GetEntryPointInputVariableByLocation(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint location,
@@ -6211,7 +6217,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointInputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointInputVariableByLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetEntryPointInputVariableByLocation(
+    Ptr<InterfaceVariable> ISpvReflect.GetEntryPointInputVariableByLocation(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         uint location,
@@ -6223,7 +6229,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetEntryPointInputVariableByLocation(
+                ((ISpvReflect)this).GetEntryPointInputVariableByLocation(
                     __dsl_p_module,
                     __dsl_entry_point,
                     location,
@@ -6245,7 +6251,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointInputVariableBySemantic")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointInputVariableBySemantic")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetEntryPointInputVariableBySemantic(
+    InterfaceVariable* ISpvReflect.GetEntryPointInputVariableBySemantic(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         sbyte* semantic,
@@ -6280,7 +6286,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointInputVariableBySemantic")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointInputVariableBySemantic")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetEntryPointInputVariableBySemantic(
+    Ptr<InterfaceVariable> ISpvReflect.GetEntryPointInputVariableBySemantic(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<sbyte> semantic,
@@ -6293,7 +6299,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetEntryPointInputVariableBySemantic(
+                ((ISpvReflect)this).GetEntryPointInputVariableBySemantic(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_semantic,
@@ -6318,7 +6324,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectGetEntryPointOutputVariableByLocation"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetEntryPointOutputVariableByLocation(
+    InterfaceVariable* ISpvReflect.GetEntryPointOutputVariableByLocation(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         uint location,
@@ -6354,7 +6360,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectGetEntryPointOutputVariableByLocation"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetEntryPointOutputVariableByLocation(
+    Ptr<InterfaceVariable> ISpvReflect.GetEntryPointOutputVariableByLocation(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         uint location,
@@ -6366,7 +6372,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetEntryPointOutputVariableByLocation(
+                ((ISpvReflect)this).GetEntryPointOutputVariableByLocation(
                     __dsl_p_module,
                     __dsl_entry_point,
                     location,
@@ -6394,7 +6400,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectGetEntryPointOutputVariableBySemantic"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetEntryPointOutputVariableBySemantic(
+    InterfaceVariable* ISpvReflect.GetEntryPointOutputVariableBySemantic(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         sbyte* semantic,
@@ -6435,7 +6441,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         EntryPoint = "spvReflectGetEntryPointOutputVariableBySemantic"
     )]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetEntryPointOutputVariableBySemantic(
+    Ptr<InterfaceVariable> ISpvReflect.GetEntryPointOutputVariableBySemantic(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<sbyte> semantic,
@@ -6448,7 +6454,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetEntryPointOutputVariableBySemantic(
+                ((ISpvReflect)this).GetEntryPointOutputVariableBySemantic(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_semantic,
@@ -6473,7 +6479,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointPushConstantBlock")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointPushConstantBlock")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    BlockVariable* IReflect.GetEntryPointPushConstantBlock(
+    BlockVariable* ISpvReflect.GetEntryPointPushConstantBlock(
         ReflectShaderModule* p_module,
         sbyte* entry_point,
         Result* p_result
@@ -6501,7 +6507,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetEntryPointPushConstantBlock")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetEntryPointPushConstantBlock")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<BlockVariable> IReflect.GetEntryPointPushConstantBlock(
+    Ptr<BlockVariable> ISpvReflect.GetEntryPointPushConstantBlock(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point,
         Ref<Result> p_result
@@ -6512,7 +6518,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (BlockVariable*)
-                ((IReflect)this).GetEntryPointPushConstantBlock(
+                ((ISpvReflect)this).GetEntryPointPushConstantBlock(
                     __dsl_p_module,
                     __dsl_entry_point,
                     __dsl_p_result
@@ -6532,7 +6538,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetGraphEntryPoint")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    GraphEntryPoint* IReflect.GetGraphEntryPoint(
+    GraphEntryPoint* ISpvReflect.GetGraphEntryPoint(
         ReflectShaderModule* p_module,
         sbyte* entry_point
     ) =>
@@ -6558,7 +6564,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetGraphEntryPoint")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetGraphEntryPoint")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<GraphEntryPoint> IReflect.GetGraphEntryPoint(
+    Ptr<GraphEntryPoint> ISpvReflect.GetGraphEntryPoint(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> entry_point
     )
@@ -6567,7 +6573,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (GraphEntryPoint*)
-                ((IReflect)this).GetGraphEntryPoint(__dsl_p_module, __dsl_entry_point);
+                ((ISpvReflect)this).GetGraphEntryPoint(__dsl_p_module, __dsl_entry_point);
         }
     }
 
@@ -6583,7 +6589,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectGetInputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetInputVariable")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetInputVariable(
+    InterfaceVariable* ISpvReflect.GetInputVariable(
         ReflectShaderModule* p_module,
         uint location,
         Result* p_result
@@ -6613,7 +6619,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectGetInputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetInputVariable")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetInputVariable(
+    Ptr<InterfaceVariable> ISpvReflect.GetInputVariable(
         Ref<ReflectShaderModule> p_module,
         uint location,
         Ref<Result> p_result
@@ -6623,7 +6629,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetInputVariable(__dsl_p_module, location, __dsl_p_result);
+                ((ISpvReflect)this).GetInputVariable(__dsl_p_module, location, __dsl_p_result);
         }
     }
 
@@ -6640,7 +6646,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetInputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetInputVariableByLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetInputVariableByLocation(
+    InterfaceVariable* ISpvReflect.GetInputVariableByLocation(
         ReflectShaderModule* p_module,
         uint location,
         Result* p_result
@@ -6668,7 +6674,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetInputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetInputVariableByLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetInputVariableByLocation(
+    Ptr<InterfaceVariable> ISpvReflect.GetInputVariableByLocation(
         Ref<ReflectShaderModule> p_module,
         uint location,
         Ref<Result> p_result
@@ -6678,7 +6684,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetInputVariableByLocation(
+                ((ISpvReflect)this).GetInputVariableByLocation(
                     __dsl_p_module,
                     location,
                     __dsl_p_result
@@ -6698,7 +6704,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetInputVariableBySemantic")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetInputVariableBySemantic")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetInputVariableBySemantic(
+    InterfaceVariable* ISpvReflect.GetInputVariableBySemantic(
         ReflectShaderModule* p_module,
         sbyte* semantic,
         Result* p_result
@@ -6726,7 +6732,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetInputVariableBySemantic")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetInputVariableBySemantic")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetInputVariableBySemantic(
+    Ptr<InterfaceVariable> ISpvReflect.GetInputVariableBySemantic(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> semantic,
         Ref<Result> p_result
@@ -6737,7 +6743,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetInputVariableBySemantic(
+                ((ISpvReflect)this).GetInputVariableBySemantic(
                     __dsl_p_module,
                     __dsl_semantic,
                     __dsl_p_result
@@ -6758,7 +6764,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectGetOutputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetOutputVariable")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetOutputVariable(
+    InterfaceVariable* ISpvReflect.GetOutputVariable(
         ReflectShaderModule* p_module,
         uint location,
         Result* p_result
@@ -6788,7 +6794,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectGetOutputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetOutputVariable")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetOutputVariable(
+    Ptr<InterfaceVariable> ISpvReflect.GetOutputVariable(
         Ref<ReflectShaderModule> p_module,
         uint location,
         Ref<Result> p_result
@@ -6798,7 +6804,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetOutputVariable(__dsl_p_module, location, __dsl_p_result);
+                ((ISpvReflect)this).GetOutputVariable(__dsl_p_module, location, __dsl_p_result);
         }
     }
 
@@ -6815,7 +6821,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetOutputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetOutputVariableByLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetOutputVariableByLocation(
+    InterfaceVariable* ISpvReflect.GetOutputVariableByLocation(
         ReflectShaderModule* p_module,
         uint location,
         Result* p_result
@@ -6843,7 +6849,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetOutputVariableByLocation")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetOutputVariableByLocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetOutputVariableByLocation(
+    Ptr<InterfaceVariable> ISpvReflect.GetOutputVariableByLocation(
         Ref<ReflectShaderModule> p_module,
         uint location,
         Ref<Result> p_result
@@ -6853,7 +6859,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetOutputVariableByLocation(
+                ((ISpvReflect)this).GetOutputVariableByLocation(
                     __dsl_p_module,
                     location,
                     __dsl_p_result
@@ -6873,7 +6879,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetOutputVariableBySemantic")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetOutputVariableBySemantic")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    InterfaceVariable* IReflect.GetOutputVariableBySemantic(
+    InterfaceVariable* ISpvReflect.GetOutputVariableBySemantic(
         ReflectShaderModule* p_module,
         sbyte* semantic,
         Result* p_result
@@ -6901,7 +6907,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetOutputVariableBySemantic")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetOutputVariableBySemantic")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<InterfaceVariable> IReflect.GetOutputVariableBySemantic(
+    Ptr<InterfaceVariable> ISpvReflect.GetOutputVariableBySemantic(
         Ref<ReflectShaderModule> p_module,
         Ref<sbyte> semantic,
         Ref<Result> p_result
@@ -6912,7 +6918,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (InterfaceVariable*)
-                ((IReflect)this).GetOutputVariableBySemantic(
+                ((ISpvReflect)this).GetOutputVariableBySemantic(
                     __dsl_p_module,
                     __dsl_semantic,
                     __dsl_p_result
@@ -6933,7 +6939,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectGetPushConstantBlock")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetPushConstant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    BlockVariable* IReflect.GetPushConstant(
+    BlockVariable* ISpvReflect.GetPushConstant(
         ReflectShaderModule* p_module,
         uint index,
         Result* p_result
@@ -6963,7 +6969,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectGetPushConstantBlock")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetPushConstant")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<BlockVariable> IReflect.GetPushConstant(
+    Ptr<BlockVariable> ISpvReflect.GetPushConstant(
         Ref<ReflectShaderModule> p_module,
         uint index,
         Ref<Result> p_result
@@ -6973,7 +6979,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (BlockVariable*)
-                ((IReflect)this).GetPushConstant(__dsl_p_module, index, __dsl_p_result);
+                ((ISpvReflect)this).GetPushConstant(__dsl_p_module, index, __dsl_p_result);
         }
     }
 
@@ -6990,7 +6996,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetPushConstantBlock")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetPushConstantBlock")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    BlockVariable* IReflect.GetPushConstantBlock(
+    BlockVariable* ISpvReflect.GetPushConstantBlock(
         ReflectShaderModule* p_module,
         uint index,
         Result* p_result
@@ -7018,7 +7024,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectGetPushConstantBlock")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetPushConstantBlock")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<BlockVariable> IReflect.GetPushConstantBlock(
+    Ptr<BlockVariable> ISpvReflect.GetPushConstantBlock(
         Ref<ReflectShaderModule> p_module,
         uint index,
         Ref<Result> p_result
@@ -7028,7 +7034,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         {
             return (BlockVariable*)
-                ((IReflect)this).GetPushConstantBlock(__dsl_p_module, index, __dsl_p_result);
+                ((ISpvReflect)this).GetPushConstantBlock(__dsl_p_module, index, __dsl_p_result);
         }
     }
 
@@ -7045,7 +7051,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectCreateShaderModule")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetShaderModule")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.GetShaderModule(nuint size, void* p_code, ReflectShaderModule* p_module) =>
+    Result ISpvReflect.GetShaderModule(nuint size, void* p_code, ReflectShaderModule* p_module) =>
         (
             (delegate* unmanaged<nuint, void*, ReflectShaderModule*, Result>)(
                 _slots[44] is not null and var loadedFnPtr
@@ -7068,12 +7074,12 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [Obsolete("renamed to spvReflectCreateShaderModule")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectGetShaderModule")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Result IReflect.GetShaderModule(nuint size, Ref p_code, Ref<ReflectShaderModule> p_module)
+    Result ISpvReflect.GetShaderModule(nuint size, Ref p_code, Ref<ReflectShaderModule> p_module)
     {
         fixed (ReflectShaderModule* __dsl_p_module = p_module)
         fixed (void* __dsl_p_code = p_code)
         {
-            return (Result)((IReflect)this).GetShaderModule(size, __dsl_p_code, __dsl_p_module);
+            return (Result)((ISpvReflect)this).GetShaderModule(size, __dsl_p_code, __dsl_p_module);
         }
     }
 
@@ -7090,8 +7096,8 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Ptr<sbyte> IReflect.SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang) =>
-        (sbyte*)((IReflect)this).SourceLanguageRaw(source_lang);
+    Ptr<sbyte> ISpvReflect.SourceLanguage(Silk.NET.SPIRV.SourceLanguage source_lang) =>
+        (sbyte*)((ISpvReflect)this).SourceLanguageRaw(source_lang);
 
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
@@ -7102,7 +7108,7 @@ public unsafe partial class Reflect : IReflect, IReflect.Static
     [NativeName("spvReflectSourceLanguage")]
     [NativeFunction("spirv-reflect", EntryPoint = "spvReflectSourceLanguage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    sbyte* IReflect.SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang) =>
+    sbyte* ISpvReflect.SourceLanguageRaw(Silk.NET.SPIRV.SourceLanguage source_lang) =>
         (
             (delegate* unmanaged<Silk.NET.SPIRV.SourceLanguage, sbyte*>)(
                 _slots[45] is not null and var loadedFnPtr

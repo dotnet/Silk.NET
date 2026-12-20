@@ -11,27 +11,27 @@ using Silk.NET.Core.Loader;
 
 namespace Silk.NET.SPIRV.Reflect;
 
-partial class Reflect(INativeContext nativeContext) : IDisposable
+partial class SpvReflect(INativeContext nativeContext) : IDisposable
 {
-    public partial class DllImport : IReflect.Static
+    public partial class DllImport : ISpvReflect.Static
     {
         static DllImport() => LoaderInterface.RegisterHook(Assembly.GetExecutingAssembly());
     }
 
-    public partial class ThisThread : IReflect.Static
+    public partial class ThisThread : ISpvReflect.Static
     {
-        public static ThreadLocal<IReflect> Underlying { get; } =
+        public static ThreadLocal<ISpvReflect> Underlying { get; } =
             new(static () => new StaticWrapper<DllImport>());
 
-        public static void MakeCurrent(IReflect ctx) => Underlying.Value = ctx;
+        public static void MakeCurrent(ISpvReflect ctx) => Underlying.Value = ctx;
     }
 
     private readonly unsafe void*[] _slots = new void*[46];
-    public static IReflect Instance { get; } = new StaticWrapper<DllImport>();
+    public static ISpvReflect Instance { get; } = new StaticWrapper<DllImport>();
 
-    public static IReflect Create() => Instance;
+    public static ISpvReflect Create() => Instance;
 
-    public static IReflect Create(INativeContext ctx) => new Reflect(ctx);
+    public static ISpvReflect Create(INativeContext ctx) => new SpvReflect(ctx);
 
     /// <inheritdoc/>
     public void Dispose() => nativeContext.Dispose();
