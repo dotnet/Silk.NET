@@ -22,18 +22,18 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
         /// This callback will be called once for each name processed by <see cref="IdentifyAffixes"/>.
         /// Use this to identify the name's affixes.
         /// </summary>
-        public IdentifyAffixesCallback? IdentifyAffixes { get; init; }
+        public Callback? IdentifyAffixes { get; init; }
     }
 
     /// <summary>
     /// Returns a list of attributes given the provided names and existing list of attributes.
     /// </summary>
-    public delegate void IdentifyAffixesCallback(IdentifyAffixesCallbackContext context);
+    public delegate void Callback(CallbackContext context);
 
     /// <summary>
-    /// Context provided to <see cref="IdentifyAffixesCallback"/>.
+    /// Context provided to <see cref="Callback"/>.
     /// </summary>
-    public class IdentifyAffixesCallbackContext
+    public class CallbackContext
     {
         /// <summary>
         /// The native name of the member.
@@ -69,9 +69,9 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
         internal SyntaxList<AttributeListSyntax> AttributeLists { get; set; }
 
         /// <summary>
-        /// Creates a <see cref="IdentifyAffixesCallbackContext"/>.
+        /// Creates a <see cref="CallbackContext"/>.
         /// </summary>
-        internal IdentifyAffixesCallbackContext() { }
+        internal CallbackContext() { }
 
         /// <summary>
         /// Adds a name affix to the name.
@@ -113,9 +113,9 @@ public class IdentifyAffixes(IdentifyAffixes.Configuration config) : IMod
         ctx.SourceProject = project;
     }
 
-    private class Rewriter(IdentifyAffixesCallback identifyAffixes) : CSharpSyntaxRewriter
+    private class Rewriter(Callback identifyAffixes) : CSharpSyntaxRewriter
     {
-        private readonly IdentifyAffixesCallbackContext _context = new();
+        private readonly CallbackContext _context = new();
 
         private SyntaxList<AttributeListSyntax> ProcessName(
             SyntaxToken identifier,

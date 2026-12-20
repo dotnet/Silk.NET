@@ -35,7 +35,7 @@ internal static partial class SpirvBindings
     public static partial Regex NotVendorSuffixes();
 
     public static void IdentifyVendorSuffix(
-        IdentifyAffixes.IdentifyAffixesCallbackContext context,
+        IdentifyAffixes.CallbackContext context,
         ref string name
     )
     {
