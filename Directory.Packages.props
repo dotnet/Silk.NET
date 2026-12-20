@@ -58,5 +58,8 @@
     <PackageVersion Include="Microsoft.Extensions.DependencyModel" Version="10.0.9" />
     <!-- Shadow -->
     <PackageVersion Include="AsmResolver.DotNet" Version="6.1.0" />
+    <!-- Maths -->
+    <PackageVersion Include="T4.BuildTools" Version="3.0.0" />
+    <PackageVersion Include="System.CodeDom" Version="10.0.0" />
   </ItemGroup>
 </Project>

@@ -233,6 +233,7 @@ public partial class ExtractFunctionPointers(
                     if (meth.Parent is TypeDeclarationSyntax type)
                     {
                         fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
+                            NameAffixPosition.Outer,
                             NameAffixType.Prefix,
                             NameAffixes.FunctionPointerNameFallbackParent,
                             $"{type.Identifier}.{meth.Identifier}"
@@ -249,6 +250,7 @@ public partial class ExtractFunctionPointers(
                     if (meth.Parent is TypeDeclarationSyntax type)
                     {
                         fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
+                            NameAffixPosition.Outer,
                             NameAffixType.Prefix,
                             NameAffixes.FunctionPointerNameFallbackParent,
                             $"{type.Identifier}.{meth.Identifier}"
@@ -266,6 +268,7 @@ public partial class ExtractFunctionPointers(
 
                     fallback.Name = $"{type.Identifier}_{vardec.Variables[0].Identifier}";
                     fallback.PfnAttrLists = fallback.PfnAttrLists.AddReferencedNameAffix(
+                        NameAffixPosition.Outer,
                         NameAffixType.Prefix,
                         NameAffixes.FunctionPointerNameFallbackParent,
                         $"{type.Identifier}"
@@ -380,6 +383,7 @@ public partial class ExtractFunctionPointers(
                                     _fallbackFromOuterFunctionPointer = new FallbackName(
                                         $"{currentNativeTypeName}_p{i}",
                                         default(SyntaxList<AttributeListSyntax>).AddReferencedNameAffix(
+                                            NameAffixPosition.Outer,
                                             NameAffixType.Prefix,
                                             NameAffixes.FunctionPointerNameFallbackParent,
                                             currentNativeTypeName
@@ -426,11 +430,13 @@ public partial class ExtractFunctionPointers(
                     )
                         .WithNativeName(currentNativeTypeName)
                         .AddReferencedNameAffix(
+                            NameAffixPosition.Outer,
                             NameAffixType.Prefix,
                             NameAffixes.FunctionPointerParent,
                             currentNativeTypeName
                         )
                         .AddNameAffix(
+                            NameAffixPosition.Outer,
                             NameAffixType.Suffix,
                             NameAffixes.FunctionPointerDelegateType,
                             "Delegate"

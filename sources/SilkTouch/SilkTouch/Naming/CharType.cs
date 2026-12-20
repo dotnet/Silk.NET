@@ -6,7 +6,7 @@ namespace Silk.NET.SilkTouch.Naming;
 /// <summary>
 /// Used to categorize characters into mutually exclusive categories.
 /// </summary>
-public enum CharType
+internal enum CharType
 {
     /// <summary>
     /// Characters that are capital letters.

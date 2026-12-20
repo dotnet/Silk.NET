@@ -642,10 +642,10 @@ public class IdentifySharedPrefixes(IdentifySharedPrefixes.Configuration config)
             }
 
             return memberAttributeLists.AddNameAffix(
+                NameAffixPosition.Inner,
                 NameAffixType.Prefix,
                 NameAffixes.SharedPrefix,
-                prefix,
-                true
+                prefix
             );
         }
 

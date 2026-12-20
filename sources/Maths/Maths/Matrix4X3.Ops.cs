@@ -18,8 +18,8 @@ namespace Silk.NET.Maths
         /// <summary>Constructs a <see cref="Matrix4X3{T}"/> from the given <see cref="Matrix3X2{T}"/>.</summary>
         /// <param name="value">The source <see cref="Matrix3X2{T}"/>.</param>
         public static Matrix4X3<T> CreateFromAffine<T>(Matrix3X2<T> value)
-            where T : INumber<T> => new
-            (
+            where T : INumber<T> =>
+            new(
                 new(value.M11, value.M12, T.Zero),
                 new(value.M21, value.M22, T.Zero),
                 Vector3D<T>.UnitZ,
@@ -29,8 +29,8 @@ namespace Silk.NET.Maths
         /// <summary>Constructs a <see cref="Matrix4X3{T}"/> from the given <see cref="Matrix3X3{T}"/>.</summary>
         /// <param name="value">The source <see cref="Matrix3X3{T}"/>.</param>
         public static Matrix4X3<T> CreateFromAffine<T>(Matrix3X3<T> value)
-            where T : INumber<T> => new
-            (
+            where T : INumber<T> =>
+            new(
                 new(value.M11, value.M12, value.M13),
                 new(value.M21, value.M22, value.M23),
                 Vector3D<T>.UnitZ,
@@ -43,7 +43,12 @@ namespace Silk.NET.Maths
         /// <param name="cameraUpVector">The up vector of the camera.</param>
         /// <param name="cameraForwardVector">The forward vector of the camera.</param>
         /// <returns>The created billboard matrix</returns>
-        public static Matrix4X3<T> CreateBillboardRH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> cameraUpVector, Vector3D<T> cameraForwardVector)
+        public static Matrix4X3<T> CreateBillboardRH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraUpVector,
+            Vector3D<T> cameraForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             Vector3D<T> zaxis = objectPosition - cameraPosition;
@@ -61,11 +66,7 @@ namespace Silk.NET.Maths
             Vector3D<T> xaxis = Vector3D.Normalize(Vector3D.Cross(cameraUpVector, zaxis));
             Vector3D<T> yaxis = Vector3D.Cross(zaxis, xaxis);
 
-            return new(
-                xaxis,
-                yaxis,
-                zaxis,
-                objectPosition);
+            return new(xaxis, yaxis, zaxis, objectPosition);
         }
 
         /// <summary>Creates a spherical billboard that rotates around a specified object position.</summary>
@@ -74,7 +75,12 @@ namespace Silk.NET.Maths
         /// <param name="cameraUpVector">The up vector of the camera.</param>
         /// <param name="cameraForwardVector">The forward vector of the camera.</param>
         /// <returns>The created billboard matrix</returns>
-        public static Matrix4X3<T> CreateBillboardLH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> cameraUpVector, Vector3D<T> cameraForwardVector)
+        public static Matrix4X3<T> CreateBillboardLH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraUpVector,
+            Vector3D<T> cameraForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             Vector3D<T> zaxis = cameraPosition - objectPosition;
@@ -92,11 +98,7 @@ namespace Silk.NET.Maths
             Vector3D<T> xaxis = Vector3D.Normalize(Vector3D.Cross(cameraUpVector, zaxis));
             Vector3D<T> yaxis = Vector3D.Cross(zaxis, xaxis);
 
-            return new(
-                xaxis,
-                yaxis,
-                zaxis,
-                objectPosition);
+            return new(xaxis, yaxis, zaxis, objectPosition);
         }
 
         /// <summary>Creates a cylindrical billboard that rotates around a specified axis.</summary>
@@ -106,7 +108,13 @@ namespace Silk.NET.Maths
         /// <param name="cameraForwardVector">Forward vector of the camera.</param>
         /// <param name="objectForwardVector">Forward vector of the object.</param>
         /// <returns>The created billboard matrix.</returns>
-        public static Matrix4X3<T> CreateConstrainedBillboardRH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> rotateAxis, Vector3D<T> cameraForwardVector, Vector3D<T> objectForwardVector)
+        public static Matrix4X3<T> CreateConstrainedBillboardRH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> rotateAxis,
+            Vector3D<T> cameraForwardVector,
+            Vector3D<T> objectForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             // Treat the case when object and camera positions are too close.
@@ -153,11 +161,7 @@ namespace Silk.NET.Maths
                 zaxis = Vector3D.Normalize(Vector3D.Cross(xaxis, yaxis));
             }
 
-            return new(
-                xaxis,
-                yaxis,
-                zaxis,
-                objectPosition);
+            return new(xaxis, yaxis, zaxis, objectPosition);
         }
 
         /// <summary>Creates a cylindrical billboard that rotates around a specified axis.</summary>
@@ -167,7 +171,13 @@ namespace Silk.NET.Maths
         /// <param name="cameraForwardVector">Forward vector of the camera.</param>
         /// <param name="objectForwardVector">Forward vector of the object.</param>
         /// <returns>The created billboard matrix.</returns>
-        public static Matrix4X3<T> CreateConstrainedBillboardLH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> rotateAxis, Vector3D<T> cameraForwardVector, Vector3D<T> objectForwardVector)
+        public static Matrix4X3<T> CreateConstrainedBillboardLH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> rotateAxis,
+            Vector3D<T> cameraForwardVector,
+            Vector3D<T> objectForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             // Treat the case when object and camera positions are too close.
@@ -214,11 +224,7 @@ namespace Silk.NET.Maths
                 zaxis = Vector3D.Normalize(Vector3D.Cross(xaxis, yaxis));
             }
 
-            return new(
-                xaxis,
-                yaxis,
-                zaxis,
-                objectPosition);
+            return new(xaxis, yaxis, zaxis, objectPosition);
         }
 
         /// <summary>Creates a matrix that rotates around an arbitrary vector.</summary>
@@ -253,10 +259,17 @@ namespace Silk.NET.Maths
             // M = [ xy-cosa*yx+sina*z    yy+cosa(1-yy)  yz-cosa*yz-sina*x ]
             //     [ zx-cosa*zx-sina*y zy-cosa*zy+sina*x   zz+cosa*(1-zz)  ]
             //
-            T x = axis.X, y = axis.Y, z = axis.Z;
-            T sa = T.Sin(angle), ca = T.Cos(angle);
-            T xx = x * x, yy = y * y, zz = z * z;
-            T xy = x * y, xz = x * z, yz = y * z;
+            T x = axis.X,
+                y = axis.Y,
+                z = axis.Z;
+            T sa = T.Sin(angle),
+                ca = T.Cos(angle);
+            T xx = x * x,
+                yy = y * y,
+                zz = z * z;
+            T xy = x * y,
+                xz = x * z,
+                yz = y * z;
 
             Matrix4X3<T> result = Matrix4X3<T>.Identity;
 
@@ -309,7 +322,6 @@ namespace Silk.NET.Maths
             return result;
         }
 
-
         /// <summary>Creates a rotation matrix from the specified yaw, pitch, and roll.</summary>
         /// <param name="yaw">Angle of rotation, in radians, around the Y-axis.</param>
         /// <param name="pitch">Angle of rotation, in radians, around the X-axis.</param>
@@ -327,7 +339,11 @@ namespace Silk.NET.Maths
         /// <param name="cameraTarget">The target towards which the camera is pointing.</param>
         /// <param name="cameraUpVector">The direction that is "up" from the camera's point of view.</param>
         /// <returns>The view matrix.</returns>
-        public static Matrix4X3<T> CreateLookAtRH<T>(Vector3D<T> cameraPosition, Vector3D<T> cameraTarget, Vector3D<T> cameraUpVector)
+        public static Matrix4X3<T> CreateLookAtRH<T>(
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraTarget,
+            Vector3D<T> cameraUpVector
+        )
             where T : IRootFunctions<T>
         {
             Vector3D<T> zaxis = Vector3D.Normalize(cameraPosition - cameraTarget);
@@ -360,7 +376,11 @@ namespace Silk.NET.Maths
         /// <param name="cameraForwardVector">The direction along which the camera is pointing.</param>
         /// <param name="cameraUpVector">The direction that is "up" from the camera's point of view.</param>
         /// <returns>The view matrix.</returns>
-        public static Matrix4X3<T> CreateLookToRH<T>(Vector3D<T> cameraPosition, Vector3D<T> cameraForwardVector, Vector3D<T> cameraUpVector)
+        public static Matrix4X3<T> CreateLookToRH<T>(
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraForwardVector,
+            Vector3D<T> cameraUpVector
+        )
             where T : IRootFunctions<T>
         {
             Vector3D<T> zaxis = Vector3D.Normalize(cameraForwardVector);
@@ -393,7 +413,11 @@ namespace Silk.NET.Maths
         /// <param name="cameraTarget">The target towards which the camera is pointing.</param>
         /// <param name="cameraUpVector">The direction that is "up" from the camera's point of view.</param>
         /// <returns>The view matrix.</returns>
-        public static Matrix4X3<T> CreateLookAtLH<T>(Vector3D<T> cameraPosition, Vector3D<T> cameraTarget, Vector3D<T> cameraUpVector)
+        public static Matrix4X3<T> CreateLookAtLH<T>(
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraTarget,
+            Vector3D<T> cameraUpVector
+        )
             where T : IRootFunctions<T>
         {
             Vector3D<T> zaxis = Vector3D.Normalize(cameraTarget - cameraPosition);
@@ -426,7 +450,11 @@ namespace Silk.NET.Maths
         /// <param name="cameraForwardVector">The direction along which the camera is pointing.</param>
         /// <param name="cameraUpVector">The direction that is "up" from the camera's point of view.</param>
         /// <returns>The view matrix.</returns>
-        public static Matrix4X3<T> CreateLookToLH<T>(Vector3D<T> cameraPosition, Vector3D<T> cameraForwardVector, Vector3D<T> cameraUpVector)
+        public static Matrix4X3<T> CreateLookToLH<T>(
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraForwardVector,
+            Vector3D<T> cameraUpVector
+        )
             where T : IRootFunctions<T>
         {
             Vector3D<T> zaxis = Vector3D.Normalize(cameraForwardVector);
@@ -460,7 +488,12 @@ namespace Silk.NET.Maths
         /// <param name="zNearPlane">Minimum Z-value of the view volume.</param>
         /// <param name="zFarPlane">Maximum Z-value of the view volume.</param>
         /// <returns>The orthographic projection matrix.</returns>
-        public static Matrix4X3<T> CreateOrthographicRH<T>(T width, T height, T zNearPlane, T zFarPlane)
+        public static Matrix4X3<T> CreateOrthographicRH<T>(
+            T width,
+            T height,
+            T zNearPlane,
+            T zFarPlane
+        )
             where T : INumberBase<T>
         {
             Matrix4X3<T> result = Matrix4X3<T>.Identity;
@@ -480,7 +513,12 @@ namespace Silk.NET.Maths
         /// <param name="zNearPlane">Minimum Z-value of the view volume.</param>
         /// <param name="zFarPlane">Maximum Z-value of the view volume.</param>
         /// <returns>The orthographic projection matrix.</returns>
-        public static Matrix4X3<T> CreateOrthographicLH<T>(T width, T height, T zNearPlane, T zFarPlane)
+        public static Matrix4X3<T> CreateOrthographicLH<T>(
+            T width,
+            T height,
+            T zNearPlane,
+            T zFarPlane
+        )
             where T : INumberBase<T>
         {
             Matrix4X3<T> result = Matrix4X3<T>.Identity;
@@ -502,7 +540,14 @@ namespace Silk.NET.Maths
         /// <param name="zNearPlane">Minimum Z-value of the view volume.</param>
         /// <param name="zFarPlane">Maximum Z-value of the view volume.</param>
         /// <returns>The orthographic projection matrix.</returns>
-        public static Matrix4X3<T> CreateOrthographicOffCenterRH<T>(T left, T right, T bottom, T top, T zNearPlane, T zFarPlane)
+        public static Matrix4X3<T> CreateOrthographicOffCenterRH<T>(
+            T left,
+            T right,
+            T bottom,
+            T top,
+            T zNearPlane,
+            T zFarPlane
+        )
             where T : INumberBase<T>
         {
             Matrix4X3<T> result = Matrix4X3<T>.Identity;
@@ -532,7 +577,14 @@ namespace Silk.NET.Maths
         /// <param name="zNearPlane">Minimum Z-value of the view volume.</param>
         /// <param name="zFarPlane">Maximum Z-value of the view volume.</param>
         /// <returns>The orthographic projection matrix.</returns>
-        public static Matrix4X3<T> CreateOrthographicOffCenterLH<T>(T left, T right, T bottom, T top, T zNearPlane, T zFarPlane)
+        public static Matrix4X3<T> CreateOrthographicOffCenterLH<T>(
+            T left,
+            T right,
+            T bottom,
+            T top,
+            T zNearPlane,
+            T zFarPlane
+        )
             where T : INumberBase<T>
         {
             Matrix4X3<T> result = Matrix4X3<T>.Identity;
@@ -560,7 +612,12 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X3<T> CreatePerspectiveRH<T>(T width, T height, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X3<T> CreatePerspectiveRH<T>(
+            T width,
+            T height,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>
         {
             if (!(nearPlaneDistance > T.Zero))
@@ -595,7 +652,12 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X3<T> CreatePerspectiveLH<T>(T width, T height, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X3<T> CreatePerspectiveLH<T>(
+            T width,
+            T height,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>
         {
             if (!(nearPlaneDistance > T.Zero))
@@ -630,7 +692,12 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X3<T> CreatePerspectiveFieldOfViewRH<T>(T fieldOfView, T aspectRatio, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X3<T> CreatePerspectiveFieldOfViewRH<T>(
+            T fieldOfView,
+            T aspectRatio,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>, ITrigonometricFunctions<T>
         {
             if (!(fieldOfView > T.Zero) || (fieldOfView >= T.Pi))
@@ -654,7 +721,9 @@ namespace Silk.NET.Maths
             result.M21 = result.M23 = T.Zero;
 
             result.M31 = result.M32 = T.Zero;
-            T negFarRange = T.IsPositiveInfinity(farPlaneDistance) ? -T.One : farPlaneDistance / (nearPlaneDistance - farPlaneDistance);
+            T negFarRange = T.IsPositiveInfinity(farPlaneDistance)
+                ? -T.One
+                : farPlaneDistance / (nearPlaneDistance - farPlaneDistance);
             result.M33 = negFarRange;
 
             result.M41 = result.M42 = T.Zero;
@@ -669,7 +738,12 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X3<T> CreatePerspectiveFieldOfViewLH<T>(T fieldOfView, T aspectRatio, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X3<T> CreatePerspectiveFieldOfViewLH<T>(
+            T fieldOfView,
+            T aspectRatio,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>, ITrigonometricFunctions<T>
         {
             if (!(fieldOfView > T.Zero) || (fieldOfView >= T.Pi))
@@ -693,7 +767,9 @@ namespace Silk.NET.Maths
             result.M21 = result.M23 = T.Zero;
 
             result.M31 = result.M32 = T.Zero;
-            T negFarRange = T.IsPositiveInfinity(farPlaneDistance) ? T.One : farPlaneDistance / (farPlaneDistance - nearPlaneDistance);
+            T negFarRange = T.IsPositiveInfinity(farPlaneDistance)
+                ? T.One
+                : farPlaneDistance / (farPlaneDistance - nearPlaneDistance);
             result.M33 = negFarRange;
 
             result.M41 = result.M42 = T.Zero;
@@ -710,7 +786,14 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to of the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X3<T> CreatePerspectiveOffCenterRH<T>(T left, T right, T bottom, T top, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X3<T> CreatePerspectiveOffCenterRH<T>(
+            T left,
+            T right,
+            T bottom,
+            T top,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>
         {
             if (!(nearPlaneDistance > T.Zero))
@@ -729,7 +812,9 @@ namespace Silk.NET.Maths
 
             result.M31 = (left + right) / (right - left);
             result.M32 = (top + bottom) / (top - bottom);
-            T negFarRange = T.IsPositiveInfinity(farPlaneDistance) ? -T.One : farPlaneDistance / (nearPlaneDistance - farPlaneDistance);
+            T negFarRange = T.IsPositiveInfinity(farPlaneDistance)
+                ? -T.One
+                : farPlaneDistance / (nearPlaneDistance - farPlaneDistance);
             result.M33 = negFarRange;
 
             result.M43 = nearPlaneDistance * negFarRange;
@@ -746,7 +831,14 @@ namespace Silk.NET.Maths
         /// <param name="nearPlaneDistance">Distance to the near view plane.</param>
         /// <param name="farPlaneDistance">Distance to of the far view plane.</param>
         /// <returns>The perspective projection matrix.</returns>
-        public static Matrix4X3<T> CreatePerspectiveOffCenterLH<T>(T left, T right, T bottom, T top, T nearPlaneDistance, T farPlaneDistance)
+        public static Matrix4X3<T> CreatePerspectiveOffCenterLH<T>(
+            T left,
+            T right,
+            T bottom,
+            T top,
+            T nearPlaneDistance,
+            T farPlaneDistance
+        )
             where T : INumber<T>
         {
             if (!(nearPlaneDistance > T.Zero))
@@ -765,7 +857,9 @@ namespace Silk.NET.Maths
 
             result.M31 = (left + right) / (right - left);
             result.M32 = (top + bottom) / (top - bottom);
-            T negFarRange = T.IsPositiveInfinity(farPlaneDistance) ? T.One : farPlaneDistance / (farPlaneDistance - nearPlaneDistance);
+            T negFarRange = T.IsPositiveInfinity(farPlaneDistance)
+                ? T.One
+                : farPlaneDistance / (farPlaneDistance - nearPlaneDistance);
             result.M33 = negFarRange;
 
             result.M43 = -nearPlaneDistance * negFarRange;
@@ -990,7 +1084,12 @@ namespace Silk.NET.Maths
         /// <param name="zScale">Value to scale by on the Z-axis.</param>
         /// <param name="centerPoint">The center point.</param>
         /// <returns>The scaling matrix.</returns>
-        public static Matrix4X3<T> CreateScale<T>(T xScale, T yScale, T zScale, Vector3D<T> centerPoint)
+        public static Matrix4X3<T> CreateScale<T>(
+            T xScale,
+            T yScale,
+            T zScale,
+            Vector3D<T> centerPoint
+        )
             where T : INumberBase<T>
         {
             Matrix4X3<T> result = Matrix4X3<T>.Identity;
@@ -1115,7 +1214,11 @@ namespace Silk.NET.Maths
         /// <param name="forward">Forward direction of the object.</param>
         /// <param name="up">Upward direction of the object; usually [0, 1, 0].</param>
         /// <returns>The world matrix.</returns>
-        public static Matrix4X3<T> CreateWorld<T>(Vector3D<T> position, Vector3D<T> forward, Vector3D<T> up)
+        public static Matrix4X3<T> CreateWorld<T>(
+            Vector3D<T> position,
+            Vector3D<T> forward,
+            Vector3D<T> up
+        )
             where T : IRootFunctions<T>
         {
             Vector3D<T> zaxis = Vector3D.Normalize(-forward);
@@ -1159,7 +1262,14 @@ namespace Silk.NET.Maths
         /// | x + width / 2 | y + height / 2 |       minDepth      |
         /// </remarks>        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static Matrix4X3<T> CreateViewportRH<T>(T x, T y, T width, T height, T minDepth, T maxDepth)
+        public static Matrix4X3<T> CreateViewportRH<T>(
+            T x,
+            T y,
+            T width,
+            T height,
+            T minDepth,
+            T maxDepth
+        )
             where T : INumberBase<T>
         {
             // From: https://github.com/dotnet/dotnet/blob/main/src/runtime/src/libraries/System.Private.CoreLib/src/System/Numerics/Matrix4x4.Impl.cs
@@ -1188,7 +1298,14 @@ namespace Silk.NET.Maths
         /// | x + width / 2 | y + height / 2 |       minDepth      |
         /// </remarks>        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static Matrix4X3<T> CreateViewportLH<T>(T x, T y, T width, T height, T minDepth, T maxDepth)
+        public static Matrix4X3<T> CreateViewportLH<T>(
+            T x,
+            T y,
+            T width,
+            T height,
+            T minDepth,
+            T maxDepth
+        )
             where T : INumberBase<T>
         {
             // From: https://github.com/dotnet/dotnet/blob/main/src/runtime/src/libraries/System.Private.CoreLib/src/System/Numerics/Matrix4x4.Impl.cs
@@ -1208,32 +1325,48 @@ namespace Silk.NET.Maths
         /// <param name="rotation">The rotation component of the transformation matrix.</param>
         /// <param name="translation">The translation component of the transformation matrix</param>
         /// <returns><c>true</c> if the source matrix was successfully decomposed; <c>false</c> otherwise.</returns>
-        public static bool Decompose<T>(Matrix4X3<T> matrix, out Vector3D<T> scale, out Quaternion<T> rotation, out Vector3D<T> translation)
+        public static bool Decompose<T>(
+            Matrix4X3<T> matrix,
+            out Vector3D<T> scale,
+            out Quaternion<T> rotation,
+            out Vector3D<T> translation
+        )
             where T : INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
         {
             bool result = true;
             scale = default;
 
-            Vector3D<T>[] vectorBasis = new Vector3D<T>[3];
             Matrix3X3<T> canonicalBasis = Matrix3X3<T>.Identity;
             Matrix4X4<T> matTemp;
 
-            translation = new Vector3D<T>(
-                matrix.M41,
-                matrix.M42,
-                matrix.M43);
+            translation = new Vector3D<T>(matrix.M41, matrix.M42, matrix.M43);
 
             matTemp = new Matrix4X4<T>(
-                matrix.M11, matrix.M12, matrix.M13, T.Zero,
-                matrix.M21, matrix.M22, matrix.M23, T.Zero,
-                matrix.M31, matrix.M32, matrix.M33, T.Zero,
-                T.Zero, T.Zero, T.Zero, T.One);
+                matrix.M11,
+                matrix.M12,
+                matrix.M13,
+                T.Zero,
+                matrix.M21,
+                matrix.M22,
+                matrix.M23,
+                T.Zero,
+                matrix.M31,
+                matrix.M32,
+                matrix.M33,
+                T.Zero,
+                T.Zero,
+                T.Zero,
+                T.Zero,
+                T.One
+            );
 
             T x = scale.X = matTemp.Row1.Length;
             T y = scale.Y = matTemp.Row2.Length;
             T z = scale.Z = matTemp.Row3.Length;
 
-            int a, b, c;
+            int a,
+                b,
+                c;
             if (!(x >= y))
             {
                 if (!(y >= z))
@@ -1298,7 +1431,9 @@ namespace Silk.NET.Maths
             if (!(scale[b] >= eps))
             {
                 int cc;
-                T absX, absY, absZ;
+                T absX,
+                    absY,
+                    absZ;
 
                 absX = T.Abs(matTemp[a].X);
                 absY = T.Abs(matTemp[a].Y);
@@ -1432,8 +1567,8 @@ namespace Silk.NET.Maths
                 value.M11 * q1 + value.M12 * q2 + value.M13 * q3,
                 value.M21 * q1 + value.M22 * q2 + value.M23 * q3,
                 value.M31 * q1 + value.M32 * q2 + value.M33 * q3,
-                value.M41 * q1 + value.M42 * q2 + value.M43 * q3);
+                value.M41 * q1 + value.M42 * q2 + value.M43 * q3
+            );
         }
-
     }
 }

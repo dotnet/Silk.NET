@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
-    <TargetFrameworks>net8.0</TargetFrameworks>
-    <TargetFrameworks Condition="'$(SilkAndroidDisabled)' != 'true'">$(TargetFrameworks);net8.0-android</TargetFrameworks>
+    <TargetFrameworks>net10.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(SilkAndroidDisabled)' != 'true'"
+      >$(TargetFrameworks);net10.0-android</TargetFrameworks>
     <SilkDescription>Native binaries for OpenAL Soft.</SilkDescription>
     <SilkNativePackage>true</SilkNativePackage>
     <SilkNativeHasAndroidJars>true</SilkNativeHasAndroidJars>
@@ -10,5 +10,4 @@
     <EnableDefaultAndroidItems>false</EnableDefaultAndroidItems>
     <PackageLicenseExpression>LGPL-2.0-or-later</PackageLicenseExpression>
   </PropertyGroup>
-
 </Project>

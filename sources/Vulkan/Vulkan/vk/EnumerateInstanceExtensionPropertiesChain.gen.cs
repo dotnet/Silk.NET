@@ -23,4 +23,15 @@ public unsafe partial struct EnumerateInstanceExtensionPropertiesChain
     [NativeName("pNextLink")]
     [SupportedApiProfile("vulkan")]
     public EnumerateInstanceExtensionPropertiesChain* PNextLink;
+
+    [NativeName("CallDown")]
+    [SupportedApiProfile("vulkan")]
+    public readonly Result CallDown(
+        sbyte* pLayerName,
+        uint* pPropertyCount,
+        ExtensionProperties* pProperties
+    )
+    {
+        return PfnNextLayer.Handle(PNextLink, pLayerName, pPropertyCount, pProperties);
+    }
 }

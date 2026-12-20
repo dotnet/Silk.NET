@@ -40,7 +40,12 @@ namespace Silk.NET.Maths
         /// <param name="cameraUpVector">The up vector of the camera.</param>
         /// <param name="cameraForwardVector">The forward vector of the camera.</param>
         /// <returns>The created billboard matrix</returns>
-        public static Matrix3X3<T> CreateBillboardRH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> cameraUpVector, Vector3D<T> cameraForwardVector)
+        public static Matrix3X3<T> CreateBillboardRH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraUpVector,
+            Vector3D<T> cameraForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             Vector3D<T> zaxis = objectPosition - cameraPosition;
@@ -67,7 +72,12 @@ namespace Silk.NET.Maths
         /// <param name="cameraUpVector">The up vector of the camera.</param>
         /// <param name="cameraForwardVector">The forward vector of the camera.</param>
         /// <returns>The created billboard matrix</returns>
-        public static Matrix3X3<T> CreateBillboardLH<T>(Vector3D<T> objectPosition, Vector3D<T> cameraPosition, Vector3D<T> cameraUpVector, Vector3D<T> cameraForwardVector)
+        public static Matrix3X3<T> CreateBillboardLH<T>(
+            Vector3D<T> objectPosition,
+            Vector3D<T> cameraPosition,
+            Vector3D<T> cameraUpVector,
+            Vector3D<T> cameraForwardVector
+        )
             where T : INumber<T>, IRootFunctions<T>
         {
             Vector3D<T> zaxis = cameraPosition - objectPosition;
@@ -120,10 +130,17 @@ namespace Silk.NET.Maths
             // M = [ xy-cosa*yx+sina*z    yy+cosa(1-yy)  yz-cosa*yz-sina*x ]
             //     [ zx-cosa*zx-sina*y zy-cosa*zy+sina*x   zz+cosa*(1-zz)  ]
             //
-            T x = axis.X, y = axis.Y, z = axis.Z;
-            T sa = T.Sin(angle), ca = T.Cos(angle);
-            T xx = x * x, yy = y * y, zz = z * z;
-            T xy = x * y, xz = x * z, yz = y * z;
+            T x = axis.X,
+                y = axis.Y,
+                z = axis.Z;
+            T sa = T.Sin(angle),
+                ca = T.Cos(angle);
+            T xx = x * x,
+                yy = y * y,
+                zz = z * z;
+            T xy = x * y,
+                xz = x * z,
+                yz = y * z;
 
             Matrix3X3<T> result = Matrix3X3<T>.Identity;
 
@@ -175,7 +192,6 @@ namespace Silk.NET.Maths
 
             return result;
         }
-
 
         /// <summary>Creates a rotation matrix from the specified yaw, pitch, and roll.</summary>
         /// <param name="yaw">Angle of rotation, in radians, around the Y-axis.</param>
@@ -308,13 +324,16 @@ namespace Silk.NET.Maths
         /// <param name="scale">The scaling component of the transformation matrix.</param>
         /// <param name="rotation">The rotation component of the transformation matrix.</param>
         /// <returns><c>true</c> if the source matrix was successfully decomposed; <c>false</c> otherwise.</returns>
-        public static bool Decompose<T>(Matrix3X3<T> matrix, out Vector3D<T> scale, out Quaternion<T> rotation)
+        public static bool Decompose<T>(
+            Matrix3X3<T> matrix,
+            out Vector3D<T> scale,
+            out Quaternion<T> rotation
+        )
             where T : INumber<T>, IRootFunctions<T>, ITrigonometricFunctions<T>
         {
             bool result = true;
             scale = default;
 
-            Vector3D<T>[] vectorBasis = new Vector3D<T>[3];
             Matrix3X3<T> canonicalBasis = Matrix3X3<T>.Identity;
             Matrix3X3<T> matTemp;
 
@@ -324,7 +343,9 @@ namespace Silk.NET.Maths
             T y = scale.Y = matTemp.Row2.Length;
             T z = scale.Z = matTemp.Row3.Length;
 
-            int a, b, c;
+            int a,
+                b,
+                c;
             if (!(x >= y))
             {
                 if (!(y >= z))
@@ -389,7 +410,9 @@ namespace Silk.NET.Maths
             if (!(scale[b] >= eps))
             {
                 int cc;
-                T absX, absY, absZ;
+                T absX,
+                    absY,
+                    absZ;
 
                 absX = T.Abs(matTemp[a].X);
                 absY = T.Abs(matTemp[a].Y);
@@ -519,7 +542,11 @@ namespace Silk.NET.Maths
             var q2 = new Vector3D<T>(q21, q22, q23);
             var q3 = new Vector3D<T>(q31, q32, q33);
 
-            return new((value.M11 * q1) + (value.M12 * q2) + (value.M13 * q3), (value.M21 * q1) + (value.M22 * q2) + (value.M23 * q3), (value.M31 * q1) + (value.M32 * q2) + (value.M33 * q3));
+            return new(
+                (value.M11 * q1) + (value.M12 * q2) + (value.M13 * q3),
+                (value.M21 * q1) + (value.M22 * q2) + (value.M23 * q3),
+                (value.M31 * q1) + (value.M32 * q2) + (value.M33 * q3)
+            );
         }
 
         /// <summary>Transposes the rows and columns of a matrix.</summary>
@@ -540,9 +567,15 @@ namespace Silk.NET.Maths
         public static bool Invert<T>(Matrix3X3<T> matrix, out Matrix3X3<T> result)
             where T : IFloatingPointIeee754<T>
         {
-            T a = matrix.M11, b = matrix.M12, c = matrix.M13;
-            T d = matrix.M21, e = matrix.M22, f = matrix.M23;
-            T g = matrix.M31, h = matrix.M32, i = matrix.M33;
+            T a = matrix.M11,
+                b = matrix.M12,
+                c = matrix.M13;
+            T d = matrix.M21,
+                e = matrix.M22,
+                f = matrix.M23;
+            T g = matrix.M31,
+                h = matrix.M32,
+                i = matrix.M33;
 
             T a11 = (e * i) - (f * h);
             T a12 = (d * i) - (f * g);

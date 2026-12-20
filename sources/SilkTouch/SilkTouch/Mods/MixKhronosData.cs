@@ -2031,10 +2031,10 @@ public partial class MixKhronosData(
                     trimmedName = trimmedName[..^handleSuffix.Length];
                     attributeLists = attributeLists
                         .AddNameAffix(
+                            NameAffixPosition.Inner,
                             NameAffixType.Suffix,
                             NameAffixes.KhronosHandleType,
-                            handleSuffix,
-                            true
+                            handleSuffix
                         )
                         .WithNativeName(trimmedName);
                 }
@@ -2052,6 +2052,7 @@ public partial class MixKhronosData(
                     {
                         var identifiedSuffix = trimmedName[^vendor.Length..];
                         attributeLists = attributeLists.AddNameAffix(
+                            NameAffixPosition.Inner,
                             NameAffixType.Suffix,
                             NameAffixes.KhronosVendor,
                             identifiedSuffix
@@ -2078,10 +2079,10 @@ public partial class MixKhronosData(
                     {
                         var identifiedSuffix = trimmedName[^suffix.Length..];
                         attributeLists = attributeLists.AddNameAffix(
+                            NameAffixPosition.Inner,
                             NameAffixType.Suffix,
                             NameAffixes.KhronosNonVendor,
-                            identifiedSuffix,
-                            true
+                            identifiedSuffix
                         );
                         trimmedName = trimmedName[..^identifiedSuffix.Length];
 
@@ -2098,10 +2099,10 @@ public partial class MixKhronosData(
                 {
                     var identifiedSuffix = trimmedName[match.Index..];
                     attributeLists = attributeLists.AddNameAffix(
+                        NameAffixPosition.Inner,
                         NameAffixType.Suffix,
                         NameAffixes.KhronosFunctionDataType,
-                        identifiedSuffix,
-                        true
+                        identifiedSuffix
                     );
                     trimmedName = trimmedName[..^identifiedSuffix.Length];
                 }
@@ -2158,6 +2159,7 @@ public partial class MixKhronosData(
             {
                 node = node.WithAttributeLists(
                     node.AttributeLists.AddNameAffix(
+                        NameAffixPosition.Inner,
                         NameAffixType.Prefix,
                         NameAffixes.KhronosNamespaceEnum,
                         groupInfo.Namespace
@@ -2210,10 +2212,10 @@ public partial class MixKhronosData(
                 // Mark the type vendor suffix as identified
                 node = node.WithAttributeLists(
                     node.AttributeLists.AddNameAffix(
+                        NameAffixPosition.Inner,
                         NameAffixType.Suffix,
                         vendorAffixType,
-                        managedTypeName[^typeVendor.Length..],
-                        true
+                        managedTypeName[^typeVendor.Length..]
                     )
                 );
             }
@@ -2260,10 +2262,10 @@ public partial class MixKhronosData(
                             // Identify for trimming
                             return member.WithAttributeLists(
                                 member.AttributeLists.AddNameAffix(
+                                    NameAffixPosition.Inner,
                                     NameAffixType.Suffix,
                                     NameAffixes.KhronosImpliedVendor,
-                                    member.Identifier.Text[^typeVendor.Length..],
-                                    true
+                                    member.Identifier.Text[^typeVendor.Length..]
                                 )
                             );
                         }

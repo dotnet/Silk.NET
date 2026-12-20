@@ -78,6 +78,55 @@
           "tvos": { "runner": "macos-latest" },
           "tvossimulator": { "runner": "macos-latest" }
         }
+      },
+      "SPIRV-Cross": {
+        "path": "sources/SPIRV/Cross.Native",
+        "submodules": [
+          "eng/submodules/spirv-cross"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "osx": { "runner": "macos-latest" }
+        }
+      },
+      "SPIRV-Reflect": {
+        "path": "sources/SPIRV/Reflect.Native",
+        "submodules": [
+          "eng/submodules/spirv-reflect"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "osx": { "runner": "macos-latest" }
+        }
+      },
+      "SPIRV-Tools": {
+        "path": "sources/SPIRV/Tools.Native",
+        "submodules": [
+          "eng/submodules/spirv-tools",
+          "eng/submodules/spirv-headers"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "osx": { "runner": "macos-latest" }
+        }
       }
     }
   },
@@ -181,6 +230,62 @@
         "dependencies": [
           "sources/SilkTouch/Jobs/Jobs.SDL.cs",
           "eng/silktouch/sdl/**"
+        ]
+      },
+      "SPIRV-Cross": {
+        "submodules": [
+          "eng/submodules/spirv-cross"
+        ],
+        "caches": {
+          "windows-latest": [
+            "spirv-cross-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.SPIRV.Cross.cs",
+          "eng/silktouch/spirv-cross/**"
+        ]
+      },
+      "SPIRV-Headers": {
+        "submodules": [
+          "eng/submodules/spirv-headers"
+        ],
+        "caches": {
+          "windows-latest": [
+            "spirv-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.SPIRV.cs",
+          "eng/silktouch/spirv/**"
+        ]
+      },
+      "SPIRV-Reflect": {
+        "submodules": [
+          "eng/submodules/spirv-reflect"
+        ],
+        "caches": {
+          "windows-latest": [
+            "spirv-reflect-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.SPIRV.Reflect.cs",
+          "eng/silktouch/spirv-reflect/**"
+        ]
+      },
+      "SPIRV-Tools": {
+        "submodules": [
+          "eng/submodules/spirv-tools"
+        ],
+        "caches": {
+          "windows-latest": [
+            "spirv-tools-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.SPIRV.Tools.cs",
+          "eng/silktouch/spirv-tools/**"
         ]
       },
       "Vulkan": {

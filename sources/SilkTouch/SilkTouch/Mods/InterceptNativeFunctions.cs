@@ -123,6 +123,7 @@ public class InterceptNativeFunctions(InterceptNativeFunctions.Configuration con
 
             return node.WithAttributeLists(
                 node.AttributeLists.AddNameAffix(
+                    NameAffixPosition.Outer,
                     NameAffixType.Suffix,
                     NameAffixes.InterceptedFunction,
                     "Internal"

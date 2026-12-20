@@ -181,6 +181,7 @@ public class FunctionTransformer(
 
                     newFun = newFun.WithAttributeLists(
                         newFun.AttributeLists.AddNameAffix(
+                            NameAffixPosition.Outer,
                             NameAffixType.Suffix,
                             NameAffixes.RawFunction,
                             "Raw"
