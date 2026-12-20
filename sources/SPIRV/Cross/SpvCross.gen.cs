@@ -10,27 +10,27 @@ using Silk.NET.Core.Loader;
 
 namespace Silk.NET.SPIRV.Cross;
 
-partial class Cross(INativeContext nativeContext) : IDisposable
+partial class SpvCross(INativeContext nativeContext) : IDisposable
 {
-    public partial class DllImport : ICross.Static
+    public partial class DllImport : ISpvCross.Static
     {
         static DllImport() => LoaderInterface.RegisterHook(Assembly.GetExecutingAssembly());
     }
 
-    public partial class ThisThread : ICross.Static
+    public partial class ThisThread : ISpvCross.Static
     {
-        public static ThreadLocal<ICross> Underlying { get; } =
+        public static ThreadLocal<ISpvCross> Underlying { get; } =
             new(static () => new StaticWrapper<DllImport>());
 
-        public static void MakeCurrent(ICross ctx) => Underlying.Value = ctx;
+        public static void MakeCurrent(ISpvCross ctx) => Underlying.Value = ctx;
     }
 
     private readonly unsafe void*[] _slots = new void*[169];
-    public static ICross Instance { get; } = new StaticWrapper<DllImport>();
+    public static ISpvCross Instance { get; } = new StaticWrapper<DllImport>();
 
-    public static ICross Create() => Instance;
+    public static ISpvCross Create() => Instance;
 
-    public static ICross Create(INativeContext ctx) => new Cross(ctx);
+    public static ISpvCross Create(INativeContext ctx) => new SpvCross(ctx);
 
     /// <inheritdoc/>
     public void Dispose() => nativeContext.Dispose();

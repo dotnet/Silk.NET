@@ -10,7 +10,7 @@ using Silk.NET.Core.Loader;
 
 namespace Silk.NET.SPIRV.Cross;
 
-public unsafe partial interface ICross
+public unsafe partial interface ISpvCross
 {
     public partial interface Static
     {
