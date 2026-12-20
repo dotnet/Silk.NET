@@ -3,6 +3,9 @@
 --language
 c
 
+--config
+exclude-funcs-with-body
+
 --define-macro
 TODO_DEFINE_MACROS=HERE
 

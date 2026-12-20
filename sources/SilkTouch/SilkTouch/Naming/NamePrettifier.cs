@@ -17,7 +17,7 @@ namespace Silk.NET.SilkTouch.Naming;
 /// <para/>
 /// For example, using 2 would mean that UI remains UI, but XML is output as Xml.
 /// </param>
-public class NamePrettifier(int longAcronymThreshold)
+internal class NamePrettifier(int longAcronymThreshold)
 {
     /// <summary>
     /// Prettifies the given C# identifier.

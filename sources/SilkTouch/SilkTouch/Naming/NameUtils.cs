@@ -14,7 +14,7 @@ namespace Silk.NET.SilkTouch.Naming;
 /// Contains utilities used throughout the naming namespace.
 /// </summary>
 [SuppressMessage("ReSharper", "LoopCanBeConvertedToQuery")]
-public static class NameUtils
+internal static class NameUtils
 {
     /// <summary>
     /// All capital letters.

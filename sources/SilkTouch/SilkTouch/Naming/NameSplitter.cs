@@ -8,7 +8,7 @@ namespace Silk.NET.SilkTouch.Naming;
 /// <summary>
 /// Contains utilities for splitting names into separate words/fragments.
 /// </summary>
-public static class NameSplitter
+internal static class NameSplitter
 {
     /// <summary>
     /// Splits the given C# identifier into separate words and rejoins them using an underscore as a separator.
