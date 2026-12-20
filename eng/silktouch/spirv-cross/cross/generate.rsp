@@ -5,7 +5,7 @@
 spirv-cross.h
 
 --methodClassName
-Cross
+SpvCross
 
 --namespace
 Silk.NET.SPIRV.Cross

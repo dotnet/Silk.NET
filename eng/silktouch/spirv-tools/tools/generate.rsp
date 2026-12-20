@@ -5,7 +5,7 @@
 spirv-tools.h
 
 --methodClassName
-Tools
+SpvTools
 
 --namespace
 Silk.NET.SPIRV.Tools

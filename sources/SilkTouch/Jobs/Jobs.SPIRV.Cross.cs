@@ -92,6 +92,10 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
+                            NameOverrides = new Dictionary<string, string>()
+                            {
+                                ["SpvCross"] = "SpvCross",
+                            },
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },

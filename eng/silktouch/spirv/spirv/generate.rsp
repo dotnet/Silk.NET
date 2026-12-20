@@ -5,7 +5,7 @@
 spirv.h
 
 --methodClassName
-Spirv
+Spv
 
 --namespace
 Silk.NET.SPIRV

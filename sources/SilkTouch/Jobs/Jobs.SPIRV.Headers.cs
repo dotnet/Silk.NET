@@ -122,10 +122,7 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
-                            NameOverrides = new Dictionary<string, string>()
-                            {
-                                ["Spirv"] = "Spirv",
-                            },
+                            NameOverrides = new Dictionary<string, string>() { ["Spv"] = "Spv" },
                             Affixes = new()
                             {
                                 [NameAffixes.KhronosVendor] = new() { Order = -1 },

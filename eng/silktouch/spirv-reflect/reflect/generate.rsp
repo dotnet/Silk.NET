@@ -5,7 +5,7 @@
 spirv-reflect.h
 
 --methodClassName
-Reflect
+SpvReflect
 
 --namespace
 Silk.NET.SPIRV.Reflect
