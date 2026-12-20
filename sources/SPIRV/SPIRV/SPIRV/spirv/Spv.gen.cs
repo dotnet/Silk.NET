@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.SPIRV;
 
-public static partial class Spirv
+public static partial class Spv
 {
     [NativeName("SpvMagicNumber")]
     public const uint MagicNumber = 0x07230203;
