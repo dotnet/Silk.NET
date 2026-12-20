@@ -10,7 +10,7 @@ using Silk.NET.Core.Loader;
 
 namespace Silk.NET.SPIRV.Tools;
 
-public unsafe partial interface ITools
+public unsafe partial interface ISpvTools
 {
     public partial interface Static
     {

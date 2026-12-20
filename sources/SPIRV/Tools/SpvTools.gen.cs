@@ -10,27 +10,27 @@ using Silk.NET.Core.Loader;
 
 namespace Silk.NET.SPIRV.Tools;
 
-partial class Tools(INativeContext nativeContext) : IDisposable
+partial class SpvTools(INativeContext nativeContext) : IDisposable
 {
-    public partial class DllImport : ITools.Static
+    public partial class DllImport : ISpvTools.Static
     {
         static DllImport() => LoaderInterface.RegisterHook(Assembly.GetExecutingAssembly());
     }
 
-    public partial class ThisThread : ITools.Static
+    public partial class ThisThread : ISpvTools.Static
     {
-        public static ThreadLocal<ITools> Underlying { get; } =
+        public static ThreadLocal<ISpvTools> Underlying { get; } =
             new(static () => new StaticWrapper<DllImport>());
 
-        public static void MakeCurrent(ITools ctx) => Underlying.Value = ctx;
+        public static void MakeCurrent(ISpvTools ctx) => Underlying.Value = ctx;
     }
 
     private readonly unsafe void*[] _slots = new void*[71];
-    public static ITools Instance { get; } = new StaticWrapper<DllImport>();
+    public static ISpvTools Instance { get; } = new StaticWrapper<DllImport>();
 
-    public static ITools Create() => Instance;
+    public static ISpvTools Create() => Instance;
 
-    public static ITools Create(INativeContext ctx) => new Tools(ctx);
+    public static ISpvTools Create(INativeContext ctx) => new SpvTools(ctx);
 
     /// <inheritdoc/>
     public void Dispose() => nativeContext.Dispose();
