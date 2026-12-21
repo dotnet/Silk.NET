@@ -20,9 +20,4 @@
     <PackageReference Include="YamlDotNet" Version="18.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Include="..\..\tests\Input\Input\Silk.NET.Input.UnitTests.csproj">
-      <Link>Directory.Build\tests\Input\Input\Silk.NET.Input.UnitTests.csproj</Link>
-    </Content>
-  </ItemGroup>
 </Project>
