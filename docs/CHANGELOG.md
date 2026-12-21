@@ -21,6 +21,12 @@ Silk.NET 3.0 Preview 1
 - Added SPIRV Reflect bindings using the 3.0 bindings style.
 - Added SPIRV Tools bindings using the 3.0 bindings style.
 - Added Vulkan bindings using the 3.0 bindings style.
+- Added Assimp native binaries.
+- Added OpenAL-Soft native binaries.
+- Added SDL3 native binaries.
+- Added SPIRV Cross native binaries.
+- Added SPIRV Reflect native binaries.
+- Added SPIRV Tools native binaries.
 - Improved the bindings style to be more accessible, IDE-friendly, and AOT-friendly. Learn more at **TODO ADD A LINK TO DOCUMENTATION HERE**.
 - Improved Silk.NET.Maths by using .NET 7+ Generic Maths
 - Removed SDL2 bindings.
