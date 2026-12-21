@@ -149,6 +149,10 @@ internal partial class SdlInputBackend
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ContainsDevice(nint uniqueId) => _deviceRegistry.ContainsDevice(uniqueId);
 
+    /// <summary>
+    /// Refreshes the SDL IDs of all devices in the registry with gamepad-like identifiers
+    /// </summary>
+    /// <param name="devices"></param>
     private static void RefreshDeviceIds(IReadOnlyList<SdlDevice> devices)
     {
         for (var i = 0; i < devices.Count; i++)
