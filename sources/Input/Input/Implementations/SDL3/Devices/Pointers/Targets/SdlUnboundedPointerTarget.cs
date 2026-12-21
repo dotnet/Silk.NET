@@ -27,12 +27,4 @@ internal sealed class SdlUnboundedPointerTarget : IPointerTarget
                 )
             );
     }
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public int GetPointCount(IPointerDevice pointer) =>
-        PointerTargetExtensions.GetPointCount(this, pointer);
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public TargetPoint GetPoint(IPointerDevice pointer, int pointIdx) =>
-        PointerTargetExtensions.GetPoint(this, pointer, pointIdx);
 }

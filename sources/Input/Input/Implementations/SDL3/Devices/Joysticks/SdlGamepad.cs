@@ -38,8 +38,8 @@ internal sealed unsafe class SdlGamepad
         Vector3D<float>.Zero,
         Vector3D<float>.One
     );
-    private Button<JoystickButton>[] _buttons;
-    private float[] _axes;
+    private readonly Button<JoystickButton>[] _buttons;
+    private readonly float[] _axes;
     private readonly SdlJoystick _joystick;
     private uint _sdlDeviceId;
     private GamepadHandle _gamepadHandle;

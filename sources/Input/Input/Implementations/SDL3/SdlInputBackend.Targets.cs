@@ -266,6 +266,5 @@ internal unsafe partial class SdlInputBackend
         }
     }
 
-    private readonly List<SdlWindowTarget> _sdlWindowTargets = new();
-    // private readonly List<SdlDisplayTarget> _sdlDisplayTargets = new();
+    private readonly List<SdlWindowTarget> _sdlWindowTargets = [];
 }

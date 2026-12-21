@@ -16,9 +16,6 @@ internal struct PinnedGcMemory<T> : IDisposable
     private int _capacity;
     private int _actualCount;
 
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Span<T> AsSpan() => new(_array, 0, _actualCount);
-
     /// <summary>
     /// Returns a reference to the given element in our array, <b>without</b> respecting our actual count.
     /// Callers must be absolutely sure that this collection has been populated up to this point - otherwise,

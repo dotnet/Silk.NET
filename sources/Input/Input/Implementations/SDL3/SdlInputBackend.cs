@@ -240,10 +240,8 @@ internal partial class SdlInputBackend : IInputBackend
             Populate<SdlGamepad>(gamepads, count, acceptAll);
 
             var potentialTouchScreens = Sdl.GetTouchDevices(&count);
-            PopulateLong<SdlTouchSurface>(
-                potentialTouchScreens,
-                count,
-                static id => !IsEmulatedTouchId(id)
+            PopulateLong<SdlTouchSurface>(potentialTouchScreens, count, static id =>
+                !IsEmulatedTouchId(id)
             );
 
             var windows = Sdl.GetWindows(&count);
@@ -254,7 +252,7 @@ internal partial class SdlInputBackend : IInputBackend
 
             return;
 
-            // todo - ugly
+            // todo - single generic Populate method
 
             void Populate<T>(uint* deviceIds, int deviceCount, Func<uint, bool> accept)
                 where T : SdlDevice, ISdlDevice<T>
@@ -393,23 +391,19 @@ internal partial class SdlInputBackend : IInputBackend
             {
                 (uint id, InputEventUpdateMethod<SdlKeyboard>? updateEvent) kbEvt = type switch
                 {
-                    EventType.KeyDown => (
-                        evt.Key.Which,
-                        static (k, time, ref readonly e, _) => k.AddKeyEvent(e.Key, time)
+                    EventType.KeyDown => (evt.Key.Which, static (k, time, ref readonly e, _) =>
+                        k.AddKeyEvent(e.Key, time)
                     ),
-                    EventType.KeyUp => (
-                        evt.Key.Which,
-                        static (k, time, ref readonly e, _) => k.AddKeyEvent(e.Key, time)
+                    EventType.KeyUp => (evt.Key.Which, static (k, time, ref readonly e, _) =>
+                        k.AddKeyEvent(e.Key, time)
                     ),
 
                     // text events are routed to every keyboard, as they are associated with the window, not a device
-                    EventType.TextEditing => (
-                        0u,
-                        static (k, _, ref readonly e, _) => k.AddTextEditingEvent(e.Edit)
+                    EventType.TextEditing => (0u, static (k, _, ref readonly e, _) =>
+                        k.AddTextEditingEvent(e.Edit)
                     ),
-                    EventType.TextInput => (
-                        0u,
-                        static (k, _, ref readonly e, _) => k.AddTextInputEvent(e.Text)
+                    EventType.TextInput => (0u, static (k, _, ref readonly e, _) =>
+                        k.AddTextInputEvent(e.Text)
                     ),
 
                     _ => (0u, null),
@@ -744,6 +738,7 @@ internal partial class SdlInputBackend : IInputBackend
                 {
                     LogFailedPointerTargetRetrieval(finger.WindowID);
                 }
+
                 break;
             }
 
@@ -751,21 +746,9 @@ internal partial class SdlInputBackend : IInputBackend
         }
 
         #region unimplemented
-
         switch (type)
         {
-            //  Input events ----------------------------------------------------------
-
-            // sensor? for what?
             case EventType.SensorUpdate:
-            {
-                break;
-            }
-
-            // Display & window (pointer target) events ----------------------------
-            // todo - update pointer targets - probably for windows, not displays, except for unbounded targets?
-            //  what about the event where a window/display moves, but a pointer does not? do we force-update the
-            //  pointer device too to get the updated position? probably not.. hopefully SDL handles that internally
             case EventType.DisplayOrientation:
             case EventType.DisplayAdded:
             case EventType.DisplayRemoved:
@@ -773,17 +756,16 @@ internal partial class SdlInputBackend : IInputBackend
             case EventType.DisplayDesktopModeChanged:
             case EventType.DisplayCurrentModeChanged:
             case EventType.DisplayContentScaleChanged:
-            {
-                break;
-            }
             case EventType.WindowMouseEnter:
-                break;
-            case EventType.WindowMouseLeave:
+            case EventType.WindowMouseLeave: // do we need to do anything for mouse enter/leave?
             {
-                // do we need to do anything? we should probably track the current window of the pointer
-                //var x = (QueuedEventType.MouseExitedWindow, timestamp);
                 break;
             }
+        }
+        #endregion
+
+        switch (type)
+        {
             case EventType.WindowFocusGained:
                 focusedWindow = backend.Sdl.GetWindowFromID(evt.Window.WindowID);
                 break;
@@ -816,7 +798,7 @@ internal partial class SdlInputBackend : IInputBackend
                 break;
         }
 
-        #endregion
+        return;
 
         static void LogFailedPointerTargetRetrieval(uint windowId)
         {

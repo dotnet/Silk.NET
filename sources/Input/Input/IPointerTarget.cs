@@ -27,7 +27,21 @@ public interface IPointerTarget
     /// is also true for touch input - a touch screen is represented as a single touch device,
     /// where each finger is its own point.
     /// </remarks>
-    int GetPointCount(IPointerDevice pointer);
+    int GetPointCount(IPointerDevice pointer)
+    {
+        var points = pointer.State.Points;
+        var count = 0;
+        var pointerPointsCount = points.Count;
+        for (var i = 0; i < pointerPointsCount; i++)
+        {
+            if (points[i].Target == this)
+            {
+                ++count;
+            }
+        }
+
+        return count;
+    }
 
     /// <summary>
     /// Gets a point with which the given pointer is pointing at this target.
@@ -37,5 +51,19 @@ public interface IPointerTarget
     /// The index of the point, between <c>0</c> and the number sourced from <see cref="GetPointCount" />.
     /// </param>
     /// <returns>The point at the given index with which the given pointer device is pointing at the target.</returns>
-    TargetPoint GetPoint(IPointerDevice pointer, int point);
+    TargetPoint GetPoint(IPointerDevice pointer, int point)
+    {
+        var points = pointer.State.Points;
+        var allPtCount = points.Count;
+        for (var i = 0; i < allPtCount; i++)
+        {
+            var targetPoint = points[i];
+            if (targetPoint.Target == this && point-- == 0)
+            {
+                return targetPoint;
+            }
+        }
+
+        return default;
+    }
 }

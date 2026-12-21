@@ -8,7 +8,8 @@ namespace Silk.NET.Input;
 [OrderedIndexUsage]
 public enum JoystickButton // question: should we include XInput, PSX, and Nintendo button names here?
 {
-    // warning: if you intend to add additional buttons here, make sure you check SdlGamepad.UpdateButton method
+    // warning: if you intend to add additional buttons here, make sure you check
+    // ButtonConversions.UpdateFromGamepadButton method
     // so we can properly map it to our input backend
     // please note that all named JoystickButton values must be defined as greater than `Unknown` value
 
