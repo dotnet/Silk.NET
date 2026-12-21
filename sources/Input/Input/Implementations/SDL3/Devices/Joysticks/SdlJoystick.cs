@@ -15,7 +15,7 @@ internal sealed unsafe partial class SdlJoystick
         ISdlDevice<SdlJoystick>,
         IOrderedDevice
 {
-    public JoystickState State { get; private set; }
+    public JoystickState State { get; private set; } = null!; // populated in Initialize method
     public static ulong FallbackIdSalt => 3UL;
 
     public static SdlJoystick CreateDevice(

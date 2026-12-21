@@ -50,12 +50,6 @@ internal sealed unsafe class SdlGamepad
         _joystick = joystick;
         _sdlDeviceId = (uint)base.SdlDeviceId;
         _state = null!; // created in Initialize method
-    }
-
-    public void RefreshSdlId() => _sdlDeviceId = NativeBackend.GetGamepadID(_gamepadHandle);
-
-    protected internal override void Initialize(long timestamp)
-    {
         _buttons = new Button<JoystickButton>[EnumInfo<JoystickButton>.DistinctCount];
         for (var i = 0; i < _buttons.Length; i++)
         {
@@ -69,6 +63,12 @@ internal sealed unsafe class SdlGamepad
         // GamepadState reads the named JoystickAxis slots, so this must match EnumInfo's distinct axis indices.
         _axes = new float[EnumInfo<JoystickAxis>.DistinctCount];
         _state = new GamepadState(_buttons, _axes);
+    }
+
+    public void RefreshSdlId() => _sdlDeviceId = NativeBackend.GetGamepadID(_gamepadHandle);
+
+    protected internal override void Initialize(long timestamp)
+    {
         _joystick.PairGamepad(_buttons);
 
         _gamepadHandle = NativeBackend.OpenGamepad((uint)SdlDeviceId);

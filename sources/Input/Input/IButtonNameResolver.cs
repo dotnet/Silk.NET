@@ -16,11 +16,7 @@ namespace Silk.NET.Input;
 /// <typeparam name="T">
 /// The button type (e.g. <see cref="JoystickButton"/>, <see cref="PointerButton"/>, etc).
 /// </typeparam>
-[Experimental(
-    "ST0006",
-    UrlFormat = "https://dotnet.github.io/Silk.NET/docs/v3/silk.net/diagnostics/{0}"
-)]
-public interface IButtonNameResolver<T>
+internal interface IButtonNameResolver<T>
     where T : unmanaged, Enum
 {
     /// <summary>

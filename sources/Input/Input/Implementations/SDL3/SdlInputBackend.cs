@@ -642,7 +642,8 @@ internal partial class SdlInputBackend : IInputBackend
             case >= EventType.PenDown
             and <= EventType.PenAxis:
             {
-                // todo - target nullability specifically with SDL pens
+                // todo - target nullability specifically with SDL pens - we're asserting not null w/ "target!" when it
+                //  might be null
                 (uint id, uint windowId, PointerEventUpdateMethod<SdlPen>? updateEvent) ptrEvt =
                     type switch
                     {
@@ -650,14 +651,14 @@ internal partial class SdlInputBackend : IInputBackend
                             evt.Ptouch.Which,
                             evt.Ptouch.WindowID,
                             static (p, time, ref readonly e, _, target) =>
-                                p.UpDownEvent(in e.Ptouch, target, time)
+                                p.UpDownEvent(in e.Ptouch, target!, time)
                         ),
 
                         EventType.PenUp => (
                             evt.Ptouch.Which,
                             evt.Ptouch.WindowID,
                             static (p, time, ref readonly e, _, target) =>
-                                p.UpDownEvent(in e.Ptouch, target, time)
+                                p.UpDownEvent(in e.Ptouch, target!, time)
                         ),
 
                         EventType.PenButtonDown => (
@@ -678,14 +679,14 @@ internal partial class SdlInputBackend : IInputBackend
                             evt.Pmotion.Which,
                             evt.Pmotion.WindowID,
                             static (p, time, ref readonly e, _, target) =>
-                                p.MotionEvent(in e.Pmotion, target, time)
+                                p.MotionEvent(in e.Pmotion, target!, time)
                         ),
 
                         EventType.PenAxis => (
                             evt.Paxis.Which,
                             evt.Paxis.WindowID,
                             static (p, time, ref readonly e, _, target) =>
-                                p.AxisEvent(in e.Paxis, target, time)
+                                p.AxisEvent(in e.Paxis, target!, time)
                         ),
 
                         _ => (0u, 0u, null),

@@ -182,7 +182,6 @@ internal static class EnumInfo<T>
             );
     }
 
-#pragma warning disable ST0006 ST0007 ST0008 ST0009
     /// <summary>
     /// Gets the ordered index of the enum value provided.
     ///
@@ -231,8 +230,6 @@ internal static class EnumInfo<T>
 
         return idx;
     }
-
-#pragma warning restore ST0006 ST0007 ST0008 ST0009
 
     /// <summary>
     /// Returns the enum value at the given index

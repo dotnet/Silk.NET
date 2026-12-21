@@ -38,6 +38,8 @@ internal sealed class TextRecorder
     /// </summary>
     /// <param name="name">The keystroke to add</param>
     /// <param name="keyboard">The keyboard whose state we are recording</param>
+    /// <param name="newChar">The resulting character from the given keystroke, if any.</param>
+    /// <returns>True if the keystroke was handled and we added a character to the buffer, false otherwise.</returns>
     public bool AddKeyStroke(
         KeyName name,
         IKeyboard keyboard,
