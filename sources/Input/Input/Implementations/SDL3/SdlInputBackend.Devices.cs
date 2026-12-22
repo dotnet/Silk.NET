@@ -119,12 +119,22 @@ internal partial class SdlInputBackend
         return true;
     }
 
-    private bool RemoveDevice<T>(uint id, long timestamp)
+    private bool RemoveDevice<T>(uint sdlId, long timestamp)
         where T : SdlDevice, ISdlDevice<T>
     {
-        if (_deviceRegistry.RemoveDevice<T>(id, out var device))
+        if (_deviceRegistry.RemoveDeviceWithSdlId<T>(sdlId, out var device))
         {
             _sdlInputEvents.ConnectionEvents.Enqueue(new ConnectionEvent(device, timestamp, false));
+
+            // todo - defer disposal for after event invocation
+            try
+            {
+                device.Dispose();
+            }
+            catch (Exception ex)
+            {
+                InputLog.Error($"Failed to dispose device {device.Id}: {ex}");
+            }
 
             // device IDs may have changed when a device was removed, so we need to refresh them
             RefreshDeviceIds(_deviceRegistry.Devices);
@@ -153,61 +163,63 @@ internal partial class SdlInputBackend
     }
 
     /// <summary>
-    /// A struct containing all the data required for processing SDL events.
-    /// This is a struct to prevent additional pointer indirections, but the field is applied to should be considered
-    /// an
+    /// A small struct encapsulating the device registry - for add, remove, and contains operations.
     /// </summary>
     private readonly struct DeviceRegistry
     {
         public IReadOnlyList<SdlDevice> Devices => _devices;
         private readonly List<SdlDevice> _devices;
-        private readonly HashSet<nint> _deviceRegistry = [];
 
-        /// <param name="sdlDevices">A list of sdl devices. If not provided, a new list will be allocated.</param>
-        public DeviceRegistry(List<SdlDevice>? sdlDevices = null) => _devices = sdlDevices ?? [];
+        public DeviceRegistry(List<SdlDevice> sdlDevices) => _devices = sdlDevices;
 
         public bool AddDevice<T>(T device)
             where T : SdlDevice, ISdlDevice<T>
         {
-            if (!_deviceRegistry.Add(device.Id))
+            foreach (var existing in _devices)
             {
-                InputLog.Error(
-                    $"Tried to add device with id {device.Id} that was already registered"
-                );
-                return false;
+                if(existing.SdlDeviceId == device.SdlDeviceId)
+                {
+                    InputLog.Error(
+                        $"Tried to add device with id {device.Id} that was already registered"
+                    );
+                    return false;
+                }
             }
 
             _devices.Add(device);
             return true;
         }
 
-        public bool RemoveDevice<T>(uint id, [NotNullWhen(true)] out SdlDevice? device)
+        public bool RemoveDeviceWithSdlId<T>(uint sdlId, [NotNullWhen(true)] out SdlDevice? device)
             where T : SdlDevice, ISdlDevice<T>
         {
-            var deviceIdx = _devices.FindIndex(x => x is T && x.SdlDeviceId == id);
-
-            if (deviceIdx == -1)
+            for (var index = 0; index < _devices.Count; index++)
             {
-                // we never used this device to begin with, so just ignore its removal
-                device = null;
-                return false;
+                var existing = _devices[index];
+                if (existing.SdlDeviceId == sdlId)
+                {
+                    device = existing;
+                    _devices.RemoveAt(index);
+                    return true;
+                }
             }
 
-            device = _devices[deviceIdx];
-            device.Dispose();
-            _devices.RemoveAt(deviceIdx);
-            // note - registration is handled in the device ID creation process
-            if (!_deviceRegistry.Remove(device.Id))
-            {
-                InputLog.Error(
-                    $"Tried to unregister device with id {device.Id} that was not registered"
-                );
-                return false;
-            }
-
-            return true;
+            // we never used this device to begin with, so just ignore its removal
+            device = null;
+            return false;
         }
 
-        public bool ContainsDevice(nint uniqueId) => _deviceRegistry.Contains(uniqueId);
+        public bool ContainsDevice(nint uniqueId)
+        {
+            foreach (var device in _devices)
+            {
+                if (device.Id == uniqueId)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 }
