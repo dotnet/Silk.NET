@@ -34,4 +34,7 @@ public partial struct PenMotionEvent
 
     [NativeName("y")]
     public float Y;
+
+    [NativeName("device_type")]
+    public PenDeviceType DeviceType;
 }

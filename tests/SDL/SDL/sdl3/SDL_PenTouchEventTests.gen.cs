@@ -31,6 +31,6 @@ public static unsafe partial class SDL_PenTouchEventTests
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(PenTouchEvent), Is.EqualTo(40));
+        Assert.That(sizeof(PenTouchEvent), Is.EqualTo(48));
     }
 }

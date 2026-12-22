@@ -47,6 +47,9 @@ public enum GamepadType
     [NativeName("SDL_GAMEPAD_TYPE_GAMECUBE")]
     Gamecube = 11,
 
+    [NativeName("SDL_GAMEPAD_TYPE_STEAM")]
+    Steam = 12,
+
     [NativeName("SDL_GAMEPAD_TYPE_COUNT")]
-    Count = 12,
+    Count = 13,
 }
