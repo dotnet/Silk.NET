@@ -4,6 +4,7 @@
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.InteropServices;
+using Silk.NET.Input.SDL3.DataStructures;
 using Silk.NET.Input.SDL3.Devices.Pointers.Targets;
 using Silk.NET.Input.SDL3.Extensions;
 using Silk.NET.SDL;
@@ -89,15 +90,20 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         }
 
         // create mouse object
-        return new SdlMouse(sdlDeviceId, uniqueId, nameStr, backend, _sdlCursor)
-        {
-            ScrollEvents = sdlInputEvents.MouseScrollEvents,
-            PointEvents = sdlInputEvents.PointChangedEvents,
-            ClickEvents = sdlInputEvents.PointerClickEvents,
-            ButtonEvents = sdlInputEvents.PointerButtonEvents,
-            GripEvents = sdlInputEvents.PointerGripChangedEvents,
-            TargetEvents = sdlInputEvents.PointerTargetChangedEvents,
-        };
+        return new SdlMouse(
+            sdlDeviceId: sdlDeviceId,
+            uniqueId: uniqueId,
+            name: nameStr,
+            backend: backend,
+            cursor: _sdlCursor,
+            timestamp: timestamp,
+            scrollEvents: sdlInputEvents.MouseScrollEvents,
+            pointEvents: sdlInputEvents.PointChangedEvents,
+            clickEvents: sdlInputEvents.PointerClickEvents,
+            buttonEvents: sdlInputEvents.PointerButtonEvents,
+            gripEvents: sdlInputEvents.PointerGripChangedEvents,
+            targetEvents: sdlInputEvents.PointerTargetChangedEvents
+        );
 
         void OnCursorModeChange(object? sender, CursorModes cursorMode)
         {
@@ -185,18 +191,31 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         nint uniqueId,
         string name,
         SdlInputBackend backend,
-        ICursorConfiguration cursor
+        ICursorConfiguration cursor,
+        long timestamp,
+        SdlInputEventQueue<MouseScrollEvent> scrollEvents,
+        SdlInputEventQueue<PointChangedEvent> pointEvents,
+        SdlInputEventQueue<PointerClickEvent> clickEvents,
+        SdlInputEventQueue<ButtonChangedEvent<PointerButton>> buttonEvents,
+        SdlInputEventQueue<PointerGripChangedEvent> gripEvents,
+        SdlInputEventQueue<PointerTargetChangedEvent> targetEvents
     )
-        : base(backend, uniqueId, sdlDeviceId)
+        : base(
+            backend,
+            uniqueId,
+            sdlDeviceId,
+            scrollEvents: scrollEvents,
+            pointEvents: pointEvents,
+            clickEvents: clickEvents,
+            buttonEvents: buttonEvents,
+            gripEvents: gripEvents,
+            targetEvents: targetEvents
+        )
     {
         _state = new MouseState(Buttons, StatePoints, Vector2.Zero);
         Cursor = cursor;
         Name = name;
         _mice.Add(this);
-    }
-
-    protected internal override void Initialize(long timestamp)
-    {
         float x = 0,
             y = 0;
         var mouseInputFlags = (SdlMouseInputFlags)NativeBackend.GetMouseState(x.AsRef(), y.AsRef());

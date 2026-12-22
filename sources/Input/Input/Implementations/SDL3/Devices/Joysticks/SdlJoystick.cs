@@ -15,10 +15,10 @@ internal sealed unsafe partial class SdlJoystick
         ISdlDevice<SdlJoystick>,
         IOrderedDevice
 {
-    public JoystickState State { get; private set; } = null!; // populated in Initialize method
+    public JoystickState State { get; }
     public static ulong FallbackIdSalt => 3UL;
 
-    public static SdlJoystick CreateDevice(
+    public static SdlJoystick? CreateDevice(
         ulong sdlDeviceId,
         long timestamp,
         bool isSimulated,
@@ -26,48 +26,56 @@ internal sealed unsafe partial class SdlJoystick
         SdlInputEventContext sdlInputEvents
     )
     {
+        var joystickHandle = backend.Sdl.OpenJoystick((uint)sdlDeviceId);
+        if (joystickHandle == default)
+        {
+            var error = backend.Sdl.GetError();
+            var errorStr = error.Native != null ? error.ReadToString() : null;
+            InputLog.Error($"Failed to open joystick: {errorStr ?? "Unknown error."}");
+            return null;
+        }
+
         nint uniqueId = 0;
 
         var guid = backend.Sdl.GetJoystickGuidForID((uint)sdlDeviceId);
         if (backend.TryCreateUniqueId(new ReadOnlySpan<byte>(&guid, 16), ref uniqueId))
         {
-            return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
+            return Create();
         }
 
         var pathPtr = backend.Sdl.GetJoystickPathForID((uint)sdlDeviceId);
         if (backend.TryCreateUniqueId(pathPtr, ref uniqueId))
         {
-            return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
+            return Create();
         }
 
         var name = backend.Sdl.GetJoystickNameForID((uint)sdlDeviceId);
         if (backend.TryCreateUniqueId(name, ref uniqueId))
         {
-            return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
+            return Create();
         }
 
         var type = backend.Sdl.GetJoystickTypeForID((uint)sdlDeviceId);
         if (backend.TryCreateUniqueId(type, ref uniqueId))
         {
-            return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
+            return Create();
         }
 
         uniqueId = SdlInputBackend.FallbackUniqueId<SdlJoystick>(sdlDeviceId, uniqueId);
-        return CreatePls(backend, uniqueId, sdlDeviceId, sdlInputEvents);
+        return Create();
 
-        static SdlJoystick CreatePls(
-            SdlInputBackend sdlInputBackend,
-            nint uniqueId,
-            ulong sdlDeviceId,
-            SdlInputEventContext context
-        )
+        SdlJoystick Create()
         {
-            return new SdlJoystick(sdlDeviceId, uniqueId, sdlInputBackend)
-            {
-                ButtonEvents = context.JoyButtonChangedEvents,
-                AxisEvents = context.JoystickAxisMoveEvents,
-                HatEvents = context.JoystickHatMoveEvents,
-            };
+            return new SdlJoystick(
+                sdlDeviceId: sdlDeviceId,
+                uniqueId: uniqueId,
+                backend: backend,
+                joystickHandle: joystickHandle,
+                timestamp: timestamp,
+                axisEvents: sdlInputEvents.JoystickAxisMoveEvents,
+                hatEvents: sdlInputEvents.JoystickHatMoveEvents,
+                buttonEvents: sdlInputEvents.JoyButtonChangedEvents
+            );
         }
     }
 
@@ -91,10 +99,55 @@ internal sealed unsafe partial class SdlJoystick
     internal void UnpairGamepad(IReadOnlyList<Button<JoystickButton>> buttons) =>
         _buttonList.UnpairGamepad(buttons);
 
-    private SdlJoystick(ulong sdlDeviceId, nint uniqueId, SdlInputBackend backend)
+    private SdlJoystick(
+        ulong sdlDeviceId,
+        nint uniqueId,
+        SdlInputBackend backend,
+        JoystickHandle joystickHandle,
+        long timestamp,
+        SdlInputEventQueue<JoystickAxisMoveEvent> axisEvents,
+        SdlInputEventQueue<JoystickHatMoveEvent> hatEvents,
+        SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> buttonEvents
+    )
         : base(backend, uniqueId, sdlDeviceId)
     {
         _sdlDeviceId = sdlDeviceId;
+        _joystickHandle = joystickHandle;
+        _axisEvents = axisEvents;
+        _hatEvents = hatEvents;
+        _buttonEvents = buttonEvents;
+        // _joystickType = NativeBackend.GetJoystickType(joystickHandle);
+
+        // init current joystick state
+        var buttonCount = NativeBackend.GetNumJoystickButtons(joystickHandle);
+        _buttonStates = new ButtonState[buttonCount];
+        _buttonList = new JoystickButtonReadOnlyList(_buttonStates);
+
+        var axisCount = NativeBackend.GetNumJoystickAxes(joystickHandle);
+        _axisStates = new float[axisCount];
+
+        var hatCount = NativeBackend.GetNumJoystickHats(joystickHandle);
+        _hatStates = new Vector2[hatCount];
+
+        for (byte i = 0; i < buttonCount; i++)
+        {
+            var joystickInput = NativeBackend.GetJoystickButtonRaw(joystickHandle, i);
+            AddButtonEvent(i, joystickInput, timestamp);
+        }
+
+        for (var i = 0; i < axisCount; i++)
+        {
+            var joystickInput = NativeBackend.GetJoystickAxis(joystickHandle, i);
+            AddAxisEvent(i, joystickInput, timestamp);
+        }
+
+        for (var i = 0; i < hatCount; ++i)
+        {
+            var hatInput = NativeBackend.GetJoystickHat(joystickHandle, i);
+            AddHatEvent(i, hatInput, timestamp);
+        }
+
+        State = new JoystickState(axes: _axisStates, buttons: _buttonList, hats: _hatStates);
     }
 
     #region Sdl Events
@@ -128,7 +181,7 @@ internal sealed unsafe partial class SdlJoystick
         var delta = current - previous;
         if (delta != Vector2.Zero)
         {
-            HatEvents.Enqueue(new JoystickHatMoveEvent(this, timestamp, hatIdx, current, delta));
+            _hatEvents.Enqueue(new JoystickHatMoveEvent(this, timestamp, hatIdx, current, delta));
         }
 
         return;
@@ -182,52 +235,6 @@ internal sealed unsafe partial class SdlJoystick
 
     #endregion
 
-
-    protected internal override void Initialize(long timestamp)
-    {
-        var joystickHandle = NativeBackend.OpenJoystick((uint)SdlDeviceId);
-        if (joystickHandle.Handle == null)
-        {
-            var error = NativeBackend.GetError();
-            var errorStr = error.Native != null ? error.ReadToString() : null;
-            throw new Exception($"Failed to open joystick: {errorStr ?? "Unknown error."}");
-        }
-
-        _joystickHandle = joystickHandle;
-        _joystickType = NativeBackend.GetJoystickType(joystickHandle);
-
-        // init current joystick state
-        var buttonCount = NativeBackend.GetNumJoystickButtons(joystickHandle);
-        _buttonStates = new ButtonState[buttonCount];
-        _buttonList = new JoystickButtonReadOnlyList(_buttonStates);
-
-        var axisCount = NativeBackend.GetNumJoystickAxes(joystickHandle);
-        _axisStates = new float[axisCount];
-
-        var hatCount = NativeBackend.GetNumJoystickHats(joystickHandle);
-        _hatStates = new Vector2[hatCount];
-
-        for (byte i = 0; i < buttonCount; i++)
-        {
-            var joystickInput = NativeBackend.GetJoystickButtonRaw(joystickHandle, i);
-            AddButtonEvent(i, joystickInput, timestamp);
-        }
-
-        for (var i = 0; i < axisCount; i++)
-        {
-            var joystickInput = NativeBackend.GetJoystickAxis(joystickHandle, i);
-            AddAxisEvent(i, joystickInput, timestamp);
-        }
-
-        for (var i = 0; i < hatCount; ++i)
-        {
-            var hatInput = NativeBackend.GetJoystickHat(joystickHandle, i);
-            AddHatEvent(i, hatInput, timestamp);
-        }
-
-        State = new JoystickState(axes: _axisStates, buttons: _buttonList, hats: _hatStates);
-    }
-
     /// <summary>
     /// Raises the event for the given joystick axis when its value has changed from the given one.
     /// </summary>
@@ -236,7 +243,7 @@ internal sealed unsafe partial class SdlJoystick
         var delta = current - previous;
         if (delta != 0)
         {
-            AxisEvents.Enqueue(new JoystickAxisMoveEvent(this, timestamp, axis, current, delta));
+            _axisEvents.Enqueue(new JoystickAxisMoveEvent(this, timestamp, axis, current, delta));
         }
     }
 
@@ -252,7 +259,7 @@ internal sealed unsafe partial class SdlJoystick
         var current = _buttonList[sdlButton];
         if (previous != current)
         {
-            ButtonEvents.Enqueue(
+            _buttonEvents.Enqueue(
                 new ButtonChangedEvent<JoystickButton>(this, timestamp, current, previous)
             );
         }
@@ -264,21 +271,18 @@ internal sealed unsafe partial class SdlJoystick
 
     private ulong _sdlDeviceId;
 
-    private JoystickType _joystickType;
-    private JoystickHandle _joystickHandle;
+    private readonly JoystickHandle _joystickHandle;
 
     // State
-    private float[] _axisStates = [];
-    private ButtonState[] _buttonStates = [];
-    private Vector2[] _hatStates = [];
-    private JoystickButtonReadOnlyList _buttonList = null!;
+    private readonly float[] _axisStates;
+    private readonly ButtonState[] _buttonStates;
+    private readonly Vector2[] _hatStates;
+    private readonly JoystickButtonReadOnlyList _buttonList;
 
     // events
-    internal required SdlInputEventQueue<
-        ButtonChangedEvent<JoystickButton>
-    > ButtonEvents { get; init; }
-    internal required SdlInputEventQueue<JoystickAxisMoveEvent> AxisEvents { get; init; }
-    internal required SdlInputEventQueue<JoystickHatMoveEvent> HatEvents { get; init; }
+    private readonly SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> _buttonEvents;
+    private readonly SdlInputEventQueue<JoystickAxisMoveEvent> _axisEvents;
+    private readonly SdlInputEventQueue<JoystickHatMoveEvent> _hatEvents;
 
     ButtonReadOnlyList<JoystickButton> IButtonDevice<JoystickButton>.State => State.Buttons;
 

@@ -108,18 +108,6 @@ internal partial class SdlInputBackend
             return false;
         }
 
-        try
-        {
-            device.Initialize(timestamp);
-        }
-        catch (Exception e)
-        {
-            InputLog.Error($"Failed to initialize device {typeof(T).Name} with id '{id}': {e}");
-            device.Dispose();
-            device = null;
-            return false;
-        }
-
         if (_deviceRegistry.AddDevice(device))
         {
             _sdlInputEvents.ConnectionEvents.Enqueue(new ConnectionEvent(device, timestamp, true));

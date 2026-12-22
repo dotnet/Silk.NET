@@ -50,7 +50,7 @@ internal abstract partial class SdlPointerDevice
         {
             _myPointerTargets.Add(target);
             var bounds = target.Bounds;
-            TargetEvents.Enqueue(
+            _targetEvents.Enqueue(
                 item: new PointerTargetChangedEvent(
                     Pointer: this,
                     Timestamp: timestamp,
@@ -268,13 +268,13 @@ internal abstract partial class SdlPointerDevice
             oldPoint: out var oldPoint
         );
 
-        PointEvents.Enqueue(
+        _pointEvents.Enqueue(
             new PointChangedEvent(this, timestamp, OldPoint: oldPoint, NewPoint: updatedPoint)
         );
 
         if (isDown is false)
         {
-            PointEvents.Enqueue(
+            _pointEvents.Enqueue(
                 item: new PointChangedEvent(
                     Pointer: this,
                     Timestamp: timestamp,
@@ -355,7 +355,7 @@ internal abstract partial class SdlPointerDevice
             ),
         };
 
-        PointEvents.Enqueue(
+        _pointEvents.Enqueue(
             new PointChangedEvent(this, timestamp, OldPoint: oldPoint, NewPoint: point)
         );
     }
@@ -365,7 +365,7 @@ internal abstract partial class SdlPointerDevice
         if (_myPointerTargets.Remove(target))
         {
             var bounds = target.Bounds;
-            TargetEvents.Enqueue(
+            _targetEvents.Enqueue(
                 new PointerTargetChangedEvent(this, timestamp, target, false, bounds, bounds)
             );
         }
@@ -375,7 +375,7 @@ internal abstract partial class SdlPointerDevice
     {
         if (_myPointerTargets.Contains(target))
         {
-            TargetEvents.Enqueue(
+            _targetEvents.Enqueue(
                 new PointerTargetChangedEvent(
                     Pointer: this,
                     Timestamp: timestamp,

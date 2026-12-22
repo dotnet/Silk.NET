@@ -3,6 +3,7 @@
 
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using Silk.NET.Input.SDL3.DataStructures;
 using Silk.NET.Input.SDL3.Extensions;
 using Silk.NET.SDL;
 
@@ -10,8 +11,29 @@ namespace Silk.NET.Input.SDL3.Devices.Pointers;
 
 internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
 {
-    private SdlPen(SdlInputBackend backend, nint silkId, ulong sdlDeviceId, string name)
-        : base(backend, silkId, sdlDeviceId)
+    private SdlPen(
+        SdlInputBackend backend,
+        nint silkId,
+        ulong sdlDeviceId,
+        string name,
+        SdlInputEventQueue<MouseScrollEvent> scrollEvents,
+        SdlInputEventQueue<PointChangedEvent> pointEvents,
+        SdlInputEventQueue<PointerClickEvent> clickEvents,
+        SdlInputEventQueue<ButtonChangedEvent<PointerButton>> buttonEvents,
+        SdlInputEventQueue<PointerGripChangedEvent> gripEvents,
+        SdlInputEventQueue<PointerTargetChangedEvent> targetEvents
+    )
+        : base(
+            backend,
+            silkId,
+            sdlDeviceId,
+            scrollEvents: scrollEvents,
+            pointEvents: pointEvents,
+            clickEvents: clickEvents,
+            buttonEvents: buttonEvents,
+            gripEvents: gripEvents,
+            targetEvents: targetEvents
+        )
     {
         Name = name;
         State = new PointerState(Buttons, StatePoints);
@@ -43,15 +65,18 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
 
         SdlPen Create()
         {
-            return new SdlPen(backend, uniqueId, sdlDeviceId, name)
-            {
-                ScrollEvents = sdlInputEvents.MouseScrollEvents,
-                PointEvents = sdlInputEvents.PointChangedEvents,
-                ClickEvents = sdlInputEvents.PointerClickEvents,
-                ButtonEvents = sdlInputEvents.PointerButtonEvents,
-                GripEvents = sdlInputEvents.PointerGripChangedEvents,
-                TargetEvents = sdlInputEvents.PointerTargetChangedEvents,
-            };
+            return new SdlPen(
+                backend: backend,
+                silkId: uniqueId,
+                sdlDeviceId: sdlDeviceId,
+                name: name,
+                scrollEvents: sdlInputEvents.MouseScrollEvents,
+                pointEvents: sdlInputEvents.PointChangedEvents,
+                clickEvents: sdlInputEvents.PointerClickEvents,
+                buttonEvents: sdlInputEvents.PointerButtonEvents,
+                gripEvents: sdlInputEvents.PointerGripChangedEvents,
+                targetEvents: sdlInputEvents.PointerTargetChangedEvents
+            );
         }
     }
 
@@ -60,8 +85,6 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
     protected override bool OnePointOnly => true;
 
     public override string Name { get; }
-
-    protected internal override void Initialize(long timestamp) { }
 
     protected override void Release() { }
 

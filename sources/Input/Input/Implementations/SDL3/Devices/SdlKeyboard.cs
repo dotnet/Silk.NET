@@ -79,13 +79,11 @@ internal class SdlKeyboard : SdlDevice, IKeyboard, ISdlDevice<SdlKeyboard>, INee
         );
     }
 
-    protected internal override void Initialize(long timestamp) { }
-
     protected override void Release() { }
 
     public bool TryGetKeyName(KeyName key, [NotNullWhen(true)] out string? name)
     {
-        var sdlKey = SdlKeyConversions.KeyNameToSdl(key, NativeBackend, true, _modState);
+        var sdlKey = SdlKeyConversions.KeyNameToSdl(key, NativeBackend, _modState);
         var namePtr = NativeBackend.GetKeyName(sdlKey);
         name = namePtr.ReadToString();
         return !string.IsNullOrWhiteSpace(name);

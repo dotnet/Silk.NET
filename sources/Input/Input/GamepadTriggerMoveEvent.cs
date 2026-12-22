@@ -9,7 +9,7 @@ namespace Silk.NET.Input;
 /// <param name="Timestamp">
 /// The timestamp (as retrieved from <see cref="Stopwatch.GetTimestamp"/>) at which the event occurred.
 /// </param>
-/// <param name="Axis">The index of the trigger that has moved.</param>
+/// <param name="Axis">The index of the trigger that has moved. 0 for left trigger, 1 for right trigger.</param>
 /// <param name="Value">
 /// The new value of the trigger, between <c>0.0</c> (fully depressed) and <c>1.0</c> (fully pressed).
 /// </param>

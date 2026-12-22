@@ -20,13 +20,12 @@ internal sealed unsafe class SdlGamepad
         IOrderedDevice
 {
     // JoystickState IJoystick.State => _joystick.State;
-    ButtonReadOnlyList<JoystickButton> IButtonDevice<JoystickButton>.State => _state.Buttons;
+    ButtonReadOnlyList<JoystickButton> IButtonDevice<JoystickButton>.State => State.Buttons;
 
-    internal required SdlInputEventQueue<
-        ButtonChangedEvent<JoystickButton>
-    > ButtonEvents { get; init; }
-    internal required SdlInputEventQueue<GamepadThumbstickMoveEvent> ThumbstickEvents { get; init; }
-    internal required SdlInputEventQueue<GamepadTriggerMoveEvent> TriggerEvents { get; init; }
+    private SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> _buttonEvents;
+
+    private SdlInputEventQueue<GamepadThumbstickMoveEvent> _thumbstickEvents;
+    private SdlInputEventQueue<GamepadTriggerMoveEvent> _triggerEvents;
 
     public override ulong SdlDeviceId => _sdlDeviceId;
 
@@ -42,15 +41,27 @@ internal sealed unsafe class SdlGamepad
     private readonly float[] _axes;
     private readonly SdlJoystick _joystick;
     private uint _sdlDeviceId;
-    private GamepadHandle _gamepadHandle;
+    private readonly GamepadHandle _gamepadHandle;
 
-    private SdlGamepad(SdlJoystick joystick, nint uniqueId)
+    private SdlGamepad(
+        SdlJoystick joystick,
+        nint uniqueId,
+        GamepadHandle gamepadHandle,
+        long timestamp,
+        SdlInputEventQueue<GamepadTriggerMoveEvent> triggerEvents,
+        SdlInputEventQueue<GamepadThumbstickMoveEvent> thumbstickEvents,
+        SdlInputEventQueue<ButtonChangedEvent<JoystickButton>> buttonEvents
+    )
         : base(joystick.Backend, uniqueId, joystick.SdlDeviceId)
     {
         _joystick = joystick;
         _sdlDeviceId = (uint)base.SdlDeviceId;
-        _state = null!; // created in Initialize method
+        State = null!; // created in Initialize method
         _buttons = new Button<JoystickButton>[EnumInfo<JoystickButton>.DistinctCount];
+        _gamepadHandle = gamepadHandle;
+        _triggerEvents = triggerEvents;
+        _thumbstickEvents = thumbstickEvents;
+        _buttonEvents = buttonEvents;
         for (var i = 0; i < _buttons.Length; i++)
         {
             _buttons[i] = new Button<JoystickButton>(
@@ -62,29 +73,12 @@ internal sealed unsafe class SdlGamepad
 
         // GamepadState reads the named JoystickAxis slots, so this must match EnumInfo's distinct axis indices.
         _axes = new float[EnumInfo<JoystickAxis>.DistinctCount];
-        _state = new GamepadState(_buttons, _axes);
+        State = new GamepadState(_buttons, _axes);
+        _joystick.PairGamepad(_buttons);
+        SyncGamepadState(timestamp);
     }
 
     public void RefreshSdlId() => _sdlDeviceId = NativeBackend.GetGamepadID(_gamepadHandle);
-
-    protected internal override void Initialize(long timestamp)
-    {
-        _joystick.PairGamepad(_buttons);
-
-        _gamepadHandle = NativeBackend.OpenGamepad((uint)SdlDeviceId);
-        if (_gamepadHandle.Handle == null)
-        {
-            // we just ignore this. we still hold on to the game device,
-            // which is likely to be a source of confusion. however at time of writing I choose to assume
-            // this would be an SDL bug, and if not, they would later emit a disconnect event the regular
-            // input flow can handle.
-            InputLog.Error($"Could not open gamepad handle {SdlDeviceId}.");
-        }
-        else
-        {
-            SyncGamepadState(timestamp);
-        }
-    }
 
     /// <summary>
     /// Executes rumbles that were dispatched from <see cref="SdlRumble"/>
@@ -97,12 +91,9 @@ internal sealed unsafe class SdlGamepad
         NativeBackend.CloseGamepad(_gamepadHandle);
     }
 
-    private GamepadState _state;
-
     #region IGamepad
 
-    GamepadState IGamepad.State => GamepadState;
-    private GamepadState GamepadState => _state;
+    public GamepadState State { get; }
 
     public IReadOnlyList<IMotor> VibrationMotors =>
         _rumbler ??= SdlRumble.Create<GamepadHandle>(_gamepadHandle.Handle, NativeBackend, 2);
@@ -129,42 +120,44 @@ internal sealed unsafe class SdlGamepad
             return null;
         }
 
+        var gamepadHandle = backend.Sdl.OpenGamepad((uint)sdlDeviceId);
+        if (gamepadHandle == default)
+        {
+            return null;
+        }
+
         var joystickUniqueId = joystick.Id;
         var gpn = backend.Sdl.GetRealGamepadTypeForID((uint)sdlDeviceId);
 
         if (backend.TryCreateUniqueId(gpn, ref joystickUniqueId))
         {
-            return new SdlGamepad(joystick, uniqueId: joystickUniqueId)
-            {
-                ButtonEvents = context.JoyButtonChangedEvents,
-                ThumbstickEvents = context.GamepadThumbstickMoveEvents,
-                TriggerEvents = context.GamepadTriggerMoveEvents,
-            };
+            return Create();
         }
 
         // manipulate the joystick id to make a unique gamepad id
         var guid = backend.Sdl.GetGamepadGuidForID((uint)sdlDeviceId);
         if (backend.TryCreateUniqueId(guid, ref joystickUniqueId))
         {
-            return new SdlGamepad(joystick, uniqueId: joystickUniqueId)
-            {
-                ButtonEvents = context.JoyButtonChangedEvents,
-                ThumbstickEvents = context.GamepadThumbstickMoveEvents,
-                TriggerEvents = context.GamepadTriggerMoveEvents,
-            };
+            return Create();
         }
 
         joystickUniqueId = SdlInputBackend.FallbackUniqueId<SdlGamepad>(
             sdlDeviceId,
             joystickUniqueId
         );
-        var sdlGamepad = new SdlGamepad(joystick, uniqueId: joystickUniqueId)
-        {
-            ButtonEvents = context.JoyButtonChangedEvents,
-            ThumbstickEvents = context.GamepadThumbstickMoveEvents,
-            TriggerEvents = context.GamepadTriggerMoveEvents,
-        };
-        return sdlGamepad;
+
+        return Create();
+
+        SdlGamepad Create() =>
+            new(
+                joystick: joystick,
+                uniqueId: joystickUniqueId,
+                gamepadHandle: gamepadHandle,
+                timestamp: timestamp,
+                triggerEvents: context.GamepadTriggerMoveEvents,
+                thumbstickEvents: context.GamepadThumbstickMoveEvents,
+                buttonEvents: context.JoyButtonChangedEvents
+            );
     }
 
     /// <summary>
@@ -185,7 +178,7 @@ internal sealed unsafe class SdlGamepad
                 isDown: NativeBackend.GetGamepadButtonRaw(_gamepadHandle, (GamepadButton)i) != 0,
                 timestamp: timestamp,
                 rawButtonState: _buttons,
-                buttonEvents: ButtonEvents
+                buttonEvents: _buttonEvents
             );
         }
 
@@ -206,7 +199,7 @@ internal sealed unsafe class SdlGamepad
             isDown,
             timestamp,
             _buttons,
-            ButtonEvents
+            _buttonEvents
         );
 
     /// <summary>
@@ -353,10 +346,11 @@ internal sealed unsafe class SdlGamepad
                 var latest = new Vector2(_axes[xIdx], _axes[yIdx]);
                 if (latest != previous)
                 {
-                    ThumbstickEvents.Enqueue(
+                    _thumbstickEvents.Enqueue(
                         new GamepadThumbstickMoveEvent(
                             Gamepad: this,
                             Timestamp: timestamp,
+                            Axis: axis is GamepadAxis.Leftx or GamepadAxis.Lefty ? 0 : 1,
                             Value: latest,
                             Delta: latest - previous
                         )
@@ -375,7 +369,7 @@ internal sealed unsafe class SdlGamepad
                 _axes[idx] = latest;
                 if (latest != previous)
                 {
-                    TriggerEvents.Enqueue(
+                    _triggerEvents.Enqueue(
                         new GamepadTriggerMoveEvent(
                             this,
                             timestamp,

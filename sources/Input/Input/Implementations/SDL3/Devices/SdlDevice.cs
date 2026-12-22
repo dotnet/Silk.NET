@@ -47,9 +47,6 @@ internal abstract class SdlDevice : IInputDevice, IDisposable
         && GetType() == other.GetType()
         && NativeBackend == other.NativeBackend;
 
-    // todo - do we still need this? can we just use the constructor?
-    protected internal abstract void Initialize(long timestamp);
-
     protected abstract void Release();
 
     public void Dispose()

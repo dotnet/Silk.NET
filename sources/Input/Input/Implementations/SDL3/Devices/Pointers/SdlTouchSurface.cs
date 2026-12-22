@@ -3,6 +3,7 @@
 
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using Silk.NET.Input.SDL3.DataStructures;
 using Silk.NET.Input.SDL3.Extensions;
 using Silk.NET.Maths;
 using Silk.NET.SDL;
@@ -33,14 +34,13 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
         SdlInputEventContext sdlInputEvents
     )
     {
-        var namePtr = backend.Sdl.GetTouchDeviceName(sdlDeviceId);
-
         nint uniqueId = 0;
         if (backend.TryCreateUniqueId(sdlDeviceId, ref uniqueId))
         {
             return Create();
         }
 
+        var namePtr = backend.Sdl.GetTouchDeviceName(sdlDeviceId);
         if (backend.TryCreateUniqueId(namePtr, ref uniqueId))
         {
             return Create();
@@ -60,15 +60,19 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
             var deviceType = isSimulated
                 ? TouchDeviceType.Invalid
                 : backend.Sdl.GetTouchDeviceType(sdlDeviceId);
-            return new SdlTouchSurface(sdlDeviceId, uniqueId, backend, deviceType, isSimulated)
-            {
-                ScrollEvents = sdlInputEvents.MouseScrollEvents,
-                PointEvents = sdlInputEvents.PointChangedEvents,
-                ClickEvents = sdlInputEvents.PointerClickEvents,
-                ButtonEvents = sdlInputEvents.PointerButtonEvents,
-                GripEvents = sdlInputEvents.PointerGripChangedEvents,
-                TargetEvents = sdlInputEvents.PointerTargetChangedEvents,
-            };
+            return new SdlTouchSurface(
+                sdlDeviceId: sdlDeviceId,
+                uniqueId: uniqueId,
+                backend: backend,
+                type: deviceType,
+                isSimulated: isSimulated,
+                scrollEvents: sdlInputEvents.MouseScrollEvents,
+                pointEvents: sdlInputEvents.PointChangedEvents,
+                clickEvents: sdlInputEvents.PointerClickEvents,
+                buttonEvents: sdlInputEvents.PointerButtonEvents,
+                gripEvents: sdlInputEvents.PointerGripChangedEvents,
+                targetEvents: sdlInputEvents.PointerTargetChangedEvents
+            );
         }
     }
 
@@ -89,8 +93,6 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
         }
     }
 
-    protected internal override void Initialize(long timestamp) { }
-
     protected override void Release() =>
         InputLog.Debug("Releasing touch device, but touch devices have no special release logic.");
 
@@ -104,9 +106,25 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
         nint uniqueId,
         SdlInputBackend backend,
         TouchDeviceType type,
-        bool isSimulated
+        bool isSimulated,
+        SdlInputEventQueue<MouseScrollEvent> scrollEvents,
+        SdlInputEventQueue<PointChangedEvent> pointEvents,
+        SdlInputEventQueue<PointerClickEvent> clickEvents,
+        SdlInputEventQueue<ButtonChangedEvent<PointerButton>> buttonEvents,
+        SdlInputEventQueue<PointerGripChangedEvent> gripEvents,
+        SdlInputEventQueue<PointerTargetChangedEvent> targetEvents
     )
-        : base(backend, uniqueId, sdlDeviceId)
+        : base(
+            backend,
+            uniqueId,
+            sdlDeviceId,
+            scrollEvents: scrollEvents,
+            pointEvents: pointEvents,
+            clickEvents: clickEvents,
+            buttonEvents: buttonEvents,
+            gripEvents: gripEvents,
+            targetEvents: targetEvents
+        )
     {
         _type = type;
         IsSimulated = isSimulated;

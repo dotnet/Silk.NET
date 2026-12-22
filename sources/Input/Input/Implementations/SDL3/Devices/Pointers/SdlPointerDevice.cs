@@ -30,24 +30,32 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
     /// </summary>
     private readonly List<TargetPoint> _actualPoints = [];
 
-    internal required SdlInputEventQueue<MouseScrollEvent> ScrollEvents { private get; init; }
-    internal required SdlInputEventQueue<PointChangedEvent> PointEvents { private get; init; }
-    internal required SdlInputEventQueue<PointerClickEvent> ClickEvents { private get; init; }
-    internal required SdlInputEventQueue<ButtonChangedEvent<PointerButton>> ButtonEvents
-    {
-        private get;
-        init;
-    }
-    internal required SdlInputEventQueue<PointerGripChangedEvent> GripEvents { private get; init; }
-    internal required SdlInputEventQueue<PointerTargetChangedEvent> TargetEvents
-    {
-        private get;
-        init;
-    }
+    private readonly SdlInputEventQueue<PointerClickEvent> _clickEvents;
+    private readonly SdlInputEventQueue<MouseScrollEvent> _scrollEvents;
+    private readonly SdlInputEventQueue<ButtonChangedEvent<PointerButton>> _buttonEvents;
+    private readonly SdlInputEventQueue<PointerGripChangedEvent> _gripEvents;
+    private readonly SdlInputEventQueue<PointChangedEvent> _pointEvents;
+    private readonly SdlInputEventQueue<PointerTargetChangedEvent> _targetEvents;
 
-    protected SdlPointerDevice(SdlInputBackend backend, nint silkId, ulong sdlDeviceId)
+    protected SdlPointerDevice(
+        SdlInputBackend backend,
+        nint silkId,
+        ulong sdlDeviceId,
+        SdlInputEventQueue<MouseScrollEvent> scrollEvents,
+        SdlInputEventQueue<PointerClickEvent> clickEvents,
+        SdlInputEventQueue<ButtonChangedEvent<PointerButton>> buttonEvents,
+        SdlInputEventQueue<PointerGripChangedEvent> gripEvents,
+        SdlInputEventQueue<PointerTargetChangedEvent> targetEvents,
+        SdlInputEventQueue<PointChangedEvent> pointEvents
+    )
         : base(backend, silkId, sdlDeviceId)
     {
+        _scrollEvents = scrollEvents;
+        _clickEvents = clickEvents;
+        _buttonEvents = buttonEvents;
+        _gripEvents = gripEvents;
+        _targetEvents = targetEvents;
+        _pointEvents = pointEvents;
         for (var i = 0; i < EnumInfo<PointerButton>.DistinctCount; i++)
         {
             var button = EnumInfo<PointerButton>.UniqueNamedValues[i];
@@ -76,7 +84,7 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
 
         if (myButton != original)
         {
-            ButtonEvents.Enqueue(
+            _buttonEvents.Enqueue(
                 new ButtonChangedEvent<PointerButton>(this, timestamp, myButton, original)
             );
         }
@@ -109,7 +117,7 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
             oldPoint: out _
         );
 
-        ScrollEvents.Enqueue(
+        _scrollEvents.Enqueue(
             new MouseScrollEvent(
                 Mouse: mouse,
                 Timestamp: timestamp,
@@ -126,7 +134,7 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
         // todo (LOW PRIO) -
         //  use only the given events to update the state of each input device later based on their event queues?
         //  is that possible? keyboard character input would probably be a problem..
-        GripEvents.Enqueue(
+        _gripEvents.Enqueue(
             new PointerGripChangedEvent(this, timestamp, pressure, pressure - State.GripPressure)
         );
 
