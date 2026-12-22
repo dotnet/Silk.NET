@@ -251,18 +251,11 @@ namespace Silk.NET.Core
                     return false;
                 }
 
-                #if DEBUG
-                // This if-def is here to prevent this constant string from taking up space in extremely constrained
-                // release environments.
-                const string assertionLog = $"{nameof(Encoding)}.{nameof(Encoding.UTF8)}." +
-                                            $"{nameof(Encoding.UTF8.GetChars)}) returned an unexpected number of " +
-                                            $"characters";
 
                 var charCount = Encoding.UTF8.GetChars(bytes, span);
-                Debug.Assert(charCount == count, assertionLog);;
-                #else
-                Encoding.UTF8.GetChars(bytes, span);
-                #endif
+                Debug.Assert(charCount == count, $"{nameof(Encoding)}.{nameof(Encoding.UTF8)}." +
+                                                 $"{nameof(Encoding.UTF8.GetChars)}) returned an unexpected number of " +
+                                                 $"characters");;
 
                 span = span[..count];
                 return true;
