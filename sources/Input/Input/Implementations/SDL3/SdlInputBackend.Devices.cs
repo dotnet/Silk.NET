@@ -28,9 +28,7 @@ internal partial class SdlInputBackend
         {
             if (requireWindow)
             {
-#if DEBUG
                 InputLog.Error("Failed to get or create pointer target for window ID: " + windowId);
-#endif
                 return false;
             }
         }
@@ -113,9 +111,7 @@ internal partial class SdlInputBackend
             _sdlInputEvents.ConnectionEvents.Enqueue(new ConnectionEvent(device, timestamp, true));
         }
 
-#if DEBUG
         InputLog.Debug($"DEVICE ADDED: {typeof(T)} (sdl ID: {id})");
-#endif
         return true;
     }
 
