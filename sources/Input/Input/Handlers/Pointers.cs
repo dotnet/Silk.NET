@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace Silk.NET.Input;
@@ -9,28 +11,14 @@ namespace Silk.NET.Input;
 /// Represents a collection of <see cref="IPointerDevice"/>s from which input events can be received.
 /// </summary>
 public sealed class Pointers
-    : InputContextDeviceList<IPointerDevice>,
-        IMouseInputHandler,
-        IPointerInputHandler
+    : IMouseInputHandler,
+        IPointerInputHandler,
+        IReadOnlyList<IPointerDevice>
 {
-    private long _doubleClickTime;
-    private float _doubleClickRange;
-    private List<ClickData>? _clicks;
-
     internal Pointers(InputContext ctx)
-        : base(ctx) => ClickConfiguration = PointerClickConfiguration.Default;
-
-    /// <summary>
-    /// Gets or sets the configuration that denotes the behaviour of <see cref="Click"/>/<see cref="DoubleClick"/>.
-    /// </summary>
-    public PointerClickConfiguration ClickConfiguration
     {
-        get => new((int)((double)_doubleClickTime / Stopwatch.Frequency * 1000), _doubleClickRange);
-        set =>
-            (_doubleClickTime, _doubleClickRange) = (
-                (long)((double)value.DoubleClickTime / 1000 * Stopwatch.Frequency),
-                value.DoubleClickRange
-            );
+        ClickConfiguration = PointerClickConfiguration.Default;
+        _devices = new DeviceList<IPointerDevice>(ctx);
     }
 
     /// <summary>
@@ -98,9 +86,39 @@ public sealed class Pointers
         remove => _gripChangedEventHandler.Remove(value);
     }
 
-    void IButtonInputHandler<PointerButton>.HandleButtonChanged(
-        ButtonChangedEvent<PointerButton> @event
-    ) => HandleButtonChanged(@event);
+    /// <summary>
+    /// Gets or sets the configuration that denotes the behaviour of <see cref="Click"/>/<see cref="DoubleClick"/>.
+    /// </summary>
+    public PointerClickConfiguration ClickConfiguration
+    {
+        get => new((int)((double)_doubleClickTime / Stopwatch.Frequency * 1000), _doubleClickRange);
+        set =>
+            (_doubleClickTime, _doubleClickRange) = (
+                (long)((double)value.DoubleClickTime / 1000 * Stopwatch.Frequency),
+                value.DoubleClickRange
+            );
+    }
+
+    /// <inheritdoc />
+    public int Count
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _devices.Count;
+    }
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public IEnumerator<IPointerDevice> GetEnumerator() => _devices.GetEnumerator();
+
+    /// <inheritdoc />
+    public IPointerDevice this[int index]
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _devices[index];
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
     internal void HandleButtonChanged(ButtonChangedEvent<PointerButton> @event)
     {
@@ -131,11 +149,43 @@ public sealed class Pointers
         }
     }
 
-    /// <inheritdoc/>
-    public void HandleScroll(MouseScrollEvent @event) => _mouseScrollEventHandler.Invoke(@event);
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IButtonInputHandler<PointerButton>.HandleButtonChanged(
+        ButtonChangedEvent<PointerButton> @event
+    ) => HandleButtonChanged(@event);
 
-    /// <inheritdoc/>
-    public void HandleTargetChanged(PointerTargetChangedEvent @event)
+    /// <inheritdoc />
+    internal void HandleDeviceConnectionChanged(ConnectionEvent @event)
+    {
+        _devices.HandleDeviceConnectionChanged(@event);
+
+        if (_clicks is null || @event.IsConnected)
+        {
+            return;
+        }
+
+        for (var i = 0; i < _clicks.Count; i++)
+        {
+            if (!ReferenceEquals(_clicks[i].Device, @event.Device))
+            {
+                continue;
+            }
+
+            _clicks.RemoveAt(i--);
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IInputHandler.HandleDeviceConnectionChanged(ConnectionEvent @event) =>
+        HandleDeviceConnectionChanged(@event);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal void HandleScroll(MouseScrollEvent @event) => _mouseScrollEventHandler.Invoke(@event);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IMouseInputHandler.HandleScroll(MouseScrollEvent @event) => HandleScroll(@event);
+
+    internal void HandleTargetChanged(PointerTargetChangedEvent @event)
     {
         _targetChangedEventHandler.Invoke(@event);
 
@@ -162,8 +212,11 @@ public sealed class Pointers
         }
     }
 
-    /// <inheritdoc/>
-    public void HandlePointChanged(PointChangedEvent @event)
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IPointerInputHandler.HandleTargetChanged(PointerTargetChangedEvent @event) =>
+        HandleTargetChanged(@event);
+
+    internal void HandlePointChanged(PointChangedEvent @event)
     {
         _pointChangedEventHandler.Invoke(@event);
 
@@ -192,9 +245,46 @@ public sealed class Pointers
         }
     }
 
-    /// <inheritdoc/>
-    public void HandleGripChanged(PointerGripChangedEvent @event) =>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IPointerInputHandler.HandlePointChanged(PointChangedEvent @event) =>
+        HandlePointChanged(@event);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal void HandleGripChanged(PointerGripChangedEvent @event) =>
         _gripChangedEventHandler.Invoke(@event);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IPointerInputHandler.HandleGripChanged(PointerGripChangedEvent @event) =>
+        HandleGripChanged(@event);
+
+    internal void ProcessClicks()
+    {
+        if (_clicks is null)
+        {
+            return;
+        }
+
+        var updateTime = Stopwatch.GetTimestamp();
+        var clicks = CollectionsMarshal.AsSpan(_clicks);
+        for (var i = 0; i < clicks.Length; i++)
+        {
+            ref var click = ref clicks[i];
+            if (
+                click.FirstClickTime is not { } firstTime
+                || updateTime - firstTime <= _doubleClickTime
+            )
+            {
+                continue;
+            }
+
+            // No second click in maximum double click time.
+            HandleDoubleClickExceedsParameters(ref click);
+            _clicks.RemoveAt(i--);
+
+            // SAFETY: We have to replace the span now as the RemoveAt could've in theory reallocated.
+            clicks = CollectionsMarshal.AsSpan(_clicks);
+        }
+    }
 
     private record struct ClickData(
         IPointerDevice Device,
@@ -352,55 +442,12 @@ public sealed class Pointers
         click.IsFirstClick = true;
     }
 
-    internal void ProcessClicks()
-    {
-        if (_clicks is null)
-        {
-            return;
-        }
-
-        var updateTime = Stopwatch.GetTimestamp();
-        var clicks = CollectionsMarshal.AsSpan(_clicks);
-        for (var i = 0; i < clicks.Length; i++)
-        {
-            ref var click = ref clicks[i];
-            if (
-                click.FirstClickTime is not { } firstTime
-                || updateTime - firstTime <= _doubleClickTime
-            )
-            {
-                continue;
-            }
-
-            // No second click in maximum double click time.
-            HandleDoubleClickExceedsParameters(ref click);
-            _clicks.RemoveAt(i--);
-
-            // SAFETY: We have to replace the span now as the RemoveAt could've in theory reallocated.
-            clicks = CollectionsMarshal.AsSpan(_clicks);
-        }
-    }
-
-    /// <inheritdoc />
-    protected internal override void HandleDeviceConnectionChanged(ConnectionEvent @event)
-    {
-        base.HandleDeviceConnectionChanged(@event);
-        if (_clicks is null || @event.IsConnected || @event.Device is not IPointerDevice)
-        {
-            return;
-        }
-
-        for (var i = 0; i < _clicks.Count; i++)
-        {
-            if (!ReferenceEquals(_clicks[i].Device, @event.Device))
-            {
-                continue;
-            }
-
-            _clicks.RemoveAt(i--);
-        }
-    }
-
+    private long _doubleClickTime;
+    private float _doubleClickRange;
+    private List<ClickData>? _clicks;
+    private readonly InputContextEventHandler<
+        ButtonChangedEvent<PointerButton>
+    > _buttonChangedEventHandler = new();
     private readonly InputContextEventHandler<PointerClickEvent> _clickEventHandler = new();
     private readonly InputContextEventHandler<PointerClickEvent> _doubleClickEventHandler = new();
     private readonly InputContextEventHandler<PointChangedEvent> _pointChangedEventHandler = new();
@@ -409,7 +456,5 @@ public sealed class Pointers
         new();
     private readonly InputContextEventHandler<PointerGripChangedEvent> _gripChangedEventHandler =
         new();
-    private readonly InputContextEventHandler<
-        ButtonChangedEvent<PointerButton>
-    > _buttonChangedEventHandler = new();
+    private readonly DeviceList<IPointerDevice> _devices;
 }

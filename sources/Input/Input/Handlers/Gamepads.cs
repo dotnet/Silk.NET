@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Runtime.CompilerServices;
 
 namespace Silk.NET.Input;
@@ -5,10 +6,9 @@ namespace Silk.NET.Input;
 /// <summary>
 /// Represents a collection of <see cref="IGamepad"/>s from which input events can be received.
 /// </summary>
-public sealed class Gamepads : InputContextDeviceList<IGamepad>, IGamepadInputHandler
+public sealed class Gamepads : IGamepadInputHandler, IReadOnlyList<IGamepad>
 {
-    internal Gamepads(InputContext ctx)
-        : base(ctx) { }
+    internal Gamepads(InputContext ctx) => _devices = new DeviceList<IGamepad>(ctx);
 
     /// <summary>
     /// Raised when state pertaining to a pushable button on the gamepad changes (e.g. button up, button down).
@@ -37,10 +37,27 @@ public sealed class Gamepads : InputContextDeviceList<IGamepad>, IGamepadInputHa
         remove => _triggerMoveEventHandler.Remove(value);
     }
 
+    /// <inheritdoc />
+    public int Count
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _devices.Count;
+    }
+
+    /// <inheritdoc />
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IButtonInputHandler<JoystickButton>.HandleButtonChanged(
-        ButtonChangedEvent<JoystickButton> @event
-    ) => HandleButtonChanged(@event);
+    public IEnumerator<IGamepad> GetEnumerator() => _devices.GetEnumerator();
+
+    /// <inheritdoc />
+    public IGamepad this[int index]
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _devices[index];
+    }
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void HandleButtonChanged(ButtonChangedEvent<JoystickButton> @event)
@@ -52,20 +69,34 @@ public sealed class Gamepads : InputContextDeviceList<IGamepad>, IGamepadInputHa
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IGamepadInputHandler.HandleThumbstickMove(GamepadThumbstickMoveEvent @event) =>
-        HandleThumbstickMove(@event);
+    void IButtonInputHandler<JoystickButton>.HandleButtonChanged(
+        ButtonChangedEvent<JoystickButton> @event
+    ) => HandleButtonChanged(@event);
+
+    /// <inheritdoc cref="IInputHandler.HandleDeviceConnectionChanged"/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal void HandleDeviceConnectionChanged(ConnectionEvent @event) =>
+        _devices.HandleDeviceConnectionChanged(@event);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IInputHandler.HandleDeviceConnectionChanged(ConnectionEvent @event) =>
+        HandleDeviceConnectionChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void HandleThumbstickMove(GamepadThumbstickMoveEvent @event) =>
         _thumbstickMoveEventHandler.Invoke(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    void IGamepadInputHandler.HandleTriggerMove(GamepadTriggerMoveEvent @event) =>
-        HandleTriggerMove(@event);
+    void IGamepadInputHandler.HandleThumbstickMove(GamepadThumbstickMoveEvent @event) =>
+        HandleThumbstickMove(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void HandleTriggerMove(GamepadTriggerMoveEvent @event) =>
         _triggerMoveEventHandler.Invoke(@event);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IGamepadInputHandler.HandleTriggerMove(GamepadTriggerMoveEvent @event) =>
+        HandleTriggerMove(@event);
 
     private readonly InputContextEventHandler<
         ButtonChangedEvent<JoystickButton>
@@ -74,4 +105,5 @@ public sealed class Gamepads : InputContextDeviceList<IGamepad>, IGamepadInputHa
         new();
     private readonly InputContextEventHandler<GamepadTriggerMoveEvent> _triggerMoveEventHandler =
         new();
+    private readonly DeviceList<IGamepad> _devices;
 }

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Runtime.CompilerServices;
 
 namespace Silk.NET.Input;
@@ -5,10 +6,9 @@ namespace Silk.NET.Input;
 /// <summary>
 /// Represents a collection of <see cref="IJoystick"/>s from which input events can be received.
 /// </summary>
-public sealed class Joysticks : InputContextDeviceList<IJoystick>, IJoystickInputHandler
+public sealed class Joysticks : IJoystickInputHandler, IReadOnlyList<IJoystick>
 {
-    internal Joysticks(InputContext ctx)
-        : base(ctx) { }
+    internal Joysticks(InputContext ctx) => _devices = new DeviceList<IJoystick>(ctx);
 
     /// <summary>
     /// Raised when state pertaining to a pushable button on the joystick changes (e.g. button up, button down).
@@ -37,6 +37,28 @@ public sealed class Joysticks : InputContextDeviceList<IJoystick>, IJoystickInpu
         remove => _hatMoveEventHandler.Remove(value);
     }
 
+    /// <inheritdoc />
+    public int Count
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _devices.Count;
+    }
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public IEnumerator<IJoystick> GetEnumerator() => _devices.GetEnumerator();
+
+    /// <inheritdoc />
+    public IJoystick this[int index]
+    {
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        get => _devices[index];
+    }
+
+    /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void HandleButtonChanged(ButtonChangedEvent<JoystickButton> @event)
     {
@@ -50,6 +72,15 @@ public sealed class Joysticks : InputContextDeviceList<IJoystick>, IJoystickInpu
     void IButtonInputHandler<JoystickButton>.HandleButtonChanged(
         ButtonChangedEvent<JoystickButton> @event
     ) => HandleButtonChanged(@event);
+
+    /// <inheritdoc cref="IInputHandler.HandleDeviceConnectionChanged"/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    internal void HandleDeviceConnectionChanged(ConnectionEvent @event) =>
+        _devices.HandleDeviceConnectionChanged(@event);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    void IInputHandler.HandleDeviceConnectionChanged(ConnectionEvent @event) =>
+        HandleDeviceConnectionChanged(@event);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void HandleAxisMove(JoystickAxisMoveEvent @event) =>
@@ -70,4 +101,5 @@ public sealed class Joysticks : InputContextDeviceList<IJoystick>, IJoystickInpu
     > _buttonChangedEventHandler = new();
     private readonly InputContextEventHandler<JoystickAxisMoveEvent> _axisMoveEventHandler = new();
     private readonly InputContextEventHandler<JoystickHatMoveEvent> _hatMoveEventHandler = new();
+    private readonly DeviceList<IJoystick> _devices;
 }
