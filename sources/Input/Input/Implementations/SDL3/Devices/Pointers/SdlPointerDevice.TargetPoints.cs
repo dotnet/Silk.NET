@@ -269,17 +269,17 @@ internal abstract partial class SdlPointerDevice
         );
 
         _pointEvents.Enqueue(
-            new PointChangedEvent(this, timestamp, OldPoint: oldPoint, NewPoint: updatedPoint)
+            new PointChangedEvent(this, timestamp, oldPoint: oldPoint, newPoint: updatedPoint)
         );
 
         if (isDown is false)
         {
             _pointEvents.Enqueue(
                 item: new PointChangedEvent(
-                    Pointer: this,
-                    Timestamp: timestamp,
-                    OldPoint: updatedPoint,
-                    NewPoint: null
+                    pointer: this,
+                    timestamp: timestamp,
+                    oldPoint: updatedPoint,
+                    newPoint: null
                 )
             ); // null NewPoint indicates removal
 
@@ -356,7 +356,7 @@ internal abstract partial class SdlPointerDevice
         };
 
         _pointEvents.Enqueue(
-            new PointChangedEvent(this, timestamp, OldPoint: oldPoint, NewPoint: point)
+            new PointChangedEvent(this, timestamp, oldPoint: oldPoint, newPoint: point)
         );
     }
 

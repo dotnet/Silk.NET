@@ -7,53 +7,59 @@ namespace Silk.NET.Input;
 /// <summary>
 /// Contains information pertaining to a <see cref="TargetPoint"/> change on a <see cref="IPointerDevice"/>,
 /// </summary>
-/// <param name="Pointer">The pointer device with which the user is pointing.</param>
-/// <param name="Timestamp">
-/// The timestamp (as retrieved from <see cref="Stopwatch.GetTimestamp"/>) at which the event occurred.
-/// </param>
-/// <param name="OldPoint">
-/// The previous state for this <see cref="TargetPoint"/>. If this is a new point (e.g. a finger has only just touched a
-/// touch screen), this shall be <c>null</c>.
-/// </param>
-/// <param name="NewPoint">
-/// The new state for this <see cref="TargetPoint"/>. If the point is no longer valid (e.g. a finger is no longer
-/// touching a touch screen), this shall be <c>null</c>.
-/// </param>
-public readonly record struct PointChangedEvent(
-    IPointerDevice Pointer,
-    long Timestamp,
-    TargetPoint? OldPoint,
-    TargetPoint? NewPoint
-);
-
-/// <summary>
-/// A hypothetical set of extension methods for <seealso cref="PointChangedEvent"/>s.
-/// </summary>
-/// <remarks>
-/// This extension set has no API/ABI stability guarantees, as it is not defined by the input spec.
-/// </remarks>
-[Experimental(
-    "ST0006",
-    UrlFormat = "https://dotnet.github.io/Silk.NET/docs/v3/silk.net/diagnostics/{0}"
-)]
-public static class PointChangedEventExtensions
+public readonly record struct PointChangedEvent
 {
-    extension(PointChangedEvent evt)
+    /// <summary>Initializes a new instance of the <see cref="PointChangedEvent"/> struct.</summary>
+    /// <param name="pointer"><inheritdoc cref="Pointer" path="/summary/node()"/></param>
+    /// <param name="timestamp"><inheritdoc cref="Timestamp" path="/summary/node()"/></param>
+    /// <param name="oldPoint"><inheritdoc cref="OldPoint" path="/summary/node()"/></param>
+    /// <param name="newPoint"><inheritdoc cref="NewPoint" path="/summary/node()"/></param>
+    public PointChangedEvent(
+        IPointerDevice pointer,
+        long timestamp,
+        TargetPoint? oldPoint,
+        TargetPoint? newPoint
+    )
     {
-        /// <summary>
-        /// Returns the change in position for this event.
-        /// </summary>
-        public Vector3 Delta
-        {
-            get
-            {
-                if (evt.OldPoint is not { } oldPt || evt.NewPoint is not { } newPt)
-                {
-                    return Vector3.Zero;
-                }
+        Pointer = pointer;
+        Timestamp = timestamp;
+        OldPoint = oldPoint;
+        NewPoint = newPoint;
 
-                return newPt.Position - oldPt.Position;
-            }
+        if (oldPoint is not { } oldPt || newPoint is not { } newPt || newPt.Target != oldPt.Target)
+        {
+            Delta = Vector3.Zero;
+        }
+        else
+        {
+            Delta = newPt.Position - oldPt.Position;
         }
     }
+
+    /// <summary>The pointer device with which the user is pointing.</summary>
+    public readonly IPointerDevice Pointer;
+
+    /// <summary>
+    /// The timestamp (as retrieved from <see cref="Stopwatch.GetTimestamp"/>) at which the event occurred.
+    /// </summary>
+    public readonly long Timestamp;
+
+    /// <summary>
+    /// The previous state for this <see cref="TargetPoint"/>. If this is a new point (e.g. a finger has only just touched a
+    /// touch screen), this shall be <c>null</c>.
+    /// </summary>
+    public readonly TargetPoint? OldPoint;
+
+    /// <summary>
+    /// The new state for this <see cref="TargetPoint"/>. If the point is no longer valid (e.g. a finger is no longer
+    /// touching a touch screen), this shall be <c>null</c>.
+    /// </summary>
+    public readonly TargetPoint? NewPoint;
+
+    /// <summary>
+    /// The difference between the old and new points in target space.
+    /// Zero when either point is <c>null</c> or when either points' <see cref="TargetPoint.Position"/> is based on
+    /// different target spaces.
+    /// </summary>
+    public readonly Vector3 Delta;
 }
