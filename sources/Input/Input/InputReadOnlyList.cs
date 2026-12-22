@@ -10,8 +10,6 @@ namespace Silk.NET.Input;
 /// <typeparam name="T">The <c>Silk.NET.Input</c> type to store.</typeparam>
 public readonly struct InputReadOnlyList<T> : IReadOnlyList<T>
 {
-    internal object Data => _list;
-
     /// <summary>
     /// Creates an <see cref="InputReadOnlyList{T}"/> from a <see cref="IReadOnlyList{T}"/>.
     /// </summary>
@@ -30,7 +28,4 @@ public readonly struct InputReadOnlyList<T> : IReadOnlyList<T>
     public T this[int index] => _list[index];
 
     private readonly IReadOnlyList<T> _list;
-
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal IReadOnlyList<T> CreateListCopy() => _list.ToArray();
 }

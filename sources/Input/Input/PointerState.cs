@@ -10,20 +10,6 @@ public class PointerState(
 )
 {
     /// <summary>
-    /// Clones a <see cref="PointerState"/> object.
-    /// </summary>
-    /// <param name="other">The object to clone.</param>
-    /// <remarks>
-    /// This object will not receive any changes from the object it was created from as they are distinct clones.
-    /// </remarks>
-    public PointerState(PointerState other)
-        : this(
-            new ButtonReadOnlyList<PointerButton>(other.Buttons.CreateListCopy()),
-            new InputReadOnlyList<TargetPoint>(other.Points.CreateListCopy()),
-            other.GripPressure
-        ) { }
-
-    /// <summary>
     /// Gets the captured state of each of the buttons on the device.
     /// </summary>
     public ButtonReadOnlyList<PointerButton> Buttons { get; } = buttons;
