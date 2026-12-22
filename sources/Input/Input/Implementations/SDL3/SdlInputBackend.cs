@@ -166,19 +166,17 @@ internal partial class SdlInputBackend : IInputBackend
 
         // actually process the events in-order
 
-        var rawEvents = _rawEvents.AsSpan();
+        var rawEvents = CollectionsMarshal.AsSpan(_rawEvents);
 
         // timestamp calculations first in a separate loop (for cache locality of calculation logic)
         for (var i = 0; i < rawEvents.Length; ++i)
         {
             ref readonly var sdlTimestamp = ref rawEvents[i].Common.Timestamp;
             var timestamp = SdlTimestampCalculator.ToTimestamp(sdlTimestamp, _timeBasis);
-            _timestamps.Enqueue(in timestamp);
+            _timestamps.Add(timestamp);
         }
 
-        var timestamps = _timestamps.AsSpan();
-
-        Debug.Assert(rawEvents.Length == timestamps.Length);
+        Debug.Assert(rawEvents.Length == _timestamps.Count);
 
         var devices = _deviceRegistry.Devices;
 
@@ -193,11 +191,11 @@ internal partial class SdlInputBackend : IInputBackend
         // actually process the events
         for (var i = 0; i < rawEvents.Length; ++i)
         {
-            ProcessEvent(ref rawEvents[i], timestamps[i], ref _focusedWindow, this);
+            ProcessEvent(ref rawEvents[i], _timestamps[i], ref _focusedWindow, this);
         }
 
-        _rawEvents.ResetCount();
-        _timestamps.ResetCount();
+        _rawEvents.Clear();
+        _timestamps.Clear();
 
         for (var index = 0; index < devices.Count; index++)
         {
@@ -297,7 +295,7 @@ internal partial class SdlInputBackend : IInputBackend
     // ?? [UnmanagedFunctionPointer()]
     private unsafe byte OnEvent(void* arg0, Event* arg1)
     {
-        _rawEvents.Enqueue(ref Unsafe.AsRef<Event>(arg1));
+        _rawEvents.Add(*arg1);
         return 1;
     }
 
@@ -814,8 +812,8 @@ internal partial class SdlInputBackend : IInputBackend
         _inputSubscriptionEventPtr.Dispose();
         Sdl.QuitSubSystem(_sdlInitFlags);
         _sdlInputEvents.Dispose();
-        _rawEvents.Dispose();
-        _timestamps.Dispose();
+        _rawEvents.Clear();
+        _timestamps.Clear();
     }
 
     public void Dispose()
@@ -850,58 +848,11 @@ internal partial class SdlInputBackend : IInputBackend
 
     private readonly DeviceRegistry _deviceRegistry = new([]);
 
-    private NativeMemory<long> _timestamps;
-    private NativeMemory<Event> _rawEvents;
+    private readonly List<long> _timestamps = [];
+    private readonly List<Event> _rawEvents = [];
     private readonly SdlTimestampCalculator.TimeBasis _timeBasis;
     private readonly EventFilter _inputSubscriptionEventPtr;
     private readonly SdlInputEventContext _sdlInputEvents;
-
-    private unsafe struct NativeMemory<T>
-        where T : unmanaged
-    {
-        private T* _values;
-        private int _count;
-        private int _capacity;
-        private const int _defaultLength = 16;
-        private static readonly nuint _elementSize = (uint)sizeof(T);
-
-        public void Enqueue(ref readonly T value)
-        {
-            var newCount = _count + 1;
-            if (newCount >= _capacity)
-            {
-                if (_capacity == 0)
-                {
-                    _capacity = _defaultLength;
-                    _values = (T*)NativeMemory.Alloc((nuint)_capacity * _elementSize);
-                }
-                else
-                {
-                    // increase size
-                    _capacity *= 2;
-                    _values = (T*)NativeMemory.Realloc(_values, (nuint)_capacity * _elementSize);
-                }
-            }
-
-            _values[_count] = value;
-            _count = newCount;
-        }
-
-        public void Dispose()
-        {
-            if (_values != null)
-            {
-                NativeMemory.Free(_values);
-                _capacity = 0;
-                _count = 0;
-                _values = null;
-            }
-        }
-
-        public Span<T> AsSpan() => new(_values, _count);
-
-        public void ResetCount() => _count = 0;
-    }
 }
 
 [Flags]
