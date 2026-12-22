@@ -125,6 +125,15 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
             FrozenDictionary<CursorStyles, SystemCursor> styles
         )
         {
+            var supportedStyles = CursorStyles.Default | CursorStyles.Hidden;
+
+#if !IOS && !MACCATALYST
+            if (!OperatingSystem.IsAndroid() || OperatingSystem.IsAndroidVersionAtLeast(24))
+            {
+                supportedStyles |= CursorStyles.Custom;
+            }
+#endif
+
             // check cursor style availability
             ReadOnlySpan<CursorStyles> mainStyles =
             [
@@ -135,18 +144,6 @@ internal unsafe partial class SdlCursor : ICursorConfiguration, IDisposable
                 CursorStyles.HResize,
                 CursorStyles.VResize,
             ];
-
-            // QUESTION: is it necessary to check for the Default style? can some platforms just not support any cursor?
-            // if so, the result of this evaluation will still report that "Default" is available..
-            // lest we make it nullable... nah i'll leave it to the Sdl gods for now
-            var supportedStyles = CursorStyles.Default | CursorStyles.Hidden;
-
-#if !IOS && !MACCATALYST
-            if (!OperatingSystem.IsAndroid() || OperatingSystem.IsAndroidVersionAtLeast(24))
-            {
-                supportedStyles |= CursorStyles.Custom;
-            }
-#endif
 
             for (var i = 0; i < mainStyles.Length; i++)
             {
