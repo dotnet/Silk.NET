@@ -2,7 +2,6 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System.Runtime.CompilerServices;
-using Silk.NET.Input.SDL3.Extensions;
 using Silk.NET.Maths;
 
 namespace Silk.NET.Input.SDL3.Devices.Pointers.Targets;
