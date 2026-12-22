@@ -26,7 +26,6 @@ namespace Silk.NET.Input;
 /// </param>
 // QUESTION: Is this event intended to be updated on a per-device basis, where events are raised for each device's targets independently?
 //  that would create a lot of duplicate events, which could be fine...
-// TODO: implement - currently these events are not raised
 public readonly record struct PointerTargetChangedEvent(
     IPointerDevice Pointer,
     long Timestamp,
