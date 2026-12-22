@@ -23,11 +23,11 @@ public class JoystickState
     public InputReadOnlyList<Vector2> Hats { get; }
 
     /// <summary>
-    ///
+    /// Creates a new <see cref="JoystickState"/> instance.
     /// </summary>
-    /// <param name="axes"></param>
-    /// <param name="buttons"></param>
-    /// <param name="hats"></param>
+    /// <param name="axes">The raw state of the joystick axes assigned directly to <see cref="Axes"/>.</param>
+    /// <param name="buttons">The state of the joystick buttons assigned directly to <see cref="Buttons"/>.</param>
+    /// <param name="hats">The state of the joystick hats, assigned directly to <see cref="Hats"/>.</param>
     public JoystickState(
         IReadOnlyList<float> axes,
         IReadOnlyList<Button<JoystickButton>> buttons,
