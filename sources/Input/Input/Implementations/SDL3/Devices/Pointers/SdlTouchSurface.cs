@@ -125,7 +125,6 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
     {
         IsSimulated = isSimulated;
 
-
         State = new PointerState(Buttons, StatePoints);
     }
 

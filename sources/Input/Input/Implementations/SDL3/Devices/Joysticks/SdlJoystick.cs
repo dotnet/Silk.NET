@@ -37,6 +37,10 @@ internal sealed unsafe partial class SdlJoystick
 
         nint uniqueId = 0;
 
+        // SDL GUIDs are not guaranteed to be unique across identical device types, so this method does everything in
+        // its power to differentiate this joystick from others to provide a unique identifier. we may lose the
+        // persistence-across-runs that the GUID gives us as a result if we end up needing to fall through to the other
+        // identification methods
         var guid = backend.Sdl.GetJoystickGuidForID((uint)sdlDeviceId);
         if (backend.TryCreateUniqueId(new ReadOnlySpan<byte>(&guid, 16), ref uniqueId))
         {

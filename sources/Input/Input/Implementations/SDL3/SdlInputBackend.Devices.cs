@@ -173,7 +173,7 @@ internal partial class SdlInputBackend
         {
             foreach (var existing in _devices)
             {
-                if(existing.SdlDeviceId == device.SdlDeviceId)
+                if (existing.SdlDeviceId == device.SdlDeviceId)
                 {
                     InputLog.Error(
                         $"Tried to add device with id {device.Id} that was already registered"

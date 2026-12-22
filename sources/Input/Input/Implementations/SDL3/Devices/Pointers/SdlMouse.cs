@@ -217,21 +217,29 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
             y = 0;
         var mouseInputFlags = (SdlMouseInputFlags)NativeBackend.GetMouseState(x.AsRef(), y.AsRef());
 
-
         _rawMousePositionSdl = Vector3.Zero;
         _lastMousePositionSdl = new Vector3(x, y, 0);
 
-        if ((mouseInputFlags & SdlMouseInputFlags.LeftButtonDown) == SdlMouseInputFlags.LeftButtonDown)
+        if (
+            (mouseInputFlags & SdlMouseInputFlags.LeftButtonDown)
+            == SdlMouseInputFlags.LeftButtonDown
+        )
         {
             AddButtonEvent(PointerButton.Primary, timestamp, true);
         }
 
-        if ((mouseInputFlags & SdlMouseInputFlags.RightButtonDown) == SdlMouseInputFlags.RightButtonDown)
+        if (
+            (mouseInputFlags & SdlMouseInputFlags.RightButtonDown)
+            == SdlMouseInputFlags.RightButtonDown
+        )
         {
             AddButtonEvent(PointerButton.Secondary, timestamp, true);
         }
 
-        if ((mouseInputFlags & SdlMouseInputFlags.MiddleButtonDown) == SdlMouseInputFlags.MiddleButtonDown)
+        if (
+            (mouseInputFlags & SdlMouseInputFlags.MiddleButtonDown)
+            == SdlMouseInputFlags.MiddleButtonDown
+        )
         {
             AddButtonEvent(PointerButton.MiddleButton, timestamp, true);
         }
