@@ -98,7 +98,7 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
         }
         else
         {
-            AddButtonEvent(PointerButton.Primary, timestamp, false, 0);
+            AddButtonEvent(PointerButton.Primary, timestamp, false);
         }
     }
 
@@ -134,7 +134,7 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
             _ => throw new ArgumentOutOfRangeException(nameof(button), button, null),
         };
 
-        AddButtonEvent(pointerButton, timestamp, evt.Down > 0, evt.Down > 0 ? 1 : 0);
+        AddButtonEvent(pointerButton, timestamp, evt.Down > 0);
     }
 
     private enum SdlPenButton : byte
@@ -209,7 +209,7 @@ internal class SdlPen : SdlPointerDevice, ISdlDevice<SdlPen>
     )
     {
         // ensure the tip is properly released
-        AddButtonEvent(PointerButton.Primary, timestamp, isDown: false, pressure01: 0);
+        AddButtonEvent(PointerButton.Primary, timestamp, isDown: false);
 
         // quoting the documentation:
         // "Not all platforms have a window associated with the pen during proximity events.

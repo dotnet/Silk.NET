@@ -68,11 +68,18 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
         }
     }
 
+    /// <summary>
+    /// Adds a button event to the queue.
+    /// </summary>
+    /// <param name="button">The button to add.</param>
+    /// <param name="timestamp">The timestamp of the event.</param>
+    /// <param name="isDown">Whether the button is down.</param>
+    /// <param name="pressure01">The pressure of the button, from 0 to 1, only if pressure is provided by SDL.</param>
     protected void AddButtonEvent(
         PointerButton button,
         long timestamp,
         bool isDown,
-        float pressure01
+        float? pressure01 = null
     )
     {
         var idx = button.Index();
@@ -85,7 +92,11 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
 
         ref var myButton = ref CollectionsMarshal.AsSpan(_buttons)[idx];
         var original = myButton;
-        myButton = new Button<PointerButton>(button, isDown, pressure01);
+        myButton = new Button<PointerButton>(
+            Name: button,
+            IsDown: isDown,
+            Pressure: pressure01 ?? (isDown ? 1f : 0f)
+        );
 
         if (myButton != original)
         {

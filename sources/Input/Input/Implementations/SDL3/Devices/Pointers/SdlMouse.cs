@@ -117,9 +117,6 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
 
             switch (cursorMode)
             {
-                // todo - CursorModes is a flags-based enum. but as far as i know, SDL does not support multiple modes at
-                // once. Personally I would love to support multiple modes at once, but is that expected by anyone else?
-                // it is a [Flags] after all...
                 case CursorModes.Normal:
                 {
                     SetGrabbed(
@@ -219,16 +216,35 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
         float x = 0,
             y = 0;
         var mouseInputFlags = (SdlMouseInputFlags)NativeBackend.GetMouseState(x.AsRef(), y.AsRef());
-        foreach (var pointerButtonName in EnumInfo<PointerButton>.UniqueNamedValues)
-        {
-            if (mouseInputFlags.Has(pointerButtonName))
-            {
-                AddButtonEvent(pointerButtonName, timestamp, true, 1);
-            }
-        }
+
 
         _rawMousePositionSdl = Vector3.Zero;
         _lastMousePositionSdl = new Vector3(x, y, 0);
+
+        if ((mouseInputFlags & SdlMouseInputFlags.LeftButtonDown) == SdlMouseInputFlags.LeftButtonDown)
+        {
+            AddButtonEvent(PointerButton.Primary, timestamp, true);
+        }
+
+        if ((mouseInputFlags & SdlMouseInputFlags.RightButtonDown) == SdlMouseInputFlags.RightButtonDown)
+        {
+            AddButtonEvent(PointerButton.Secondary, timestamp, true);
+        }
+
+        if ((mouseInputFlags & SdlMouseInputFlags.MiddleButtonDown) == SdlMouseInputFlags.MiddleButtonDown)
+        {
+            AddButtonEvent(PointerButton.MiddleButton, timestamp, true);
+        }
+
+        if ((mouseInputFlags & SdlMouseInputFlags.XButton1Down) == SdlMouseInputFlags.XButton1Down)
+        {
+            AddButtonEvent(PointerButton.Button4, timestamp, true);
+        }
+
+        if ((mouseInputFlags & SdlMouseInputFlags.XButton2Down) == SdlMouseInputFlags.XButton2Down)
+        {
+            AddButtonEvent(PointerButton.Button5, timestamp, true);
+        }
 
         // Whether the mouse is in relative ("raw mouse input") mode is a property of the window it is acting on. Use the
         // backend's focused window as that window.
@@ -407,8 +423,7 @@ internal sealed class SdlMouse : SdlPointerDevice, IMouse, ISdlDevice<SdlMouse>,
                 _ => PointerButton.Button5 + evtButton.Button - 5,
             },
             timestamp: timestamp,
-            isDown: down,
-            pressure01: down ? 1 : 0
+            isDown: down
         );
     }
 
