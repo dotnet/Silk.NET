@@ -18,10 +18,11 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
     /// True if the device only supports one point - e.g., a mouse.<br/>
     /// False otherwise - e.g., a multitouch screen.
     /// </summary>
+    /// <remarks>
+    /// The very existence of this property smells like our abstractions are poorly located to me -- dom
+    /// </remarks>
     protected abstract bool OnePointOnly { get; }
-    private readonly List<Button<PointerButton>> _buttons = new(
-        EnumInfo<PointerButton>.DistinctCount
-    );
+
     protected ButtonReadOnlyList<PointerButton> Buttons => new(_buttons);
     protected InputReadOnlyList<TargetPoint> StatePoints => new(other: _actualPoints);
 
@@ -29,6 +30,10 @@ internal abstract partial class SdlPointerDevice : SdlDevice, IPointerDevice
     /// This collection is maintained 1:1 with SDL's input events
     /// </summary>
     private readonly List<TargetPoint> _actualPoints = [];
+
+    private readonly List<Button<PointerButton>> _buttons = new(
+        EnumInfo<PointerButton>.DistinctCount
+    );
 
     private readonly SdlInputEventQueue<PointerClickEvent> _clickEvents;
     private readonly SdlInputEventQueue<MouseScrollEvent> _scrollEvents;

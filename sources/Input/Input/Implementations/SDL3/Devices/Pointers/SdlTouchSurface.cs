@@ -26,7 +26,7 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
     public static ulong FallbackIdSalt => 6UL;
 
     // todo - touch surfaces need to stick around forever?
-    public static SdlTouchSurface CreateDevice(
+    public static SdlTouchSurface? CreateDevice(
         ulong sdlDeviceId,
         long timestamp,
         bool isSimulated,
@@ -34,6 +34,14 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
         SdlInputEventContext sdlInputEvents
     )
     {
+        // https://wiki.libsdl.org/SDL3/SDL_MOUSE_TOUCHID
+
+        if (!isSimulated && backend.Sdl.GetTouchDeviceType(sdlDeviceId) == TouchDeviceType.Invalid)
+        {
+            InputLog.Error("Invalid touch device type");
+            return null;
+        }
+
         nint uniqueId = 0;
         if (backend.TryCreateUniqueId(sdlDeviceId, ref uniqueId))
         {
@@ -52,19 +60,10 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
 
         SdlTouchSurface Create()
         {
-            // https://wiki.libsdl.org/SDL3/SDL_MOUSE_TOUCHID
-
-            // SDL would probably return Invalid itself since our simulated devices are providing fake IDs.
-            // that being said, it feels like code smell to ask SDL about something it knows nothing about, so if
-            // we're simulated (all-C#-side), we just don't bother asking SDL.
-            var deviceType = isSimulated
-                ? TouchDeviceType.Invalid
-                : backend.Sdl.GetTouchDeviceType(sdlDeviceId);
             return new SdlTouchSurface(
                 sdlDeviceId: sdlDeviceId,
                 uniqueId: uniqueId,
                 backend: backend,
-                type: deviceType,
                 isSimulated: isSimulated,
                 scrollEvents: sdlInputEvents.MouseScrollEvents,
                 pointEvents: sdlInputEvents.PointChangedEvents,
@@ -99,13 +98,11 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
     public override PointerState State { get; }
 
     protected override bool OnePointOnly => false;
-    private readonly TouchDeviceType _type;
 
     private SdlTouchSurface(
         ulong sdlDeviceId,
         nint uniqueId,
         SdlInputBackend backend,
-        TouchDeviceType type,
         bool isSimulated,
         SdlInputEventQueue<MouseScrollEvent> scrollEvents,
         SdlInputEventQueue<PointChangedEvent> pointEvents,
@@ -126,12 +123,8 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
             targetEvents: targetEvents
         )
     {
-        _type = type;
         IsSimulated = isSimulated;
-        if (type == TouchDeviceType.Invalid && !isSimulated)
-        {
-            InputLog.Error("Invalid touch device type");
-        }
+
 
         State = new PointerState(Buttons, StatePoints);
     }
@@ -160,7 +153,7 @@ internal class SdlTouchSurface : SdlPointerDevice, ISdlDevice<SdlTouchSurface>, 
     /// Converts a normalised position into target space.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal static Vector3 NormalizedToTargetPixels(Vector3 position01, IPointerTarget target) =>
+    private static Vector3 NormalizedToTargetPixels(Vector3 position01, IPointerTarget target) =>
         position01 * target.Bounds.Size.ToSystem();
 
     public void Event(
