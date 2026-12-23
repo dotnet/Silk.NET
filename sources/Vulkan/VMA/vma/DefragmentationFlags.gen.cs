@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaDefragmentationFlagBits")]
-public enum DefragmentationFlagBits : uint
+public enum DefragmentationFlags : uint
 {
     [NativeName("VMA_DEFRAGMENTATION_FLAG_ALGORITHM_FAST_BIT")]
     AlgorithmFastBit = 1,

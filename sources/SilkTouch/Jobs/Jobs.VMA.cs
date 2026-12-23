@@ -1,6 +1,8 @@
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
+using Silk.NET.SilkTouch.Naming;
+
 namespace Silk.NET.SilkTouch.Jobs;
 
 internal static partial class Jobs
@@ -41,6 +43,45 @@ internal static partial class Jobs
                     .TransformFunctions()
                     .TransformProperties()
                     .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["vma"] })
+                    .IdentifyAffixes(
+                        new()
+                        {
+                            IdentifyAffixes = context =>
+                            {
+                                var name = context.UnaffixedName;
+                                if (name.EndsWith("_T"))
+                                {
+                                    name = name[.."_T".Length];
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        KhronosBindings.KhronosTypeSuffix,
+                                        "_T"
+                                    );
+                                }
+
+                                if (name.EndsWith("FlagBits"))
+                                {
+                                    name = name[.."FlagBits".Length];
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        KhronosBindings.KhronosFlagBits,
+                                        "FlagBits"
+                                    );
+
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Suffix,
+                                        KhronosBindings.KhronosFlags,
+                                        "Flags"
+                                    );
+                                }
+
+                                KhronosBindings.IdentifyVendorSuffix(context, ref name);
+                            },
+                        }
+                    )
                     .PrettifyNames(
                         new()
                         {
@@ -48,6 +89,8 @@ internal static partial class Jobs
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
+                                [KhronosBindings.KhronosTypeSuffix] = new() { Remove = true },
+                                [KhronosBindings.KhronosFlagBits] = new() { Remove = true },
                             },
                         }
                     )

@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkGetPhysicalDeviceMemoryProperties2KHR")]
-public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr : IDisposable
+public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KHR : IDisposable
 {
     private readonly void* Pointer;
 
@@ -23,20 +23,20 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceMemoryProperties
             Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
             void>*)Pointer;
 
-    public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr(
+    public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KHR(
         delegate* unmanaged<
             Silk.NET.Vulkan.PhysicalDeviceHandle,
             Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
             void> ptr
     ) => Pointer = ptr;
 
-    public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr(
-        VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KhrDelegate proc
+    public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KHR(
+        VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KHRDelegate proc
     ) => Pointer = SilkMarshal.DelegateToPtr(proc);
 
     public void Dispose() => SilkMarshal.Free(Pointer);
 
-    public static implicit operator VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr(
+    public static implicit operator VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KHR(
         delegate* unmanaged<
             Silk.NET.Vulkan.PhysicalDeviceHandle,
             Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
@@ -46,7 +46,7 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceMemoryProperties
     public static implicit operator delegate* unmanaged<
         Silk.NET.Vulkan.PhysicalDeviceHandle,
         Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
-        void>(VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr pfn) =>
+        void>(VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KHR pfn) =>
         (delegate* unmanaged<
             Silk.NET.Vulkan.PhysicalDeviceHandle,
             Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,

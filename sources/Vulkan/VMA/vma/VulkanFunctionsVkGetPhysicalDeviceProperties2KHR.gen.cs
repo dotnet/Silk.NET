@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkGetPhysicalDeviceProperties2KHR")]
-public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceProperties2Khr : IDisposable
+public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceProperties2KHR : IDisposable
 {
     private readonly void* Pointer;
 
@@ -23,20 +23,20 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceProperties2Khr :
             Silk.NET.Vulkan.PhysicalDeviceProperties2*,
             void>*)Pointer;
 
-    public VulkanFunctionsVkGetPhysicalDeviceProperties2Khr(
+    public VulkanFunctionsVkGetPhysicalDeviceProperties2KHR(
         delegate* unmanaged<
             Silk.NET.Vulkan.PhysicalDeviceHandle,
             Silk.NET.Vulkan.PhysicalDeviceProperties2*,
             void> ptr
     ) => Pointer = ptr;
 
-    public VulkanFunctionsVkGetPhysicalDeviceProperties2Khr(
-        VulkanFunctionsVkGetPhysicalDeviceProperties2KhrDelegate proc
+    public VulkanFunctionsVkGetPhysicalDeviceProperties2KHR(
+        VulkanFunctionsVkGetPhysicalDeviceProperties2KHRDelegate proc
     ) => Pointer = SilkMarshal.DelegateToPtr(proc);
 
     public void Dispose() => SilkMarshal.Free(Pointer);
 
-    public static implicit operator VulkanFunctionsVkGetPhysicalDeviceProperties2Khr(
+    public static implicit operator VulkanFunctionsVkGetPhysicalDeviceProperties2KHR(
         delegate* unmanaged<
             Silk.NET.Vulkan.PhysicalDeviceHandle,
             Silk.NET.Vulkan.PhysicalDeviceProperties2*,
@@ -46,7 +46,7 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceProperties2Khr :
     public static implicit operator delegate* unmanaged<
         Silk.NET.Vulkan.PhysicalDeviceHandle,
         Silk.NET.Vulkan.PhysicalDeviceProperties2*,
-        void>(VulkanFunctionsVkGetPhysicalDeviceProperties2Khr pfn) =>
+        void>(VulkanFunctionsVkGetPhysicalDeviceProperties2KHR pfn) =>
         (delegate* unmanaged<
             Silk.NET.Vulkan.PhysicalDeviceHandle,
             Silk.NET.Vulkan.PhysicalDeviceProperties2*,

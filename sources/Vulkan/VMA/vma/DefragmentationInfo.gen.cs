@@ -14,7 +14,7 @@ public unsafe partial struct DefragmentationInfo
     public uint Flags;
 
     [NativeName("pool")]
-    public PoolTHandle Pool;
+    public PoolHandle Pool;
 
     [NativeName("maxBytesPerPass")]
     public ulong MaxBytesPerPass;

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaAllocationCreateFlagBits")]
-public enum AllocationCreateFlagBits : uint
+public enum AllocationCreateFlags : uint
 {
     [NativeName("VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT")]
     DedicatedMemoryBit = 1,

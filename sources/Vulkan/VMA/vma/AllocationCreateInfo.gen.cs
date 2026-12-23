@@ -26,7 +26,7 @@ public unsafe partial struct AllocationCreateInfo
     public uint MemoryTypeBits;
 
     [NativeName("pool")]
-    public PoolTHandle Pool;
+    public PoolHandle Pool;
 
     [NativeName("pUserData")]
     public void* PUserData;

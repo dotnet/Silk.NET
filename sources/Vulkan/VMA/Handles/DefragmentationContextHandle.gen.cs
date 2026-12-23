@@ -8,40 +8,40 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaDefragmentationContext_T")]
-public readonly unsafe partial struct DefragmentationContextTHandle
-    : IEquatable<DefragmentationContextTHandle>
+public readonly unsafe partial struct DefragmentationContextHandle
+    : IEquatable<DefragmentationContextHandle>
 {
     public readonly void* Handle;
 
-    public DefragmentationContextTHandle(void* handle)
+    public DefragmentationContextHandle(void* handle)
     {
         Handle = handle;
     }
 
-    public bool Equals(DefragmentationContextTHandle other) => Handle == other.Handle;
+    public bool Equals(DefragmentationContextHandle other) => Handle == other.Handle;
 
     public override bool Equals(object? obj) =>
-        obj is DefragmentationContextTHandle other && Equals(other);
+        obj is DefragmentationContextHandle other && Equals(other);
 
     public override int GetHashCode() => HashCode.Combine((nuint)Handle);
 
     public static bool operator ==(
-        DefragmentationContextTHandle left,
-        DefragmentationContextTHandle right
+        DefragmentationContextHandle left,
+        DefragmentationContextHandle right
     ) => left.Equals(right);
 
     public static bool operator !=(
-        DefragmentationContextTHandle left,
-        DefragmentationContextTHandle right
+        DefragmentationContextHandle left,
+        DefragmentationContextHandle right
     ) => !left.Equals(right);
 
     public bool Equals(NullPtr _) => Handle is null;
 
-    public static bool operator ==(DefragmentationContextTHandle left, NullPtr right) =>
+    public static bool operator ==(DefragmentationContextHandle left, NullPtr right) =>
         left.Equals(right);
 
-    public static bool operator !=(DefragmentationContextTHandle left, NullPtr right) =>
+    public static bool operator !=(DefragmentationContextHandle left, NullPtr right) =>
         !left.Equals(right);
 
-    public static implicit operator DefragmentationContextTHandle(NullPtr _) => default;
+    public static implicit operator DefragmentationContextHandle(NullPtr _) => default;
 }

@@ -17,11 +17,11 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaAllocateDedicatedMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaAllocateDedicatedMemory")]
         public static extern Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
             void* pMemoryAllocateNext,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -31,16 +31,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
             Ref pMemoryAllocateNext,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             fixed (
@@ -62,10 +62,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaAllocateMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaAllocateMemory")]
         public static extern Silk.NET.Vulkan.Result AllocateMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -75,15 +75,15 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             fixed (
                 Silk.NET.Vulkan.MemoryRequirements* __dsl_pVkMemoryRequirements =
@@ -103,10 +103,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaAllocateMemoryForBuffer")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaAllocateMemoryForBuffer")]
         public static extern Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -116,15 +116,15 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)AllocateMemoryForBuffer(
@@ -140,10 +140,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaAllocateMemoryForImage")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaAllocateMemoryForImage")]
         public static extern Silk.NET.Vulkan.Result AllocateMemoryForImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -153,15 +153,15 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryForImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)AllocateMemoryForImage(
@@ -177,11 +177,11 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaAllocateMemoryPages")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaAllocateMemoryPages")]
         public static extern Silk.NET.Vulkan.Result AllocateMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
             nuint allocationCount,
-            AllocationTHandle* pAllocations,
+            AllocationHandle* pAllocations,
             AllocationInfo* pAllocationInfo
         );
 
@@ -191,16 +191,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
             nuint allocationCount,
-            Ref<AllocationTHandle> pAllocations,
+            Ref<AllocationHandle> pAllocations,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocations = pAllocations)
+            fixed (AllocationHandle* __dsl_pAllocations = pAllocations)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             fixed (
                 Silk.NET.Vulkan.MemoryRequirements* __dsl_pVkMemoryRequirements =
@@ -221,9 +221,9 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaBeginDefragmentation")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaBeginDefragmentation")]
         public static extern Silk.NET.Vulkan.Result BeginDefragmentation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             DefragmentationInfo* pInfo,
-            DefragmentationContextTHandle* pContext
+            DefragmentationContextHandle* pContext
         );
 
         [NativeName("vmaBeginDefragmentation")]
@@ -232,12 +232,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BeginDefragmentation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<DefragmentationInfo> pInfo,
-            Ref<DefragmentationContextTHandle> pContext
+            Ref<DefragmentationContextHandle> pContext
         )
         {
-            fixed (DefragmentationContextTHandle* __dsl_pContext = pContext)
+            fixed (DefragmentationContextHandle* __dsl_pContext = pContext)
             fixed (DefragmentationInfo* __dsl_pInfo = pInfo)
             {
                 return (Silk.NET.Vulkan.Result)BeginDefragmentation(
@@ -251,8 +251,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaBeginDefragmentationPass")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaBeginDefragmentationPass")]
         public static extern Silk.NET.Vulkan.Result BeginDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationPassMoveInfo* pPassInfo
         );
 
@@ -262,8 +262,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BeginDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationPassMoveInfo> pPassInfo
         )
         {
@@ -280,16 +280,16 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaBindBufferMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaBindBufferMemory")]
         public static extern Silk.NET.Vulkan.Result BindBufferMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.BufferHandle buffer
         );
 
         [NativeName("vmaBindBufferMemory2")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaBindBufferMemory2")]
         public static extern Silk.NET.Vulkan.Result BindBufferMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferHandle buffer,
             void* pNext
@@ -301,8 +301,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BindBufferMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferHandle buffer,
             Ref pNext
@@ -323,16 +323,16 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaBindImageMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaBindImageMemory")]
         public static extern Silk.NET.Vulkan.Result BindImageMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.ImageHandle image
         );
 
         [NativeName("vmaBindImageMemory2")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaBindImageMemory2")]
         public static extern Silk.NET.Vulkan.Result BindImageMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageHandle image,
             void* pNext
@@ -344,8 +344,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BindImageMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageHandle image,
             Ref pNext
@@ -366,7 +366,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaBuildStatsString")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaBuildStatsString")]
         public static extern void BuildStatsString(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             sbyte** ppStatsString,
             uint detailedMap
         );
@@ -377,7 +377,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void BuildStatsString(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<sbyte> ppStatsString,
             uint detailedMap
         )
@@ -391,7 +391,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaBuildVirtualBlockStatsString")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaBuildVirtualBlockStatsString")]
         public static extern void BuildVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             sbyte** ppStatsString,
             uint detailedMap
         );
@@ -402,7 +402,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void BuildVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref2D<sbyte> ppStatsString,
             uint detailedMap
         )
@@ -416,8 +416,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCalculatePoolStatistics")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCalculatePoolStatistics")]
         public static extern void CalculatePoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             DetailedStatistics* pPoolStats
         );
 
@@ -427,8 +427,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculatePoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<DetailedStatistics> pPoolStats
         )
         {
@@ -441,7 +441,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCalculateStatistics")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCalculateStatistics")]
         public static extern void CalculateStatistics(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             TotalStatistics* pStats
         );
 
@@ -451,7 +451,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculateStatistics(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<TotalStatistics> pStats
         )
         {
@@ -464,7 +464,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCalculateVirtualBlockStatistics")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCalculateVirtualBlockStatistics")]
         public static extern void CalculateVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             DetailedStatistics* pStats
         );
 
@@ -474,7 +474,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculateVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<DetailedStatistics> pStats
         )
         {
@@ -487,26 +487,26 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCheckCorruption")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCheckCorruption")]
         public static extern Silk.NET.Vulkan.Result CheckCorruption(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits
         );
 
         [NativeName("vmaCheckPoolCorruption")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCheckPoolCorruption")]
         public static extern Silk.NET.Vulkan.Result CheckPoolCorruption(
-            AllocatorTHandle allocator,
-            PoolTHandle pool
+            AllocatorHandle allocator,
+            PoolHandle pool
         );
 
         [NativeName("vmaClearVirtualBlock")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaClearVirtualBlock")]
-        public static extern void ClearVirtualBlock(VirtualBlockTHandle virtualBlock);
+        public static extern void ClearVirtualBlock(VirtualBlockHandle virtualBlock);
 
         [NativeName("vmaCopyAllocationToMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCopyAllocationToMemory")]
         public static extern Silk.NET.Vulkan.Result CopyAllocationToMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle srcAllocation,
+            AllocatorHandle allocator,
+            AllocationHandle srcAllocation,
             ulong srcAllocationLocalOffset,
             void* pDstHostPointer,
             ulong size
@@ -518,8 +518,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CopyAllocationToMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle srcAllocation,
+            AllocatorHandle allocator,
+            AllocationHandle srcAllocation,
             ulong srcAllocationLocalOffset,
             Ref pDstHostPointer,
             ulong size
@@ -540,9 +540,9 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCopyMemoryToAllocation")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCopyMemoryToAllocation")]
         public static extern Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             void* pSrcHostPointer,
-            AllocationTHandle dstAllocation,
+            AllocationHandle dstAllocation,
             ulong dstAllocationLocalOffset,
             ulong size
         );
@@ -553,9 +553,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref pSrcHostPointer,
-            AllocationTHandle dstAllocation,
+            AllocationHandle dstAllocation,
             ulong dstAllocationLocalOffset,
             ulong size
         )
@@ -575,8 +575,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateAliasingBuffer")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateAliasingBuffer")]
         public static extern Silk.NET.Vulkan.Result CreateAliasingBuffer(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer
         );
@@ -587,8 +587,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingBuffer(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
         )
@@ -608,8 +608,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateAliasingBuffer2")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateAliasingBuffer2")]
         public static extern Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer
@@ -621,8 +621,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
@@ -644,8 +644,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateAliasingImage")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateAliasingImage")]
         public static extern Silk.NET.Vulkan.Result CreateAliasingImage(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage
         );
@@ -656,8 +656,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingImage(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage
         )
@@ -677,8 +677,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateAliasingImage2")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateAliasingImage2")]
         public static extern Silk.NET.Vulkan.Result CreateAliasingImage2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage
@@ -690,8 +690,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingImage2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage
@@ -714,7 +714,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateAllocator")]
         public static extern Silk.NET.Vulkan.Result CreateAllocator(
             AllocatorCreateInfo* pCreateInfo,
-            AllocatorTHandle* pAllocator
+            AllocatorHandle* pAllocator
         );
 
         [NativeName("vmaCreateAllocator")]
@@ -724,10 +724,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public static Silk.NET.Vulkan.Result CreateAllocator(
             Ref<AllocatorCreateInfo> pCreateInfo,
-            Ref<AllocatorTHandle> pAllocator
+            Ref<AllocatorHandle> pAllocator
         )
         {
-            fixed (AllocatorTHandle* __dsl_pAllocator = pAllocator)
+            fixed (AllocatorHandle* __dsl_pAllocator = pAllocator)
             fixed (AllocatorCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)CreateAllocator(__dsl_pCreateInfo, __dsl_pAllocator);
@@ -737,11 +737,11 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateBuffer")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateBuffer")]
         public static extern Silk.NET.Vulkan.Result CreateBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -751,16 +751,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
             fixed (Silk.NET.Vulkan.BufferCreateInfo* __dsl_pBufferCreateInfo = pBufferCreateInfo)
@@ -779,12 +779,12 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateBufferWithAlignment")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateBufferWithAlignment")]
         public static extern Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             ulong minAlignment,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -794,17 +794,17 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             ulong minAlignment,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
             fixed (Silk.NET.Vulkan.BufferCreateInfo* __dsl_pBufferCreateInfo = pBufferCreateInfo)
@@ -824,12 +824,12 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateDedicatedBuffer")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateDedicatedBuffer")]
         public static extern Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             void* pMemoryAllocateNext,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -839,17 +839,17 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref pMemoryAllocateNext,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
             fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
@@ -870,12 +870,12 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateDedicatedImage")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateDedicatedImage")]
         public static extern Silk.NET.Vulkan.Result CreateDedicatedImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             void* pMemoryAllocateNext,
             Silk.NET.Vulkan.ImageHandle* pImage,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -885,17 +885,17 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateDedicatedImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref pMemoryAllocateNext,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.ImageHandle* __dsl_pImage = pImage)
             fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
@@ -916,11 +916,11 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreateImage")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateImage")]
         public static extern Silk.NET.Vulkan.Result CreateImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -930,16 +930,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.ImageHandle* __dsl_pImage = pImage)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
             fixed (Silk.NET.Vulkan.ImageCreateInfo* __dsl_pImageCreateInfo = pImageCreateInfo)
@@ -958,9 +958,9 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaCreatePool")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreatePool")]
         public static extern Silk.NET.Vulkan.Result CreatePool(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             PoolCreateInfo* pCreateInfo,
-            PoolTHandle* pPool
+            PoolHandle* pPool
         );
 
         [NativeName("vmaCreatePool")]
@@ -969,12 +969,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreatePool(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<PoolCreateInfo> pCreateInfo,
-            Ref<PoolTHandle> pPool
+            Ref<PoolHandle> pPool
         )
         {
-            fixed (PoolTHandle* __dsl_pPool = pPool)
+            fixed (PoolHandle* __dsl_pPool = pPool)
             fixed (PoolCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)CreatePool(
@@ -989,7 +989,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaCreateVirtualBlock")]
         public static extern Silk.NET.Vulkan.Result CreateVirtualBlock(
             VirtualBlockCreateInfo* pCreateInfo,
-            VirtualBlockTHandle* pVirtualBlock
+            VirtualBlockHandle* pVirtualBlock
         );
 
         [NativeName("vmaCreateVirtualBlock")]
@@ -999,10 +999,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public static Silk.NET.Vulkan.Result CreateVirtualBlock(
             Ref<VirtualBlockCreateInfo> pCreateInfo,
-            Ref<VirtualBlockTHandle> pVirtualBlock
+            Ref<VirtualBlockHandle> pVirtualBlock
         )
         {
-            fixed (VirtualBlockTHandle* __dsl_pVirtualBlock = pVirtualBlock)
+            fixed (VirtualBlockHandle* __dsl_pVirtualBlock = pVirtualBlock)
             fixed (VirtualBlockCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)CreateVirtualBlock(
@@ -1014,37 +1014,37 @@ public unsafe partial class Vma : IVma, IVma.Static
 
         [NativeName("vmaDestroyAllocator")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaDestroyAllocator")]
-        public static extern void DestroyAllocator(AllocatorTHandle allocator);
+        public static extern void DestroyAllocator(AllocatorHandle allocator);
 
         [NativeName("vmaDestroyBuffer")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaDestroyBuffer")]
         public static extern void DestroyBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
-            AllocationTHandle allocation
+            AllocationHandle allocation
         );
 
         [NativeName("vmaDestroyImage")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaDestroyImage")]
         public static extern void DestroyImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
-            AllocationTHandle allocation
+            AllocationHandle allocation
         );
 
         [NativeName("vmaDestroyPool")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaDestroyPool")]
-        public static extern void DestroyPool(AllocatorTHandle allocator, PoolTHandle pool);
+        public static extern void DestroyPool(AllocatorHandle allocator, PoolHandle pool);
 
         [NativeName("vmaDestroyVirtualBlock")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaDestroyVirtualBlock")]
-        public static extern void DestroyVirtualBlock(VirtualBlockTHandle virtualBlock);
+        public static extern void DestroyVirtualBlock(VirtualBlockHandle virtualBlock);
 
         [NativeName("vmaEndDefragmentation")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaEndDefragmentation")]
         public static extern void EndDefragmentation(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationStats* pStats
         );
 
@@ -1054,8 +1054,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void EndDefragmentation(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationStats> pStats
         )
         {
@@ -1068,8 +1068,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaEndDefragmentationPass")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaEndDefragmentationPass")]
         public static extern Silk.NET.Vulkan.Result EndDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationPassMoveInfo* pPassInfo
         );
 
@@ -1079,8 +1079,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result EndDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationPassMoveInfo> pPassInfo
         )
         {
@@ -1097,7 +1097,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaFindMemoryTypeIndex")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFindMemoryTypeIndex")]
         public static extern Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -1109,7 +1109,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -1130,7 +1130,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaFindMemoryTypeIndexForBufferInfo")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
         public static extern Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -1142,7 +1142,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -1164,7 +1164,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaFindMemoryTypeIndexForImageInfo")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
         public static extern Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -1176,7 +1176,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -1198,8 +1198,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaFlushAllocation")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFlushAllocation")]
         public static extern Silk.NET.Vulkan.Result FlushAllocation(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong offset,
             ulong size
         );
@@ -1207,9 +1207,9 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaFlushAllocations")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFlushAllocations")]
         public static extern Silk.NET.Vulkan.Result FlushAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            AllocationTHandle* allocations,
+            AllocationHandle* allocations,
             ulong* offsets,
             ulong* sizes
         );
@@ -1220,16 +1220,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FlushAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            Ref<AllocationTHandle> allocations,
+            Ref<AllocationHandle> allocations,
             Ref<ulong> offsets,
             Ref<ulong> sizes
         )
         {
             fixed (ulong* __dsl_sizes = sizes)
             fixed (ulong* __dsl_offsets = offsets)
-            fixed (AllocationTHandle* __dsl_allocations = allocations)
+            fixed (AllocationHandle* __dsl_allocations = allocations)
             {
                 return (Silk.NET.Vulkan.Result)FlushAllocations(
                     allocator,
@@ -1244,16 +1244,16 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaFreeMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFreeMemory")]
         public static extern void FreeMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation
+            AllocatorHandle allocator,
+            AllocationHandle allocation
         );
 
         [NativeName("vmaFreeMemoryPages")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFreeMemoryPages")]
         public static extern void FreeMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             nuint allocationCount,
-            AllocationTHandle* pAllocations
+            AllocationHandle* pAllocations
         );
 
         [NativeName("vmaFreeMemoryPages")]
@@ -1262,12 +1262,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void FreeMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             nuint allocationCount,
-            Ref<AllocationTHandle> pAllocations
+            Ref<AllocationHandle> pAllocations
         )
         {
-            fixed (AllocationTHandle* __dsl_pAllocations = pAllocations)
+            fixed (AllocationHandle* __dsl_pAllocations = pAllocations)
             {
                 FreeMemoryPages(allocator, allocationCount, __dsl_pAllocations);
             }
@@ -1275,14 +1275,14 @@ public unsafe partial class Vma : IVma, IVma.Static
 
         [NativeName("vmaFreeStatsString")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFreeStatsString")]
-        public static extern void FreeStatsString(AllocatorTHandle allocator, sbyte* pStatsString);
+        public static extern void FreeStatsString(AllocatorHandle allocator, sbyte* pStatsString);
 
         [NativeName("vmaFreeStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FreeStatsString(AllocatorTHandle allocator, Ref<sbyte> pStatsString)
+        public static void FreeStatsString(AllocatorHandle allocator, Ref<sbyte> pStatsString)
         {
             fixed (sbyte* __dsl_pStatsString = pStatsString)
             {
@@ -1293,7 +1293,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaFreeVirtualBlockStatsString")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaFreeVirtualBlockStatsString")]
         public static extern void FreeVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             sbyte* pStatsString
         );
 
@@ -1303,7 +1303,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void FreeVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<sbyte> pStatsString
         )
         {
@@ -1316,8 +1316,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetAllocationInfo")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetAllocationInfo")]
         public static extern void GetAllocationInfo(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             AllocationInfo* pAllocationInfo
         );
 
@@ -1327,8 +1327,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationInfo(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
@@ -1341,8 +1341,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetAllocationInfo2")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetAllocationInfo2")]
         public static extern void GetAllocationInfo2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             AllocationInfo2* pAllocationInfo
         );
 
@@ -1352,8 +1352,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationInfo2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<AllocationInfo2> pAllocationInfo
         )
         {
@@ -1366,8 +1366,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetAllocationMemoryProperties")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetAllocationMemoryProperties")]
         public static extern void GetAllocationMemoryProperties(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             uint* pFlags
         );
 
@@ -1377,8 +1377,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationMemoryProperties(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<uint> pFlags
         )
         {
@@ -1391,7 +1391,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetAllocatorInfo")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetAllocatorInfo")]
         public static extern void GetAllocatorInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             AllocatorInfo* pAllocatorInfo
         );
 
@@ -1401,7 +1401,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocatorInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<AllocatorInfo> pAllocatorInfo
         )
         {
@@ -1413,14 +1413,14 @@ public unsafe partial class Vma : IVma, IVma.Static
 
         [NativeName("vmaGetHeapBudgets")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetHeapBudgets")]
-        public static extern void GetHeapBudgets(AllocatorTHandle allocator, Budget* pBudgets);
+        public static extern void GetHeapBudgets(AllocatorHandle allocator, Budget* pBudgets);
 
         [NativeName("vmaGetHeapBudgets")]
         [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void GetHeapBudgets(AllocatorTHandle allocator, Ref<Budget> pBudgets)
+        public static void GetHeapBudgets(AllocatorHandle allocator, Ref<Budget> pBudgets)
         {
             fixed (Budget* __dsl_pBudgets = pBudgets)
             {
@@ -1431,7 +1431,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetMemoryProperties")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetMemoryProperties")]
         public static extern void GetMemoryProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.PhysicalDeviceMemoryProperties** ppPhysicalDeviceMemoryProperties
         );
 
@@ -1441,7 +1441,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetMemoryProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<Silk.NET.Vulkan.PhysicalDeviceMemoryProperties> ppPhysicalDeviceMemoryProperties
         )
         {
@@ -1457,7 +1457,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetMemoryTypeProperties")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetMemoryTypeProperties")]
         public static extern void GetMemoryTypeProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeIndex,
             uint* pFlags
         );
@@ -1468,7 +1468,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetMemoryTypeProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeIndex,
             Ref<uint> pFlags
         )
@@ -1482,7 +1482,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetPhysicalDeviceProperties")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetPhysicalDeviceProperties")]
         public static extern void GetPhysicalDeviceProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.PhysicalDeviceProperties** ppPhysicalDeviceProperties
         );
 
@@ -1492,7 +1492,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPhysicalDeviceProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<Silk.NET.Vulkan.PhysicalDeviceProperties> ppPhysicalDeviceProperties
         )
         {
@@ -1508,8 +1508,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetPoolName")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetPoolName")]
         public static extern void GetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             sbyte** ppName
         );
 
@@ -1519,8 +1519,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref2D<sbyte> ppName
         )
         {
@@ -1533,8 +1533,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetPoolStatistics")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetPoolStatistics")]
         public static extern void GetPoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Statistics* pPoolStats
         );
 
@@ -1544,8 +1544,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<Statistics> pPoolStats
         )
         {
@@ -1558,8 +1558,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetVirtualAllocationInfo")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetVirtualAllocationInfo")]
         public static extern void GetVirtualAllocationInfo(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             VirtualAllocationInfo* pVirtualAllocInfo
         );
 
@@ -1569,8 +1569,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetVirtualAllocationInfo(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             Ref<VirtualAllocationInfo> pVirtualAllocInfo
         )
         {
@@ -1583,7 +1583,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaGetVirtualBlockStatistics")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaGetVirtualBlockStatistics")]
         public static extern void GetVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Statistics* pStats
         );
 
@@ -1593,7 +1593,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<Statistics> pStats
         )
         {
@@ -1606,8 +1606,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaInvalidateAllocation")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaInvalidateAllocation")]
         public static extern Silk.NET.Vulkan.Result InvalidateAllocation(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong offset,
             ulong size
         );
@@ -1615,9 +1615,9 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaInvalidateAllocations")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaInvalidateAllocations")]
         public static extern Silk.NET.Vulkan.Result InvalidateAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            AllocationTHandle* allocations,
+            AllocationHandle* allocations,
             ulong* offsets,
             ulong* sizes
         );
@@ -1628,16 +1628,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result InvalidateAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            Ref<AllocationTHandle> allocations,
+            Ref<AllocationHandle> allocations,
             Ref<ulong> offsets,
             Ref<ulong> sizes
         )
         {
             fixed (ulong* __dsl_sizes = sizes)
             fixed (ulong* __dsl_offsets = offsets)
-            fixed (AllocationTHandle* __dsl_allocations = allocations)
+            fixed (AllocationHandle* __dsl_allocations = allocations)
             {
                 return (Silk.NET.Vulkan.Result)InvalidateAllocations(
                     allocator,
@@ -1651,13 +1651,13 @@ public unsafe partial class Vma : IVma, IVma.Static
 
         [NativeName("vmaIsVirtualBlockEmpty")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaIsVirtualBlockEmpty")]
-        public static extern uint IsVirtualBlockEmpty(VirtualBlockTHandle virtualBlock);
+        public static extern uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock);
 
         [NativeName("vmaMapMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaMapMemory")]
         public static extern Silk.NET.Vulkan.Result MapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             void** ppData
         );
 
@@ -1667,8 +1667,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result MapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref2D ppData
         )
         {
@@ -1681,8 +1681,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaSetAllocationName")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaSetAllocationName")]
         public static extern void SetAllocationName(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             sbyte* pName
         );
 
@@ -1692,8 +1692,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetAllocationName(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<sbyte> pName
         )
         {
@@ -1706,8 +1706,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaSetAllocationUserData")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaSetAllocationUserData")]
         public static extern void SetAllocationUserData(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             void* pUserData
         );
 
@@ -1717,8 +1717,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetAllocationUserData(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref pUserData
         )
         {
@@ -1730,13 +1730,13 @@ public unsafe partial class Vma : IVma, IVma.Static
 
         [NativeName("vmaSetCurrentFrameIndex")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaSetCurrentFrameIndex")]
-        public static extern void SetCurrentFrameIndex(AllocatorTHandle allocator, uint frameIndex);
+        public static extern void SetCurrentFrameIndex(AllocatorHandle allocator, uint frameIndex);
 
         [NativeName("vmaSetPoolName")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaSetPoolName")]
         public static extern void SetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             sbyte* pName
         );
 
@@ -1745,11 +1745,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void SetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
-            Ref<sbyte> pName
-        )
+        public static void SetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref<sbyte> pName)
         {
             fixed (sbyte* __dsl_pName = pName)
             {
@@ -1760,8 +1756,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaSetVirtualAllocationUserData")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaSetVirtualAllocationUserData")]
         public static extern void SetVirtualAllocationUserData(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             void* pUserData
         );
 
@@ -1771,8 +1767,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetVirtualAllocationUserData(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             Ref pUserData
         )
         {
@@ -1785,16 +1781,16 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaUnmapMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaUnmapMemory")]
         public static extern void UnmapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation
+            AllocatorHandle allocator,
+            AllocationHandle allocation
         );
 
         [NativeName("vmaVirtualAllocate")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaVirtualAllocate")]
         public static extern Silk.NET.Vulkan.Result VirtualAllocate(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             VirtualAllocationCreateInfo* pCreateInfo,
-            VirtualAllocationTHandle* pAllocation,
+            VirtualAllocationHandle* pAllocation,
             ulong* pOffset
         );
 
@@ -1804,14 +1800,14 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result VirtualAllocate(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<VirtualAllocationCreateInfo> pCreateInfo,
-            Ref<VirtualAllocationTHandle> pAllocation,
+            Ref<VirtualAllocationHandle> pAllocation,
             Ref<ulong> pOffset
         )
         {
             fixed (ulong* __dsl_pOffset = pOffset)
-            fixed (VirtualAllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (VirtualAllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (VirtualAllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)VirtualAllocate(
@@ -1826,8 +1822,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [NativeName("vmaVirtualFree")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaVirtualFree")]
         public static extern void VirtualFree(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation
         );
     }
 
@@ -1840,11 +1836,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
             void* pMemoryAllocateNext,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             T.AllocateDedicatedMemory(
@@ -1862,11 +1858,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
             Ref pMemoryAllocateNext,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.AllocateDedicatedMemory(
@@ -1884,10 +1880,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             T.AllocateMemory(
@@ -1904,10 +1900,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.AllocateMemory(
@@ -1924,10 +1920,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             T.AllocateMemoryForBuffer(allocator, buffer, pCreateInfo, pAllocation, pAllocationInfo);
@@ -1938,10 +1934,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.AllocateMemoryForBuffer(allocator, buffer, pCreateInfo, pAllocation, pAllocationInfo);
@@ -1952,10 +1948,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateMemoryForImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) => T.AllocateMemoryForImage(allocator, image, pCreateInfo, pAllocation, pAllocationInfo);
 
@@ -1965,10 +1961,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateMemoryForImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) => T.AllocateMemoryForImage(allocator, image, pCreateInfo, pAllocation, pAllocationInfo);
 
@@ -1978,11 +1974,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
             nuint allocationCount,
-            AllocationTHandle* pAllocations,
+            AllocationHandle* pAllocations,
             AllocationInfo* pAllocationInfo
         ) =>
             T.AllocateMemoryPages(
@@ -2000,11 +1996,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result AllocateMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
             nuint allocationCount,
-            Ref<AllocationTHandle> pAllocations,
+            Ref<AllocationHandle> pAllocations,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.AllocateMemoryPages(
@@ -2022,9 +2018,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BeginDefragmentation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             DefragmentationInfo* pInfo,
-            DefragmentationContextTHandle* pContext
+            DefragmentationContextHandle* pContext
         ) => T.BeginDefragmentation(allocator, pInfo, pContext);
 
         [NativeName("vmaBeginDefragmentation")]
@@ -2033,9 +2029,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BeginDefragmentation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<DefragmentationInfo> pInfo,
-            Ref<DefragmentationContextTHandle> pContext
+            Ref<DefragmentationContextHandle> pContext
         ) => T.BeginDefragmentation(allocator, pInfo, pContext);
 
         [NativeName("vmaBeginDefragmentationPass")]
@@ -2044,8 +2040,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BeginDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationPassMoveInfo* pPassInfo
         ) => T.BeginDefragmentationPass(allocator, context, pPassInfo);
 
@@ -2055,8 +2051,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BeginDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationPassMoveInfo> pPassInfo
         ) => T.BeginDefragmentationPass(allocator, context, pPassInfo);
 
@@ -2066,8 +2062,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BindBufferMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.BufferHandle buffer
         ) => T.BindBufferMemory(allocator, allocation, buffer);
 
@@ -2077,8 +2073,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BindBufferMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferHandle buffer,
             void* pNext
@@ -2090,8 +2086,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BindBufferMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferHandle buffer,
             Ref pNext
@@ -2103,8 +2099,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BindImageMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.ImageHandle image
         ) => T.BindImageMemory(allocator, allocation, image);
 
@@ -2114,8 +2110,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BindImageMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageHandle image,
             void* pNext
@@ -2127,8 +2123,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result BindImageMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageHandle image,
             Ref pNext
@@ -2140,7 +2136,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void BuildStatsString(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             sbyte** ppStatsString,
             uint detailedMap
         ) => T.BuildStatsString(allocator, ppStatsString, detailedMap);
@@ -2151,7 +2147,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void BuildStatsString(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<sbyte> ppStatsString,
             uint detailedMap
         ) => T.BuildStatsString(allocator, ppStatsString, detailedMap);
@@ -2162,7 +2158,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void BuildVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             sbyte** ppStatsString,
             uint detailedMap
         ) => T.BuildVirtualBlockStatsString(virtualBlock, ppStatsString, detailedMap);
@@ -2173,7 +2169,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void BuildVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref2D<sbyte> ppStatsString,
             uint detailedMap
         ) => T.BuildVirtualBlockStatsString(virtualBlock, ppStatsString, detailedMap);
@@ -2184,8 +2180,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void CalculatePoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             DetailedStatistics* pPoolStats
         ) => T.CalculatePoolStatistics(allocator, pool, pPoolStats);
 
@@ -2195,8 +2191,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void CalculatePoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<DetailedStatistics> pPoolStats
         ) => T.CalculatePoolStatistics(allocator, pool, pPoolStats);
 
@@ -2205,7 +2201,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void CalculateStatistics(AllocatorTHandle allocator, TotalStatistics* pStats) =>
+        public void CalculateStatistics(AllocatorHandle allocator, TotalStatistics* pStats) =>
             T.CalculateStatistics(allocator, pStats);
 
         [NativeName("vmaCalculateStatistics")]
@@ -2213,7 +2209,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void CalculateStatistics(AllocatorTHandle allocator, Ref<TotalStatistics> pStats) =>
+        public void CalculateStatistics(AllocatorHandle allocator, Ref<TotalStatistics> pStats) =>
             T.CalculateStatistics(allocator, pStats);
 
         [NativeName("vmaCalculateVirtualBlockStatistics")]
@@ -2222,7 +2218,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void CalculateVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             DetailedStatistics* pStats
         ) => T.CalculateVirtualBlockStatistics(virtualBlock, pStats);
 
@@ -2232,7 +2228,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void CalculateVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<DetailedStatistics> pStats
         ) => T.CalculateVirtualBlockStatistics(virtualBlock, pStats);
 
@@ -2242,7 +2238,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CheckCorruption(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits
         ) => T.CheckCorruption(allocator, memoryTypeBits);
 
@@ -2252,8 +2248,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CheckPoolCorruption(
-            AllocatorTHandle allocator,
-            PoolTHandle pool
+            AllocatorHandle allocator,
+            PoolHandle pool
         ) => T.CheckPoolCorruption(allocator, pool);
 
         [NativeName("vmaClearVirtualBlock")]
@@ -2261,7 +2257,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void ClearVirtualBlock(VirtualBlockTHandle virtualBlock) =>
+        public void ClearVirtualBlock(VirtualBlockHandle virtualBlock) =>
             T.ClearVirtualBlock(virtualBlock);
 
         [NativeName("vmaCopyAllocationToMemory")]
@@ -2270,8 +2266,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CopyAllocationToMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle srcAllocation,
+            AllocatorHandle allocator,
+            AllocationHandle srcAllocation,
             ulong srcAllocationLocalOffset,
             void* pDstHostPointer,
             ulong size
@@ -2290,8 +2286,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CopyAllocationToMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle srcAllocation,
+            AllocatorHandle allocator,
+            AllocationHandle srcAllocation,
             ulong srcAllocationLocalOffset,
             Ref pDstHostPointer,
             ulong size
@@ -2310,9 +2306,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             void* pSrcHostPointer,
-            AllocationTHandle dstAllocation,
+            AllocationHandle dstAllocation,
             ulong dstAllocationLocalOffset,
             ulong size
         ) =>
@@ -2330,9 +2326,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref pSrcHostPointer,
-            AllocationTHandle dstAllocation,
+            AllocationHandle dstAllocation,
             ulong dstAllocationLocalOffset,
             ulong size
         ) =>
@@ -2350,8 +2346,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateAliasingBuffer(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer
         ) => T.CreateAliasingBuffer(allocator, allocation, pBufferCreateInfo, pBuffer);
@@ -2362,8 +2358,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateAliasingBuffer(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
         ) => T.CreateAliasingBuffer(allocator, allocation, pBufferCreateInfo, pBuffer);
@@ -2374,8 +2370,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer
@@ -2394,8 +2390,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
@@ -2414,8 +2410,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateAliasingImage(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage
         ) => T.CreateAliasingImage(allocator, allocation, pImageCreateInfo, pImage);
@@ -2426,8 +2422,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateAliasingImage(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage
         ) => T.CreateAliasingImage(allocator, allocation, pImageCreateInfo, pImage);
@@ -2438,8 +2434,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateAliasingImage2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage
@@ -2458,8 +2454,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateAliasingImage2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage
@@ -2479,7 +2475,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public Silk.NET.Vulkan.Result CreateAllocator(
             AllocatorCreateInfo* pCreateInfo,
-            AllocatorTHandle* pAllocator
+            AllocatorHandle* pAllocator
         ) => T.CreateAllocator(pCreateInfo, pAllocator);
 
         [NativeName("vmaCreateAllocator")]
@@ -2489,7 +2485,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public Silk.NET.Vulkan.Result CreateAllocator(
             Ref<AllocatorCreateInfo> pCreateInfo,
-            Ref<AllocatorTHandle> pAllocator
+            Ref<AllocatorHandle> pAllocator
         ) => T.CreateAllocator(pCreateInfo, pAllocator);
 
         [NativeName("vmaCreateBuffer")]
@@ -2498,11 +2494,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             T.CreateBuffer(
@@ -2520,11 +2516,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.CreateBuffer(
@@ -2542,12 +2538,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             ulong minAlignment,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             T.CreateBufferWithAlignment(
@@ -2566,12 +2562,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             ulong minAlignment,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.CreateBufferWithAlignment(
@@ -2590,12 +2586,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             void* pMemoryAllocateNext,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             T.CreateDedicatedBuffer(
@@ -2614,12 +2610,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref pMemoryAllocateNext,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.CreateDedicatedBuffer(
@@ -2638,12 +2634,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateDedicatedImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             void* pMemoryAllocateNext,
             Silk.NET.Vulkan.ImageHandle* pImage,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             T.CreateDedicatedImage(
@@ -2662,12 +2658,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateDedicatedImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref pMemoryAllocateNext,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.CreateDedicatedImage(
@@ -2686,11 +2682,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             T.CreateImage(
@@ -2708,11 +2704,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreateImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         ) =>
             T.CreateImage(
@@ -2730,9 +2726,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreatePool(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             PoolCreateInfo* pCreateInfo,
-            PoolTHandle* pPool
+            PoolHandle* pPool
         ) => T.CreatePool(allocator, pCreateInfo, pPool);
 
         [NativeName("vmaCreatePool")]
@@ -2741,9 +2737,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result CreatePool(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<PoolCreateInfo> pCreateInfo,
-            Ref<PoolTHandle> pPool
+            Ref<PoolHandle> pPool
         ) => T.CreatePool(allocator, pCreateInfo, pPool);
 
         [NativeName("vmaCreateVirtualBlock")]
@@ -2753,7 +2749,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public Silk.NET.Vulkan.Result CreateVirtualBlock(
             VirtualBlockCreateInfo* pCreateInfo,
-            VirtualBlockTHandle* pVirtualBlock
+            VirtualBlockHandle* pVirtualBlock
         ) => T.CreateVirtualBlock(pCreateInfo, pVirtualBlock);
 
         [NativeName("vmaCreateVirtualBlock")]
@@ -2763,7 +2759,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public Silk.NET.Vulkan.Result CreateVirtualBlock(
             Ref<VirtualBlockCreateInfo> pCreateInfo,
-            Ref<VirtualBlockTHandle> pVirtualBlock
+            Ref<VirtualBlockHandle> pVirtualBlock
         ) => T.CreateVirtualBlock(pCreateInfo, pVirtualBlock);
 
         [NativeName("vmaDestroyAllocator")]
@@ -2771,7 +2767,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void DestroyAllocator(AllocatorTHandle allocator) => T.DestroyAllocator(allocator);
+        public void DestroyAllocator(AllocatorHandle allocator) => T.DestroyAllocator(allocator);
 
         [NativeName("vmaDestroyBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaDestroyBuffer")]
@@ -2779,9 +2775,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void DestroyBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
-            AllocationTHandle allocation
+            AllocationHandle allocation
         ) => T.DestroyBuffer(allocator, buffer, allocation);
 
         [NativeName("vmaDestroyImage")]
@@ -2790,9 +2786,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void DestroyImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
-            AllocationTHandle allocation
+            AllocationHandle allocation
         ) => T.DestroyImage(allocator, image, allocation);
 
         [NativeName("vmaDestroyPool")]
@@ -2800,7 +2796,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void DestroyPool(AllocatorTHandle allocator, PoolTHandle pool) =>
+        public void DestroyPool(AllocatorHandle allocator, PoolHandle pool) =>
             T.DestroyPool(allocator, pool);
 
         [NativeName("vmaDestroyVirtualBlock")]
@@ -2808,7 +2804,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void DestroyVirtualBlock(VirtualBlockTHandle virtualBlock) =>
+        public void DestroyVirtualBlock(VirtualBlockHandle virtualBlock) =>
             T.DestroyVirtualBlock(virtualBlock);
 
         [NativeName("vmaEndDefragmentation")]
@@ -2817,8 +2813,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void EndDefragmentation(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationStats* pStats
         ) => T.EndDefragmentation(allocator, context, pStats);
 
@@ -2828,8 +2824,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void EndDefragmentation(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationStats> pStats
         ) => T.EndDefragmentation(allocator, context, pStats);
 
@@ -2839,8 +2835,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result EndDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationPassMoveInfo* pPassInfo
         ) => T.EndDefragmentationPass(allocator, context, pPassInfo);
 
@@ -2850,8 +2846,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result EndDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationPassMoveInfo> pPassInfo
         ) => T.EndDefragmentationPass(allocator, context, pPassInfo);
 
@@ -2861,7 +2857,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -2879,7 +2875,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -2897,7 +2893,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -2915,7 +2911,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -2933,7 +2929,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -2951,7 +2947,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -2969,8 +2965,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FlushAllocation(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong offset,
             ulong size
         ) => T.FlushAllocation(allocator, allocation, offset, size);
@@ -2981,9 +2977,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FlushAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            AllocationTHandle* allocations,
+            AllocationHandle* allocations,
             ulong* offsets,
             ulong* sizes
         ) => T.FlushAllocations(allocator, allocationCount, allocations, offsets, sizes);
@@ -2994,9 +2990,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result FlushAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            Ref<AllocationTHandle> allocations,
+            Ref<AllocationHandle> allocations,
             Ref<ulong> offsets,
             Ref<ulong> sizes
         ) => T.FlushAllocations(allocator, allocationCount, allocations, offsets, sizes);
@@ -3006,7 +3002,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FreeMemory(AllocatorTHandle allocator, AllocationTHandle allocation) =>
+        public void FreeMemory(AllocatorHandle allocator, AllocationHandle allocation) =>
             T.FreeMemory(allocator, allocation);
 
         [NativeName("vmaFreeMemoryPages")]
@@ -3015,9 +3011,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void FreeMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             nuint allocationCount,
-            AllocationTHandle* pAllocations
+            AllocationHandle* pAllocations
         ) => T.FreeMemoryPages(allocator, allocationCount, pAllocations);
 
         [NativeName("vmaFreeMemoryPages")]
@@ -3026,9 +3022,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void FreeMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             nuint allocationCount,
-            Ref<AllocationTHandle> pAllocations
+            Ref<AllocationHandle> pAllocations
         ) => T.FreeMemoryPages(allocator, allocationCount, pAllocations);
 
         [NativeName("vmaFreeStatsString")]
@@ -3036,7 +3032,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FreeStatsString(AllocatorTHandle allocator, sbyte* pStatsString) =>
+        public void FreeStatsString(AllocatorHandle allocator, sbyte* pStatsString) =>
             T.FreeStatsString(allocator, pStatsString);
 
         [NativeName("vmaFreeStatsString")]
@@ -3044,7 +3040,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void FreeStatsString(AllocatorTHandle allocator, Ref<sbyte> pStatsString) =>
+        public void FreeStatsString(AllocatorHandle allocator, Ref<sbyte> pStatsString) =>
             T.FreeStatsString(allocator, pStatsString);
 
         [NativeName("vmaFreeVirtualBlockStatsString")]
@@ -3053,7 +3049,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void FreeVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             sbyte* pStatsString
         ) => T.FreeVirtualBlockStatsString(virtualBlock, pStatsString);
 
@@ -3063,7 +3059,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void FreeVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<sbyte> pStatsString
         ) => T.FreeVirtualBlockStatsString(virtualBlock, pStatsString);
 
@@ -3073,8 +3069,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetAllocationInfo(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             AllocationInfo* pAllocationInfo
         ) => T.GetAllocationInfo(allocator, allocation, pAllocationInfo);
 
@@ -3084,8 +3080,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetAllocationInfo(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<AllocationInfo> pAllocationInfo
         ) => T.GetAllocationInfo(allocator, allocation, pAllocationInfo);
 
@@ -3095,8 +3091,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetAllocationInfo2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             AllocationInfo2* pAllocationInfo
         ) => T.GetAllocationInfo2(allocator, allocation, pAllocationInfo);
 
@@ -3106,8 +3102,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetAllocationInfo2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<AllocationInfo2> pAllocationInfo
         ) => T.GetAllocationInfo2(allocator, allocation, pAllocationInfo);
 
@@ -3117,8 +3113,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetAllocationMemoryProperties(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             uint* pFlags
         ) => T.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
@@ -3128,8 +3124,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetAllocationMemoryProperties(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<uint> pFlags
         ) => T.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
@@ -3138,7 +3134,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void GetAllocatorInfo(AllocatorTHandle allocator, AllocatorInfo* pAllocatorInfo) =>
+        public void GetAllocatorInfo(AllocatorHandle allocator, AllocatorInfo* pAllocatorInfo) =>
             T.GetAllocatorInfo(allocator, pAllocatorInfo);
 
         [NativeName("vmaGetAllocatorInfo")]
@@ -3147,7 +3143,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetAllocatorInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<AllocatorInfo> pAllocatorInfo
         ) => T.GetAllocatorInfo(allocator, pAllocatorInfo);
 
@@ -3156,7 +3152,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void GetHeapBudgets(AllocatorTHandle allocator, Budget* pBudgets) =>
+        public void GetHeapBudgets(AllocatorHandle allocator, Budget* pBudgets) =>
             T.GetHeapBudgets(allocator, pBudgets);
 
         [NativeName("vmaGetHeapBudgets")]
@@ -3164,7 +3160,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void GetHeapBudgets(AllocatorTHandle allocator, Ref<Budget> pBudgets) =>
+        public void GetHeapBudgets(AllocatorHandle allocator, Ref<Budget> pBudgets) =>
             T.GetHeapBudgets(allocator, pBudgets);
 
         [NativeName("vmaGetMemoryProperties")]
@@ -3173,7 +3169,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetMemoryProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.PhysicalDeviceMemoryProperties** ppPhysicalDeviceMemoryProperties
         ) => T.GetMemoryProperties(allocator, ppPhysicalDeviceMemoryProperties);
 
@@ -3183,7 +3179,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetMemoryProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<Silk.NET.Vulkan.PhysicalDeviceMemoryProperties> ppPhysicalDeviceMemoryProperties
         ) => T.GetMemoryProperties(allocator, ppPhysicalDeviceMemoryProperties);
 
@@ -3193,7 +3189,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetMemoryTypeProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeIndex,
             uint* pFlags
         ) => T.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
@@ -3204,7 +3200,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetMemoryTypeProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeIndex,
             Ref<uint> pFlags
         ) => T.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
@@ -3215,7 +3211,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetPhysicalDeviceProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.PhysicalDeviceProperties** ppPhysicalDeviceProperties
         ) => T.GetPhysicalDeviceProperties(allocator, ppPhysicalDeviceProperties);
 
@@ -3225,7 +3221,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetPhysicalDeviceProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<Silk.NET.Vulkan.PhysicalDeviceProperties> ppPhysicalDeviceProperties
         ) => T.GetPhysicalDeviceProperties(allocator, ppPhysicalDeviceProperties);
 
@@ -3234,7 +3230,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void GetPoolName(AllocatorTHandle allocator, PoolTHandle pool, sbyte** ppName) =>
+        public void GetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte** ppName) =>
             T.GetPoolName(allocator, pool, ppName);
 
         [NativeName("vmaGetPoolName")]
@@ -3242,11 +3238,8 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void GetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
-            Ref2D<sbyte> ppName
-        ) => T.GetPoolName(allocator, pool, ppName);
+        public void GetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref2D<sbyte> ppName) =>
+            T.GetPoolName(allocator, pool, ppName);
 
         [NativeName("vmaGetPoolStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
@@ -3254,8 +3247,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetPoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Statistics* pPoolStats
         ) => T.GetPoolStatistics(allocator, pool, pPoolStats);
 
@@ -3265,8 +3258,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetPoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<Statistics> pPoolStats
         ) => T.GetPoolStatistics(allocator, pool, pPoolStats);
 
@@ -3276,8 +3269,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetVirtualAllocationInfo(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             VirtualAllocationInfo* pVirtualAllocInfo
         ) => T.GetVirtualAllocationInfo(virtualBlock, allocation, pVirtualAllocInfo);
 
@@ -3287,8 +3280,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetVirtualAllocationInfo(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             Ref<VirtualAllocationInfo> pVirtualAllocInfo
         ) => T.GetVirtualAllocationInfo(virtualBlock, allocation, pVirtualAllocInfo);
 
@@ -3298,7 +3291,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Statistics* pStats
         ) => T.GetVirtualBlockStatistics(virtualBlock, pStats);
 
@@ -3308,7 +3301,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void GetVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<Statistics> pStats
         ) => T.GetVirtualBlockStatistics(virtualBlock, pStats);
 
@@ -3318,8 +3311,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result InvalidateAllocation(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong offset,
             ulong size
         ) => T.InvalidateAllocation(allocator, allocation, offset, size);
@@ -3330,9 +3323,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result InvalidateAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            AllocationTHandle* allocations,
+            AllocationHandle* allocations,
             ulong* offsets,
             ulong* sizes
         ) => T.InvalidateAllocations(allocator, allocationCount, allocations, offsets, sizes);
@@ -3343,9 +3336,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result InvalidateAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            Ref<AllocationTHandle> allocations,
+            Ref<AllocationHandle> allocations,
             Ref<ulong> offsets,
             Ref<ulong> sizes
         ) => T.InvalidateAllocations(allocator, allocationCount, allocations, offsets, sizes);
@@ -3355,7 +3348,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public uint IsVirtualBlockEmpty(VirtualBlockTHandle virtualBlock) =>
+        public uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
             T.IsVirtualBlockEmpty(virtualBlock);
 
         [NativeName("vmaMapMemory")]
@@ -3364,8 +3357,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result MapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             void** ppData
         ) => T.MapMemory(allocator, allocation, ppData);
 
@@ -3375,8 +3368,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result MapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref2D ppData
         ) => T.MapMemory(allocator, allocation, ppData);
 
@@ -3386,8 +3379,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void SetAllocationName(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             sbyte* pName
         ) => T.SetAllocationName(allocator, allocation, pName);
 
@@ -3397,8 +3390,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void SetAllocationName(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<sbyte> pName
         ) => T.SetAllocationName(allocator, allocation, pName);
 
@@ -3408,8 +3401,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void SetAllocationUserData(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             void* pUserData
         ) => T.SetAllocationUserData(allocator, allocation, pUserData);
 
@@ -3419,8 +3412,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void SetAllocationUserData(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref pUserData
         ) => T.SetAllocationUserData(allocator, allocation, pUserData);
 
@@ -3429,7 +3422,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void SetCurrentFrameIndex(AllocatorTHandle allocator, uint frameIndex) =>
+        public void SetCurrentFrameIndex(AllocatorHandle allocator, uint frameIndex) =>
             T.SetCurrentFrameIndex(allocator, frameIndex);
 
         [NativeName("vmaSetPoolName")]
@@ -3437,7 +3430,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void SetPoolName(AllocatorTHandle allocator, PoolTHandle pool, sbyte* pName) =>
+        public void SetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte* pName) =>
             T.SetPoolName(allocator, pool, pName);
 
         [NativeName("vmaSetPoolName")]
@@ -3445,7 +3438,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void SetPoolName(AllocatorTHandle allocator, PoolTHandle pool, Ref<sbyte> pName) =>
+        public void SetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref<sbyte> pName) =>
             T.SetPoolName(allocator, pool, pName);
 
         [NativeName("vmaSetVirtualAllocationUserData")]
@@ -3454,8 +3447,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void SetVirtualAllocationUserData(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             void* pUserData
         ) => T.SetVirtualAllocationUserData(virtualBlock, allocation, pUserData);
 
@@ -3465,8 +3458,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void SetVirtualAllocationUserData(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             Ref pUserData
         ) => T.SetVirtualAllocationUserData(virtualBlock, allocation, pUserData);
 
@@ -3475,7 +3468,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public void UnmapMemory(AllocatorTHandle allocator, AllocationTHandle allocation) =>
+        public void UnmapMemory(AllocatorHandle allocator, AllocationHandle allocation) =>
             T.UnmapMemory(allocator, allocation);
 
         [NativeName("vmaVirtualAllocate")]
@@ -3484,9 +3477,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result VirtualAllocate(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             VirtualAllocationCreateInfo* pCreateInfo,
-            VirtualAllocationTHandle* pAllocation,
+            VirtualAllocationHandle* pAllocation,
             ulong* pOffset
         ) => T.VirtualAllocate(virtualBlock, pCreateInfo, pAllocation, pOffset);
 
@@ -3496,9 +3489,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public Silk.NET.Vulkan.Result VirtualAllocate(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<VirtualAllocationCreateInfo> pCreateInfo,
-            Ref<VirtualAllocationTHandle> pAllocation,
+            Ref<VirtualAllocationHandle> pAllocation,
             Ref<ulong> pOffset
         ) => T.VirtualAllocate(virtualBlock, pCreateInfo, pAllocation, pOffset);
 
@@ -3508,8 +3501,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public void VirtualFree(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation
         ) => T.VirtualFree(virtualBlock, allocation);
     }
 
@@ -3521,11 +3514,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
             void* pMemoryAllocateNext,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.AllocateDedicatedMemory(
@@ -3543,16 +3536,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
             Ref pMemoryAllocateNext,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             fixed (
@@ -3577,10 +3570,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.AllocateMemory(
@@ -3597,15 +3590,15 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             fixed (
                 Silk.NET.Vulkan.MemoryRequirements* __dsl_pVkMemoryRequirements =
@@ -3628,10 +3621,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.AllocateMemoryForBuffer(
@@ -3648,15 +3641,15 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)AllocateMemoryForBuffer(
@@ -3675,10 +3668,10 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryForImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.AllocateMemoryForImage(
@@ -3695,15 +3688,15 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryForImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)AllocateMemoryForImage(
@@ -3722,11 +3715,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
             nuint allocationCount,
-            AllocationTHandle* pAllocations,
+            AllocationHandle* pAllocations,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.AllocateMemoryPages(
@@ -3744,16 +3737,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result AllocateMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
             nuint allocationCount,
-            Ref<AllocationTHandle> pAllocations,
+            Ref<AllocationHandle> pAllocations,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocations = pAllocations)
+            fixed (AllocationHandle* __dsl_pAllocations = pAllocations)
             fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             fixed (
                 Silk.NET.Vulkan.MemoryRequirements* __dsl_pVkMemoryRequirements =
@@ -3777,9 +3770,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BeginDefragmentation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             DefragmentationInfo* pInfo,
-            DefragmentationContextTHandle* pContext
+            DefragmentationContextHandle* pContext
         ) => Underlying.Value!.BeginDefragmentation(allocator, pInfo, pContext);
 
         [NativeName("vmaBeginDefragmentation")]
@@ -3788,12 +3781,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BeginDefragmentation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<DefragmentationInfo> pInfo,
-            Ref<DefragmentationContextTHandle> pContext
+            Ref<DefragmentationContextHandle> pContext
         )
         {
-            fixed (DefragmentationContextTHandle* __dsl_pContext = pContext)
+            fixed (DefragmentationContextHandle* __dsl_pContext = pContext)
             fixed (DefragmentationInfo* __dsl_pInfo = pInfo)
             {
                 return (Silk.NET.Vulkan.Result)BeginDefragmentation(
@@ -3810,8 +3803,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BeginDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationPassMoveInfo* pPassInfo
         ) => Underlying.Value!.BeginDefragmentationPass(allocator, context, pPassInfo);
 
@@ -3821,8 +3814,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BeginDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationPassMoveInfo> pPassInfo
         )
         {
@@ -3842,8 +3835,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BindBufferMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.BufferHandle buffer
         ) => Underlying.Value!.BindBufferMemory(allocator, allocation, buffer);
 
@@ -3853,8 +3846,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BindBufferMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferHandle buffer,
             void* pNext
@@ -3873,8 +3866,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BindBufferMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferHandle buffer,
             Ref pNext
@@ -3898,8 +3891,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BindImageMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.ImageHandle image
         ) => Underlying.Value!.BindImageMemory(allocator, allocation, image);
 
@@ -3909,8 +3902,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BindImageMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageHandle image,
             void* pNext
@@ -3929,8 +3922,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result BindImageMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageHandle image,
             Ref pNext
@@ -3954,7 +3947,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void BuildStatsString(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             sbyte** ppStatsString,
             uint detailedMap
         ) => Underlying.Value!.BuildStatsString(allocator, ppStatsString, detailedMap);
@@ -3965,7 +3958,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void BuildStatsString(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<sbyte> ppStatsString,
             uint detailedMap
         )
@@ -3982,7 +3975,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void BuildVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             sbyte** ppStatsString,
             uint detailedMap
         ) =>
@@ -3998,7 +3991,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void BuildVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref2D<sbyte> ppStatsString,
             uint detailedMap
         )
@@ -4015,8 +4008,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculatePoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             DetailedStatistics* pPoolStats
         ) => Underlying.Value!.CalculatePoolStatistics(allocator, pool, pPoolStats);
 
@@ -4026,8 +4019,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculatePoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<DetailedStatistics> pPoolStats
         )
         {
@@ -4043,7 +4036,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculateStatistics(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             TotalStatistics* pStats
         ) => Underlying.Value!.CalculateStatistics(allocator, pStats);
 
@@ -4053,7 +4046,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculateStatistics(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<TotalStatistics> pStats
         )
         {
@@ -4069,7 +4062,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculateVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             DetailedStatistics* pStats
         ) => Underlying.Value!.CalculateVirtualBlockStatistics(virtualBlock, pStats);
 
@@ -4079,7 +4072,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void CalculateVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<DetailedStatistics> pStats
         )
         {
@@ -4095,7 +4088,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CheckCorruption(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits
         ) => Underlying.Value!.CheckCorruption(allocator, memoryTypeBits);
 
@@ -4105,8 +4098,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CheckPoolCorruption(
-            AllocatorTHandle allocator,
-            PoolTHandle pool
+            AllocatorHandle allocator,
+            PoolHandle pool
         ) => Underlying.Value!.CheckPoolCorruption(allocator, pool);
 
         [NativeName("vmaClearVirtualBlock")]
@@ -4114,7 +4107,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void ClearVirtualBlock(VirtualBlockTHandle virtualBlock) =>
+        public static void ClearVirtualBlock(VirtualBlockHandle virtualBlock) =>
             Underlying.Value!.ClearVirtualBlock(virtualBlock);
 
         [NativeName("vmaCopyAllocationToMemory")]
@@ -4123,8 +4116,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CopyAllocationToMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle srcAllocation,
+            AllocatorHandle allocator,
+            AllocationHandle srcAllocation,
             ulong srcAllocationLocalOffset,
             void* pDstHostPointer,
             ulong size
@@ -4143,8 +4136,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CopyAllocationToMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle srcAllocation,
+            AllocatorHandle allocator,
+            AllocationHandle srcAllocation,
             ulong srcAllocationLocalOffset,
             Ref pDstHostPointer,
             ulong size
@@ -4168,9 +4161,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             void* pSrcHostPointer,
-            AllocationTHandle dstAllocation,
+            AllocationHandle dstAllocation,
             ulong dstAllocationLocalOffset,
             ulong size
         ) =>
@@ -4188,9 +4181,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref pSrcHostPointer,
-            AllocationTHandle dstAllocation,
+            AllocationHandle dstAllocation,
             ulong dstAllocationLocalOffset,
             ulong size
         )
@@ -4213,8 +4206,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingBuffer(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer
         ) =>
@@ -4231,8 +4224,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingBuffer(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
         )
@@ -4255,8 +4248,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer
@@ -4275,8 +4268,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
@@ -4301,8 +4294,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingImage(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage
         ) => Underlying.Value!.CreateAliasingImage(allocator, allocation, pImageCreateInfo, pImage);
@@ -4313,8 +4306,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingImage(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage
         )
@@ -4337,8 +4330,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingImage2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage
@@ -4357,8 +4350,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateAliasingImage2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage
@@ -4384,7 +4377,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public static Silk.NET.Vulkan.Result CreateAllocator(
             AllocatorCreateInfo* pCreateInfo,
-            AllocatorTHandle* pAllocator
+            AllocatorHandle* pAllocator
         ) => Underlying.Value!.CreateAllocator(pCreateInfo, pAllocator);
 
         [NativeName("vmaCreateAllocator")]
@@ -4394,10 +4387,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public static Silk.NET.Vulkan.Result CreateAllocator(
             Ref<AllocatorCreateInfo> pCreateInfo,
-            Ref<AllocatorTHandle> pAllocator
+            Ref<AllocatorHandle> pAllocator
         )
         {
-            fixed (AllocatorTHandle* __dsl_pAllocator = pAllocator)
+            fixed (AllocatorHandle* __dsl_pAllocator = pAllocator)
             fixed (AllocatorCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)CreateAllocator(__dsl_pCreateInfo, __dsl_pAllocator);
@@ -4410,11 +4403,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.CreateBuffer(
@@ -4432,16 +4425,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
             fixed (Silk.NET.Vulkan.BufferCreateInfo* __dsl_pBufferCreateInfo = pBufferCreateInfo)
@@ -4463,12 +4456,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             ulong minAlignment,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.CreateBufferWithAlignment(
@@ -4487,17 +4480,17 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             ulong minAlignment,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
             fixed (Silk.NET.Vulkan.BufferCreateInfo* __dsl_pBufferCreateInfo = pBufferCreateInfo)
@@ -4520,12 +4513,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             void* pMemoryAllocateNext,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.CreateDedicatedBuffer(
@@ -4544,17 +4537,17 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref pMemoryAllocateNext,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
             fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
@@ -4578,12 +4571,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateDedicatedImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             void* pMemoryAllocateNext,
             Silk.NET.Vulkan.ImageHandle* pImage,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.CreateDedicatedImage(
@@ -4602,17 +4595,17 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateDedicatedImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref pMemoryAllocateNext,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.ImageHandle* __dsl_pImage = pImage)
             fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
@@ -4636,11 +4629,11 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         ) =>
             Underlying.Value!.CreateImage(
@@ -4658,16 +4651,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreateImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
             fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-            fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (Silk.NET.Vulkan.ImageHandle* __dsl_pImage = pImage)
             fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
             fixed (Silk.NET.Vulkan.ImageCreateInfo* __dsl_pImageCreateInfo = pImageCreateInfo)
@@ -4689,9 +4682,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreatePool(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             PoolCreateInfo* pCreateInfo,
-            PoolTHandle* pPool
+            PoolHandle* pPool
         ) => Underlying.Value!.CreatePool(allocator, pCreateInfo, pPool);
 
         [NativeName("vmaCreatePool")]
@@ -4700,12 +4693,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result CreatePool(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<PoolCreateInfo> pCreateInfo,
-            Ref<PoolTHandle> pPool
+            Ref<PoolHandle> pPool
         )
         {
-            fixed (PoolTHandle* __dsl_pPool = pPool)
+            fixed (PoolHandle* __dsl_pPool = pPool)
             fixed (PoolCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)CreatePool(
@@ -4723,7 +4716,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public static Silk.NET.Vulkan.Result CreateVirtualBlock(
             VirtualBlockCreateInfo* pCreateInfo,
-            VirtualBlockTHandle* pVirtualBlock
+            VirtualBlockHandle* pVirtualBlock
         ) => Underlying.Value!.CreateVirtualBlock(pCreateInfo, pVirtualBlock);
 
         [NativeName("vmaCreateVirtualBlock")]
@@ -4733,10 +4726,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         )]
         public static Silk.NET.Vulkan.Result CreateVirtualBlock(
             Ref<VirtualBlockCreateInfo> pCreateInfo,
-            Ref<VirtualBlockTHandle> pVirtualBlock
+            Ref<VirtualBlockHandle> pVirtualBlock
         )
         {
-            fixed (VirtualBlockTHandle* __dsl_pVirtualBlock = pVirtualBlock)
+            fixed (VirtualBlockHandle* __dsl_pVirtualBlock = pVirtualBlock)
             fixed (VirtualBlockCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)CreateVirtualBlock(
@@ -4751,7 +4744,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void DestroyAllocator(AllocatorTHandle allocator) =>
+        public static void DestroyAllocator(AllocatorHandle allocator) =>
             Underlying.Value!.DestroyAllocator(allocator);
 
         [NativeName("vmaDestroyBuffer")]
@@ -4760,9 +4753,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void DestroyBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
-            AllocationTHandle allocation
+            AllocationHandle allocation
         ) => Underlying.Value!.DestroyBuffer(allocator, buffer, allocation);
 
         [NativeName("vmaDestroyImage")]
@@ -4771,9 +4764,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void DestroyImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
-            AllocationTHandle allocation
+            AllocationHandle allocation
         ) => Underlying.Value!.DestroyImage(allocator, image, allocation);
 
         [NativeName("vmaDestroyPool")]
@@ -4781,7 +4774,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void DestroyPool(AllocatorTHandle allocator, PoolTHandle pool) =>
+        public static void DestroyPool(AllocatorHandle allocator, PoolHandle pool) =>
             Underlying.Value!.DestroyPool(allocator, pool);
 
         [NativeName("vmaDestroyVirtualBlock")]
@@ -4789,7 +4782,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void DestroyVirtualBlock(VirtualBlockTHandle virtualBlock) =>
+        public static void DestroyVirtualBlock(VirtualBlockHandle virtualBlock) =>
             Underlying.Value!.DestroyVirtualBlock(virtualBlock);
 
         [NativeName("vmaEndDefragmentation")]
@@ -4798,8 +4791,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void EndDefragmentation(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationStats* pStats
         ) => Underlying.Value!.EndDefragmentation(allocator, context, pStats);
 
@@ -4809,8 +4802,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void EndDefragmentation(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationStats> pStats
         )
         {
@@ -4826,8 +4819,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result EndDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationPassMoveInfo* pPassInfo
         ) => Underlying.Value!.EndDefragmentationPass(allocator, context, pPassInfo);
 
@@ -4837,8 +4830,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result EndDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationPassMoveInfo> pPassInfo
         )
         {
@@ -4858,7 +4851,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -4876,7 +4869,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -4900,7 +4893,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -4918,7 +4911,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -4943,7 +4936,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -4961,7 +4954,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -4986,8 +4979,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FlushAllocation(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong offset,
             ulong size
         ) => Underlying.Value!.FlushAllocation(allocator, allocation, offset, size);
@@ -4998,9 +4991,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FlushAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            AllocationTHandle* allocations,
+            AllocationHandle* allocations,
             ulong* offsets,
             ulong* sizes
         ) =>
@@ -5018,16 +5011,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result FlushAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            Ref<AllocationTHandle> allocations,
+            Ref<AllocationHandle> allocations,
             Ref<ulong> offsets,
             Ref<ulong> sizes
         )
         {
             fixed (ulong* __dsl_sizes = sizes)
             fixed (ulong* __dsl_offsets = offsets)
-            fixed (AllocationTHandle* __dsl_allocations = allocations)
+            fixed (AllocationHandle* __dsl_allocations = allocations)
             {
                 return (Silk.NET.Vulkan.Result)FlushAllocations(
                     allocator,
@@ -5044,7 +5037,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FreeMemory(AllocatorTHandle allocator, AllocationTHandle allocation) =>
+        public static void FreeMemory(AllocatorHandle allocator, AllocationHandle allocation) =>
             Underlying.Value!.FreeMemory(allocator, allocation);
 
         [NativeName("vmaFreeMemoryPages")]
@@ -5053,9 +5046,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void FreeMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             nuint allocationCount,
-            AllocationTHandle* pAllocations
+            AllocationHandle* pAllocations
         ) => Underlying.Value!.FreeMemoryPages(allocator, allocationCount, pAllocations);
 
         [NativeName("vmaFreeMemoryPages")]
@@ -5064,12 +5057,12 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void FreeMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             nuint allocationCount,
-            Ref<AllocationTHandle> pAllocations
+            Ref<AllocationHandle> pAllocations
         )
         {
-            fixed (AllocationTHandle* __dsl_pAllocations = pAllocations)
+            fixed (AllocationHandle* __dsl_pAllocations = pAllocations)
             {
                 FreeMemoryPages(allocator, allocationCount, __dsl_pAllocations);
             }
@@ -5080,7 +5073,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FreeStatsString(AllocatorTHandle allocator, sbyte* pStatsString) =>
+        public static void FreeStatsString(AllocatorHandle allocator, sbyte* pStatsString) =>
             Underlying.Value!.FreeStatsString(allocator, pStatsString);
 
         [NativeName("vmaFreeStatsString")]
@@ -5088,7 +5081,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void FreeStatsString(AllocatorTHandle allocator, Ref<sbyte> pStatsString)
+        public static void FreeStatsString(AllocatorHandle allocator, Ref<sbyte> pStatsString)
         {
             fixed (sbyte* __dsl_pStatsString = pStatsString)
             {
@@ -5102,7 +5095,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void FreeVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             sbyte* pStatsString
         ) => Underlying.Value!.FreeVirtualBlockStatsString(virtualBlock, pStatsString);
 
@@ -5112,7 +5105,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void FreeVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<sbyte> pStatsString
         )
         {
@@ -5128,8 +5121,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationInfo(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             AllocationInfo* pAllocationInfo
         ) => Underlying.Value!.GetAllocationInfo(allocator, allocation, pAllocationInfo);
 
@@ -5139,8 +5132,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationInfo(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<AllocationInfo> pAllocationInfo
         )
         {
@@ -5156,8 +5149,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationInfo2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             AllocationInfo2* pAllocationInfo
         ) => Underlying.Value!.GetAllocationInfo2(allocator, allocation, pAllocationInfo);
 
@@ -5167,8 +5160,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationInfo2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<AllocationInfo2> pAllocationInfo
         )
         {
@@ -5184,8 +5177,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationMemoryProperties(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             uint* pFlags
         ) => Underlying.Value!.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
@@ -5195,8 +5188,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocationMemoryProperties(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<uint> pFlags
         )
         {
@@ -5212,7 +5205,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocatorInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             AllocatorInfo* pAllocatorInfo
         ) => Underlying.Value!.GetAllocatorInfo(allocator, pAllocatorInfo);
 
@@ -5222,7 +5215,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetAllocatorInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<AllocatorInfo> pAllocatorInfo
         )
         {
@@ -5237,7 +5230,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void GetHeapBudgets(AllocatorTHandle allocator, Budget* pBudgets) =>
+        public static void GetHeapBudgets(AllocatorHandle allocator, Budget* pBudgets) =>
             Underlying.Value!.GetHeapBudgets(allocator, pBudgets);
 
         [NativeName("vmaGetHeapBudgets")]
@@ -5245,7 +5238,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void GetHeapBudgets(AllocatorTHandle allocator, Ref<Budget> pBudgets)
+        public static void GetHeapBudgets(AllocatorHandle allocator, Ref<Budget> pBudgets)
         {
             fixed (Budget* __dsl_pBudgets = pBudgets)
             {
@@ -5259,7 +5252,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetMemoryProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.PhysicalDeviceMemoryProperties** ppPhysicalDeviceMemoryProperties
         ) => Underlying.Value!.GetMemoryProperties(allocator, ppPhysicalDeviceMemoryProperties);
 
@@ -5269,7 +5262,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetMemoryProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<Silk.NET.Vulkan.PhysicalDeviceMemoryProperties> ppPhysicalDeviceMemoryProperties
         )
         {
@@ -5288,7 +5281,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetMemoryTypeProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeIndex,
             uint* pFlags
         ) => Underlying.Value!.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
@@ -5299,7 +5292,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetMemoryTypeProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeIndex,
             Ref<uint> pFlags
         )
@@ -5316,7 +5309,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPhysicalDeviceProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.PhysicalDeviceProperties** ppPhysicalDeviceProperties
         ) => Underlying.Value!.GetPhysicalDeviceProperties(allocator, ppPhysicalDeviceProperties);
 
@@ -5326,7 +5319,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPhysicalDeviceProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<Silk.NET.Vulkan.PhysicalDeviceProperties> ppPhysicalDeviceProperties
         )
         {
@@ -5345,8 +5338,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             sbyte** ppName
         ) => Underlying.Value!.GetPoolName(allocator, pool, ppName);
 
@@ -5356,8 +5349,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref2D<sbyte> ppName
         )
         {
@@ -5373,8 +5366,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Statistics* pPoolStats
         ) => Underlying.Value!.GetPoolStatistics(allocator, pool, pPoolStats);
 
@@ -5384,8 +5377,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetPoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<Statistics> pPoolStats
         )
         {
@@ -5401,8 +5394,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetVirtualAllocationInfo(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             VirtualAllocationInfo* pVirtualAllocInfo
         ) =>
             Underlying.Value!.GetVirtualAllocationInfo(virtualBlock, allocation, pVirtualAllocInfo);
@@ -5413,8 +5406,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetVirtualAllocationInfo(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             Ref<VirtualAllocationInfo> pVirtualAllocInfo
         )
         {
@@ -5430,7 +5423,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Statistics* pStats
         ) => Underlying.Value!.GetVirtualBlockStatistics(virtualBlock, pStats);
 
@@ -5440,7 +5433,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void GetVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<Statistics> pStats
         )
         {
@@ -5456,8 +5449,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result InvalidateAllocation(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong offset,
             ulong size
         ) => Underlying.Value!.InvalidateAllocation(allocator, allocation, offset, size);
@@ -5468,9 +5461,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result InvalidateAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            AllocationTHandle* allocations,
+            AllocationHandle* allocations,
             ulong* offsets,
             ulong* sizes
         ) =>
@@ -5488,16 +5481,16 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result InvalidateAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            Ref<AllocationTHandle> allocations,
+            Ref<AllocationHandle> allocations,
             Ref<ulong> offsets,
             Ref<ulong> sizes
         )
         {
             fixed (ulong* __dsl_sizes = sizes)
             fixed (ulong* __dsl_offsets = offsets)
-            fixed (AllocationTHandle* __dsl_allocations = allocations)
+            fixed (AllocationHandle* __dsl_allocations = allocations)
             {
                 return (Silk.NET.Vulkan.Result)InvalidateAllocations(
                     allocator,
@@ -5514,7 +5507,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static uint IsVirtualBlockEmpty(VirtualBlockTHandle virtualBlock) =>
+        public static uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
             Underlying.Value!.IsVirtualBlockEmpty(virtualBlock);
 
         [NativeName("vmaMapMemory")]
@@ -5523,8 +5516,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result MapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             void** ppData
         ) => Underlying.Value!.MapMemory(allocator, allocation, ppData);
 
@@ -5534,8 +5527,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result MapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref2D ppData
         )
         {
@@ -5551,8 +5544,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetAllocationName(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             sbyte* pName
         ) => Underlying.Value!.SetAllocationName(allocator, allocation, pName);
 
@@ -5562,8 +5555,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetAllocationName(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<sbyte> pName
         )
         {
@@ -5579,8 +5572,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetAllocationUserData(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             void* pUserData
         ) => Underlying.Value!.SetAllocationUserData(allocator, allocation, pUserData);
 
@@ -5590,8 +5583,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetAllocationUserData(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref pUserData
         )
         {
@@ -5606,7 +5599,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void SetCurrentFrameIndex(AllocatorTHandle allocator, uint frameIndex) =>
+        public static void SetCurrentFrameIndex(AllocatorHandle allocator, uint frameIndex) =>
             Underlying.Value!.SetCurrentFrameIndex(allocator, frameIndex);
 
         [NativeName("vmaSetPoolName")]
@@ -5614,22 +5607,15 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void SetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
-            sbyte* pName
-        ) => Underlying.Value!.SetPoolName(allocator, pool, pName);
+        public static void SetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte* pName) =>
+            Underlying.Value!.SetPoolName(allocator, pool, pName);
 
         [NativeName("vmaSetPoolName")]
         [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void SetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
-            Ref<sbyte> pName
-        )
+        public static void SetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref<sbyte> pName)
         {
             fixed (sbyte* __dsl_pName = pName)
             {
@@ -5643,8 +5629,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetVirtualAllocationUserData(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             void* pUserData
         ) => Underlying.Value!.SetVirtualAllocationUserData(virtualBlock, allocation, pUserData);
 
@@ -5654,8 +5640,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void SetVirtualAllocationUserData(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             Ref pUserData
         )
         {
@@ -5670,7 +5656,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static void UnmapMemory(AllocatorTHandle allocator, AllocationTHandle allocation) =>
+        public static void UnmapMemory(AllocatorHandle allocator, AllocationHandle allocation) =>
             Underlying.Value!.UnmapMemory(allocator, allocation);
 
         [NativeName("vmaVirtualAllocate")]
@@ -5679,9 +5665,9 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result VirtualAllocate(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             VirtualAllocationCreateInfo* pCreateInfo,
-            VirtualAllocationTHandle* pAllocation,
+            VirtualAllocationHandle* pAllocation,
             ulong* pOffset
         ) => Underlying.Value!.VirtualAllocate(virtualBlock, pCreateInfo, pAllocation, pOffset);
 
@@ -5691,14 +5677,14 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static Silk.NET.Vulkan.Result VirtualAllocate(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<VirtualAllocationCreateInfo> pCreateInfo,
-            Ref<VirtualAllocationTHandle> pAllocation,
+            Ref<VirtualAllocationHandle> pAllocation,
             Ref<ulong> pOffset
         )
         {
             fixed (ulong* __dsl_pOffset = pOffset)
-            fixed (VirtualAllocationTHandle* __dsl_pAllocation = pAllocation)
+            fixed (VirtualAllocationHandle* __dsl_pAllocation = pAllocation)
             fixed (VirtualAllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
             {
                 return (Silk.NET.Vulkan.Result)VirtualAllocate(
@@ -5716,8 +5702,8 @@ public unsafe partial class Vma : IVma, IVma.Static
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
         public static void VirtualFree(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation
         ) => Underlying.Value!.VirtualFree(virtualBlock, allocation);
     }
 
@@ -5767,20 +5753,20 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateDedicatedMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateDedicatedMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
         void* pMemoryAllocateNext,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.MemoryRequirements*,
                 AllocationCreateInfo*,
                 void*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[0] is not null and var loadedFnPtr
@@ -5800,11 +5786,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateDedicatedMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
         void* pMemoryAllocateNext,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.AllocateDedicatedMemory(
@@ -5820,16 +5806,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateDedicatedMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateDedicatedMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
         Ref pMemoryAllocateNext,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
         fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         fixed (
@@ -5852,11 +5838,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateDedicatedMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
         Ref pMemoryAllocateNext,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.AllocateDedicatedMemory(
@@ -5872,18 +5858,18 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.MemoryRequirements*,
                 AllocationCreateInfo*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[1] is not null and var loadedFnPtr
@@ -5896,10 +5882,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.AllocateMemory(
@@ -5914,15 +5900,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         fixed (
             Silk.NET.Vulkan.MemoryRequirements* __dsl_pVkMemoryRequirements = pVkMemoryRequirements
@@ -5943,10 +5929,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.AllocateMemory(
@@ -5961,18 +5947,18 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateMemoryForBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.BufferHandle,
                 AllocationCreateInfo*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[2] is not null and var loadedFnPtr
@@ -5985,10 +5971,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.AllocateMemoryForBuffer(
@@ -6003,15 +5989,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateMemoryForBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         {
             return (Silk.NET.Vulkan.Result)
@@ -6029,10 +6015,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.AllocateMemoryForBuffer(
@@ -6047,18 +6033,18 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateMemoryForImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.ImageHandle,
                 AllocationCreateInfo*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[3] is not null and var loadedFnPtr
@@ -6071,10 +6057,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateMemoryForImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.AllocateMemoryForImage(
@@ -6089,15 +6075,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateMemoryForImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         {
             return (Silk.NET.Vulkan.Result)
@@ -6115,10 +6101,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateMemoryForImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.AllocateMemoryForImage(
@@ -6133,20 +6119,20 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryPages")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
         nuint allocationCount,
-        AllocationTHandle* pAllocations,
+        AllocationHandle* pAllocations,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.MemoryRequirements*,
                 AllocationCreateInfo*,
                 nuint,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[4] is not null and var loadedFnPtr
@@ -6166,11 +6152,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryPages")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
         nuint allocationCount,
-        AllocationTHandle* pAllocations,
+        AllocationHandle* pAllocations,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.AllocateMemoryPages(
@@ -6186,16 +6172,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryPages")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.AllocateMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
         nuint allocationCount,
-        Ref<AllocationTHandle> pAllocations,
+        Ref<AllocationHandle> pAllocations,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocations = pAllocations)
+        fixed (AllocationHandle* __dsl_pAllocations = pAllocations)
         fixed (AllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         fixed (
             Silk.NET.Vulkan.MemoryRequirements* __dsl_pVkMemoryRequirements = pVkMemoryRequirements
@@ -6217,11 +6203,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryPages")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result AllocateMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
         nuint allocationCount,
-        Ref<AllocationTHandle> pAllocations,
+        Ref<AllocationHandle> pAllocations,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.AllocateMemoryPages(
@@ -6237,15 +6223,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BeginDefragmentation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         DefragmentationInfo* pInfo,
-        DefragmentationContextTHandle* pContext
+        DefragmentationContextHandle* pContext
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 DefragmentationInfo*,
-                DefragmentationContextTHandle*,
+                DefragmentationContextHandle*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[5] is not null and var loadedFnPtr
                     ? loadedFnPtr
@@ -6257,21 +6243,21 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BeginDefragmentation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         DefragmentationInfo* pInfo,
-        DefragmentationContextTHandle* pContext
+        DefragmentationContextHandle* pContext
     ) => DllImport.BeginDefragmentation(allocator, pInfo, pContext);
 
     [NativeName("vmaBeginDefragmentation")]
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BeginDefragmentation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<DefragmentationInfo> pInfo,
-        Ref<DefragmentationContextTHandle> pContext
+        Ref<DefragmentationContextHandle> pContext
     )
     {
-        fixed (DefragmentationContextTHandle* __dsl_pContext = pContext)
+        fixed (DefragmentationContextHandle* __dsl_pContext = pContext)
         fixed (DefragmentationInfo* __dsl_pInfo = pInfo)
         {
             return (Silk.NET.Vulkan.Result)
@@ -6283,23 +6269,23 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BeginDefragmentation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<DefragmentationInfo> pInfo,
-        Ref<DefragmentationContextTHandle> pContext
+        Ref<DefragmentationContextHandle> pContext
     ) => DllImport.BeginDefragmentation(allocator, pInfo, pContext);
 
     [NativeName("vmaBeginDefragmentationPass")]
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentationPass")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BeginDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationPassMoveInfo* pPassInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                DefragmentationContextTHandle,
+                AllocatorHandle,
+                DefragmentationContextHandle,
                 DefragmentationPassMoveInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[6] is not null and var loadedFnPtr
@@ -6312,8 +6298,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentationPass")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BeginDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationPassMoveInfo* pPassInfo
     ) => DllImport.BeginDefragmentationPass(allocator, context, pPassInfo);
 
@@ -6321,8 +6307,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentationPass")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BeginDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationPassMoveInfo> pPassInfo
     )
     {
@@ -6337,8 +6323,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentationPass")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BeginDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationPassMoveInfo> pPassInfo
     ) => DllImport.BeginDefragmentationPass(allocator, context, pPassInfo);
 
@@ -6346,14 +6332,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BindBufferMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.BufferHandle buffer
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 Silk.NET.Vulkan.BufferHandle,
                 Silk.NET.Vulkan.Result>)(
                 _slots[7] is not null and var loadedFnPtr
@@ -6366,8 +6352,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BindBufferMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.BufferHandle buffer
     ) => DllImport.BindBufferMemory(allocator, allocation, buffer);
 
@@ -6375,16 +6361,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BindBufferMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferHandle buffer,
         void* pNext
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 ulong,
                 Silk.NET.Vulkan.BufferHandle,
                 void*,
@@ -6399,8 +6385,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BindBufferMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferHandle buffer,
         void* pNext
@@ -6410,8 +6396,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BindBufferMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferHandle buffer,
         Ref pNext
@@ -6434,8 +6420,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BindBufferMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferHandle buffer,
         Ref pNext
@@ -6445,14 +6431,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BindImageMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.ImageHandle image
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 Silk.NET.Vulkan.ImageHandle,
                 Silk.NET.Vulkan.Result>)(
                 _slots[9] is not null and var loadedFnPtr
@@ -6465,8 +6451,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BindImageMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.ImageHandle image
     ) => DllImport.BindImageMemory(allocator, allocation, image);
 
@@ -6474,16 +6460,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BindImageMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageHandle image,
         void* pNext
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 ulong,
                 Silk.NET.Vulkan.ImageHandle,
                 void*,
@@ -6498,8 +6484,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BindImageMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageHandle image,
         void* pNext
@@ -6509,8 +6495,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.BindImageMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageHandle image,
         Ref pNext
@@ -6533,8 +6519,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result BindImageMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageHandle image,
         Ref pNext
@@ -6544,12 +6530,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.BuildStatsString(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         sbyte** ppStatsString,
         uint detailedMap
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, sbyte**, uint, void>)(
+            (delegate* unmanaged<AllocatorHandle, sbyte**, uint, void>)(
                 _slots[11] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[11] = nativeContext.LoadFunction("vmaBuildStatsString", "vma")
@@ -6560,7 +6546,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void BuildStatsString(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         sbyte** ppStatsString,
         uint detailedMap
     ) => DllImport.BuildStatsString(allocator, ppStatsString, detailedMap);
@@ -6569,7 +6555,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.BuildStatsString(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref2D<sbyte> ppStatsString,
         uint detailedMap
     )
@@ -6584,7 +6570,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void BuildStatsString(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref2D<sbyte> ppStatsString,
         uint detailedMap
     ) => DllImport.BuildStatsString(allocator, ppStatsString, detailedMap);
@@ -6593,12 +6579,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.BuildVirtualBlockStatsString(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         sbyte** ppStatsString,
         uint detailedMap
     ) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, sbyte**, uint, void>)(
+            (delegate* unmanaged<VirtualBlockHandle, sbyte**, uint, void>)(
                 _slots[12] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[12] = nativeContext.LoadFunction(
@@ -6612,7 +6598,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void BuildVirtualBlockStatsString(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         sbyte** ppStatsString,
         uint detailedMap
     ) => DllImport.BuildVirtualBlockStatsString(virtualBlock, ppStatsString, detailedMap);
@@ -6621,7 +6607,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.BuildVirtualBlockStatsString(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref2D<sbyte> ppStatsString,
         uint detailedMap
     )
@@ -6640,7 +6626,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void BuildVirtualBlockStatsString(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref2D<sbyte> ppStatsString,
         uint detailedMap
     ) => DllImport.BuildVirtualBlockStatsString(virtualBlock, ppStatsString, detailedMap);
@@ -6649,12 +6635,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculatePoolStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.CalculatePoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         DetailedStatistics* pPoolStats
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, PoolTHandle, DetailedStatistics*, void>)(
+            (delegate* unmanaged<AllocatorHandle, PoolHandle, DetailedStatistics*, void>)(
                 _slots[13] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[13] = nativeContext.LoadFunction("vmaCalculatePoolStatistics", "vma")
@@ -6665,8 +6651,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculatePoolStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CalculatePoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         DetailedStatistics* pPoolStats
     ) => DllImport.CalculatePoolStatistics(allocator, pool, pPoolStats);
 
@@ -6674,8 +6660,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculatePoolStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.CalculatePoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         Ref<DetailedStatistics> pPoolStats
     )
     {
@@ -6689,17 +6675,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculatePoolStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CalculatePoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         Ref<DetailedStatistics> pPoolStats
     ) => DllImport.CalculatePoolStatistics(allocator, pool, pPoolStats);
 
     [NativeName("vmaCalculateStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculateStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.CalculateStatistics(AllocatorTHandle allocator, TotalStatistics* pStats) =>
+    void IVma.CalculateStatistics(AllocatorHandle allocator, TotalStatistics* pStats) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, TotalStatistics*, void>)(
+            (delegate* unmanaged<AllocatorHandle, TotalStatistics*, void>)(
                 _slots[14] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[14] = nativeContext.LoadFunction("vmaCalculateStatistics", "vma")
@@ -6709,13 +6695,13 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaCalculateStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculateStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void CalculateStatistics(AllocatorTHandle allocator, TotalStatistics* pStats) =>
+    public static void CalculateStatistics(AllocatorHandle allocator, TotalStatistics* pStats) =>
         DllImport.CalculateStatistics(allocator, pStats);
 
     [NativeName("vmaCalculateStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculateStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.CalculateStatistics(AllocatorTHandle allocator, Ref<TotalStatistics> pStats)
+    void IVma.CalculateStatistics(AllocatorHandle allocator, Ref<TotalStatistics> pStats)
     {
         fixed (TotalStatistics* __dsl_pStats = pStats)
         {
@@ -6727,7 +6713,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculateStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CalculateStatistics(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<TotalStatistics> pStats
     ) => DllImport.CalculateStatistics(allocator, pStats);
 
@@ -6735,11 +6721,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculateVirtualBlockStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.CalculateVirtualBlockStatistics(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         DetailedStatistics* pStats
     ) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, DetailedStatistics*, void>)(
+            (delegate* unmanaged<VirtualBlockHandle, DetailedStatistics*, void>)(
                 _slots[15] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[15] = nativeContext.LoadFunction(
@@ -6753,7 +6739,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculateVirtualBlockStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CalculateVirtualBlockStatistics(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         DetailedStatistics* pStats
     ) => DllImport.CalculateVirtualBlockStatistics(virtualBlock, pStats);
 
@@ -6761,7 +6747,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculateVirtualBlockStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.CalculateVirtualBlockStatistics(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref<DetailedStatistics> pStats
     )
     {
@@ -6775,16 +6761,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCalculateVirtualBlockStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void CalculateVirtualBlockStatistics(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref<DetailedStatistics> pStats
     ) => DllImport.CalculateVirtualBlockStatistics(virtualBlock, pStats);
 
     [NativeName("vmaCheckCorruption")]
     [NativeFunction("vma", EntryPoint = "vmaCheckCorruption")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Silk.NET.Vulkan.Result IVma.CheckCorruption(AllocatorTHandle allocator, uint memoryTypeBits) =>
+    Silk.NET.Vulkan.Result IVma.CheckCorruption(AllocatorHandle allocator, uint memoryTypeBits) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, uint, Silk.NET.Vulkan.Result>)(
+            (delegate* unmanaged<AllocatorHandle, uint, Silk.NET.Vulkan.Result>)(
                 _slots[16] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[16] = nativeContext.LoadFunction("vmaCheckCorruption", "vma")
@@ -6795,16 +6781,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCheckCorruption")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CheckCorruption(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeBits
     ) => DllImport.CheckCorruption(allocator, memoryTypeBits);
 
     [NativeName("vmaCheckPoolCorruption")]
     [NativeFunction("vma", EntryPoint = "vmaCheckPoolCorruption")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    Silk.NET.Vulkan.Result IVma.CheckPoolCorruption(AllocatorTHandle allocator, PoolTHandle pool) =>
+    Silk.NET.Vulkan.Result IVma.CheckPoolCorruption(AllocatorHandle allocator, PoolHandle pool) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, PoolTHandle, Silk.NET.Vulkan.Result>)(
+            (delegate* unmanaged<AllocatorHandle, PoolHandle, Silk.NET.Vulkan.Result>)(
                 _slots[17] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[17] = nativeContext.LoadFunction("vmaCheckPoolCorruption", "vma")
@@ -6815,16 +6801,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCheckPoolCorruption")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CheckPoolCorruption(
-        AllocatorTHandle allocator,
-        PoolTHandle pool
+        AllocatorHandle allocator,
+        PoolHandle pool
     ) => DllImport.CheckPoolCorruption(allocator, pool);
 
     [NativeName("vmaClearVirtualBlock")]
     [NativeFunction("vma", EntryPoint = "vmaClearVirtualBlock")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.ClearVirtualBlock(VirtualBlockTHandle virtualBlock) =>
+    void IVma.ClearVirtualBlock(VirtualBlockHandle virtualBlock) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, void>)(
+            (delegate* unmanaged<VirtualBlockHandle, void>)(
                 _slots[18] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[18] = nativeContext.LoadFunction("vmaClearVirtualBlock", "vma")
@@ -6834,23 +6820,23 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaClearVirtualBlock")]
     [NativeFunction("vma", EntryPoint = "vmaClearVirtualBlock")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void ClearVirtualBlock(VirtualBlockTHandle virtualBlock) =>
+    public static void ClearVirtualBlock(VirtualBlockHandle virtualBlock) =>
         DllImport.ClearVirtualBlock(virtualBlock);
 
     [NativeName("vmaCopyAllocationToMemory")]
     [NativeFunction("vma", EntryPoint = "vmaCopyAllocationToMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CopyAllocationToMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle srcAllocation,
+        AllocatorHandle allocator,
+        AllocationHandle srcAllocation,
         ulong srcAllocationLocalOffset,
         void* pDstHostPointer,
         ulong size
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 ulong,
                 void*,
                 ulong,
@@ -6865,8 +6851,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCopyAllocationToMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CopyAllocationToMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle srcAllocation,
+        AllocatorHandle allocator,
+        AllocationHandle srcAllocation,
         ulong srcAllocationLocalOffset,
         void* pDstHostPointer,
         ulong size
@@ -6883,8 +6869,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCopyAllocationToMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CopyAllocationToMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle srcAllocation,
+        AllocatorHandle allocator,
+        AllocationHandle srcAllocation,
         ulong srcAllocationLocalOffset,
         Ref pDstHostPointer,
         ulong size
@@ -6907,8 +6893,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCopyAllocationToMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CopyAllocationToMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle srcAllocation,
+        AllocatorHandle allocator,
+        AllocationHandle srcAllocation,
         ulong srcAllocationLocalOffset,
         Ref pDstHostPointer,
         ulong size
@@ -6925,17 +6911,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCopyMemoryToAllocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CopyMemoryToAllocation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         void* pSrcHostPointer,
-        AllocationTHandle dstAllocation,
+        AllocationHandle dstAllocation,
         ulong dstAllocationLocalOffset,
         ulong size
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 void*,
-                AllocationTHandle,
+                AllocationHandle,
                 ulong,
                 ulong,
                 Silk.NET.Vulkan.Result>)(
@@ -6949,9 +6935,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCopyMemoryToAllocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         void* pSrcHostPointer,
-        AllocationTHandle dstAllocation,
+        AllocationHandle dstAllocation,
         ulong dstAllocationLocalOffset,
         ulong size
     ) =>
@@ -6967,9 +6953,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCopyMemoryToAllocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CopyMemoryToAllocation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref pSrcHostPointer,
-        AllocationTHandle dstAllocation,
+        AllocationHandle dstAllocation,
         ulong dstAllocationLocalOffset,
         ulong size
     )
@@ -6991,9 +6977,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCopyMemoryToAllocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref pSrcHostPointer,
-        AllocationTHandle dstAllocation,
+        AllocationHandle dstAllocation,
         ulong dstAllocationLocalOffset,
         ulong size
     ) =>
@@ -7009,15 +6995,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAliasingBuffer(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 Silk.NET.Vulkan.BufferCreateInfo*,
                 Silk.NET.Vulkan.BufferHandle*,
                 Silk.NET.Vulkan.Result>)(
@@ -7031,8 +7017,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAliasingBuffer(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer
     ) => DllImport.CreateAliasingBuffer(allocator, allocation, pBufferCreateInfo, pBuffer);
@@ -7041,8 +7027,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAliasingBuffer(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
     )
@@ -7064,8 +7050,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAliasingBuffer(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
     ) => DllImport.CreateAliasingBuffer(allocator, allocation, pBufferCreateInfo, pBuffer);
@@ -7074,16 +7060,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAliasingBuffer2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 ulong,
                 Silk.NET.Vulkan.BufferCreateInfo*,
                 Silk.NET.Vulkan.BufferHandle*,
@@ -7098,8 +7084,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer
@@ -7116,8 +7102,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAliasingBuffer2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
@@ -7141,8 +7127,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
@@ -7159,15 +7145,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAliasingImage(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 Silk.NET.Vulkan.ImageCreateInfo*,
                 Silk.NET.Vulkan.ImageHandle*,
                 Silk.NET.Vulkan.Result>)(
@@ -7181,8 +7167,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAliasingImage(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage
     ) => DllImport.CreateAliasingImage(allocator, allocation, pImageCreateInfo, pImage);
@@ -7191,8 +7177,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAliasingImage(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage
     )
@@ -7214,8 +7200,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAliasingImage(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage
     ) => DllImport.CreateAliasingImage(allocator, allocation, pImageCreateInfo, pImage);
@@ -7224,16 +7210,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAliasingImage2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 ulong,
                 Silk.NET.Vulkan.ImageCreateInfo*,
                 Silk.NET.Vulkan.ImageHandle*,
@@ -7248,8 +7234,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAliasingImage2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage
@@ -7266,8 +7252,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAliasingImage2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage
@@ -7291,8 +7277,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAliasingImage2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage
@@ -7310,10 +7296,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAllocator(
         AllocatorCreateInfo* pCreateInfo,
-        AllocatorTHandle* pAllocator
+        AllocatorHandle* pAllocator
     ) =>
         (
-            (delegate* unmanaged<AllocatorCreateInfo*, AllocatorTHandle*, Silk.NET.Vulkan.Result>)(
+            (delegate* unmanaged<AllocatorCreateInfo*, AllocatorHandle*, Silk.NET.Vulkan.Result>)(
                 _slots[25] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[25] = nativeContext.LoadFunction("vmaCreateAllocator", "vma")
@@ -7325,7 +7311,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAllocator(
         AllocatorCreateInfo* pCreateInfo,
-        AllocatorTHandle* pAllocator
+        AllocatorHandle* pAllocator
     ) => DllImport.CreateAllocator(pCreateInfo, pAllocator);
 
     [NativeName("vmaCreateAllocator")]
@@ -7333,10 +7319,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateAllocator(
         Ref<AllocatorCreateInfo> pCreateInfo,
-        Ref<AllocatorTHandle> pAllocator
+        Ref<AllocatorHandle> pAllocator
     )
     {
-        fixed (AllocatorTHandle* __dsl_pAllocator = pAllocator)
+        fixed (AllocatorHandle* __dsl_pAllocator = pAllocator)
         fixed (AllocatorCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         {
             return (Silk.NET.Vulkan.Result)
@@ -7349,27 +7335,27 @@ public unsafe partial class Vma : IVma, IVma.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateAllocator(
         Ref<AllocatorCreateInfo> pCreateInfo,
-        Ref<AllocatorTHandle> pAllocator
+        Ref<AllocatorHandle> pAllocator
     ) => DllImport.CreateAllocator(pCreateInfo, pAllocator);
 
     [NativeName("vmaCreateBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaCreateBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.BufferCreateInfo*,
                 AllocationCreateInfo*,
                 Silk.NET.Vulkan.BufferHandle*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[26] is not null and var loadedFnPtr
@@ -7389,11 +7375,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.CreateBuffer(
@@ -7409,16 +7395,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
         fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
         fixed (Silk.NET.Vulkan.BufferCreateInfo* __dsl_pBufferCreateInfo = pBufferCreateInfo)
@@ -7439,11 +7425,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.CreateBuffer(
@@ -7459,22 +7445,22 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateBufferWithAlignment")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateBufferWithAlignment(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         ulong minAlignment,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.BufferCreateInfo*,
                 AllocationCreateInfo*,
                 ulong,
                 Silk.NET.Vulkan.BufferHandle*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[27] is not null and var loadedFnPtr
@@ -7495,12 +7481,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateBufferWithAlignment")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         ulong minAlignment,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.CreateBufferWithAlignment(
@@ -7517,17 +7503,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateBufferWithAlignment")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateBufferWithAlignment(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         ulong minAlignment,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
         fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
         fixed (Silk.NET.Vulkan.BufferCreateInfo* __dsl_pBufferCreateInfo = pBufferCreateInfo)
@@ -7549,12 +7535,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateBufferWithAlignment")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         ulong minAlignment,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.CreateBufferWithAlignment(
@@ -7571,22 +7557,22 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateDedicatedBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         void* pMemoryAllocateNext,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.BufferCreateInfo*,
                 AllocationCreateInfo*,
                 void*,
                 Silk.NET.Vulkan.BufferHandle*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[28] is not null and var loadedFnPtr
@@ -7607,12 +7593,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         void* pMemoryAllocateNext,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.CreateDedicatedBuffer(
@@ -7629,17 +7615,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateDedicatedBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref pMemoryAllocateNext,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (Silk.NET.Vulkan.BufferHandle* __dsl_pBuffer = pBuffer)
         fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
         fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
@@ -7662,12 +7648,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref pMemoryAllocateNext,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.CreateDedicatedBuffer(
@@ -7684,22 +7670,22 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateDedicatedImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         void* pMemoryAllocateNext,
         Silk.NET.Vulkan.ImageHandle* pImage,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.ImageCreateInfo*,
                 AllocationCreateInfo*,
                 void*,
                 Silk.NET.Vulkan.ImageHandle*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[29] is not null and var loadedFnPtr
@@ -7720,12 +7706,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateDedicatedImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         void* pMemoryAllocateNext,
         Silk.NET.Vulkan.ImageHandle* pImage,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.CreateDedicatedImage(
@@ -7742,17 +7728,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateDedicatedImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref pMemoryAllocateNext,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (Silk.NET.Vulkan.ImageHandle* __dsl_pImage = pImage)
         fixed (void* __dsl_pMemoryAllocateNext = pMemoryAllocateNext)
         fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
@@ -7775,12 +7761,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateDedicatedImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref pMemoryAllocateNext,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.CreateDedicatedImage(
@@ -7797,20 +7783,20 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.ImageCreateInfo*,
                 AllocationCreateInfo*,
                 Silk.NET.Vulkan.ImageHandle*,
-                AllocationTHandle*,
+                AllocationHandle*,
                 AllocationInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[30] is not null and var loadedFnPtr
@@ -7823,11 +7809,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     ) =>
         DllImport.CreateImage(
@@ -7843,16 +7829,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
         fixed (AllocationInfo* __dsl_pAllocationInfo = pAllocationInfo)
-        fixed (AllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (AllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (Silk.NET.Vulkan.ImageHandle* __dsl_pImage = pImage)
         fixed (AllocationCreateInfo* __dsl_pAllocationCreateInfo = pAllocationCreateInfo)
         fixed (Silk.NET.Vulkan.ImageCreateInfo* __dsl_pImageCreateInfo = pImageCreateInfo)
@@ -7873,11 +7859,11 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreateImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     ) =>
         DllImport.CreateImage(
@@ -7893,15 +7879,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreatePool")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreatePool(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         PoolCreateInfo* pCreateInfo,
-        PoolTHandle* pPool
+        PoolHandle* pPool
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 PoolCreateInfo*,
-                PoolTHandle*,
+                PoolHandle*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[31] is not null and var loadedFnPtr
                     ? loadedFnPtr
@@ -7913,21 +7899,21 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreatePool")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreatePool(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         PoolCreateInfo* pCreateInfo,
-        PoolTHandle* pPool
+        PoolHandle* pPool
     ) => DllImport.CreatePool(allocator, pCreateInfo, pPool);
 
     [NativeName("vmaCreatePool")]
     [NativeFunction("vma", EntryPoint = "vmaCreatePool")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreatePool(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<PoolCreateInfo> pCreateInfo,
-        Ref<PoolTHandle> pPool
+        Ref<PoolHandle> pPool
     )
     {
-        fixed (PoolTHandle* __dsl_pPool = pPool)
+        fixed (PoolHandle* __dsl_pPool = pPool)
         fixed (PoolCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         {
             return (Silk.NET.Vulkan.Result)
@@ -7939,9 +7925,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaCreatePool")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreatePool(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<PoolCreateInfo> pCreateInfo,
-        Ref<PoolTHandle> pPool
+        Ref<PoolHandle> pPool
     ) => DllImport.CreatePool(allocator, pCreateInfo, pPool);
 
     [NativeName("vmaCreateVirtualBlock")]
@@ -7949,12 +7935,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateVirtualBlock(
         VirtualBlockCreateInfo* pCreateInfo,
-        VirtualBlockTHandle* pVirtualBlock
+        VirtualBlockHandle* pVirtualBlock
     ) =>
         (
             (delegate* unmanaged<
                 VirtualBlockCreateInfo*,
-                VirtualBlockTHandle*,
+                VirtualBlockHandle*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[32] is not null and var loadedFnPtr
                     ? loadedFnPtr
@@ -7967,7 +7953,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateVirtualBlock(
         VirtualBlockCreateInfo* pCreateInfo,
-        VirtualBlockTHandle* pVirtualBlock
+        VirtualBlockHandle* pVirtualBlock
     ) => DllImport.CreateVirtualBlock(pCreateInfo, pVirtualBlock);
 
     [NativeName("vmaCreateVirtualBlock")]
@@ -7975,10 +7961,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.CreateVirtualBlock(
         Ref<VirtualBlockCreateInfo> pCreateInfo,
-        Ref<VirtualBlockTHandle> pVirtualBlock
+        Ref<VirtualBlockHandle> pVirtualBlock
     )
     {
-        fixed (VirtualBlockTHandle* __dsl_pVirtualBlock = pVirtualBlock)
+        fixed (VirtualBlockHandle* __dsl_pVirtualBlock = pVirtualBlock)
         fixed (VirtualBlockCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         {
             return (Silk.NET.Vulkan.Result)
@@ -7991,15 +7977,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result CreateVirtualBlock(
         Ref<VirtualBlockCreateInfo> pCreateInfo,
-        Ref<VirtualBlockTHandle> pVirtualBlock
+        Ref<VirtualBlockHandle> pVirtualBlock
     ) => DllImport.CreateVirtualBlock(pCreateInfo, pVirtualBlock);
 
     [NativeName("vmaDestroyAllocator")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyAllocator")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.DestroyAllocator(AllocatorTHandle allocator) =>
+    void IVma.DestroyAllocator(AllocatorHandle allocator) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, void>)(
+            (delegate* unmanaged<AllocatorHandle, void>)(
                 _slots[33] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[33] = nativeContext.LoadFunction("vmaDestroyAllocator", "vma")
@@ -8009,22 +7995,22 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaDestroyAllocator")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyAllocator")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DestroyAllocator(AllocatorTHandle allocator) =>
+    public static void DestroyAllocator(AllocatorHandle allocator) =>
         DllImport.DestroyAllocator(allocator);
 
     [NativeName("vmaDestroyBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.DestroyBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
-        AllocationTHandle allocation
+        AllocationHandle allocation
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.BufferHandle,
-                AllocationTHandle,
+                AllocationHandle,
                 void>)(
                 _slots[34] is not null and var loadedFnPtr
                     ? loadedFnPtr
@@ -8036,24 +8022,24 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaDestroyBuffer")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void DestroyBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
-        AllocationTHandle allocation
+        AllocationHandle allocation
     ) => DllImport.DestroyBuffer(allocator, buffer, allocation);
 
     [NativeName("vmaDestroyImage")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.DestroyImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
-        AllocationTHandle allocation
+        AllocationHandle allocation
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.ImageHandle,
-                AllocationTHandle,
+                AllocationHandle,
                 void>)(
                 _slots[35] is not null and var loadedFnPtr
                     ? loadedFnPtr
@@ -8065,17 +8051,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaDestroyImage")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void DestroyImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
-        AllocationTHandle allocation
+        AllocationHandle allocation
     ) => DllImport.DestroyImage(allocator, image, allocation);
 
     [NativeName("vmaDestroyPool")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyPool")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.DestroyPool(AllocatorTHandle allocator, PoolTHandle pool) =>
+    void IVma.DestroyPool(AllocatorHandle allocator, PoolHandle pool) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, PoolTHandle, void>)(
+            (delegate* unmanaged<AllocatorHandle, PoolHandle, void>)(
                 _slots[36] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[36] = nativeContext.LoadFunction("vmaDestroyPool", "vma")
@@ -8085,15 +8071,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaDestroyPool")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyPool")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DestroyPool(AllocatorTHandle allocator, PoolTHandle pool) =>
+    public static void DestroyPool(AllocatorHandle allocator, PoolHandle pool) =>
         DllImport.DestroyPool(allocator, pool);
 
     [NativeName("vmaDestroyVirtualBlock")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyVirtualBlock")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.DestroyVirtualBlock(VirtualBlockTHandle virtualBlock) =>
+    void IVma.DestroyVirtualBlock(VirtualBlockHandle virtualBlock) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, void>)(
+            (delegate* unmanaged<VirtualBlockHandle, void>)(
                 _slots[37] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[37] = nativeContext.LoadFunction("vmaDestroyVirtualBlock", "vma")
@@ -8103,21 +8089,21 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaDestroyVirtualBlock")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyVirtualBlock")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void DestroyVirtualBlock(VirtualBlockTHandle virtualBlock) =>
+    public static void DestroyVirtualBlock(VirtualBlockHandle virtualBlock) =>
         DllImport.DestroyVirtualBlock(virtualBlock);
 
     [NativeName("vmaEndDefragmentation")]
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.EndDefragmentation(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationStats* pStats
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                DefragmentationContextTHandle,
+                AllocatorHandle,
+                DefragmentationContextHandle,
                 DefragmentationStats*,
                 void>)(
                 _slots[38] is not null and var loadedFnPtr
@@ -8130,8 +8116,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void EndDefragmentation(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationStats* pStats
     ) => DllImport.EndDefragmentation(allocator, context, pStats);
 
@@ -8139,8 +8125,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.EndDefragmentation(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationStats> pStats
     )
     {
@@ -8154,8 +8140,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void EndDefragmentation(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationStats> pStats
     ) => DllImport.EndDefragmentation(allocator, context, pStats);
 
@@ -8163,14 +8149,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentationPass")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.EndDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationPassMoveInfo* pPassInfo
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                DefragmentationContextTHandle,
+                AllocatorHandle,
+                DefragmentationContextHandle,
                 DefragmentationPassMoveInfo*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[39] is not null and var loadedFnPtr
@@ -8183,8 +8169,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentationPass")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result EndDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationPassMoveInfo* pPassInfo
     ) => DllImport.EndDefragmentationPass(allocator, context, pPassInfo);
 
@@ -8192,8 +8178,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentationPass")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.EndDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationPassMoveInfo> pPassInfo
     )
     {
@@ -8208,8 +8194,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentationPass")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result EndDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationPassMoveInfo> pPassInfo
     ) => DllImport.EndDefragmentationPass(allocator, context, pPassInfo);
 
@@ -8217,14 +8203,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndex")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FindMemoryTypeIndex(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeBits,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 uint,
                 AllocationCreateInfo*,
                 uint*,
@@ -8239,7 +8225,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndex")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeBits,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
@@ -8255,7 +8241,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndex")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FindMemoryTypeIndex(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeBits,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -8278,7 +8264,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndex")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeBits,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -8294,14 +8280,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FindMemoryTypeIndexForBufferInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.BufferCreateInfo*,
                 AllocationCreateInfo*,
                 uint*,
@@ -8319,7 +8305,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
@@ -8335,7 +8321,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FindMemoryTypeIndexForBufferInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -8359,7 +8345,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -8375,14 +8361,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FindMemoryTypeIndexForImageInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.ImageCreateInfo*,
                 AllocationCreateInfo*,
                 uint*,
@@ -8400,7 +8386,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
@@ -8416,7 +8402,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FindMemoryTypeIndexForImageInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -8440,7 +8426,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -8456,15 +8442,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FlushAllocation(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong offset,
         ulong size
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 ulong,
                 ulong,
                 Silk.NET.Vulkan.Result>)(
@@ -8478,8 +8464,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FlushAllocation(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong offset,
         ulong size
     ) => DllImport.FlushAllocation(allocator, allocation, offset, size);
@@ -8488,17 +8474,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocations")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FlushAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        AllocationTHandle* allocations,
+        AllocationHandle* allocations,
         ulong* offsets,
         ulong* sizes
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 uint,
-                AllocationTHandle*,
+                AllocationHandle*,
                 ulong*,
                 ulong*,
                 Silk.NET.Vulkan.Result>)(
@@ -8512,9 +8498,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocations")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FlushAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        AllocationTHandle* allocations,
+        AllocationHandle* allocations,
         ulong* offsets,
         ulong* sizes
     ) => DllImport.FlushAllocations(allocator, allocationCount, allocations, offsets, sizes);
@@ -8523,16 +8509,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocations")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.FlushAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        Ref<AllocationTHandle> allocations,
+        Ref<AllocationHandle> allocations,
         Ref<ulong> offsets,
         Ref<ulong> sizes
     )
     {
         fixed (ulong* __dsl_sizes = sizes)
         fixed (ulong* __dsl_offsets = offsets)
-        fixed (AllocationTHandle* __dsl_allocations = allocations)
+        fixed (AllocationHandle* __dsl_allocations = allocations)
         {
             return (Silk.NET.Vulkan.Result)
                 ((IVma)this).FlushAllocations(
@@ -8549,9 +8535,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocations")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result FlushAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        Ref<AllocationTHandle> allocations,
+        Ref<AllocationHandle> allocations,
         Ref<ulong> offsets,
         Ref<ulong> sizes
     ) => DllImport.FlushAllocations(allocator, allocationCount, allocations, offsets, sizes);
@@ -8559,9 +8545,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaFreeMemory")]
     [NativeFunction("vma", EntryPoint = "vmaFreeMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.FreeMemory(AllocatorTHandle allocator, AllocationTHandle allocation) =>
+    void IVma.FreeMemory(AllocatorHandle allocator, AllocationHandle allocation) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, AllocationTHandle, void>)(
+            (delegate* unmanaged<AllocatorHandle, AllocationHandle, void>)(
                 _slots[45] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[45] = nativeContext.LoadFunction("vmaFreeMemory", "vma")
@@ -8571,19 +8557,19 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaFreeMemory")]
     [NativeFunction("vma", EntryPoint = "vmaFreeMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FreeMemory(AllocatorTHandle allocator, AllocationTHandle allocation) =>
+    public static void FreeMemory(AllocatorHandle allocator, AllocationHandle allocation) =>
         DllImport.FreeMemory(allocator, allocation);
 
     [NativeName("vmaFreeMemoryPages")]
     [NativeFunction("vma", EntryPoint = "vmaFreeMemoryPages")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.FreeMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         nuint allocationCount,
-        AllocationTHandle* pAllocations
+        AllocationHandle* pAllocations
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, nuint, AllocationTHandle*, void>)(
+            (delegate* unmanaged<AllocatorHandle, nuint, AllocationHandle*, void>)(
                 _slots[46] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[46] = nativeContext.LoadFunction("vmaFreeMemoryPages", "vma")
@@ -8594,21 +8580,21 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFreeMemoryPages")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void FreeMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         nuint allocationCount,
-        AllocationTHandle* pAllocations
+        AllocationHandle* pAllocations
     ) => DllImport.FreeMemoryPages(allocator, allocationCount, pAllocations);
 
     [NativeName("vmaFreeMemoryPages")]
     [NativeFunction("vma", EntryPoint = "vmaFreeMemoryPages")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.FreeMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         nuint allocationCount,
-        Ref<AllocationTHandle> pAllocations
+        Ref<AllocationHandle> pAllocations
     )
     {
-        fixed (AllocationTHandle* __dsl_pAllocations = pAllocations)
+        fixed (AllocationHandle* __dsl_pAllocations = pAllocations)
         {
             ((IVma)this).FreeMemoryPages(allocator, allocationCount, __dsl_pAllocations);
         }
@@ -8618,17 +8604,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFreeMemoryPages")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void FreeMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         nuint allocationCount,
-        Ref<AllocationTHandle> pAllocations
+        Ref<AllocationHandle> pAllocations
     ) => DllImport.FreeMemoryPages(allocator, allocationCount, pAllocations);
 
     [NativeName("vmaFreeStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.FreeStatsString(AllocatorTHandle allocator, sbyte* pStatsString) =>
+    void IVma.FreeStatsString(AllocatorHandle allocator, sbyte* pStatsString) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, sbyte*, void>)(
+            (delegate* unmanaged<AllocatorHandle, sbyte*, void>)(
                 _slots[47] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[47] = nativeContext.LoadFunction("vmaFreeStatsString", "vma")
@@ -8638,13 +8624,13 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaFreeStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FreeStatsString(AllocatorTHandle allocator, sbyte* pStatsString) =>
+    public static void FreeStatsString(AllocatorHandle allocator, sbyte* pStatsString) =>
         DllImport.FreeStatsString(allocator, pStatsString);
 
     [NativeName("vmaFreeStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.FreeStatsString(AllocatorTHandle allocator, Ref<sbyte> pStatsString)
+    void IVma.FreeStatsString(AllocatorHandle allocator, Ref<sbyte> pStatsString)
     {
         fixed (sbyte* __dsl_pStatsString = pStatsString)
         {
@@ -8655,15 +8641,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaFreeStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void FreeStatsString(AllocatorTHandle allocator, Ref<sbyte> pStatsString) =>
+    public static void FreeStatsString(AllocatorHandle allocator, Ref<sbyte> pStatsString) =>
         DllImport.FreeStatsString(allocator, pStatsString);
 
     [NativeName("vmaFreeVirtualBlockStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeVirtualBlockStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.FreeVirtualBlockStatsString(VirtualBlockTHandle virtualBlock, sbyte* pStatsString) =>
+    void IVma.FreeVirtualBlockStatsString(VirtualBlockHandle virtualBlock, sbyte* pStatsString) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, sbyte*, void>)(
+            (delegate* unmanaged<VirtualBlockHandle, sbyte*, void>)(
                 _slots[48] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[48] = nativeContext.LoadFunction(
@@ -8677,14 +8663,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFreeVirtualBlockStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void FreeVirtualBlockStatsString(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         sbyte* pStatsString
     ) => DllImport.FreeVirtualBlockStatsString(virtualBlock, pStatsString);
 
     [NativeName("vmaFreeVirtualBlockStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeVirtualBlockStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.FreeVirtualBlockStatsString(VirtualBlockTHandle virtualBlock, Ref<sbyte> pStatsString)
+    void IVma.FreeVirtualBlockStatsString(VirtualBlockHandle virtualBlock, Ref<sbyte> pStatsString)
     {
         fixed (sbyte* __dsl_pStatsString = pStatsString)
         {
@@ -8696,7 +8682,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaFreeVirtualBlockStatsString")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void FreeVirtualBlockStatsString(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref<sbyte> pStatsString
     ) => DllImport.FreeVirtualBlockStatsString(virtualBlock, pStatsString);
 
@@ -8704,12 +8690,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetAllocationInfo(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         AllocationInfo* pAllocationInfo
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, AllocationTHandle, AllocationInfo*, void>)(
+            (delegate* unmanaged<AllocatorHandle, AllocationHandle, AllocationInfo*, void>)(
                 _slots[49] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[49] = nativeContext.LoadFunction("vmaGetAllocationInfo", "vma")
@@ -8720,8 +8706,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetAllocationInfo(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         AllocationInfo* pAllocationInfo
     ) => DllImport.GetAllocationInfo(allocator, allocation, pAllocationInfo);
 
@@ -8729,8 +8715,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetAllocationInfo(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<AllocationInfo> pAllocationInfo
     )
     {
@@ -8744,8 +8730,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetAllocationInfo(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<AllocationInfo> pAllocationInfo
     ) => DllImport.GetAllocationInfo(allocator, allocation, pAllocationInfo);
 
@@ -8753,12 +8739,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetAllocationInfo2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         AllocationInfo2* pAllocationInfo
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, AllocationTHandle, AllocationInfo2*, void>)(
+            (delegate* unmanaged<AllocatorHandle, AllocationHandle, AllocationInfo2*, void>)(
                 _slots[50] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[50] = nativeContext.LoadFunction("vmaGetAllocationInfo2", "vma")
@@ -8769,8 +8755,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetAllocationInfo2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         AllocationInfo2* pAllocationInfo
     ) => DllImport.GetAllocationInfo2(allocator, allocation, pAllocationInfo);
 
@@ -8778,8 +8764,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetAllocationInfo2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<AllocationInfo2> pAllocationInfo
     )
     {
@@ -8793,8 +8779,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo2")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetAllocationInfo2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<AllocationInfo2> pAllocationInfo
     ) => DllImport.GetAllocationInfo2(allocator, allocation, pAllocationInfo);
 
@@ -8802,12 +8788,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationMemoryProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetAllocationMemoryProperties(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         uint* pFlags
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, AllocationTHandle, uint*, void>)(
+            (delegate* unmanaged<AllocatorHandle, AllocationHandle, uint*, void>)(
                 _slots[51] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[51] = nativeContext.LoadFunction(
@@ -8821,8 +8807,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationMemoryProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetAllocationMemoryProperties(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         uint* pFlags
     ) => DllImport.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
@@ -8830,8 +8816,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationMemoryProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetAllocationMemoryProperties(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<uint> pFlags
     )
     {
@@ -8845,17 +8831,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationMemoryProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetAllocationMemoryProperties(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<uint> pFlags
     ) => DllImport.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
     [NativeName("vmaGetAllocatorInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocatorInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.GetAllocatorInfo(AllocatorTHandle allocator, AllocatorInfo* pAllocatorInfo) =>
+    void IVma.GetAllocatorInfo(AllocatorHandle allocator, AllocatorInfo* pAllocatorInfo) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, AllocatorInfo*, void>)(
+            (delegate* unmanaged<AllocatorHandle, AllocatorInfo*, void>)(
                 _slots[52] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[52] = nativeContext.LoadFunction("vmaGetAllocatorInfo", "vma")
@@ -8865,15 +8851,13 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaGetAllocatorInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocatorInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void GetAllocatorInfo(
-        AllocatorTHandle allocator,
-        AllocatorInfo* pAllocatorInfo
-    ) => DllImport.GetAllocatorInfo(allocator, pAllocatorInfo);
+    public static void GetAllocatorInfo(AllocatorHandle allocator, AllocatorInfo* pAllocatorInfo) =>
+        DllImport.GetAllocatorInfo(allocator, pAllocatorInfo);
 
     [NativeName("vmaGetAllocatorInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocatorInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.GetAllocatorInfo(AllocatorTHandle allocator, Ref<AllocatorInfo> pAllocatorInfo)
+    void IVma.GetAllocatorInfo(AllocatorHandle allocator, Ref<AllocatorInfo> pAllocatorInfo)
     {
         fixed (AllocatorInfo* __dsl_pAllocatorInfo = pAllocatorInfo)
         {
@@ -8885,16 +8869,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetAllocatorInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetAllocatorInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<AllocatorInfo> pAllocatorInfo
     ) => DllImport.GetAllocatorInfo(allocator, pAllocatorInfo);
 
     [NativeName("vmaGetHeapBudgets")]
     [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.GetHeapBudgets(AllocatorTHandle allocator, Budget* pBudgets) =>
+    void IVma.GetHeapBudgets(AllocatorHandle allocator, Budget* pBudgets) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, Budget*, void>)(
+            (delegate* unmanaged<AllocatorHandle, Budget*, void>)(
                 _slots[53] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[53] = nativeContext.LoadFunction("vmaGetHeapBudgets", "vma")
@@ -8904,13 +8888,13 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaGetHeapBudgets")]
     [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void GetHeapBudgets(AllocatorTHandle allocator, Budget* pBudgets) =>
+    public static void GetHeapBudgets(AllocatorHandle allocator, Budget* pBudgets) =>
         DllImport.GetHeapBudgets(allocator, pBudgets);
 
     [NativeName("vmaGetHeapBudgets")]
     [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.GetHeapBudgets(AllocatorTHandle allocator, Ref<Budget> pBudgets)
+    void IVma.GetHeapBudgets(AllocatorHandle allocator, Ref<Budget> pBudgets)
     {
         fixed (Budget* __dsl_pBudgets = pBudgets)
         {
@@ -8921,19 +8905,19 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaGetHeapBudgets")]
     [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void GetHeapBudgets(AllocatorTHandle allocator, Ref<Budget> pBudgets) =>
+    public static void GetHeapBudgets(AllocatorHandle allocator, Ref<Budget> pBudgets) =>
         DllImport.GetHeapBudgets(allocator, pBudgets);
 
     [NativeName("vmaGetMemoryProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetMemoryProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.PhysicalDeviceMemoryProperties** ppPhysicalDeviceMemoryProperties
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.PhysicalDeviceMemoryProperties**,
                 void>)(
                 _slots[54] is not null and var loadedFnPtr
@@ -8946,7 +8930,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetMemoryProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.PhysicalDeviceMemoryProperties** ppPhysicalDeviceMemoryProperties
     ) => DllImport.GetMemoryProperties(allocator, ppPhysicalDeviceMemoryProperties);
 
@@ -8954,7 +8938,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetMemoryProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref2D<Silk.NET.Vulkan.PhysicalDeviceMemoryProperties> ppPhysicalDeviceMemoryProperties
     )
     {
@@ -8971,7 +8955,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetMemoryProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref2D<Silk.NET.Vulkan.PhysicalDeviceMemoryProperties> ppPhysicalDeviceMemoryProperties
     ) => DllImport.GetMemoryProperties(allocator, ppPhysicalDeviceMemoryProperties);
 
@@ -8979,12 +8963,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetMemoryTypeProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeIndex,
         uint* pFlags
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, uint, uint*, void>)(
+            (delegate* unmanaged<AllocatorHandle, uint, uint*, void>)(
                 _slots[55] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[55] = nativeContext.LoadFunction("vmaGetMemoryTypeProperties", "vma")
@@ -8995,7 +8979,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetMemoryTypeProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeIndex,
         uint* pFlags
     ) => DllImport.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
@@ -9004,7 +8988,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetMemoryTypeProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeIndex,
         Ref<uint> pFlags
     )
@@ -9019,7 +9003,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetMemoryTypeProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeIndex,
         Ref<uint> pFlags
     ) => DllImport.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
@@ -9028,12 +9012,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetPhysicalDeviceProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.PhysicalDeviceProperties** ppPhysicalDeviceProperties
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 Silk.NET.Vulkan.PhysicalDeviceProperties**,
                 void>)(
                 _slots[56] is not null and var loadedFnPtr
@@ -9049,7 +9033,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetPhysicalDeviceProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.PhysicalDeviceProperties** ppPhysicalDeviceProperties
     ) => DllImport.GetPhysicalDeviceProperties(allocator, ppPhysicalDeviceProperties);
 
@@ -9057,7 +9041,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetPhysicalDeviceProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref2D<Silk.NET.Vulkan.PhysicalDeviceProperties> ppPhysicalDeviceProperties
     )
     {
@@ -9074,16 +9058,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetPhysicalDeviceProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref2D<Silk.NET.Vulkan.PhysicalDeviceProperties> ppPhysicalDeviceProperties
     ) => DllImport.GetPhysicalDeviceProperties(allocator, ppPhysicalDeviceProperties);
 
     [NativeName("vmaGetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaGetPoolName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.GetPoolName(AllocatorTHandle allocator, PoolTHandle pool, sbyte** ppName) =>
+    void IVma.GetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte** ppName) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, PoolTHandle, sbyte**, void>)(
+            (delegate* unmanaged<AllocatorHandle, PoolHandle, sbyte**, void>)(
                 _slots[57] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[57] = nativeContext.LoadFunction("vmaGetPoolName", "vma")
@@ -9093,13 +9077,13 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaGetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaGetPoolName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void GetPoolName(AllocatorTHandle allocator, PoolTHandle pool, sbyte** ppName) =>
+    public static void GetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte** ppName) =>
         DllImport.GetPoolName(allocator, pool, ppName);
 
     [NativeName("vmaGetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaGetPoolName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.GetPoolName(AllocatorTHandle allocator, PoolTHandle pool, Ref2D<sbyte> ppName)
+    void IVma.GetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref2D<sbyte> ppName)
     {
         fixed (sbyte** __dsl_ppName = ppName)
         {
@@ -9111,8 +9095,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPoolName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetPoolName(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         Ref2D<sbyte> ppName
     ) => DllImport.GetPoolName(allocator, pool, ppName);
 
@@ -9120,12 +9104,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetPoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         Statistics* pPoolStats
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, PoolTHandle, Statistics*, void>)(
+            (delegate* unmanaged<AllocatorHandle, PoolHandle, Statistics*, void>)(
                 _slots[58] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[58] = nativeContext.LoadFunction("vmaGetPoolStatistics", "vma")
@@ -9136,8 +9120,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetPoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         Statistics* pPoolStats
     ) => DllImport.GetPoolStatistics(allocator, pool, pPoolStats);
 
@@ -9145,8 +9129,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetPoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         Ref<Statistics> pPoolStats
     )
     {
@@ -9160,8 +9144,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetPoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         Ref<Statistics> pPoolStats
     ) => DllImport.GetPoolStatistics(allocator, pool, pPoolStats);
 
@@ -9169,14 +9153,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualAllocationInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetVirtualAllocationInfo(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         VirtualAllocationInfo* pVirtualAllocInfo
     ) =>
         (
             (delegate* unmanaged<
-                VirtualBlockTHandle,
-                VirtualAllocationTHandle,
+                VirtualBlockHandle,
+                VirtualAllocationHandle,
                 VirtualAllocationInfo*,
                 void>)(
                 _slots[59] is not null and var loadedFnPtr
@@ -9189,8 +9173,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualAllocationInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetVirtualAllocationInfo(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         VirtualAllocationInfo* pVirtualAllocInfo
     ) => DllImport.GetVirtualAllocationInfo(virtualBlock, allocation, pVirtualAllocInfo);
 
@@ -9198,8 +9182,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualAllocationInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.GetVirtualAllocationInfo(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         Ref<VirtualAllocationInfo> pVirtualAllocInfo
     )
     {
@@ -9217,17 +9201,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualAllocationInfo")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetVirtualAllocationInfo(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         Ref<VirtualAllocationInfo> pVirtualAllocInfo
     ) => DllImport.GetVirtualAllocationInfo(virtualBlock, allocation, pVirtualAllocInfo);
 
     [NativeName("vmaGetVirtualBlockStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualBlockStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.GetVirtualBlockStatistics(VirtualBlockTHandle virtualBlock, Statistics* pStats) =>
+    void IVma.GetVirtualBlockStatistics(VirtualBlockHandle virtualBlock, Statistics* pStats) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, Statistics*, void>)(
+            (delegate* unmanaged<VirtualBlockHandle, Statistics*, void>)(
                 _slots[60] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[60] = nativeContext.LoadFunction("vmaGetVirtualBlockStatistics", "vma")
@@ -9238,14 +9222,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualBlockStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetVirtualBlockStatistics(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Statistics* pStats
     ) => DllImport.GetVirtualBlockStatistics(virtualBlock, pStats);
 
     [NativeName("vmaGetVirtualBlockStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualBlockStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.GetVirtualBlockStatistics(VirtualBlockTHandle virtualBlock, Ref<Statistics> pStats)
+    void IVma.GetVirtualBlockStatistics(VirtualBlockHandle virtualBlock, Ref<Statistics> pStats)
     {
         fixed (Statistics* __dsl_pStats = pStats)
         {
@@ -9257,7 +9241,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualBlockStatistics")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void GetVirtualBlockStatistics(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref<Statistics> pStats
     ) => DllImport.GetVirtualBlockStatistics(virtualBlock, pStats);
 
@@ -9265,15 +9249,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.InvalidateAllocation(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong offset,
         ulong size
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 ulong,
                 ulong,
                 Silk.NET.Vulkan.Result>)(
@@ -9287,8 +9271,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocation")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result InvalidateAllocation(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong offset,
         ulong size
     ) => DllImport.InvalidateAllocation(allocator, allocation, offset, size);
@@ -9297,17 +9281,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocations")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.InvalidateAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        AllocationTHandle* allocations,
+        AllocationHandle* allocations,
         ulong* offsets,
         ulong* sizes
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
+                AllocatorHandle,
                 uint,
-                AllocationTHandle*,
+                AllocationHandle*,
                 ulong*,
                 ulong*,
                 Silk.NET.Vulkan.Result>)(
@@ -9321,9 +9305,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocations")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result InvalidateAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        AllocationTHandle* allocations,
+        AllocationHandle* allocations,
         ulong* offsets,
         ulong* sizes
     ) => DllImport.InvalidateAllocations(allocator, allocationCount, allocations, offsets, sizes);
@@ -9332,16 +9316,16 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocations")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.InvalidateAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        Ref<AllocationTHandle> allocations,
+        Ref<AllocationHandle> allocations,
         Ref<ulong> offsets,
         Ref<ulong> sizes
     )
     {
         fixed (ulong* __dsl_sizes = sizes)
         fixed (ulong* __dsl_offsets = offsets)
-        fixed (AllocationTHandle* __dsl_allocations = allocations)
+        fixed (AllocationHandle* __dsl_allocations = allocations)
         {
             return (Silk.NET.Vulkan.Result)
                 ((IVma)this).InvalidateAllocations(
@@ -9358,9 +9342,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocations")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result InvalidateAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        Ref<AllocationTHandle> allocations,
+        Ref<AllocationHandle> allocations,
         Ref<ulong> offsets,
         Ref<ulong> sizes
     ) => DllImport.InvalidateAllocations(allocator, allocationCount, allocations, offsets, sizes);
@@ -9368,9 +9352,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaIsVirtualBlockEmpty")]
     [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint IVma.IsVirtualBlockEmpty(VirtualBlockTHandle virtualBlock) =>
+    uint IVma.IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, uint>)(
+            (delegate* unmanaged<VirtualBlockHandle, uint>)(
                 _slots[63] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[63] = nativeContext.LoadFunction("vmaIsVirtualBlockEmpty", "vma")
@@ -9380,21 +9364,21 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaIsVirtualBlockEmpty")]
     [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static uint IsVirtualBlockEmpty(VirtualBlockTHandle virtualBlock) =>
+    public static uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
         DllImport.IsVirtualBlockEmpty(virtualBlock);
 
     [NativeName("vmaMapMemory")]
     [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.MapMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         void** ppData
     ) =>
         (
             (delegate* unmanaged<
-                AllocatorTHandle,
-                AllocationTHandle,
+                AllocatorHandle,
+                AllocationHandle,
                 void**,
                 Silk.NET.Vulkan.Result>)(
                 _slots[64] is not null and var loadedFnPtr
@@ -9407,8 +9391,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result MapMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         void** ppData
     ) => DllImport.MapMemory(allocator, allocation, ppData);
 
@@ -9416,8 +9400,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.MapMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref2D ppData
     )
     {
@@ -9432,8 +9416,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result MapMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref2D ppData
     ) => DllImport.MapMemory(allocator, allocation, ppData);
 
@@ -9441,12 +9425,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.SetAllocationName(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         sbyte* pName
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, AllocationTHandle, sbyte*, void>)(
+            (delegate* unmanaged<AllocatorHandle, AllocationHandle, sbyte*, void>)(
                 _slots[65] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[65] = nativeContext.LoadFunction("vmaSetAllocationName", "vma")
@@ -9457,8 +9441,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void SetAllocationName(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         sbyte* pName
     ) => DllImport.SetAllocationName(allocator, allocation, pName);
 
@@ -9466,8 +9450,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.SetAllocationName(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<sbyte> pName
     )
     {
@@ -9481,8 +9465,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void SetAllocationName(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<sbyte> pName
     ) => DllImport.SetAllocationName(allocator, allocation, pName);
 
@@ -9490,12 +9474,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationUserData")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.SetAllocationUserData(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         void* pUserData
     ) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, AllocationTHandle, void*, void>)(
+            (delegate* unmanaged<AllocatorHandle, AllocationHandle, void*, void>)(
                 _slots[66] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[66] = nativeContext.LoadFunction("vmaSetAllocationUserData", "vma")
@@ -9506,8 +9490,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationUserData")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void SetAllocationUserData(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         void* pUserData
     ) => DllImport.SetAllocationUserData(allocator, allocation, pUserData);
 
@@ -9515,8 +9499,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationUserData")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.SetAllocationUserData(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref pUserData
     )
     {
@@ -9530,17 +9514,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationUserData")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void SetAllocationUserData(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref pUserData
     ) => DllImport.SetAllocationUserData(allocator, allocation, pUserData);
 
     [NativeName("vmaSetCurrentFrameIndex")]
     [NativeFunction("vma", EntryPoint = "vmaSetCurrentFrameIndex")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.SetCurrentFrameIndex(AllocatorTHandle allocator, uint frameIndex) =>
+    void IVma.SetCurrentFrameIndex(AllocatorHandle allocator, uint frameIndex) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, uint, void>)(
+            (delegate* unmanaged<AllocatorHandle, uint, void>)(
                 _slots[67] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[67] = nativeContext.LoadFunction("vmaSetCurrentFrameIndex", "vma")
@@ -9550,15 +9534,15 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaSetCurrentFrameIndex")]
     [NativeFunction("vma", EntryPoint = "vmaSetCurrentFrameIndex")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void SetCurrentFrameIndex(AllocatorTHandle allocator, uint frameIndex) =>
+    public static void SetCurrentFrameIndex(AllocatorHandle allocator, uint frameIndex) =>
         DllImport.SetCurrentFrameIndex(allocator, frameIndex);
 
     [NativeName("vmaSetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.SetPoolName(AllocatorTHandle allocator, PoolTHandle pool, sbyte* pName) =>
+    void IVma.SetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte* pName) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, PoolTHandle, sbyte*, void>)(
+            (delegate* unmanaged<AllocatorHandle, PoolHandle, sbyte*, void>)(
                 _slots[68] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[68] = nativeContext.LoadFunction("vmaSetPoolName", "vma")
@@ -9568,13 +9552,13 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaSetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void SetPoolName(AllocatorTHandle allocator, PoolTHandle pool, sbyte* pName) =>
+    public static void SetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte* pName) =>
         DllImport.SetPoolName(allocator, pool, pName);
 
     [NativeName("vmaSetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.SetPoolName(AllocatorTHandle allocator, PoolTHandle pool, Ref<sbyte> pName)
+    void IVma.SetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref<sbyte> pName)
     {
         fixed (sbyte* __dsl_pName = pName)
         {
@@ -9585,22 +9569,19 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaSetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void SetPoolName(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
-        Ref<sbyte> pName
-    ) => DllImport.SetPoolName(allocator, pool, pName);
+    public static void SetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref<sbyte> pName) =>
+        DllImport.SetPoolName(allocator, pool, pName);
 
     [NativeName("vmaSetVirtualAllocationUserData")]
     [NativeFunction("vma", EntryPoint = "vmaSetVirtualAllocationUserData")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.SetVirtualAllocationUserData(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         void* pUserData
     ) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, VirtualAllocationTHandle, void*, void>)(
+            (delegate* unmanaged<VirtualBlockHandle, VirtualAllocationHandle, void*, void>)(
                 _slots[69] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[69] = nativeContext.LoadFunction(
@@ -9614,8 +9595,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetVirtualAllocationUserData")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void SetVirtualAllocationUserData(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         void* pUserData
     ) => DllImport.SetVirtualAllocationUserData(virtualBlock, allocation, pUserData);
 
@@ -9623,8 +9604,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetVirtualAllocationUserData")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     void IVma.SetVirtualAllocationUserData(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         Ref pUserData
     )
     {
@@ -9638,17 +9619,17 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaSetVirtualAllocationUserData")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void SetVirtualAllocationUserData(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         Ref pUserData
     ) => DllImport.SetVirtualAllocationUserData(virtualBlock, allocation, pUserData);
 
     [NativeName("vmaUnmapMemory")]
     [NativeFunction("vma", EntryPoint = "vmaUnmapMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.UnmapMemory(AllocatorTHandle allocator, AllocationTHandle allocation) =>
+    void IVma.UnmapMemory(AllocatorHandle allocator, AllocationHandle allocation) =>
         (
-            (delegate* unmanaged<AllocatorTHandle, AllocationTHandle, void>)(
+            (delegate* unmanaged<AllocatorHandle, AllocationHandle, void>)(
                 _slots[70] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[70] = nativeContext.LoadFunction("vmaUnmapMemory", "vma")
@@ -9658,23 +9639,23 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaUnmapMemory")]
     [NativeFunction("vma", EntryPoint = "vmaUnmapMemory")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static void UnmapMemory(AllocatorTHandle allocator, AllocationTHandle allocation) =>
+    public static void UnmapMemory(AllocatorHandle allocator, AllocationHandle allocation) =>
         DllImport.UnmapMemory(allocator, allocation);
 
     [NativeName("vmaVirtualAllocate")]
     [NativeFunction("vma", EntryPoint = "vmaVirtualAllocate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.VirtualAllocate(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         VirtualAllocationCreateInfo* pCreateInfo,
-        VirtualAllocationTHandle* pAllocation,
+        VirtualAllocationHandle* pAllocation,
         ulong* pOffset
     ) =>
         (
             (delegate* unmanaged<
-                VirtualBlockTHandle,
+                VirtualBlockHandle,
                 VirtualAllocationCreateInfo*,
-                VirtualAllocationTHandle*,
+                VirtualAllocationHandle*,
                 ulong*,
                 Silk.NET.Vulkan.Result>)(
                 _slots[71] is not null and var loadedFnPtr
@@ -9687,9 +9668,9 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaVirtualAllocate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result VirtualAllocate(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         VirtualAllocationCreateInfo* pCreateInfo,
-        VirtualAllocationTHandle* pAllocation,
+        VirtualAllocationHandle* pAllocation,
         ulong* pOffset
     ) => DllImport.VirtualAllocate(virtualBlock, pCreateInfo, pAllocation, pOffset);
 
@@ -9697,14 +9678,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaVirtualAllocate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     Silk.NET.Vulkan.Result IVma.VirtualAllocate(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref<VirtualAllocationCreateInfo> pCreateInfo,
-        Ref<VirtualAllocationTHandle> pAllocation,
+        Ref<VirtualAllocationHandle> pAllocation,
         Ref<ulong> pOffset
     )
     {
         fixed (ulong* __dsl_pOffset = pOffset)
-        fixed (VirtualAllocationTHandle* __dsl_pAllocation = pAllocation)
+        fixed (VirtualAllocationHandle* __dsl_pAllocation = pAllocation)
         fixed (VirtualAllocationCreateInfo* __dsl_pCreateInfo = pCreateInfo)
         {
             return (Silk.NET.Vulkan.Result)
@@ -9721,18 +9702,18 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaVirtualAllocate")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static Silk.NET.Vulkan.Result VirtualAllocate(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref<VirtualAllocationCreateInfo> pCreateInfo,
-        Ref<VirtualAllocationTHandle> pAllocation,
+        Ref<VirtualAllocationHandle> pAllocation,
         Ref<ulong> pOffset
     ) => DllImport.VirtualAllocate(virtualBlock, pCreateInfo, pAllocation, pOffset);
 
     [NativeName("vmaVirtualFree")]
     [NativeFunction("vma", EntryPoint = "vmaVirtualFree")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    void IVma.VirtualFree(VirtualBlockTHandle virtualBlock, VirtualAllocationTHandle allocation) =>
+    void IVma.VirtualFree(VirtualBlockHandle virtualBlock, VirtualAllocationHandle allocation) =>
         (
-            (delegate* unmanaged<VirtualBlockTHandle, VirtualAllocationTHandle, void>)(
+            (delegate* unmanaged<VirtualBlockHandle, VirtualAllocationHandle, void>)(
                 _slots[72] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[72] = nativeContext.LoadFunction("vmaVirtualFree", "vma")
@@ -9743,7 +9724,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeFunction("vma", EntryPoint = "vmaVirtualFree")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
     public static void VirtualFree(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation
     ) => DllImport.VirtualFree(virtualBlock, allocation);
 }

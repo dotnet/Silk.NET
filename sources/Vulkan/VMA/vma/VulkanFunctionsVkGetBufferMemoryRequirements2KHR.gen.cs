@@ -8,53 +8,53 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.Vulkan.VMA;
 
-[NativeName("VmaVulkanFunctions_vkGetImageMemoryRequirements2KHR")]
-public readonly unsafe struct VulkanFunctionsVkGetImageMemoryRequirements2Khr : IDisposable
+[NativeName("VmaVulkanFunctions_vkGetBufferMemoryRequirements2KHR")]
+public readonly unsafe struct VulkanFunctionsVkGetBufferMemoryRequirements2KHR : IDisposable
 {
     private readonly void* Pointer;
 
     [UnscopedRef]
     public ref delegate* unmanaged<
         Silk.NET.Vulkan.DeviceHandle,
-        Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+        Silk.NET.Vulkan.BufferMemoryRequirementsInfo2*,
         Silk.NET.Vulkan.MemoryRequirements2*,
         void> Handle =>
         ref *(delegate* unmanaged<
             Silk.NET.Vulkan.DeviceHandle,
-            Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+            Silk.NET.Vulkan.BufferMemoryRequirementsInfo2*,
             Silk.NET.Vulkan.MemoryRequirements2*,
             void>*)Pointer;
 
-    public VulkanFunctionsVkGetImageMemoryRequirements2Khr(
+    public VulkanFunctionsVkGetBufferMemoryRequirements2KHR(
         delegate* unmanaged<
             Silk.NET.Vulkan.DeviceHandle,
-            Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+            Silk.NET.Vulkan.BufferMemoryRequirementsInfo2*,
             Silk.NET.Vulkan.MemoryRequirements2*,
             void> ptr
     ) => Pointer = ptr;
 
-    public VulkanFunctionsVkGetImageMemoryRequirements2Khr(
-        VulkanFunctionsVkGetImageMemoryRequirements2KhrDelegate proc
+    public VulkanFunctionsVkGetBufferMemoryRequirements2KHR(
+        VulkanFunctionsVkGetBufferMemoryRequirements2KHRDelegate proc
     ) => Pointer = SilkMarshal.DelegateToPtr(proc);
 
     public void Dispose() => SilkMarshal.Free(Pointer);
 
-    public static implicit operator VulkanFunctionsVkGetImageMemoryRequirements2Khr(
+    public static implicit operator VulkanFunctionsVkGetBufferMemoryRequirements2KHR(
         delegate* unmanaged<
             Silk.NET.Vulkan.DeviceHandle,
-            Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+            Silk.NET.Vulkan.BufferMemoryRequirementsInfo2*,
             Silk.NET.Vulkan.MemoryRequirements2*,
             void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         Silk.NET.Vulkan.DeviceHandle,
-        Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+        Silk.NET.Vulkan.BufferMemoryRequirementsInfo2*,
         Silk.NET.Vulkan.MemoryRequirements2*,
-        void>(VulkanFunctionsVkGetImageMemoryRequirements2Khr pfn) =>
+        void>(VulkanFunctionsVkGetBufferMemoryRequirements2KHR pfn) =>
         (delegate* unmanaged<
             Silk.NET.Vulkan.DeviceHandle,
-            Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+            Silk.NET.Vulkan.BufferMemoryRequirementsInfo2*,
             Silk.NET.Vulkan.MemoryRequirements2*,
             void>)
             pfn.Pointer;

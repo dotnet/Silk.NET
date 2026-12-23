@@ -15,14 +15,14 @@ public readonly unsafe struct DeviceMemoryCallbacksPfnFree : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        AllocatorTHandle,
+        AllocatorHandle,
         uint,
         Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
         void*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            AllocatorTHandle,
+            AllocatorHandle,
             uint,
             Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
@@ -31,7 +31,7 @@ public readonly unsafe struct DeviceMemoryCallbacksPfnFree : IDisposable
 
     public DeviceMemoryCallbacksPfnFree(
         delegate* unmanaged<
-            AllocatorTHandle,
+            AllocatorHandle,
             uint,
             Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
@@ -46,7 +46,7 @@ public readonly unsafe struct DeviceMemoryCallbacksPfnFree : IDisposable
 
     public static implicit operator DeviceMemoryCallbacksPfnFree(
         delegate* unmanaged<
-            AllocatorTHandle,
+            AllocatorHandle,
             uint,
             Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
@@ -55,14 +55,14 @@ public readonly unsafe struct DeviceMemoryCallbacksPfnFree : IDisposable
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        AllocatorTHandle,
+        AllocatorHandle,
         uint,
         Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
         void*,
         void>(DeviceMemoryCallbacksPfnFree pfn) =>
         (delegate* unmanaged<
-            AllocatorTHandle,
+            AllocatorHandle,
             uint,
             Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,

@@ -8,22 +8,22 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVirtualAllocationCreateFlagBits")]
-public enum VirtualAllocationCreateFlagBits : uint
+public enum VirtualAllocationCreateFlags : uint
 {
     [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_UPPER_ADDRESS_BIT")]
-    UpperAddressBit = AllocationCreateFlagBits.UpperAddressBit,
+    UpperAddressBit = AllocationCreateFlags.UpperAddressBit,
 
     [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_STRATEGY_MIN_MEMORY_BIT")]
-    StrategyMinMemoryBit = AllocationCreateFlagBits.StrategyMinMemoryBit,
+    StrategyMinMemoryBit = AllocationCreateFlags.StrategyMinMemoryBit,
 
     [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_STRATEGY_MIN_TIME_BIT")]
-    StrategyMinTimeBit = AllocationCreateFlagBits.StrategyMinTimeBit,
+    StrategyMinTimeBit = AllocationCreateFlags.StrategyMinTimeBit,
 
     [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_STRATEGY_MIN_OFFSET_BIT")]
-    StrategyMinOffsetBit = AllocationCreateFlagBits.StrategyMinOffsetBit,
+    StrategyMinOffsetBit = AllocationCreateFlags.StrategyMinOffsetBit,
 
     [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_STRATEGY_MASK")]
-    StrategyMask = AllocationCreateFlagBits.StrategyMask,
+    StrategyMask = AllocationCreateFlags.StrategyMask,
 
     [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_FLAG_BITS_MAX_ENUM")]
     FlagBitsMaxEnum = 2147483647,

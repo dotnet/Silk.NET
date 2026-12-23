@@ -8,32 +8,32 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaAllocation_T")]
-public readonly unsafe partial struct AllocationTHandle : IEquatable<AllocationTHandle>
+public readonly unsafe partial struct AllocationHandle : IEquatable<AllocationHandle>
 {
     public readonly void* Handle;
 
-    public AllocationTHandle(void* handle)
+    public AllocationHandle(void* handle)
     {
         Handle = handle;
     }
 
-    public bool Equals(AllocationTHandle other) => Handle == other.Handle;
+    public bool Equals(AllocationHandle other) => Handle == other.Handle;
 
-    public override bool Equals(object? obj) => obj is AllocationTHandle other && Equals(other);
+    public override bool Equals(object? obj) => obj is AllocationHandle other && Equals(other);
 
     public override int GetHashCode() => HashCode.Combine((nuint)Handle);
 
-    public static bool operator ==(AllocationTHandle left, AllocationTHandle right) =>
+    public static bool operator ==(AllocationHandle left, AllocationHandle right) =>
         left.Equals(right);
 
-    public static bool operator !=(AllocationTHandle left, AllocationTHandle right) =>
+    public static bool operator !=(AllocationHandle left, AllocationHandle right) =>
         !left.Equals(right);
 
     public bool Equals(NullPtr _) => Handle is null;
 
-    public static bool operator ==(AllocationTHandle left, NullPtr right) => left.Equals(right);
+    public static bool operator ==(AllocationHandle left, NullPtr right) => left.Equals(right);
 
-    public static bool operator !=(AllocationTHandle left, NullPtr right) => !left.Equals(right);
+    public static bool operator !=(AllocationHandle left, NullPtr right) => !left.Equals(right);
 
-    public static implicit operator AllocationTHandle(NullPtr _) => default;
+    public static implicit operator AllocationHandle(NullPtr _) => default;
 }

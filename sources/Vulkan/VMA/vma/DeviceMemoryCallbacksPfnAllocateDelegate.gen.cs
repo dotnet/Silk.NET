@@ -10,7 +10,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaDeviceMemoryCallbacks_pfnAllocate")]
 public unsafe delegate void DeviceMemoryCallbacksPfnAllocateDelegate(
-    AllocatorTHandle arg0,
+    AllocatorHandle arg0,
     uint arg1,
     Silk.NET.Vulkan.DeviceMemoryHandle arg2,
     ulong arg3,

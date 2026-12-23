@@ -68,19 +68,19 @@ public unsafe partial struct VulkanFunctions
     public VulkanFunctionsVkCmdCopyBuffer VkCmdCopyBuffer;
 
     [NativeName("vkGetBufferMemoryRequirements2KHR")]
-    public VulkanFunctionsVkGetBufferMemoryRequirements2Khr VkGetBufferMemoryRequirements2Khr;
+    public VulkanFunctionsVkGetBufferMemoryRequirements2KHR VkGetBufferMemoryRequirements2KHR;
 
     [NativeName("vkGetImageMemoryRequirements2KHR")]
-    public VulkanFunctionsVkGetImageMemoryRequirements2Khr VkGetImageMemoryRequirements2Khr;
+    public VulkanFunctionsVkGetImageMemoryRequirements2KHR VkGetImageMemoryRequirements2KHR;
 
     [NativeName("vkBindBufferMemory2KHR")]
-    public VulkanFunctionsVkBindBufferMemory2Khr VkBindBufferMemory2Khr;
+    public VulkanFunctionsVkBindBufferMemory2KHR VkBindBufferMemory2KHR;
 
     [NativeName("vkBindImageMemory2KHR")]
-    public VulkanFunctionsVkBindImageMemory2Khr VkBindImageMemory2Khr;
+    public VulkanFunctionsVkBindImageMemory2KHR VkBindImageMemory2KHR;
 
     [NativeName("vkGetPhysicalDeviceMemoryProperties2KHR")]
-    public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr VkGetPhysicalDeviceMemoryProperties2Khr;
+    public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KHR VkGetPhysicalDeviceMemoryProperties2KHR;
 
     [NativeName("vkGetDeviceBufferMemoryRequirements")]
     public VulkanFunctionsVkGetDeviceBufferMemoryRequirements VkGetDeviceBufferMemoryRequirements;
@@ -89,8 +89,8 @@ public unsafe partial struct VulkanFunctions
     public VulkanFunctionsVkGetDeviceImageMemoryRequirements VkGetDeviceImageMemoryRequirements;
 
     [NativeName("vkGetMemoryWin32HandleKHR")]
-    public void* VkGetMemoryWin32HandleKhr;
+    public void* VkGetMemoryWin32HandleKHR;
 
     [NativeName("vkGetPhysicalDeviceProperties2KHR")]
-    public VulkanFunctionsVkGetPhysicalDeviceProperties2Khr VkGetPhysicalDeviceProperties2Khr;
+    public VulkanFunctionsVkGetPhysicalDeviceProperties2KHR VkGetPhysicalDeviceProperties2KHR;
 }

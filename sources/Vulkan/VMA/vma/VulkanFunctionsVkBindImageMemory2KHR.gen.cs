@@ -8,8 +8,8 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.Vulkan.VMA;
 
-[NativeName("VmaVulkanFunctions_vkBindBufferMemory2KHR")]
-public readonly unsafe struct VulkanFunctionsVkBindBufferMemory2Khr : IDisposable
+[NativeName("VmaVulkanFunctions_vkBindImageMemory2KHR")]
+public readonly unsafe struct VulkanFunctionsVkBindImageMemory2KHR : IDisposable
 {
     private readonly void* Pointer;
 
@@ -17,45 +17,45 @@ public readonly unsafe struct VulkanFunctionsVkBindBufferMemory2Khr : IDisposabl
     public ref delegate* unmanaged<
         Silk.NET.Vulkan.DeviceHandle,
         uint,
-        Silk.NET.Vulkan.BindBufferMemoryInfo*,
+        Silk.NET.Vulkan.BindImageMemoryInfo*,
         Silk.NET.Vulkan.Result> Handle =>
         ref *(delegate* unmanaged<
             Silk.NET.Vulkan.DeviceHandle,
             uint,
-            Silk.NET.Vulkan.BindBufferMemoryInfo*,
+            Silk.NET.Vulkan.BindImageMemoryInfo*,
             Silk.NET.Vulkan.Result>*)Pointer;
 
-    public VulkanFunctionsVkBindBufferMemory2Khr(
+    public VulkanFunctionsVkBindImageMemory2KHR(
         delegate* unmanaged<
             Silk.NET.Vulkan.DeviceHandle,
             uint,
-            Silk.NET.Vulkan.BindBufferMemoryInfo*,
+            Silk.NET.Vulkan.BindImageMemoryInfo*,
             Silk.NET.Vulkan.Result> ptr
     ) => Pointer = ptr;
 
-    public VulkanFunctionsVkBindBufferMemory2Khr(
-        VulkanFunctionsVkBindBufferMemory2KhrDelegate proc
+    public VulkanFunctionsVkBindImageMemory2KHR(
+        VulkanFunctionsVkBindImageMemory2KHRDelegate proc
     ) => Pointer = SilkMarshal.DelegateToPtr(proc);
 
     public void Dispose() => SilkMarshal.Free(Pointer);
 
-    public static implicit operator VulkanFunctionsVkBindBufferMemory2Khr(
+    public static implicit operator VulkanFunctionsVkBindImageMemory2KHR(
         delegate* unmanaged<
             Silk.NET.Vulkan.DeviceHandle,
             uint,
-            Silk.NET.Vulkan.BindBufferMemoryInfo*,
+            Silk.NET.Vulkan.BindImageMemoryInfo*,
             Silk.NET.Vulkan.Result> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         Silk.NET.Vulkan.DeviceHandle,
         uint,
-        Silk.NET.Vulkan.BindBufferMemoryInfo*,
-        Silk.NET.Vulkan.Result>(VulkanFunctionsVkBindBufferMemory2Khr pfn) =>
+        Silk.NET.Vulkan.BindImageMemoryInfo*,
+        Silk.NET.Vulkan.Result>(VulkanFunctionsVkBindImageMemory2KHR pfn) =>
         (delegate* unmanaged<
             Silk.NET.Vulkan.DeviceHandle,
             uint,
-            Silk.NET.Vulkan.BindBufferMemoryInfo*,
+            Silk.NET.Vulkan.BindImageMemoryInfo*,
             Silk.NET.Vulkan.Result>)
             pfn.Pointer;
 }

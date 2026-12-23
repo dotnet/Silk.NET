@@ -17,152 +17,152 @@ public unsafe partial interface IVma
         [NativeName("vmaAllocateDedicatedMemory")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateDedicatedMemory")]
         static abstract Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
             void* pMemoryAllocateNext,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaAllocateDedicatedMemory")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateDedicatedMemory")]
         static abstract Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
             Ref pMemoryAllocateNext,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaAllocateMemory")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateMemory")]
         static abstract Silk.NET.Vulkan.Result AllocateMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaAllocateMemory")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateMemory")]
         static abstract Silk.NET.Vulkan.Result AllocateMemory(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaAllocateMemoryForBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForBuffer")]
         static abstract Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaAllocateMemoryForBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForBuffer")]
         static abstract Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaAllocateMemoryForImage")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForImage")]
         static abstract Silk.NET.Vulkan.Result AllocateMemoryForImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
             AllocationCreateInfo* pCreateInfo,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaAllocateMemoryForImage")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForImage")]
         static abstract Silk.NET.Vulkan.Result AllocateMemoryForImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
             Ref<AllocationCreateInfo> pCreateInfo,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaAllocateMemoryPages")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryPages")]
         static abstract Silk.NET.Vulkan.Result AllocateMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
             AllocationCreateInfo* pCreateInfo,
             nuint allocationCount,
-            AllocationTHandle* pAllocations,
+            AllocationHandle* pAllocations,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaAllocateMemoryPages")]
         [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryPages")]
         static abstract Silk.NET.Vulkan.Result AllocateMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
             Ref<AllocationCreateInfo> pCreateInfo,
             nuint allocationCount,
-            Ref<AllocationTHandle> pAllocations,
+            Ref<AllocationHandle> pAllocations,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaBeginDefragmentation")]
         [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentation")]
         static abstract Silk.NET.Vulkan.Result BeginDefragmentation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             DefragmentationInfo* pInfo,
-            DefragmentationContextTHandle* pContext
+            DefragmentationContextHandle* pContext
         );
 
         [NativeName("vmaBeginDefragmentation")]
         [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentation")]
         static abstract Silk.NET.Vulkan.Result BeginDefragmentation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<DefragmentationInfo> pInfo,
-            Ref<DefragmentationContextTHandle> pContext
+            Ref<DefragmentationContextHandle> pContext
         );
 
         [NativeName("vmaBeginDefragmentationPass")]
         [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentationPass")]
         static abstract Silk.NET.Vulkan.Result BeginDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationPassMoveInfo* pPassInfo
         );
 
         [NativeName("vmaBeginDefragmentationPass")]
         [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentationPass")]
         static abstract Silk.NET.Vulkan.Result BeginDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationPassMoveInfo> pPassInfo
         );
 
         [NativeName("vmaBindBufferMemory")]
         [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory")]
         static abstract Silk.NET.Vulkan.Result BindBufferMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.BufferHandle buffer
         );
 
         [NativeName("vmaBindBufferMemory2")]
         [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory2")]
         static abstract Silk.NET.Vulkan.Result BindBufferMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferHandle buffer,
             void* pNext
@@ -171,8 +171,8 @@ public unsafe partial interface IVma
         [NativeName("vmaBindBufferMemory2")]
         [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory2")]
         static abstract Silk.NET.Vulkan.Result BindBufferMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferHandle buffer,
             Ref pNext
@@ -181,16 +181,16 @@ public unsafe partial interface IVma
         [NativeName("vmaBindImageMemory")]
         [NativeFunction("vma", EntryPoint = "vmaBindImageMemory")]
         static abstract Silk.NET.Vulkan.Result BindImageMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.ImageHandle image
         );
 
         [NativeName("vmaBindImageMemory2")]
         [NativeFunction("vma", EntryPoint = "vmaBindImageMemory2")]
         static abstract Silk.NET.Vulkan.Result BindImageMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageHandle image,
             void* pNext
@@ -199,8 +199,8 @@ public unsafe partial interface IVma
         [NativeName("vmaBindImageMemory2")]
         [NativeFunction("vma", EntryPoint = "vmaBindImageMemory2")]
         static abstract Silk.NET.Vulkan.Result BindImageMemory2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageHandle image,
             Ref pNext
@@ -209,7 +209,7 @@ public unsafe partial interface IVma
         [NativeName("vmaBuildStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
         static abstract void BuildStatsString(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             sbyte** ppStatsString,
             uint detailedMap
         );
@@ -217,7 +217,7 @@ public unsafe partial interface IVma
         [NativeName("vmaBuildStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
         static abstract void BuildStatsString(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<sbyte> ppStatsString,
             uint detailedMap
         );
@@ -225,7 +225,7 @@ public unsafe partial interface IVma
         [NativeName("vmaBuildVirtualBlockStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
         static abstract void BuildVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             sbyte** ppStatsString,
             uint detailedMap
         );
@@ -233,7 +233,7 @@ public unsafe partial interface IVma
         [NativeName("vmaBuildVirtualBlockStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
         static abstract void BuildVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref2D<sbyte> ppStatsString,
             uint detailedMap
         );
@@ -241,70 +241,70 @@ public unsafe partial interface IVma
         [NativeName("vmaCalculatePoolStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaCalculatePoolStatistics")]
         static abstract void CalculatePoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             DetailedStatistics* pPoolStats
         );
 
         [NativeName("vmaCalculatePoolStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaCalculatePoolStatistics")]
         static abstract void CalculatePoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<DetailedStatistics> pPoolStats
         );
 
         [NativeName("vmaCalculateStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaCalculateStatistics")]
         static abstract void CalculateStatistics(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             TotalStatistics* pStats
         );
 
         [NativeName("vmaCalculateStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaCalculateStatistics")]
         static abstract void CalculateStatistics(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<TotalStatistics> pStats
         );
 
         [NativeName("vmaCalculateVirtualBlockStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaCalculateVirtualBlockStatistics")]
         static abstract void CalculateVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             DetailedStatistics* pStats
         );
 
         [NativeName("vmaCalculateVirtualBlockStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaCalculateVirtualBlockStatistics")]
         static abstract void CalculateVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<DetailedStatistics> pStats
         );
 
         [NativeName("vmaCheckCorruption")]
         [NativeFunction("vma", EntryPoint = "vmaCheckCorruption")]
         static abstract Silk.NET.Vulkan.Result CheckCorruption(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits
         );
 
         [NativeName("vmaCheckPoolCorruption")]
         [NativeFunction("vma", EntryPoint = "vmaCheckPoolCorruption")]
         static abstract Silk.NET.Vulkan.Result CheckPoolCorruption(
-            AllocatorTHandle allocator,
-            PoolTHandle pool
+            AllocatorHandle allocator,
+            PoolHandle pool
         );
 
         [NativeName("vmaClearVirtualBlock")]
         [NativeFunction("vma", EntryPoint = "vmaClearVirtualBlock")]
-        static abstract void ClearVirtualBlock(VirtualBlockTHandle virtualBlock);
+        static abstract void ClearVirtualBlock(VirtualBlockHandle virtualBlock);
 
         [NativeName("vmaCopyAllocationToMemory")]
         [NativeFunction("vma", EntryPoint = "vmaCopyAllocationToMemory")]
         static abstract Silk.NET.Vulkan.Result CopyAllocationToMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle srcAllocation,
+            AllocatorHandle allocator,
+            AllocationHandle srcAllocation,
             ulong srcAllocationLocalOffset,
             void* pDstHostPointer,
             ulong size
@@ -313,8 +313,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCopyAllocationToMemory")]
         [NativeFunction("vma", EntryPoint = "vmaCopyAllocationToMemory")]
         static abstract Silk.NET.Vulkan.Result CopyAllocationToMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle srcAllocation,
+            AllocatorHandle allocator,
+            AllocationHandle srcAllocation,
             ulong srcAllocationLocalOffset,
             Ref pDstHostPointer,
             ulong size
@@ -323,9 +323,9 @@ public unsafe partial interface IVma
         [NativeName("vmaCopyMemoryToAllocation")]
         [NativeFunction("vma", EntryPoint = "vmaCopyMemoryToAllocation")]
         static abstract Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             void* pSrcHostPointer,
-            AllocationTHandle dstAllocation,
+            AllocationHandle dstAllocation,
             ulong dstAllocationLocalOffset,
             ulong size
         );
@@ -333,9 +333,9 @@ public unsafe partial interface IVma
         [NativeName("vmaCopyMemoryToAllocation")]
         [NativeFunction("vma", EntryPoint = "vmaCopyMemoryToAllocation")]
         static abstract Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref pSrcHostPointer,
-            AllocationTHandle dstAllocation,
+            AllocationHandle dstAllocation,
             ulong dstAllocationLocalOffset,
             ulong size
         );
@@ -343,8 +343,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCreateAliasingBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer")]
         static abstract Silk.NET.Vulkan.Result CreateAliasingBuffer(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer
         );
@@ -352,8 +352,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCreateAliasingBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer")]
         static abstract Silk.NET.Vulkan.Result CreateAliasingBuffer(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
         );
@@ -361,8 +361,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCreateAliasingBuffer2")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer2")]
         static abstract Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer
@@ -371,8 +371,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCreateAliasingBuffer2")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer2")]
         static abstract Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
@@ -381,8 +381,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCreateAliasingImage")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage")]
         static abstract Silk.NET.Vulkan.Result CreateAliasingImage(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage
         );
@@ -390,8 +390,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCreateAliasingImage")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage")]
         static abstract Silk.NET.Vulkan.Result CreateAliasingImage(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage
         );
@@ -399,8 +399,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCreateAliasingImage2")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage2")]
         static abstract Silk.NET.Vulkan.Result CreateAliasingImage2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage
@@ -409,8 +409,8 @@ public unsafe partial interface IVma
         [NativeName("vmaCreateAliasingImage2")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage2")]
         static abstract Silk.NET.Vulkan.Result CreateAliasingImage2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong allocationLocalOffset,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage
@@ -420,226 +420,226 @@ public unsafe partial interface IVma
         [NativeFunction("vma", EntryPoint = "vmaCreateAllocator")]
         static abstract Silk.NET.Vulkan.Result CreateAllocator(
             AllocatorCreateInfo* pCreateInfo,
-            AllocatorTHandle* pAllocator
+            AllocatorHandle* pAllocator
         );
 
         [NativeName("vmaCreateAllocator")]
         [NativeFunction("vma", EntryPoint = "vmaCreateAllocator")]
         static abstract Silk.NET.Vulkan.Result CreateAllocator(
             Ref<AllocatorCreateInfo> pCreateInfo,
-            Ref<AllocatorTHandle> pAllocator
+            Ref<AllocatorHandle> pAllocator
         );
 
         [NativeName("vmaCreateBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaCreateBuffer")]
         static abstract Silk.NET.Vulkan.Result CreateBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaCreateBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaCreateBuffer")]
         static abstract Silk.NET.Vulkan.Result CreateBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaCreateBufferWithAlignment")]
         [NativeFunction("vma", EntryPoint = "vmaCreateBufferWithAlignment")]
         static abstract Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             ulong minAlignment,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaCreateBufferWithAlignment")]
         [NativeFunction("vma", EntryPoint = "vmaCreateBufferWithAlignment")]
         static abstract Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             ulong minAlignment,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaCreateDedicatedBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedBuffer")]
         static abstract Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             void* pMemoryAllocateNext,
             Silk.NET.Vulkan.BufferHandle* pBuffer,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaCreateDedicatedBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedBuffer")]
         static abstract Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref pMemoryAllocateNext,
             Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaCreateDedicatedImage")]
         [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedImage")]
         static abstract Silk.NET.Vulkan.Result CreateDedicatedImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             void* pMemoryAllocateNext,
             Silk.NET.Vulkan.ImageHandle* pImage,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaCreateDedicatedImage")]
         [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedImage")]
         static abstract Silk.NET.Vulkan.Result CreateDedicatedImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref pMemoryAllocateNext,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaCreateImage")]
         [NativeFunction("vma", EntryPoint = "vmaCreateImage")]
         static abstract Silk.NET.Vulkan.Result CreateImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             Silk.NET.Vulkan.ImageHandle* pImage,
-            AllocationTHandle* pAllocation,
+            AllocationHandle* pAllocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaCreateImage")]
         [NativeFunction("vma", EntryPoint = "vmaCreateImage")]
         static abstract Silk.NET.Vulkan.Result CreateImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-            Ref<AllocationTHandle> pAllocation,
+            Ref<AllocationHandle> pAllocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaCreatePool")]
         [NativeFunction("vma", EntryPoint = "vmaCreatePool")]
         static abstract Silk.NET.Vulkan.Result CreatePool(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             PoolCreateInfo* pCreateInfo,
-            PoolTHandle* pPool
+            PoolHandle* pPool
         );
 
         [NativeName("vmaCreatePool")]
         [NativeFunction("vma", EntryPoint = "vmaCreatePool")]
         static abstract Silk.NET.Vulkan.Result CreatePool(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<PoolCreateInfo> pCreateInfo,
-            Ref<PoolTHandle> pPool
+            Ref<PoolHandle> pPool
         );
 
         [NativeName("vmaCreateVirtualBlock")]
         [NativeFunction("vma", EntryPoint = "vmaCreateVirtualBlock")]
         static abstract Silk.NET.Vulkan.Result CreateVirtualBlock(
             VirtualBlockCreateInfo* pCreateInfo,
-            VirtualBlockTHandle* pVirtualBlock
+            VirtualBlockHandle* pVirtualBlock
         );
 
         [NativeName("vmaCreateVirtualBlock")]
         [NativeFunction("vma", EntryPoint = "vmaCreateVirtualBlock")]
         static abstract Silk.NET.Vulkan.Result CreateVirtualBlock(
             Ref<VirtualBlockCreateInfo> pCreateInfo,
-            Ref<VirtualBlockTHandle> pVirtualBlock
+            Ref<VirtualBlockHandle> pVirtualBlock
         );
 
         [NativeName("vmaDestroyAllocator")]
         [NativeFunction("vma", EntryPoint = "vmaDestroyAllocator")]
-        static abstract void DestroyAllocator(AllocatorTHandle allocator);
+        static abstract void DestroyAllocator(AllocatorHandle allocator);
 
         [NativeName("vmaDestroyBuffer")]
         [NativeFunction("vma", EntryPoint = "vmaDestroyBuffer")]
         static abstract void DestroyBuffer(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferHandle buffer,
-            AllocationTHandle allocation
+            AllocationHandle allocation
         );
 
         [NativeName("vmaDestroyImage")]
         [NativeFunction("vma", EntryPoint = "vmaDestroyImage")]
         static abstract void DestroyImage(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageHandle image,
-            AllocationTHandle allocation
+            AllocationHandle allocation
         );
 
         [NativeName("vmaDestroyPool")]
         [NativeFunction("vma", EntryPoint = "vmaDestroyPool")]
-        static abstract void DestroyPool(AllocatorTHandle allocator, PoolTHandle pool);
+        static abstract void DestroyPool(AllocatorHandle allocator, PoolHandle pool);
 
         [NativeName("vmaDestroyVirtualBlock")]
         [NativeFunction("vma", EntryPoint = "vmaDestroyVirtualBlock")]
-        static abstract void DestroyVirtualBlock(VirtualBlockTHandle virtualBlock);
+        static abstract void DestroyVirtualBlock(VirtualBlockHandle virtualBlock);
 
         [NativeName("vmaEndDefragmentation")]
         [NativeFunction("vma", EntryPoint = "vmaEndDefragmentation")]
         static abstract void EndDefragmentation(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationStats* pStats
         );
 
         [NativeName("vmaEndDefragmentation")]
         [NativeFunction("vma", EntryPoint = "vmaEndDefragmentation")]
         static abstract void EndDefragmentation(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationStats> pStats
         );
 
         [NativeName("vmaEndDefragmentationPass")]
         [NativeFunction("vma", EntryPoint = "vmaEndDefragmentationPass")]
         static abstract Silk.NET.Vulkan.Result EndDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             DefragmentationPassMoveInfo* pPassInfo
         );
 
         [NativeName("vmaEndDefragmentationPass")]
         [NativeFunction("vma", EntryPoint = "vmaEndDefragmentationPass")]
         static abstract Silk.NET.Vulkan.Result EndDefragmentationPass(
-            AllocatorTHandle allocator,
-            DefragmentationContextTHandle context,
+            AllocatorHandle allocator,
+            DefragmentationContextHandle context,
             Ref<DefragmentationPassMoveInfo> pPassInfo
         );
 
         [NativeName("vmaFindMemoryTypeIndex")]
         [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndex")]
         static abstract Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -648,7 +648,7 @@ public unsafe partial interface IVma
         [NativeName("vmaFindMemoryTypeIndex")]
         [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndex")]
         static abstract Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeBits,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -657,7 +657,7 @@ public unsafe partial interface IVma
         [NativeName("vmaFindMemoryTypeIndexForBufferInfo")]
         [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
         static abstract Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -666,7 +666,7 @@ public unsafe partial interface IVma
         [NativeName("vmaFindMemoryTypeIndexForBufferInfo")]
         [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
         static abstract Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -675,7 +675,7 @@ public unsafe partial interface IVma
         [NativeName("vmaFindMemoryTypeIndexForImageInfo")]
         [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
         static abstract Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
             AllocationCreateInfo* pAllocationCreateInfo,
             uint* pMemoryTypeIndex
@@ -684,7 +684,7 @@ public unsafe partial interface IVma
         [NativeName("vmaFindMemoryTypeIndexForImageInfo")]
         [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
         static abstract Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
             Ref<AllocationCreateInfo> pAllocationCreateInfo,
             Ref<uint> pMemoryTypeIndex
@@ -693,8 +693,8 @@ public unsafe partial interface IVma
         [NativeName("vmaFlushAllocation")]
         [NativeFunction("vma", EntryPoint = "vmaFlushAllocation")]
         static abstract Silk.NET.Vulkan.Result FlushAllocation(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong offset,
             ulong size
         );
@@ -702,9 +702,9 @@ public unsafe partial interface IVma
         [NativeName("vmaFlushAllocations")]
         [NativeFunction("vma", EntryPoint = "vmaFlushAllocations")]
         static abstract Silk.NET.Vulkan.Result FlushAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            AllocationTHandle* allocations,
+            AllocationHandle* allocations,
             ulong* offsets,
             ulong* sizes
         );
@@ -712,143 +712,143 @@ public unsafe partial interface IVma
         [NativeName("vmaFlushAllocations")]
         [NativeFunction("vma", EntryPoint = "vmaFlushAllocations")]
         static abstract Silk.NET.Vulkan.Result FlushAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            Ref<AllocationTHandle> allocations,
+            Ref<AllocationHandle> allocations,
             Ref<ulong> offsets,
             Ref<ulong> sizes
         );
 
         [NativeName("vmaFreeMemory")]
         [NativeFunction("vma", EntryPoint = "vmaFreeMemory")]
-        static abstract void FreeMemory(AllocatorTHandle allocator, AllocationTHandle allocation);
+        static abstract void FreeMemory(AllocatorHandle allocator, AllocationHandle allocation);
 
         [NativeName("vmaFreeMemoryPages")]
         [NativeFunction("vma", EntryPoint = "vmaFreeMemoryPages")]
         static abstract void FreeMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             nuint allocationCount,
-            AllocationTHandle* pAllocations
+            AllocationHandle* pAllocations
         );
 
         [NativeName("vmaFreeMemoryPages")]
         [NativeFunction("vma", EntryPoint = "vmaFreeMemoryPages")]
         static abstract void FreeMemoryPages(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             nuint allocationCount,
-            Ref<AllocationTHandle> pAllocations
+            Ref<AllocationHandle> pAllocations
         );
 
         [NativeName("vmaFreeStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
-        static abstract void FreeStatsString(AllocatorTHandle allocator, sbyte* pStatsString);
+        static abstract void FreeStatsString(AllocatorHandle allocator, sbyte* pStatsString);
 
         [NativeName("vmaFreeStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
-        static abstract void FreeStatsString(AllocatorTHandle allocator, Ref<sbyte> pStatsString);
+        static abstract void FreeStatsString(AllocatorHandle allocator, Ref<sbyte> pStatsString);
 
         [NativeName("vmaFreeVirtualBlockStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaFreeVirtualBlockStatsString")]
         static abstract void FreeVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             sbyte* pStatsString
         );
 
         [NativeName("vmaFreeVirtualBlockStatsString")]
         [NativeFunction("vma", EntryPoint = "vmaFreeVirtualBlockStatsString")]
         static abstract void FreeVirtualBlockStatsString(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<sbyte> pStatsString
         );
 
         [NativeName("vmaGetAllocationInfo")]
         [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo")]
         static abstract void GetAllocationInfo(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             AllocationInfo* pAllocationInfo
         );
 
         [NativeName("vmaGetAllocationInfo")]
         [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo")]
         static abstract void GetAllocationInfo(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<AllocationInfo> pAllocationInfo
         );
 
         [NativeName("vmaGetAllocationInfo2")]
         [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo2")]
         static abstract void GetAllocationInfo2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             AllocationInfo2* pAllocationInfo
         );
 
         [NativeName("vmaGetAllocationInfo2")]
         [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo2")]
         static abstract void GetAllocationInfo2(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<AllocationInfo2> pAllocationInfo
         );
 
         [NativeName("vmaGetAllocationMemoryProperties")]
         [NativeFunction("vma", EntryPoint = "vmaGetAllocationMemoryProperties")]
         static abstract void GetAllocationMemoryProperties(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             uint* pFlags
         );
 
         [NativeName("vmaGetAllocationMemoryProperties")]
         [NativeFunction("vma", EntryPoint = "vmaGetAllocationMemoryProperties")]
         static abstract void GetAllocationMemoryProperties(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<uint> pFlags
         );
 
         [NativeName("vmaGetAllocatorInfo")]
         [NativeFunction("vma", EntryPoint = "vmaGetAllocatorInfo")]
         static abstract void GetAllocatorInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             AllocatorInfo* pAllocatorInfo
         );
 
         [NativeName("vmaGetAllocatorInfo")]
         [NativeFunction("vma", EntryPoint = "vmaGetAllocatorInfo")]
         static abstract void GetAllocatorInfo(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref<AllocatorInfo> pAllocatorInfo
         );
 
         [NativeName("vmaGetHeapBudgets")]
         [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
-        static abstract void GetHeapBudgets(AllocatorTHandle allocator, Budget* pBudgets);
+        static abstract void GetHeapBudgets(AllocatorHandle allocator, Budget* pBudgets);
 
         [NativeName("vmaGetHeapBudgets")]
         [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
-        static abstract void GetHeapBudgets(AllocatorTHandle allocator, Ref<Budget> pBudgets);
+        static abstract void GetHeapBudgets(AllocatorHandle allocator, Ref<Budget> pBudgets);
 
         [NativeName("vmaGetMemoryProperties")]
         [NativeFunction("vma", EntryPoint = "vmaGetMemoryProperties")]
         static abstract void GetMemoryProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.PhysicalDeviceMemoryProperties** ppPhysicalDeviceMemoryProperties
         );
 
         [NativeName("vmaGetMemoryProperties")]
         [NativeFunction("vma", EntryPoint = "vmaGetMemoryProperties")]
         static abstract void GetMemoryProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<Silk.NET.Vulkan.PhysicalDeviceMemoryProperties> ppPhysicalDeviceMemoryProperties
         );
 
         [NativeName("vmaGetMemoryTypeProperties")]
         [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
         static abstract void GetMemoryTypeProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeIndex,
             uint* pFlags
         );
@@ -856,7 +856,7 @@ public unsafe partial interface IVma
         [NativeName("vmaGetMemoryTypeProperties")]
         [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
         static abstract void GetMemoryTypeProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint memoryTypeIndex,
             Ref<uint> pFlags
         );
@@ -864,84 +864,84 @@ public unsafe partial interface IVma
         [NativeName("vmaGetPhysicalDeviceProperties")]
         [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]
         static abstract void GetPhysicalDeviceProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Silk.NET.Vulkan.PhysicalDeviceProperties** ppPhysicalDeviceProperties
         );
 
         [NativeName("vmaGetPhysicalDeviceProperties")]
         [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]
         static abstract void GetPhysicalDeviceProperties(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             Ref2D<Silk.NET.Vulkan.PhysicalDeviceProperties> ppPhysicalDeviceProperties
         );
 
         [NativeName("vmaGetPoolName")]
         [NativeFunction("vma", EntryPoint = "vmaGetPoolName")]
         static abstract void GetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             sbyte** ppName
         );
 
         [NativeName("vmaGetPoolName")]
         [NativeFunction("vma", EntryPoint = "vmaGetPoolName")]
         static abstract void GetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref2D<sbyte> ppName
         );
 
         [NativeName("vmaGetPoolStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
         static abstract void GetPoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Statistics* pPoolStats
         );
 
         [NativeName("vmaGetPoolStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
         static abstract void GetPoolStatistics(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<Statistics> pPoolStats
         );
 
         [NativeName("vmaGetVirtualAllocationInfo")]
         [NativeFunction("vma", EntryPoint = "vmaGetVirtualAllocationInfo")]
         static abstract void GetVirtualAllocationInfo(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             VirtualAllocationInfo* pVirtualAllocInfo
         );
 
         [NativeName("vmaGetVirtualAllocationInfo")]
         [NativeFunction("vma", EntryPoint = "vmaGetVirtualAllocationInfo")]
         static abstract void GetVirtualAllocationInfo(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             Ref<VirtualAllocationInfo> pVirtualAllocInfo
         );
 
         [NativeName("vmaGetVirtualBlockStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaGetVirtualBlockStatistics")]
         static abstract void GetVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Statistics* pStats
         );
 
         [NativeName("vmaGetVirtualBlockStatistics")]
         [NativeFunction("vma", EntryPoint = "vmaGetVirtualBlockStatistics")]
         static abstract void GetVirtualBlockStatistics(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<Statistics> pStats
         );
 
         [NativeName("vmaInvalidateAllocation")]
         [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocation")]
         static abstract Silk.NET.Vulkan.Result InvalidateAllocation(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             ulong offset,
             ulong size
         );
@@ -949,9 +949,9 @@ public unsafe partial interface IVma
         [NativeName("vmaInvalidateAllocations")]
         [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocations")]
         static abstract Silk.NET.Vulkan.Result InvalidateAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            AllocationTHandle* allocations,
+            AllocationHandle* allocations,
             ulong* offsets,
             ulong* sizes
         );
@@ -959,280 +959,276 @@ public unsafe partial interface IVma
         [NativeName("vmaInvalidateAllocations")]
         [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocations")]
         static abstract Silk.NET.Vulkan.Result InvalidateAllocations(
-            AllocatorTHandle allocator,
+            AllocatorHandle allocator,
             uint allocationCount,
-            Ref<AllocationTHandle> allocations,
+            Ref<AllocationHandle> allocations,
             Ref<ulong> offsets,
             Ref<ulong> sizes
         );
 
         [NativeName("vmaIsVirtualBlockEmpty")]
         [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
-        static abstract uint IsVirtualBlockEmpty(VirtualBlockTHandle virtualBlock);
+        static abstract uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock);
 
         [NativeName("vmaMapMemory")]
         [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
         static abstract Silk.NET.Vulkan.Result MapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             void** ppData
         );
 
         [NativeName("vmaMapMemory")]
         [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
         static abstract Silk.NET.Vulkan.Result MapMemory(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref2D ppData
         );
 
         [NativeName("vmaSetAllocationName")]
         [NativeFunction("vma", EntryPoint = "vmaSetAllocationName")]
         static abstract void SetAllocationName(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             sbyte* pName
         );
 
         [NativeName("vmaSetAllocationName")]
         [NativeFunction("vma", EntryPoint = "vmaSetAllocationName")]
         static abstract void SetAllocationName(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref<sbyte> pName
         );
 
         [NativeName("vmaSetAllocationUserData")]
         [NativeFunction("vma", EntryPoint = "vmaSetAllocationUserData")]
         static abstract void SetAllocationUserData(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             void* pUserData
         );
 
         [NativeName("vmaSetAllocationUserData")]
         [NativeFunction("vma", EntryPoint = "vmaSetAllocationUserData")]
         static abstract void SetAllocationUserData(
-            AllocatorTHandle allocator,
-            AllocationTHandle allocation,
+            AllocatorHandle allocator,
+            AllocationHandle allocation,
             Ref pUserData
         );
 
         [NativeName("vmaSetCurrentFrameIndex")]
         [NativeFunction("vma", EntryPoint = "vmaSetCurrentFrameIndex")]
-        static abstract void SetCurrentFrameIndex(AllocatorTHandle allocator, uint frameIndex);
+        static abstract void SetCurrentFrameIndex(AllocatorHandle allocator, uint frameIndex);
+
+        [NativeName("vmaSetPoolName")]
+        [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
+        static abstract void SetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte* pName);
 
         [NativeName("vmaSetPoolName")]
         [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
         static abstract void SetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
-            sbyte* pName
-        );
-
-        [NativeName("vmaSetPoolName")]
-        [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
-        static abstract void SetPoolName(
-            AllocatorTHandle allocator,
-            PoolTHandle pool,
+            AllocatorHandle allocator,
+            PoolHandle pool,
             Ref<sbyte> pName
         );
 
         [NativeName("vmaSetVirtualAllocationUserData")]
         [NativeFunction("vma", EntryPoint = "vmaSetVirtualAllocationUserData")]
         static abstract void SetVirtualAllocationUserData(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             void* pUserData
         );
 
         [NativeName("vmaSetVirtualAllocationUserData")]
         [NativeFunction("vma", EntryPoint = "vmaSetVirtualAllocationUserData")]
         static abstract void SetVirtualAllocationUserData(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation,
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation,
             Ref pUserData
         );
 
         [NativeName("vmaUnmapMemory")]
         [NativeFunction("vma", EntryPoint = "vmaUnmapMemory")]
-        static abstract void UnmapMemory(AllocatorTHandle allocator, AllocationTHandle allocation);
+        static abstract void UnmapMemory(AllocatorHandle allocator, AllocationHandle allocation);
 
         [NativeName("vmaVirtualAllocate")]
         [NativeFunction("vma", EntryPoint = "vmaVirtualAllocate")]
         static abstract Silk.NET.Vulkan.Result VirtualAllocate(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             VirtualAllocationCreateInfo* pCreateInfo,
-            VirtualAllocationTHandle* pAllocation,
+            VirtualAllocationHandle* pAllocation,
             ulong* pOffset
         );
 
         [NativeName("vmaVirtualAllocate")]
         [NativeFunction("vma", EntryPoint = "vmaVirtualAllocate")]
         static abstract Silk.NET.Vulkan.Result VirtualAllocate(
-            VirtualBlockTHandle virtualBlock,
+            VirtualBlockHandle virtualBlock,
             Ref<VirtualAllocationCreateInfo> pCreateInfo,
-            Ref<VirtualAllocationTHandle> pAllocation,
+            Ref<VirtualAllocationHandle> pAllocation,
             Ref<ulong> pOffset
         );
 
         [NativeName("vmaVirtualFree")]
         [NativeFunction("vma", EntryPoint = "vmaVirtualFree")]
         static abstract void VirtualFree(
-            VirtualBlockTHandle virtualBlock,
-            VirtualAllocationTHandle allocation
+            VirtualBlockHandle virtualBlock,
+            VirtualAllocationHandle allocation
         );
     }
 
     [NativeName("vmaAllocateDedicatedMemory")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateDedicatedMemory")]
     Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
         void* pMemoryAllocateNext,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaAllocateDedicatedMemory")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateDedicatedMemory")]
     Silk.NET.Vulkan.Result AllocateDedicatedMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
         Ref pMemoryAllocateNext,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaAllocateMemory")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemory")]
     Silk.NET.Vulkan.Result AllocateMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaAllocateMemory")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemory")]
     Silk.NET.Vulkan.Result AllocateMemory(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaAllocateMemoryForBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForBuffer")]
     Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaAllocateMemoryForBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForBuffer")]
     Silk.NET.Vulkan.Result AllocateMemoryForBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaAllocateMemoryForImage")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForImage")]
     Silk.NET.Vulkan.Result AllocateMemoryForImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
         AllocationCreateInfo* pCreateInfo,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaAllocateMemoryForImage")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryForImage")]
     Silk.NET.Vulkan.Result AllocateMemoryForImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
         Ref<AllocationCreateInfo> pCreateInfo,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaAllocateMemoryPages")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryPages")]
     Silk.NET.Vulkan.Result AllocateMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.MemoryRequirements* pVkMemoryRequirements,
         AllocationCreateInfo* pCreateInfo,
         nuint allocationCount,
-        AllocationTHandle* pAllocations,
+        AllocationHandle* pAllocations,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaAllocateMemoryPages")]
     [NativeFunction("vma", EntryPoint = "vmaAllocateMemoryPages")]
     Silk.NET.Vulkan.Result AllocateMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.MemoryRequirements> pVkMemoryRequirements,
         Ref<AllocationCreateInfo> pCreateInfo,
         nuint allocationCount,
-        Ref<AllocationTHandle> pAllocations,
+        Ref<AllocationHandle> pAllocations,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaBeginDefragmentation")]
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentation")]
     Silk.NET.Vulkan.Result BeginDefragmentation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         DefragmentationInfo* pInfo,
-        DefragmentationContextTHandle* pContext
+        DefragmentationContextHandle* pContext
     );
 
     [NativeName("vmaBeginDefragmentation")]
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentation")]
     Silk.NET.Vulkan.Result BeginDefragmentation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<DefragmentationInfo> pInfo,
-        Ref<DefragmentationContextTHandle> pContext
+        Ref<DefragmentationContextHandle> pContext
     );
 
     [NativeName("vmaBeginDefragmentationPass")]
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentationPass")]
     Silk.NET.Vulkan.Result BeginDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationPassMoveInfo* pPassInfo
     );
 
     [NativeName("vmaBeginDefragmentationPass")]
     [NativeFunction("vma", EntryPoint = "vmaBeginDefragmentationPass")]
     Silk.NET.Vulkan.Result BeginDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationPassMoveInfo> pPassInfo
     );
 
     [NativeName("vmaBindBufferMemory")]
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory")]
     Silk.NET.Vulkan.Result BindBufferMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.BufferHandle buffer
     );
 
     [NativeName("vmaBindBufferMemory2")]
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory2")]
     Silk.NET.Vulkan.Result BindBufferMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferHandle buffer,
         void* pNext
@@ -1241,8 +1237,8 @@ public unsafe partial interface IVma
     [NativeName("vmaBindBufferMemory2")]
     [NativeFunction("vma", EntryPoint = "vmaBindBufferMemory2")]
     Silk.NET.Vulkan.Result BindBufferMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferHandle buffer,
         Ref pNext
@@ -1251,16 +1247,16 @@ public unsafe partial interface IVma
     [NativeName("vmaBindImageMemory")]
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory")]
     Silk.NET.Vulkan.Result BindImageMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.ImageHandle image
     );
 
     [NativeName("vmaBindImageMemory2")]
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory2")]
     Silk.NET.Vulkan.Result BindImageMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageHandle image,
         void* pNext
@@ -1269,8 +1265,8 @@ public unsafe partial interface IVma
     [NativeName("vmaBindImageMemory2")]
     [NativeFunction("vma", EntryPoint = "vmaBindImageMemory2")]
     Silk.NET.Vulkan.Result BindImageMemory2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageHandle image,
         Ref pNext
@@ -1278,16 +1274,16 @@ public unsafe partial interface IVma
 
     [NativeName("vmaBuildStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
-    void BuildStatsString(AllocatorTHandle allocator, sbyte** ppStatsString, uint detailedMap);
+    void BuildStatsString(AllocatorHandle allocator, sbyte** ppStatsString, uint detailedMap);
 
     [NativeName("vmaBuildStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
-    void BuildStatsString(AllocatorTHandle allocator, Ref2D<sbyte> ppStatsString, uint detailedMap);
+    void BuildStatsString(AllocatorHandle allocator, Ref2D<sbyte> ppStatsString, uint detailedMap);
 
     [NativeName("vmaBuildVirtualBlockStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
     void BuildVirtualBlockStatsString(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         sbyte** ppStatsString,
         uint detailedMap
     );
@@ -1295,7 +1291,7 @@ public unsafe partial interface IVma
     [NativeName("vmaBuildVirtualBlockStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
     void BuildVirtualBlockStatsString(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref2D<sbyte> ppStatsString,
         uint detailedMap
     );
@@ -1303,58 +1299,58 @@ public unsafe partial interface IVma
     [NativeName("vmaCalculatePoolStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculatePoolStatistics")]
     void CalculatePoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         DetailedStatistics* pPoolStats
     );
 
     [NativeName("vmaCalculatePoolStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculatePoolStatistics")]
     void CalculatePoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
+        AllocatorHandle allocator,
+        PoolHandle pool,
         Ref<DetailedStatistics> pPoolStats
     );
 
     [NativeName("vmaCalculateStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculateStatistics")]
-    void CalculateStatistics(AllocatorTHandle allocator, TotalStatistics* pStats);
+    void CalculateStatistics(AllocatorHandle allocator, TotalStatistics* pStats);
 
     [NativeName("vmaCalculateStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculateStatistics")]
-    void CalculateStatistics(AllocatorTHandle allocator, Ref<TotalStatistics> pStats);
+    void CalculateStatistics(AllocatorHandle allocator, Ref<TotalStatistics> pStats);
 
     [NativeName("vmaCalculateVirtualBlockStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculateVirtualBlockStatistics")]
     void CalculateVirtualBlockStatistics(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         DetailedStatistics* pStats
     );
 
     [NativeName("vmaCalculateVirtualBlockStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaCalculateVirtualBlockStatistics")]
     void CalculateVirtualBlockStatistics(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref<DetailedStatistics> pStats
     );
 
     [NativeName("vmaCheckCorruption")]
     [NativeFunction("vma", EntryPoint = "vmaCheckCorruption")]
-    Silk.NET.Vulkan.Result CheckCorruption(AllocatorTHandle allocator, uint memoryTypeBits);
+    Silk.NET.Vulkan.Result CheckCorruption(AllocatorHandle allocator, uint memoryTypeBits);
 
     [NativeName("vmaCheckPoolCorruption")]
     [NativeFunction("vma", EntryPoint = "vmaCheckPoolCorruption")]
-    Silk.NET.Vulkan.Result CheckPoolCorruption(AllocatorTHandle allocator, PoolTHandle pool);
+    Silk.NET.Vulkan.Result CheckPoolCorruption(AllocatorHandle allocator, PoolHandle pool);
 
     [NativeName("vmaClearVirtualBlock")]
     [NativeFunction("vma", EntryPoint = "vmaClearVirtualBlock")]
-    void ClearVirtualBlock(VirtualBlockTHandle virtualBlock);
+    void ClearVirtualBlock(VirtualBlockHandle virtualBlock);
 
     [NativeName("vmaCopyAllocationToMemory")]
     [NativeFunction("vma", EntryPoint = "vmaCopyAllocationToMemory")]
     Silk.NET.Vulkan.Result CopyAllocationToMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle srcAllocation,
+        AllocatorHandle allocator,
+        AllocationHandle srcAllocation,
         ulong srcAllocationLocalOffset,
         void* pDstHostPointer,
         ulong size
@@ -1363,8 +1359,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCopyAllocationToMemory")]
     [NativeFunction("vma", EntryPoint = "vmaCopyAllocationToMemory")]
     Silk.NET.Vulkan.Result CopyAllocationToMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle srcAllocation,
+        AllocatorHandle allocator,
+        AllocationHandle srcAllocation,
         ulong srcAllocationLocalOffset,
         Ref pDstHostPointer,
         ulong size
@@ -1373,9 +1369,9 @@ public unsafe partial interface IVma
     [NativeName("vmaCopyMemoryToAllocation")]
     [NativeFunction("vma", EntryPoint = "vmaCopyMemoryToAllocation")]
     Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         void* pSrcHostPointer,
-        AllocationTHandle dstAllocation,
+        AllocationHandle dstAllocation,
         ulong dstAllocationLocalOffset,
         ulong size
     );
@@ -1383,9 +1379,9 @@ public unsafe partial interface IVma
     [NativeName("vmaCopyMemoryToAllocation")]
     [NativeFunction("vma", EntryPoint = "vmaCopyMemoryToAllocation")]
     Silk.NET.Vulkan.Result CopyMemoryToAllocation(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref pSrcHostPointer,
-        AllocationTHandle dstAllocation,
+        AllocationHandle dstAllocation,
         ulong dstAllocationLocalOffset,
         ulong size
     );
@@ -1393,8 +1389,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCreateAliasingBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer")]
     Silk.NET.Vulkan.Result CreateAliasingBuffer(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer
     );
@@ -1402,8 +1398,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCreateAliasingBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer")]
     Silk.NET.Vulkan.Result CreateAliasingBuffer(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
     );
@@ -1411,8 +1407,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCreateAliasingBuffer2")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer2")]
     Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer
@@ -1421,8 +1417,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCreateAliasingBuffer2")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingBuffer2")]
     Silk.NET.Vulkan.Result CreateAliasingBuffer2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer
@@ -1431,8 +1427,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCreateAliasingImage")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage")]
     Silk.NET.Vulkan.Result CreateAliasingImage(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage
     );
@@ -1440,8 +1436,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCreateAliasingImage")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage")]
     Silk.NET.Vulkan.Result CreateAliasingImage(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage
     );
@@ -1449,8 +1445,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCreateAliasingImage2")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage2")]
     Silk.NET.Vulkan.Result CreateAliasingImage2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage
@@ -1459,8 +1455,8 @@ public unsafe partial interface IVma
     [NativeName("vmaCreateAliasingImage2")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAliasingImage2")]
     Silk.NET.Vulkan.Result CreateAliasingImage2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong allocationLocalOffset,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage
@@ -1470,226 +1466,226 @@ public unsafe partial interface IVma
     [NativeFunction("vma", EntryPoint = "vmaCreateAllocator")]
     Silk.NET.Vulkan.Result CreateAllocator(
         AllocatorCreateInfo* pCreateInfo,
-        AllocatorTHandle* pAllocator
+        AllocatorHandle* pAllocator
     );
 
     [NativeName("vmaCreateAllocator")]
     [NativeFunction("vma", EntryPoint = "vmaCreateAllocator")]
     Silk.NET.Vulkan.Result CreateAllocator(
         Ref<AllocatorCreateInfo> pCreateInfo,
-        Ref<AllocatorTHandle> pAllocator
+        Ref<AllocatorHandle> pAllocator
     );
 
     [NativeName("vmaCreateBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaCreateBuffer")]
     Silk.NET.Vulkan.Result CreateBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaCreateBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaCreateBuffer")]
     Silk.NET.Vulkan.Result CreateBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaCreateBufferWithAlignment")]
     [NativeFunction("vma", EntryPoint = "vmaCreateBufferWithAlignment")]
     Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         ulong minAlignment,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaCreateBufferWithAlignment")]
     [NativeFunction("vma", EntryPoint = "vmaCreateBufferWithAlignment")]
     Silk.NET.Vulkan.Result CreateBufferWithAlignment(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         ulong minAlignment,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaCreateDedicatedBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedBuffer")]
     Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         void* pMemoryAllocateNext,
         Silk.NET.Vulkan.BufferHandle* pBuffer,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaCreateDedicatedBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedBuffer")]
     Silk.NET.Vulkan.Result CreateDedicatedBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref pMemoryAllocateNext,
         Ref<Silk.NET.Vulkan.BufferHandle> pBuffer,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaCreateDedicatedImage")]
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedImage")]
     Silk.NET.Vulkan.Result CreateDedicatedImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         void* pMemoryAllocateNext,
         Silk.NET.Vulkan.ImageHandle* pImage,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaCreateDedicatedImage")]
     [NativeFunction("vma", EntryPoint = "vmaCreateDedicatedImage")]
     Silk.NET.Vulkan.Result CreateDedicatedImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref pMemoryAllocateNext,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaCreateImage")]
     [NativeFunction("vma", EntryPoint = "vmaCreateImage")]
     Silk.NET.Vulkan.Result CreateImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         Silk.NET.Vulkan.ImageHandle* pImage,
-        AllocationTHandle* pAllocation,
+        AllocationHandle* pAllocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaCreateImage")]
     [NativeFunction("vma", EntryPoint = "vmaCreateImage")]
     Silk.NET.Vulkan.Result CreateImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<Silk.NET.Vulkan.ImageHandle> pImage,
-        Ref<AllocationTHandle> pAllocation,
+        Ref<AllocationHandle> pAllocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaCreatePool")]
     [NativeFunction("vma", EntryPoint = "vmaCreatePool")]
     Silk.NET.Vulkan.Result CreatePool(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         PoolCreateInfo* pCreateInfo,
-        PoolTHandle* pPool
+        PoolHandle* pPool
     );
 
     [NativeName("vmaCreatePool")]
     [NativeFunction("vma", EntryPoint = "vmaCreatePool")]
     Silk.NET.Vulkan.Result CreatePool(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<PoolCreateInfo> pCreateInfo,
-        Ref<PoolTHandle> pPool
+        Ref<PoolHandle> pPool
     );
 
     [NativeName("vmaCreateVirtualBlock")]
     [NativeFunction("vma", EntryPoint = "vmaCreateVirtualBlock")]
     Silk.NET.Vulkan.Result CreateVirtualBlock(
         VirtualBlockCreateInfo* pCreateInfo,
-        VirtualBlockTHandle* pVirtualBlock
+        VirtualBlockHandle* pVirtualBlock
     );
 
     [NativeName("vmaCreateVirtualBlock")]
     [NativeFunction("vma", EntryPoint = "vmaCreateVirtualBlock")]
     Silk.NET.Vulkan.Result CreateVirtualBlock(
         Ref<VirtualBlockCreateInfo> pCreateInfo,
-        Ref<VirtualBlockTHandle> pVirtualBlock
+        Ref<VirtualBlockHandle> pVirtualBlock
     );
 
     [NativeName("vmaDestroyAllocator")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyAllocator")]
-    void DestroyAllocator(AllocatorTHandle allocator);
+    void DestroyAllocator(AllocatorHandle allocator);
 
     [NativeName("vmaDestroyBuffer")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyBuffer")]
     void DestroyBuffer(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferHandle buffer,
-        AllocationTHandle allocation
+        AllocationHandle allocation
     );
 
     [NativeName("vmaDestroyImage")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyImage")]
     void DestroyImage(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageHandle image,
-        AllocationTHandle allocation
+        AllocationHandle allocation
     );
 
     [NativeName("vmaDestroyPool")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyPool")]
-    void DestroyPool(AllocatorTHandle allocator, PoolTHandle pool);
+    void DestroyPool(AllocatorHandle allocator, PoolHandle pool);
 
     [NativeName("vmaDestroyVirtualBlock")]
     [NativeFunction("vma", EntryPoint = "vmaDestroyVirtualBlock")]
-    void DestroyVirtualBlock(VirtualBlockTHandle virtualBlock);
+    void DestroyVirtualBlock(VirtualBlockHandle virtualBlock);
 
     [NativeName("vmaEndDefragmentation")]
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentation")]
     void EndDefragmentation(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationStats* pStats
     );
 
     [NativeName("vmaEndDefragmentation")]
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentation")]
     void EndDefragmentation(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationStats> pStats
     );
 
     [NativeName("vmaEndDefragmentationPass")]
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentationPass")]
     Silk.NET.Vulkan.Result EndDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         DefragmentationPassMoveInfo* pPassInfo
     );
 
     [NativeName("vmaEndDefragmentationPass")]
     [NativeFunction("vma", EntryPoint = "vmaEndDefragmentationPass")]
     Silk.NET.Vulkan.Result EndDefragmentationPass(
-        AllocatorTHandle allocator,
-        DefragmentationContextTHandle context,
+        AllocatorHandle allocator,
+        DefragmentationContextHandle context,
         Ref<DefragmentationPassMoveInfo> pPassInfo
     );
 
     [NativeName("vmaFindMemoryTypeIndex")]
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndex")]
     Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeBits,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
@@ -1698,7 +1694,7 @@ public unsafe partial interface IVma
     [NativeName("vmaFindMemoryTypeIndex")]
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndex")]
     Silk.NET.Vulkan.Result FindMemoryTypeIndex(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint memoryTypeBits,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -1707,7 +1703,7 @@ public unsafe partial interface IVma
     [NativeName("vmaFindMemoryTypeIndexForBufferInfo")]
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
     Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.BufferCreateInfo* pBufferCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
@@ -1716,7 +1712,7 @@ public unsafe partial interface IVma
     [NativeName("vmaFindMemoryTypeIndexForBufferInfo")]
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForBufferInfo")]
     Silk.NET.Vulkan.Result FindMemoryTypeIndexForBufferInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.BufferCreateInfo> pBufferCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -1725,7 +1721,7 @@ public unsafe partial interface IVma
     [NativeName("vmaFindMemoryTypeIndexForImageInfo")]
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
     Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.ImageCreateInfo* pImageCreateInfo,
         AllocationCreateInfo* pAllocationCreateInfo,
         uint* pMemoryTypeIndex
@@ -1734,7 +1730,7 @@ public unsafe partial interface IVma
     [NativeName("vmaFindMemoryTypeIndexForImageInfo")]
     [NativeFunction("vma", EntryPoint = "vmaFindMemoryTypeIndexForImageInfo")]
     Silk.NET.Vulkan.Result FindMemoryTypeIndexForImageInfo(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref<Silk.NET.Vulkan.ImageCreateInfo> pImageCreateInfo,
         Ref<AllocationCreateInfo> pAllocationCreateInfo,
         Ref<uint> pMemoryTypeIndex
@@ -1743,8 +1739,8 @@ public unsafe partial interface IVma
     [NativeName("vmaFlushAllocation")]
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocation")]
     Silk.NET.Vulkan.Result FlushAllocation(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong offset,
         ulong size
     );
@@ -1752,9 +1748,9 @@ public unsafe partial interface IVma
     [NativeName("vmaFlushAllocations")]
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocations")]
     Silk.NET.Vulkan.Result FlushAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        AllocationTHandle* allocations,
+        AllocationHandle* allocations,
         ulong* offsets,
         ulong* sizes
     );
@@ -1762,202 +1758,194 @@ public unsafe partial interface IVma
     [NativeName("vmaFlushAllocations")]
     [NativeFunction("vma", EntryPoint = "vmaFlushAllocations")]
     Silk.NET.Vulkan.Result FlushAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        Ref<AllocationTHandle> allocations,
+        Ref<AllocationHandle> allocations,
         Ref<ulong> offsets,
         Ref<ulong> sizes
     );
 
     [NativeName("vmaFreeMemory")]
     [NativeFunction("vma", EntryPoint = "vmaFreeMemory")]
-    void FreeMemory(AllocatorTHandle allocator, AllocationTHandle allocation);
+    void FreeMemory(AllocatorHandle allocator, AllocationHandle allocation);
 
     [NativeName("vmaFreeMemoryPages")]
     [NativeFunction("vma", EntryPoint = "vmaFreeMemoryPages")]
     void FreeMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         nuint allocationCount,
-        AllocationTHandle* pAllocations
+        AllocationHandle* pAllocations
     );
 
     [NativeName("vmaFreeMemoryPages")]
     [NativeFunction("vma", EntryPoint = "vmaFreeMemoryPages")]
     void FreeMemoryPages(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         nuint allocationCount,
-        Ref<AllocationTHandle> pAllocations
+        Ref<AllocationHandle> pAllocations
     );
 
     [NativeName("vmaFreeStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
-    void FreeStatsString(AllocatorTHandle allocator, sbyte* pStatsString);
+    void FreeStatsString(AllocatorHandle allocator, sbyte* pStatsString);
 
     [NativeName("vmaFreeStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeStatsString")]
-    void FreeStatsString(AllocatorTHandle allocator, Ref<sbyte> pStatsString);
+    void FreeStatsString(AllocatorHandle allocator, Ref<sbyte> pStatsString);
 
     [NativeName("vmaFreeVirtualBlockStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeVirtualBlockStatsString")]
-    void FreeVirtualBlockStatsString(VirtualBlockTHandle virtualBlock, sbyte* pStatsString);
+    void FreeVirtualBlockStatsString(VirtualBlockHandle virtualBlock, sbyte* pStatsString);
 
     [NativeName("vmaFreeVirtualBlockStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaFreeVirtualBlockStatsString")]
-    void FreeVirtualBlockStatsString(VirtualBlockTHandle virtualBlock, Ref<sbyte> pStatsString);
+    void FreeVirtualBlockStatsString(VirtualBlockHandle virtualBlock, Ref<sbyte> pStatsString);
 
     [NativeName("vmaGetAllocationInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo")]
     void GetAllocationInfo(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         AllocationInfo* pAllocationInfo
     );
 
     [NativeName("vmaGetAllocationInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo")]
     void GetAllocationInfo(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<AllocationInfo> pAllocationInfo
     );
 
     [NativeName("vmaGetAllocationInfo2")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo2")]
     void GetAllocationInfo2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         AllocationInfo2* pAllocationInfo
     );
 
     [NativeName("vmaGetAllocationInfo2")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationInfo2")]
     void GetAllocationInfo2(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<AllocationInfo2> pAllocationInfo
     );
 
     [NativeName("vmaGetAllocationMemoryProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationMemoryProperties")]
     void GetAllocationMemoryProperties(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         uint* pFlags
     );
 
     [NativeName("vmaGetAllocationMemoryProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocationMemoryProperties")]
     void GetAllocationMemoryProperties(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<uint> pFlags
     );
 
     [NativeName("vmaGetAllocatorInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocatorInfo")]
-    void GetAllocatorInfo(AllocatorTHandle allocator, AllocatorInfo* pAllocatorInfo);
+    void GetAllocatorInfo(AllocatorHandle allocator, AllocatorInfo* pAllocatorInfo);
 
     [NativeName("vmaGetAllocatorInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetAllocatorInfo")]
-    void GetAllocatorInfo(AllocatorTHandle allocator, Ref<AllocatorInfo> pAllocatorInfo);
+    void GetAllocatorInfo(AllocatorHandle allocator, Ref<AllocatorInfo> pAllocatorInfo);
 
     [NativeName("vmaGetHeapBudgets")]
     [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
-    void GetHeapBudgets(AllocatorTHandle allocator, Budget* pBudgets);
+    void GetHeapBudgets(AllocatorHandle allocator, Budget* pBudgets);
 
     [NativeName("vmaGetHeapBudgets")]
     [NativeFunction("vma", EntryPoint = "vmaGetHeapBudgets")]
-    void GetHeapBudgets(AllocatorTHandle allocator, Ref<Budget> pBudgets);
+    void GetHeapBudgets(AllocatorHandle allocator, Ref<Budget> pBudgets);
 
     [NativeName("vmaGetMemoryProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryProperties")]
     void GetMemoryProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.PhysicalDeviceMemoryProperties** ppPhysicalDeviceMemoryProperties
     );
 
     [NativeName("vmaGetMemoryProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryProperties")]
     void GetMemoryProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref2D<Silk.NET.Vulkan.PhysicalDeviceMemoryProperties> ppPhysicalDeviceMemoryProperties
     );
 
     [NativeName("vmaGetMemoryTypeProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
-    void GetMemoryTypeProperties(AllocatorTHandle allocator, uint memoryTypeIndex, uint* pFlags);
+    void GetMemoryTypeProperties(AllocatorHandle allocator, uint memoryTypeIndex, uint* pFlags);
 
     [NativeName("vmaGetMemoryTypeProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
-    void GetMemoryTypeProperties(
-        AllocatorTHandle allocator,
-        uint memoryTypeIndex,
-        Ref<uint> pFlags
-    );
+    void GetMemoryTypeProperties(AllocatorHandle allocator, uint memoryTypeIndex, Ref<uint> pFlags);
 
     [NativeName("vmaGetPhysicalDeviceProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]
     void GetPhysicalDeviceProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Silk.NET.Vulkan.PhysicalDeviceProperties** ppPhysicalDeviceProperties
     );
 
     [NativeName("vmaGetPhysicalDeviceProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]
     void GetPhysicalDeviceProperties(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         Ref2D<Silk.NET.Vulkan.PhysicalDeviceProperties> ppPhysicalDeviceProperties
     );
 
     [NativeName("vmaGetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaGetPoolName")]
-    void GetPoolName(AllocatorTHandle allocator, PoolTHandle pool, sbyte** ppName);
+    void GetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte** ppName);
 
     [NativeName("vmaGetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaGetPoolName")]
-    void GetPoolName(AllocatorTHandle allocator, PoolTHandle pool, Ref2D<sbyte> ppName);
+    void GetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref2D<sbyte> ppName);
 
     [NativeName("vmaGetPoolStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
-    void GetPoolStatistics(AllocatorTHandle allocator, PoolTHandle pool, Statistics* pPoolStats);
+    void GetPoolStatistics(AllocatorHandle allocator, PoolHandle pool, Statistics* pPoolStats);
 
     [NativeName("vmaGetPoolStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaGetPoolStatistics")]
-    void GetPoolStatistics(
-        AllocatorTHandle allocator,
-        PoolTHandle pool,
-        Ref<Statistics> pPoolStats
-    );
+    void GetPoolStatistics(AllocatorHandle allocator, PoolHandle pool, Ref<Statistics> pPoolStats);
 
     [NativeName("vmaGetVirtualAllocationInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualAllocationInfo")]
     void GetVirtualAllocationInfo(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         VirtualAllocationInfo* pVirtualAllocInfo
     );
 
     [NativeName("vmaGetVirtualAllocationInfo")]
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualAllocationInfo")]
     void GetVirtualAllocationInfo(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         Ref<VirtualAllocationInfo> pVirtualAllocInfo
     );
 
     [NativeName("vmaGetVirtualBlockStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualBlockStatistics")]
-    void GetVirtualBlockStatistics(VirtualBlockTHandle virtualBlock, Statistics* pStats);
+    void GetVirtualBlockStatistics(VirtualBlockHandle virtualBlock, Statistics* pStats);
 
     [NativeName("vmaGetVirtualBlockStatistics")]
     [NativeFunction("vma", EntryPoint = "vmaGetVirtualBlockStatistics")]
-    void GetVirtualBlockStatistics(VirtualBlockTHandle virtualBlock, Ref<Statistics> pStats);
+    void GetVirtualBlockStatistics(VirtualBlockHandle virtualBlock, Ref<Statistics> pStats);
 
     [NativeName("vmaInvalidateAllocation")]
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocation")]
     Silk.NET.Vulkan.Result InvalidateAllocation(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         ulong offset,
         ulong size
     );
@@ -1965,9 +1953,9 @@ public unsafe partial interface IVma
     [NativeName("vmaInvalidateAllocations")]
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocations")]
     Silk.NET.Vulkan.Result InvalidateAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        AllocationTHandle* allocations,
+        AllocationHandle* allocations,
         ulong* offsets,
         ulong* sizes
     );
@@ -1975,112 +1963,112 @@ public unsafe partial interface IVma
     [NativeName("vmaInvalidateAllocations")]
     [NativeFunction("vma", EntryPoint = "vmaInvalidateAllocations")]
     Silk.NET.Vulkan.Result InvalidateAllocations(
-        AllocatorTHandle allocator,
+        AllocatorHandle allocator,
         uint allocationCount,
-        Ref<AllocationTHandle> allocations,
+        Ref<AllocationHandle> allocations,
         Ref<ulong> offsets,
         Ref<ulong> sizes
     );
 
     [NativeName("vmaIsVirtualBlockEmpty")]
     [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
-    uint IsVirtualBlockEmpty(VirtualBlockTHandle virtualBlock);
+    uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock);
 
     [NativeName("vmaMapMemory")]
     [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
     Silk.NET.Vulkan.Result MapMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         void** ppData
     );
 
     [NativeName("vmaMapMemory")]
     [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
     Silk.NET.Vulkan.Result MapMemory(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref2D ppData
     );
 
     [NativeName("vmaSetAllocationName")]
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationName")]
-    void SetAllocationName(AllocatorTHandle allocator, AllocationTHandle allocation, sbyte* pName);
+    void SetAllocationName(AllocatorHandle allocator, AllocationHandle allocation, sbyte* pName);
 
     [NativeName("vmaSetAllocationName")]
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationName")]
     void SetAllocationName(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref<sbyte> pName
     );
 
     [NativeName("vmaSetAllocationUserData")]
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationUserData")]
     void SetAllocationUserData(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         void* pUserData
     );
 
     [NativeName("vmaSetAllocationUserData")]
     [NativeFunction("vma", EntryPoint = "vmaSetAllocationUserData")]
     void SetAllocationUserData(
-        AllocatorTHandle allocator,
-        AllocationTHandle allocation,
+        AllocatorHandle allocator,
+        AllocationHandle allocation,
         Ref pUserData
     );
 
     [NativeName("vmaSetCurrentFrameIndex")]
     [NativeFunction("vma", EntryPoint = "vmaSetCurrentFrameIndex")]
-    void SetCurrentFrameIndex(AllocatorTHandle allocator, uint frameIndex);
+    void SetCurrentFrameIndex(AllocatorHandle allocator, uint frameIndex);
 
     [NativeName("vmaSetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
-    void SetPoolName(AllocatorTHandle allocator, PoolTHandle pool, sbyte* pName);
+    void SetPoolName(AllocatorHandle allocator, PoolHandle pool, sbyte* pName);
 
     [NativeName("vmaSetPoolName")]
     [NativeFunction("vma", EntryPoint = "vmaSetPoolName")]
-    void SetPoolName(AllocatorTHandle allocator, PoolTHandle pool, Ref<sbyte> pName);
+    void SetPoolName(AllocatorHandle allocator, PoolHandle pool, Ref<sbyte> pName);
 
     [NativeName("vmaSetVirtualAllocationUserData")]
     [NativeFunction("vma", EntryPoint = "vmaSetVirtualAllocationUserData")]
     void SetVirtualAllocationUserData(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         void* pUserData
     );
 
     [NativeName("vmaSetVirtualAllocationUserData")]
     [NativeFunction("vma", EntryPoint = "vmaSetVirtualAllocationUserData")]
     void SetVirtualAllocationUserData(
-        VirtualBlockTHandle virtualBlock,
-        VirtualAllocationTHandle allocation,
+        VirtualBlockHandle virtualBlock,
+        VirtualAllocationHandle allocation,
         Ref pUserData
     );
 
     [NativeName("vmaUnmapMemory")]
     [NativeFunction("vma", EntryPoint = "vmaUnmapMemory")]
-    void UnmapMemory(AllocatorTHandle allocator, AllocationTHandle allocation);
+    void UnmapMemory(AllocatorHandle allocator, AllocationHandle allocation);
 
     [NativeName("vmaVirtualAllocate")]
     [NativeFunction("vma", EntryPoint = "vmaVirtualAllocate")]
     Silk.NET.Vulkan.Result VirtualAllocate(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         VirtualAllocationCreateInfo* pCreateInfo,
-        VirtualAllocationTHandle* pAllocation,
+        VirtualAllocationHandle* pAllocation,
         ulong* pOffset
     );
 
     [NativeName("vmaVirtualAllocate")]
     [NativeFunction("vma", EntryPoint = "vmaVirtualAllocate")]
     Silk.NET.Vulkan.Result VirtualAllocate(
-        VirtualBlockTHandle virtualBlock,
+        VirtualBlockHandle virtualBlock,
         Ref<VirtualAllocationCreateInfo> pCreateInfo,
-        Ref<VirtualAllocationTHandle> pAllocation,
+        Ref<VirtualAllocationHandle> pAllocation,
         Ref<ulong> pOffset
     );
 
     [NativeName("vmaVirtualFree")]
     [NativeFunction("vma", EntryPoint = "vmaVirtualFree")]
-    void VirtualFree(VirtualBlockTHandle virtualBlock, VirtualAllocationTHandle allocation);
+    void VirtualFree(VirtualBlockHandle virtualBlock, VirtualAllocationHandle allocation);
 }

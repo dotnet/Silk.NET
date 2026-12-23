@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVirtualBlockCreateFlagBits")]
-public enum VirtualBlockCreateFlagBits : uint
+public enum VirtualBlockCreateFlags : uint
 {
     [NativeName("VMA_VIRTUAL_BLOCK_CREATE_LINEAR_ALGORITHM_BIT")]
     LinearAlgorithmBit = 1,

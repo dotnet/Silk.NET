@@ -14,8 +14,8 @@ public unsafe partial struct DefragmentationMove
     public DefragmentationMoveOperation Operation;
 
     [NativeName("srcAllocation")]
-    public AllocationTHandle SrcAllocation;
+    public AllocationHandle SrcAllocation;
 
     [NativeName("dstTmpAllocation")]
-    public AllocationTHandle DstTmpAllocation;
+    public AllocationHandle DstTmpAllocation;
 }

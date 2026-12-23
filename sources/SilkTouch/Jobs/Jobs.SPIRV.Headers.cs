@@ -93,7 +93,7 @@ internal static partial class Jobs
                                     }
                                 }
 
-                                SpirvBindings.IdentifyVendorSuffix(context, ref name);
+                                KhronosBindings.IdentifyVendorSuffix(context, ref name);
 
                                 if (context.Node is EnumMemberDeclarationSyntax)
                                 {
@@ -115,7 +115,7 @@ internal static partial class Jobs
                                 // Sometimes the vendor suffix is after the Mask/Shift
                                 // Eg: SpvOpSubgroupAvcSicGetMotionVectorMaskINTEL (rare case)
                                 // Eg: SpvCooperativeMatrixOperandsMatrixASignedComponentsKHRMask (usual case)
-                                SpirvBindings.IdentifyVendorSuffix(context, ref name);
+                                KhronosBindings.IdentifyVendorSuffix(context, ref name);
                             },
                         }
                     )

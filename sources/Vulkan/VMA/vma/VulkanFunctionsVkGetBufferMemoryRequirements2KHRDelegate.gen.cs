@@ -8,9 +8,9 @@ using System.Runtime.InteropServices;
 
 namespace Silk.NET.Vulkan.VMA;
 
-[NativeName("VmaVulkanFunctions_vkBindImageMemory2KHR")]
-public unsafe delegate Silk.NET.Vulkan.Result VulkanFunctionsVkBindImageMemory2KhrDelegate(
+[NativeName("VmaVulkanFunctions_vkGetBufferMemoryRequirements2KHR")]
+public unsafe delegate void VulkanFunctionsVkGetBufferMemoryRequirements2KHRDelegate(
     Silk.NET.Vulkan.DeviceHandle arg0,
-    uint arg1,
-    Silk.NET.Vulkan.BindImageMemoryInfo* arg2
+    Silk.NET.Vulkan.BufferMemoryRequirementsInfo2* arg1,
+    Silk.NET.Vulkan.MemoryRequirements2* arg2
 );

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaAllocatorCreateFlagBits")]
-public enum AllocatorCreateFlagBits : uint
+public enum AllocatorCreateFlags : uint
 {
     [NativeName("VMA_ALLOCATOR_CREATE_EXTERNALLY_SYNCHRONIZED_BIT")]
     ExternallySynchronizedBit = 1,
