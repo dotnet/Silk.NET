@@ -100,6 +100,11 @@ internal static partial class Jobs
                             AddNoneMemberToFlags = true,
                             RewriteMemberValues = true,
                             SortMembers = true,
+
+                            RemoveMembers =
+                            [
+                                new() { MemberName = "MaxEnum", MemberValue = "0x7FFFFFFF" },
+                            ],
                         }
                     )
                     .AddVTables()

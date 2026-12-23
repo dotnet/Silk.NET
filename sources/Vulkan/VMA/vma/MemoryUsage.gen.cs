@@ -39,7 +39,4 @@ public enum MemoryUsage : uint
 
     [NativeName("VMA_MEMORY_USAGE_AUTO_PREFER_HOST")]
     AutoPreferHost = 9,
-
-    [NativeName("VMA_MEMORY_USAGE_MAX_ENUM")]
-    MaxEnum = 2147483647,
 }

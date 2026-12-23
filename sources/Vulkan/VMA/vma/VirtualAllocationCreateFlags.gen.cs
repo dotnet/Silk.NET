@@ -24,7 +24,4 @@ public enum VirtualAllocationCreateFlags : uint
 
     [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_STRATEGY_MASK")]
     StrategyMask = AllocationCreateFlags.StrategyMask,
-
-    [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_FLAG_BITS_MAX_ENUM")]
-    FlagBitsMaxEnum = 2147483647,
 }

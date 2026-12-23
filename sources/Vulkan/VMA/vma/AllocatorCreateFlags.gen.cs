@@ -42,7 +42,4 @@ public enum AllocatorCreateFlags : uint
 
     [NativeName("VMA_ALLOCATOR_CREATE_KHR_EXTENDED_FLAGS_BIT")]
     KhrExtendedFlagsBit = 1024,
-
-    [NativeName("VMA_ALLOCATOR_CREATE_FLAG_BITS_MAX_ENUM")]
-    FlagBitsMaxEnum = 2147483647,
 }

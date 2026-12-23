@@ -18,7 +18,4 @@ public enum PoolCreateFlags : uint
 
     [NativeName("VMA_POOL_CREATE_ALGORITHM_MASK")]
     AlgorithmMask = LinearAlgorithmBit,
-
-    [NativeName("VMA_POOL_CREATE_FLAG_BITS_MAX_ENUM")]
-    FlagBitsMaxEnum = 2147483647,
 }

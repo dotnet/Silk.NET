@@ -60,7 +60,4 @@ public enum AllocationCreateFlags : uint
 
     [NativeName("VMA_ALLOCATION_CREATE_STRATEGY_MASK")]
     StrategyMask = StrategyMinMemoryBit | StrategyMinTimeBit | StrategyMinOffsetBit,
-
-    [NativeName("VMA_ALLOCATION_CREATE_FLAG_BITS_MAX_ENUM")]
-    FlagBitsMaxEnum = 2147483647,
 }

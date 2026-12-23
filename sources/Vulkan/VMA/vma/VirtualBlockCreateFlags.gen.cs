@@ -15,7 +15,4 @@ public enum VirtualBlockCreateFlags : uint
 
     [NativeName("VMA_VIRTUAL_BLOCK_CREATE_ALGORITHM_MASK")]
     AlgorithmMask = LinearAlgorithmBit,
-
-    [NativeName("VMA_VIRTUAL_BLOCK_CREATE_FLAG_BITS_MAX_ENUM")]
-    FlagBitsMaxEnum = 2147483647,
 }

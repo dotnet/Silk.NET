@@ -25,7 +25,4 @@ public enum DefragmentationFlags : uint
     [NativeName("VMA_DEFRAGMENTATION_FLAG_ALGORITHM_MASK")]
     AlgorithmMask =
         AlgorithmFastBit | AlgorithmBalancedBit | AlgorithmFullBit | AlgorithmExtensiveBit,
-
-    [NativeName("VMA_DEFRAGMENTATION_FLAG_BITS_MAX_ENUM")]
-    BitsMaxEnum = 2147483647,
 }
