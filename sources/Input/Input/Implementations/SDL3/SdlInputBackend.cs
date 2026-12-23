@@ -220,10 +220,10 @@ internal partial class SdlInputBackend : IInputBackend
 
             var keyboards = Sdl.GetKeyboards(&count);
             var acceptAll = static (uint id) => true;
-            Populate<SdlKeyboard>(keyboards, count, acceptAll);
+            Populate<SdlKeyboard, uint>(keyboards, count, acceptAll);
 
             var mice = Sdl.GetMice(&count);
-            Populate<SdlMouse>(mice, count, static id => !IsEmulatedMouseId(id));
+            Populate<SdlMouse, uint>(mice, count, static id => !IsEmulatedMouseId(id));
 
             // SDL reports the mices' events under one global mouse id,
             // regardless of the physical mouse they came from, unless relative mode is on.
@@ -231,13 +231,13 @@ internal partial class SdlInputBackend : IInputBackend
 
             // joysticks before gamepads so gamepads can resolve their joysticks
             var joysticks = Sdl.GetJoysticks(&count);
-            Populate<SdlJoystick>(joysticks, count, acceptAll);
+            Populate<SdlJoystick, uint>(joysticks, count, acceptAll);
 
             var gamepads = Sdl.GetGamepads(&count);
-            Populate<SdlGamepad>(gamepads, count, acceptAll);
+            Populate<SdlGamepad, uint>(gamepads, count, acceptAll);
 
             var potentialTouchScreens = Sdl.GetTouchDevices(&count);
-            PopulateLong<SdlTouchSurface>(potentialTouchScreens, count, static id =>
+            Populate<SdlTouchSurface, ulong>(potentialTouchScreens, count, static id =>
                 !IsEmulatedTouchId(id)
             );
 
@@ -249,10 +249,9 @@ internal partial class SdlInputBackend : IInputBackend
 
             return;
 
-            // todo - single generic Populate method
-
-            void Populate<T>(uint* deviceIds, int deviceCount, Func<uint, bool> accept)
+            void Populate<T, TId>(TId* deviceIds, int deviceCount, Func<TId, bool> accept)
                 where T : SdlDevice, ISdlDevice<T>
+                where TId : unmanaged, System.Numerics.IBinaryInteger<TId>
             {
                 for (var index = 0; index < deviceCount; index++)
                 {
@@ -263,23 +262,11 @@ internal partial class SdlInputBackend : IInputBackend
                         continue;
                     }
 
-                    TryGetOrCreateDevice<T>(id, timestamp, out _);
-                }
-            }
+                    // cast generic id to ulong
+                    var idAsUlong = id.ConvertBitwiseUnsafe<TId, ulong>();
 
-            void PopulateLong<T>(ulong* deviceIds, int deviceCount, Func<ulong, bool> accept)
-                where T : SdlDevice, ISdlDevice<T>
-            {
-                for (var index = 0; index < deviceCount; index++)
-                {
-                    var id = deviceIds[index];
-
-                    if (!accept(id))
-                    {
-                        continue;
-                    }
-
-                    TryGetOrCreateDevice<T>(id, timestamp, out _);
+                    // initialize device
+                    TryGetOrCreateDevice<T>(idAsUlong, timestamp, out _);
                 }
             }
         }
