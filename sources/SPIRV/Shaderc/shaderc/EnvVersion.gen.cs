@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_env_version")]
-public enum EnvVersion : uint
+public enum EnvVersion
 {
     [NativeName("shaderc_env_version_opengl_4_5")]
     Opengl4x5 = 450,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_compilation_status")]
-public enum CompilationStatus : uint
+public enum CompilationStatus
 {
     [NativeName("shaderc_compilation_status_success")]
     Success = 0,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_include_type")]
-public enum IncludeType : uint
+public enum IncludeType
 {
     [NativeName("shaderc_include_type_relative")]
     Relative = 0,

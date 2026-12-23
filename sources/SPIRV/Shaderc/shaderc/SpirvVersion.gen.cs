@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_spirv_version")]
-public enum SpirvVersion : uint
+public enum SpirvVersion
 {
     [NativeName("shaderc_spirv_version_1_0")]
     X1x0 = 65536,

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_shader_kind")]
-public enum ShaderKind : uint
+public enum ShaderKind
 {
     [NativeName("shaderc_vertex_shader")]
     VertexShader = 0,

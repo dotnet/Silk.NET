@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_profile")]
-public enum Profile : uint
+public enum Profile
 {
     [NativeName("shaderc_profile_none")]
     None = 0,

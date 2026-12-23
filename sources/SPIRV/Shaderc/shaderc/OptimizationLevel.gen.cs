@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_optimization_level")]
-public enum OptimizationLevel : uint
+public enum OptimizationLevel
 {
     [NativeName("shaderc_optimization_level_zero")]
     Zero = 0,

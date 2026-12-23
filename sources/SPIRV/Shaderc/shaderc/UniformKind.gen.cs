@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_uniform_kind")]
-public enum UniformKind : uint
+public enum UniformKind
 {
     [NativeName("shaderc_uniform_kind_image")]
     Image = 0,

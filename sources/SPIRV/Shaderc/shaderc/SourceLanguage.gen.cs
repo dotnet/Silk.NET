@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_source_language")]
-public enum SourceLanguage : uint
+public enum SourceLanguage
 {
     [NativeName("shaderc_source_language_glsl")]
     Glsl = 0,

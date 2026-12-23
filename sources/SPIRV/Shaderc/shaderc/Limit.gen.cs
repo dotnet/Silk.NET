@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_limit")]
-public enum Limit : uint
+public enum Limit
 {
     [NativeName("shaderc_limit_max_lights")]
     MaxLights = 0,

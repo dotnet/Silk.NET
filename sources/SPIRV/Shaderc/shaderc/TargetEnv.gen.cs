@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Shaderc;
 
 [NativeName("shaderc_target_env")]
-public enum TargetEnv : uint
+public enum TargetEnv
 {
     [NativeName("shaderc_target_env_vulkan")]
     Vulkan = 0,
