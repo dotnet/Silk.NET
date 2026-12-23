@@ -8,13 +8,16 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaPoolCreateFlagBits")]
+[Flags]
 public enum PoolCreateFlags : uint
 {
+    None = 0x0,
+
     [NativeName("VMA_POOL_CREATE_IGNORE_BUFFER_IMAGE_GRANULARITY_BIT")]
-    IgnoreBufferImageGranularityBit = 2,
+    IgnoreBufferImageGranularityBit = 0x2,
 
     [NativeName("VMA_POOL_CREATE_LINEAR_ALGORITHM_BIT")]
-    LinearAlgorithmBit = 4,
+    LinearAlgorithmBit = 0x4,
 
     [NativeName("VMA_POOL_CREATE_ALGORITHM_MASK")]
     AlgorithmMask = LinearAlgorithmBit,

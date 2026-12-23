@@ -8,19 +8,22 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaDefragmentationFlagBits")]
+[Flags]
 public enum DefragmentationFlags : uint
 {
+    None = 0x0,
+
     [NativeName("VMA_DEFRAGMENTATION_FLAG_ALGORITHM_FAST_BIT")]
-    AlgorithmFastBit = 1,
+    AlgorithmFastBit = 0x1,
 
     [NativeName("VMA_DEFRAGMENTATION_FLAG_ALGORITHM_BALANCED_BIT")]
-    AlgorithmBalancedBit = 2,
+    AlgorithmBalancedBit = 0x2,
 
     [NativeName("VMA_DEFRAGMENTATION_FLAG_ALGORITHM_FULL_BIT")]
-    AlgorithmFullBit = 4,
+    AlgorithmFullBit = 0x4,
 
     [NativeName("VMA_DEFRAGMENTATION_FLAG_ALGORITHM_EXTENSIVE_BIT")]
-    AlgorithmExtensiveBit = 8,
+    AlgorithmExtensiveBit = 0x8,
 
     [NativeName("VMA_DEFRAGMENTATION_FLAG_ALGORITHM_MASK")]
     AlgorithmMask =

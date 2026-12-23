@@ -101,6 +101,8 @@ internal static partial class Jobs
                             RewriteMemberValues = true,
                             SortMembers = true,
 
+                            IdentifyFlags = true,
+
                             RemoveMembers =
                             [
                                 new() { MemberName = "MaxEnum", MemberValue = "0x7FFFFFFF" },

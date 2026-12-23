@@ -60,6 +60,8 @@ internal static partial class Jobs
                             AddNoneMemberToFlags = true,
                             RewriteMemberValues = true,
                             SortMembers = true,
+
+                            IdentifyFlags = true,
                         }
                     )
                     .AddVTables()

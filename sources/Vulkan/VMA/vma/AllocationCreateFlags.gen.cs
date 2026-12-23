@@ -8,55 +8,58 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaAllocationCreateFlagBits")]
+[Flags]
 public enum AllocationCreateFlags : uint
 {
+    None = 0x0,
+
     [NativeName("VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT")]
-    DedicatedMemoryBit = 1,
+    DedicatedMemoryBit = 0x1,
 
     [NativeName("VMA_ALLOCATION_CREATE_NEVER_ALLOCATE_BIT")]
-    NeverAllocateBit = 2,
+    NeverAllocateBit = 0x2,
 
     [NativeName("VMA_ALLOCATION_CREATE_MAPPED_BIT")]
-    MappedBit = 4,
+    MappedBit = 0x4,
 
     [NativeName("VMA_ALLOCATION_CREATE_USER_DATA_COPY_STRING_BIT")]
-    UserDataCopyStringBit = 32,
+    UserDataCopyStringBit = 0x20,
 
     [NativeName("VMA_ALLOCATION_CREATE_UPPER_ADDRESS_BIT")]
-    UpperAddressBit = 64,
+    UpperAddressBit = 0x40,
 
     [NativeName("VMA_ALLOCATION_CREATE_DONT_BIND_BIT")]
-    DontBindBit = 128,
+    DontBindBit = 0x80,
 
     [NativeName("VMA_ALLOCATION_CREATE_WITHIN_BUDGET_BIT")]
-    WithinBudgetBit = 256,
+    WithinBudgetBit = 0x100,
 
     [NativeName("VMA_ALLOCATION_CREATE_CAN_ALIAS_BIT")]
-    CanAliasBit = 512,
+    CanAliasBit = 0x200,
 
     [NativeName("VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT")]
-    HostAccessSequentialWriteBit = 1024,
+    HostAccessSequentialWriteBit = 0x400,
 
     [NativeName("VMA_ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT")]
-    HostAccessRandomBit = 2048,
+    HostAccessRandomBit = 0x800,
 
     [NativeName("VMA_ALLOCATION_CREATE_HOST_ACCESS_ALLOW_TRANSFER_INSTEAD_BIT")]
-    HostAccessAllowTransferInsteadBit = 4096,
+    HostAccessAllowTransferInsteadBit = 0x1000,
 
     [NativeName("VMA_ALLOCATION_CREATE_STRATEGY_MIN_MEMORY_BIT")]
-    StrategyMinMemoryBit = 65536,
+    StrategyMinMemoryBit = 0x10000,
 
     [NativeName("VMA_ALLOCATION_CREATE_STRATEGY_BEST_FIT_BIT")]
     StrategyBestFitBit = StrategyMinMemoryBit,
 
     [NativeName("VMA_ALLOCATION_CREATE_STRATEGY_MIN_TIME_BIT")]
-    StrategyMinTimeBit = 131072,
+    StrategyMinTimeBit = 0x20000,
 
     [NativeName("VMA_ALLOCATION_CREATE_STRATEGY_FIRST_FIT_BIT")]
     StrategyFirstFitBit = StrategyMinTimeBit,
 
     [NativeName("VMA_ALLOCATION_CREATE_STRATEGY_MIN_OFFSET_BIT")]
-    StrategyMinOffsetBit = 262144,
+    StrategyMinOffsetBit = 0x40000,
 
     [NativeName("VMA_ALLOCATION_CREATE_STRATEGY_MASK")]
     StrategyMask = StrategyMinMemoryBit | StrategyMinTimeBit | StrategyMinOffsetBit,

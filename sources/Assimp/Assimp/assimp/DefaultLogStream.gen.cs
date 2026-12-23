@@ -9,17 +9,20 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiDefaultLogStream")]
+[Flags]
 public enum DefaultLogStream
 {
+    None = 0x0,
+
     [NativeName("aiDefaultLogStream_FILE")]
-    File = 1,
+    File = 0x1,
 
     [NativeName("aiDefaultLogStream_STDOUT")]
-    Stdout = 2,
+    Stdout = 0x2,
 
     [NativeName("aiDefaultLogStream_STDERR")]
-    Stderr = 4,
+    Stderr = 0x4,
 
     [NativeName("aiDefaultLogStream_DEBUGGER")]
-    Debugger = 8,
+    Debugger = 0x8,
 }

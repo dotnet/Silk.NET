@@ -8,8 +8,11 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVirtualAllocationCreateFlagBits")]
+[Flags]
 public enum VirtualAllocationCreateFlags : uint
 {
+    None = 0x0,
+
     [NativeName("VMA_VIRTUAL_ALLOCATION_CREATE_UPPER_ADDRESS_BIT")]
     UpperAddressBit = AllocationCreateFlags.UpperAddressBit,
 

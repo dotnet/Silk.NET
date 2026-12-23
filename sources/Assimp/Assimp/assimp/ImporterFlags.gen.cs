@@ -9,20 +9,23 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiImporterFlags")]
+[Flags]
 public enum ImporterFlags
 {
+    None = 0x0,
+
     [NativeName("aiImporterFlags_SupportTextFlavour")]
-    SupportTextFlavour = 1,
+    SupportTextFlavour = 0x1,
 
     [NativeName("aiImporterFlags_SupportBinaryFlavour")]
-    SupportBinaryFlavour = 2,
+    SupportBinaryFlavour = 0x2,
 
     [NativeName("aiImporterFlags_SupportCompressedFlavour")]
-    SupportCompressedFlavour = 4,
+    SupportCompressedFlavour = 0x4,
 
     [NativeName("aiImporterFlags_LimitedSupport")]
-    LimitedSupport = 8,
+    LimitedSupport = 0x8,
 
     [NativeName("aiImporterFlags_Experimental")]
-    Experimental = 16,
+    Experimental = 0x10,
 }
