@@ -18,4 +18,5 @@
     <PackageReference Include="Nuke.Common" Version="10.1.0" />
     <PackageReference Include="YamlDotNet" Version="18.0.0" />
   </ItemGroup>
+
 </Project>
