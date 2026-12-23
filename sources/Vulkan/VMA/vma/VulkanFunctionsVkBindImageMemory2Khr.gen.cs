@@ -1,0 +1,44 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+// Ported from the Vulkan Memory Allocator headers and corresponding dependencies of Vulkan Memory Allocator.
+// Original source is Copyright (c) 2017-2026 Advanced Micro Devices, Inc. Licensed under the MIT license.
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+namespace Silk.NET.Vulkan.VMA;
+
+[NativeName("VmaVulkanFunctions_vkBindImageMemory2KHR")]
+public readonly unsafe struct VulkanFunctionsVkBindImageMemory2Khr : IDisposable
+{
+    private readonly void* Pointer;
+
+    [UnscopedRef]
+    public ref delegate* unmanaged<
+        VkDeviceTHandle,
+        uint,
+        VkBindImageMemoryInfo*,
+        VkResult> Handle =>
+        ref *(delegate* unmanaged<VkDeviceTHandle, uint, VkBindImageMemoryInfo*, VkResult>*)Pointer;
+
+    public VulkanFunctionsVkBindImageMemory2Khr(
+        delegate* unmanaged<VkDeviceTHandle, uint, VkBindImageMemoryInfo*, VkResult> ptr
+    ) => Pointer = ptr;
+
+    public VulkanFunctionsVkBindImageMemory2Khr(
+        VulkanFunctionsVkBindImageMemory2KhrDelegate proc
+    ) => Pointer = SilkMarshal.DelegateToPtr(proc);
+
+    public void Dispose() => SilkMarshal.Free(Pointer);
+
+    public static implicit operator VulkanFunctionsVkBindImageMemory2Khr(
+        delegate* unmanaged<VkDeviceTHandle, uint, VkBindImageMemoryInfo*, VkResult> pfn
+    ) => new(pfn);
+
+    public static implicit operator delegate* unmanaged<
+        VkDeviceTHandle,
+        uint,
+        VkBindImageMemoryInfo*,
+        VkResult>(VulkanFunctionsVkBindImageMemory2Khr pfn) =>
+        (delegate* unmanaged<VkDeviceTHandle, uint, VkBindImageMemoryInfo*, VkResult>)pfn.Pointer;
+}

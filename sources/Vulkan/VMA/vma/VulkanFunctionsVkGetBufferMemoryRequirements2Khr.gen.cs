@@ -1,0 +1,61 @@
+// Licensed to the .NET Foundation under one or more agreements.
+// The .NET Foundation licenses this file to you under the MIT license.
+// Ported from the Vulkan Memory Allocator headers and corresponding dependencies of Vulkan Memory Allocator.
+// Original source is Copyright (c) 2017-2026 Advanced Micro Devices, Inc. Licensed under the MIT license.
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+namespace Silk.NET.Vulkan.VMA;
+
+[NativeName("VmaVulkanFunctions_vkGetBufferMemoryRequirements2KHR")]
+public readonly unsafe struct VulkanFunctionsVkGetBufferMemoryRequirements2Khr : IDisposable
+{
+    private readonly void* Pointer;
+
+    [UnscopedRef]
+    public ref delegate* unmanaged<
+        VkDeviceTHandle,
+        VkBufferMemoryRequirementsInfo2*,
+        VkMemoryRequirements2*,
+        void> Handle =>
+        ref *(delegate* unmanaged<
+            VkDeviceTHandle,
+            VkBufferMemoryRequirementsInfo2*,
+            VkMemoryRequirements2*,
+            void>*)Pointer;
+
+    public VulkanFunctionsVkGetBufferMemoryRequirements2Khr(
+        delegate* unmanaged<
+            VkDeviceTHandle,
+            VkBufferMemoryRequirementsInfo2*,
+            VkMemoryRequirements2*,
+            void> ptr
+    ) => Pointer = ptr;
+
+    public VulkanFunctionsVkGetBufferMemoryRequirements2Khr(
+        VulkanFunctionsVkGetBufferMemoryRequirements2KhrDelegate proc
+    ) => Pointer = SilkMarshal.DelegateToPtr(proc);
+
+    public void Dispose() => SilkMarshal.Free(Pointer);
+
+    public static implicit operator VulkanFunctionsVkGetBufferMemoryRequirements2Khr(
+        delegate* unmanaged<
+            VkDeviceTHandle,
+            VkBufferMemoryRequirementsInfo2*,
+            VkMemoryRequirements2*,
+            void> pfn
+    ) => new(pfn);
+
+    public static implicit operator delegate* unmanaged<
+        VkDeviceTHandle,
+        VkBufferMemoryRequirementsInfo2*,
+        VkMemoryRequirements2*,
+        void>(VulkanFunctionsVkGetBufferMemoryRequirements2Khr pfn) =>
+        (delegate* unmanaged<
+            VkDeviceTHandle,
+            VkBufferMemoryRequirementsInfo2*,
+            VkMemoryRequirements2*,
+            void>)
+            pfn.Pointer;
+}
