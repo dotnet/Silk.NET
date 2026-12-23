@@ -41,7 +41,7 @@ public static unsafe partial class VmaVirtualAllocationCreateInfoTests
         }
         else
         {
-            Assert.That(sizeof(VirtualAllocationCreateInfo), Is.EqualTo(16));
+            Assert.That(sizeof(VirtualAllocationCreateInfo), Is.EqualTo(24));
         }
     }
 }

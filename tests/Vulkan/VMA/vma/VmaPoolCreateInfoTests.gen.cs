@@ -38,7 +38,7 @@ public static unsafe partial class VmaPoolCreateInfoTests
         }
         else
         {
-            Assert.That(sizeof(PoolCreateInfo), Is.EqualTo(32));
+            Assert.That(sizeof(PoolCreateInfo), Is.EqualTo(48));
         }
     }
 }

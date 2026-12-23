@@ -2,7 +2,6 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 // Ported from the Vulkan Memory Allocator headers and corresponding dependencies of Vulkan Memory Allocator.
 // Original source is Copyright (c) 2017-2026 Advanced Micro Devices, Inc. Licensed under the MIT license.
-using System;
 using System.Runtime.InteropServices;
 using NUnit.Framework;
 
@@ -35,13 +34,6 @@ public static unsafe partial class VmaVirtualAllocationInfoTests
     [Test]
     public static void SizeOfTest()
     {
-        if (Environment.Is64BitProcess)
-        {
-            Assert.That(sizeof(VirtualAllocationInfo), Is.EqualTo(24));
-        }
-        else
-        {
-            Assert.That(sizeof(VirtualAllocationInfo), Is.EqualTo(12));
-        }
+        Assert.That(sizeof(VirtualAllocationInfo), Is.EqualTo(24));
     }
 }

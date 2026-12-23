@@ -9,7 +9,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVirtualAllocationCreateFlagBits")]
 [Flags]
-public enum VirtualAllocationCreateFlags : uint
+public enum VirtualAllocationCreateFlags
 {
     None = 0x0,
 

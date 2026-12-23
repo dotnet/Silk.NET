@@ -9,7 +9,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaPoolCreateFlagBits")]
 [Flags]
-public enum PoolCreateFlags : uint
+public enum PoolCreateFlags
 {
     None = 0x0,
 

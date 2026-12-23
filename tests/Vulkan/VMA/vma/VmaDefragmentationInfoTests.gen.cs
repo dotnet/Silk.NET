@@ -38,7 +38,7 @@ public static unsafe partial class VmaDefragmentationInfoTests
         }
         else
         {
-            Assert.That(sizeof(DefragmentationInfo), Is.EqualTo(24));
+            Assert.That(sizeof(DefragmentationInfo), Is.EqualTo(32));
         }
     }
 }
