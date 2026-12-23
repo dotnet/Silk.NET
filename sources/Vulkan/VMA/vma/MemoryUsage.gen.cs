@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaMemoryUsage")]
-public enum MemoryUsage : uint
+public enum MemoryUsage
 {
     [NativeName("VMA_MEMORY_USAGE_UNKNOWN")]
     Unknown = 0,

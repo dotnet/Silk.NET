@@ -9,7 +9,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaDefragmentationFlagBits")]
 [Flags]
-public enum DefragmentationFlags : uint
+public enum DefragmentationFlags
 {
     None = 0x0,
 

@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaDefragmentationMoveOperation")]
-public enum DefragmentationMoveOperation : uint
+public enum DefragmentationMoveOperation
 {
     [NativeName("VMA_DEFRAGMENTATION_MOVE_OPERATION_COPY")]
     Copy = 0,
