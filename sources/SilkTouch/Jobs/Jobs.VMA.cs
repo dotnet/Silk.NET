@@ -28,8 +28,8 @@ internal static partial class Jobs
                             // ScrapeIf = static () => OperatingSystem.IsWindows(),
 
                             ClangSharpResponseFiles = ["eng/silktouch/vma/**/generate.rsp"],
-                            InputSourceRoot = "sources/VMA",
-                            InputTestRoot = "tests/VMA",
+                            InputSourceRoot = "sources/Vulkan/VMA",
+                            InputTestRoot = "tests/Vulkan/VMA",
                         }
                     )
                     .MarkNativeNames()

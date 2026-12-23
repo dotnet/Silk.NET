@@ -7,10 +7,10 @@ TODO_DEFINE_MACROS=HERE
 ../header.txt
 
 --include-directory
-../../../submodules/spirv-cross
+../../../submodules/shaderc/libshaderc/include
 
 --with-callconv
 *=Winapi
 
 --with-librarypath
-*=spirv-cross
+*=shaderc_shared

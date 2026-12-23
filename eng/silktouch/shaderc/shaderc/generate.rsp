@@ -17,4 +17,6 @@ Silk.NET.Shaderc
 ../../../../tests/SPIRV/Shaderc/shaderc
 
 --traverse
-../../../submodules/spirv-cross/spirv_cross_c.h
+../../../submodules/shaderc/libshaderc/include/shaderc/env.h
+../../../submodules/shaderc/libshaderc/include/shaderc/shaderc.h
+../../../submodules/shaderc/libshaderc/include/shaderc/status.h

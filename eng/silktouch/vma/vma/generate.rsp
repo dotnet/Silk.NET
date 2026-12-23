@@ -17,4 +17,4 @@ Silk.NET.Vulkan.VMA
 ../../../../tests/Vulkan/VMA/vma
 
 --traverse
-../../../submodules/spirv-cross/spirv_cross_c.h
+../../../submodules/vulkan-memory-allocator/include/vk_mem_alloc.h

@@ -28,8 +28,8 @@ internal static partial class Jobs
                             // ScrapeIf = static () => OperatingSystem.IsWindows(),
 
                             ClangSharpResponseFiles = ["eng/silktouch/shaderc/**/generate.rsp"],
-                            InputSourceRoot = "sources/Shaderc",
-                            InputTestRoot = "tests/Shaderc",
+                            InputSourceRoot = "sources/SPIRV/Shaderc",
+                            InputTestRoot = "tests/SPIRV/Shaderc",
                         }
                     )
                     .MarkNativeNames()
