@@ -357,6 +357,7 @@
       },
       "VMA": {
         "submodules": [
+          "eng/submodules/vulkan-headers",
           "eng/submodules/vulkan-memory-allocator"
         ],
         "caches": {
