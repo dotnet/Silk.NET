@@ -11,86 +11,86 @@ namespace Silk.NET.Vulkan.VMA;
 public unsafe partial struct VulkanFunctions
 {
     [NativeName("vkGetInstanceProcAddr")]
-    public VulkanFunctionsVkGetInstanceProcAddr VkGetInstanceProcAddr;
+    public VulkanFunctionsGetInstanceProcAddr VkGetInstanceProcAddr;
 
     [NativeName("vkGetDeviceProcAddr")]
-    public VulkanFunctionsVkGetDeviceProcAddr VkGetDeviceProcAddr;
+    public VulkanFunctionsGetDeviceProcAddr VkGetDeviceProcAddr;
 
     [NativeName("vkGetPhysicalDeviceProperties")]
-    public VulkanFunctionsVkGetPhysicalDeviceProperties VkGetPhysicalDeviceProperties;
+    public VulkanFunctionsGetPhysicalDeviceProperties VkGetPhysicalDeviceProperties;
 
     [NativeName("vkGetPhysicalDeviceMemoryProperties")]
-    public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties VkGetPhysicalDeviceMemoryProperties;
+    public VulkanFunctionsGetPhysicalDeviceMemoryProperties VkGetPhysicalDeviceMemoryProperties;
 
     [NativeName("vkAllocateMemory")]
-    public VulkanFunctionsVkAllocateMemory VkAllocateMemory;
+    public VulkanFunctionsAllocateMemory VkAllocateMemory;
 
     [NativeName("vkFreeMemory")]
-    public VulkanFunctionsVkFreeMemory VkFreeMemory;
+    public VulkanFunctionsFreeMemory VkFreeMemory;
 
     [NativeName("vkMapMemory")]
-    public VulkanFunctionsVkMapMemory VkMapMemory;
+    public VulkanFunctionsMapMemory VkMapMemory;
 
     [NativeName("vkUnmapMemory")]
-    public VulkanFunctionsVkUnmapMemory VkUnmapMemory;
+    public VulkanFunctionsUnmapMemory VkUnmapMemory;
 
     [NativeName("vkFlushMappedMemoryRanges")]
-    public VulkanFunctionsVkFlushMappedMemoryRanges VkFlushMappedMemoryRanges;
+    public VulkanFunctionsFlushMappedMemoryRanges VkFlushMappedMemoryRanges;
 
     [NativeName("vkInvalidateMappedMemoryRanges")]
-    public VulkanFunctionsVkInvalidateMappedMemoryRanges VkInvalidateMappedMemoryRanges;
+    public VulkanFunctionsInvalidateMappedMemoryRanges VkInvalidateMappedMemoryRanges;
 
     [NativeName("vkBindBufferMemory")]
-    public VulkanFunctionsVkBindBufferMemory VkBindBufferMemory;
+    public VulkanFunctionsBindBufferMemory VkBindBufferMemory;
 
     [NativeName("vkBindImageMemory")]
-    public VulkanFunctionsVkBindImageMemory VkBindImageMemory;
+    public VulkanFunctionsBindImageMemory VkBindImageMemory;
 
     [NativeName("vkGetBufferMemoryRequirements")]
-    public VulkanFunctionsVkGetBufferMemoryRequirements VkGetBufferMemoryRequirements;
+    public VulkanFunctionsGetBufferMemoryRequirements VkGetBufferMemoryRequirements;
 
     [NativeName("vkGetImageMemoryRequirements")]
-    public VulkanFunctionsVkGetImageMemoryRequirements VkGetImageMemoryRequirements;
+    public VulkanFunctionsGetImageMemoryRequirements VkGetImageMemoryRequirements;
 
     [NativeName("vkCreateBuffer")]
-    public VulkanFunctionsVkCreateBuffer VkCreateBuffer;
+    public VulkanFunctionsCreateBuffer VkCreateBuffer;
 
     [NativeName("vkDestroyBuffer")]
-    public VulkanFunctionsVkDestroyBuffer VkDestroyBuffer;
+    public VulkanFunctionsDestroyBuffer VkDestroyBuffer;
 
     [NativeName("vkCreateImage")]
-    public VulkanFunctionsVkCreateImage VkCreateImage;
+    public VulkanFunctionsCreateImage VkCreateImage;
 
     [NativeName("vkDestroyImage")]
-    public VulkanFunctionsVkDestroyImage VkDestroyImage;
+    public VulkanFunctionsDestroyImage VkDestroyImage;
 
     [NativeName("vkCmdCopyBuffer")]
-    public VulkanFunctionsVkCmdCopyBuffer VkCmdCopyBuffer;
+    public VulkanFunctionsCmdCopyBuffer VkCmdCopyBuffer;
 
     [NativeName("vkGetBufferMemoryRequirements2KHR")]
-    public VulkanFunctionsVkGetBufferMemoryRequirements2KHR VkGetBufferMemoryRequirements2KHR;
+    public VulkanFunctionsGetBufferMemoryRequirements2KHR VkGetBufferMemoryRequirements2KHR;
 
     [NativeName("vkGetImageMemoryRequirements2KHR")]
-    public VulkanFunctionsVkGetImageMemoryRequirements2KHR VkGetImageMemoryRequirements2KHR;
+    public VulkanFunctionsGetImageMemoryRequirements2KHR VkGetImageMemoryRequirements2KHR;
 
     [NativeName("vkBindBufferMemory2KHR")]
-    public VulkanFunctionsVkBindBufferMemory2KHR VkBindBufferMemory2KHR;
+    public VulkanFunctionsBindBufferMemory2KHR VkBindBufferMemory2KHR;
 
     [NativeName("vkBindImageMemory2KHR")]
-    public VulkanFunctionsVkBindImageMemory2KHR VkBindImageMemory2KHR;
+    public VulkanFunctionsBindImageMemory2KHR VkBindImageMemory2KHR;
 
     [NativeName("vkGetPhysicalDeviceMemoryProperties2KHR")]
-    public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KHR VkGetPhysicalDeviceMemoryProperties2KHR;
+    public VulkanFunctionsGetPhysicalDeviceMemoryProperties2KHR VkGetPhysicalDeviceMemoryProperties2KHR;
 
     [NativeName("vkGetDeviceBufferMemoryRequirements")]
-    public VulkanFunctionsVkGetDeviceBufferMemoryRequirements VkGetDeviceBufferMemoryRequirements;
+    public VulkanFunctionsGetDeviceBufferMemoryRequirements VkGetDeviceBufferMemoryRequirements;
 
     [NativeName("vkGetDeviceImageMemoryRequirements")]
-    public VulkanFunctionsVkGetDeviceImageMemoryRequirements VkGetDeviceImageMemoryRequirements;
+    public VulkanFunctionsGetDeviceImageMemoryRequirements VkGetDeviceImageMemoryRequirements;
 
     [NativeName("vkGetMemoryWin32HandleKHR")]
     public void* VkGetMemoryWin32HandleKHR;
 
     [NativeName("vkGetPhysicalDeviceProperties2KHR")]
-    public VulkanFunctionsVkGetPhysicalDeviceProperties2KHR VkGetPhysicalDeviceProperties2KHR;
+    public VulkanFunctionsGetPhysicalDeviceProperties2KHR VkGetPhysicalDeviceProperties2KHR;
 }

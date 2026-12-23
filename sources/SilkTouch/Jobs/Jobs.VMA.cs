@@ -48,6 +48,20 @@ internal static partial class Jobs
                             IdentifyAffixes = context =>
                             {
                                 var name = context.UnaffixedName;
+                                if (
+                                    context.AffixedName.Contains("VmaVulkanFunctions")
+                                    && name.StartsWith("_vk")
+                                )
+                                {
+                                    name = name["_vk".Length..];
+                                    context.AddNameAffix(
+                                        NameAffixPosition.Inner,
+                                        NameAffixType.Prefix,
+                                        "VmaVulkanFunctionsExtraPrefix",
+                                        "_vk"
+                                    );
+                                }
+
                                 if (name.EndsWith("_T"))
                                 {
                                     name = name[.."_T".Length];
@@ -90,6 +104,7 @@ internal static partial class Jobs
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
                                 [KhronosBindings.KhronosTypeSuffix] = new() { Remove = true },
                                 [KhronosBindings.KhronosFlagBits] = new() { Remove = true },
+                                ["VmaVulkanFunctionsExtraPrefix"] = new() { Remove = true },
                             },
                         }
                     )
