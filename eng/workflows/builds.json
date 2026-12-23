@@ -79,6 +79,22 @@
           "tvossimulator": { "runner": "macos-latest" }
         }
       },
+      "Shaderc": {
+        "path": "sources/SPIRV/Shaderc.Native",
+        "submodules": [
+          "eng/submodules/shaderc",
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "osx": { "runner": "macos-latest" }
+        }
+      },
       "SPIRV-Cross": {
         "path": "sources/SPIRV/Cross.Native",
         "submodules": [
@@ -116,6 +132,22 @@
         "submodules": [
           "eng/submodules/spirv-tools",
           "eng/submodules/spirv-headers"
+        ],
+        "builds": {
+          "win-arm64": { "runner": "windows-latest" },
+          "win-x64": { "runner": "windows-latest" },
+
+          "linux-arm64": { "runner": "ubuntu-latest" },
+          "linux-arm": { "runner": "ubuntu-latest" },
+          "linux-x64": { "runner": "ubuntu-latest" },
+
+          "osx": { "runner": "macos-latest" }
+        }
+      },
+      "VMA": {
+        "path": "sources/SPIRV/VMA.Native",
+        "submodules": [
+          "eng/submodules/vulkan-memory-allocator",
         ],
         "builds": {
           "win-arm64": { "runner": "windows-latest" },
@@ -232,6 +264,20 @@
           "eng/silktouch/sdl/**"
         ]
       },
+      "Shaderc": {
+        "submodules": [
+          "eng/submodules/shaderc"
+        ],
+        "caches": {
+          "windows-latest": [
+            "shaderc-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.Shaderc.cs",
+          "eng/silktouch/shaderc/**"
+        ]
+      },
       "SPIRV-Cross": {
         "submodules": [
           "eng/submodules/spirv-cross"
@@ -307,6 +353,20 @@
         "dependencies": [
           "sources/SilkTouch/Jobs/Jobs.Vulkan.cs",
           "eng/silktouch/vulkan/**"
+        ]
+      },
+      "VMA": {
+        "submodules": [
+          "eng/submodules/vulkan-memory-allocator"
+        ],
+        "caches": {
+          "windows-latest": [
+            "vma-clangsharp.stout"
+          ]
+        },
+        "dependencies": [
+          "sources/SilkTouch/Jobs/Jobs.VMA.cs",
+          "eng/silktouch/vma/**"
         ]
       }
     }
