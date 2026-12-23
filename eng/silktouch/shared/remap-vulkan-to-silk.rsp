@@ -1,6 +1,10 @@
 --remap
 VkResult=Silk.NET.Vulkan.Result
 
+VkMemoryPropertyFlags=Silk.NET.Vulkan.MemoryPropertyFlags
+VkExternalMemoryHandleTypeFlagsKHR=Silk.NET.Vulkan.ExternalMemoryHandleTypeFlags
+VkMemoryMapFlags=Silk.NET.Vulkan.MemoryMapFlags
+
 VkAllocationCallbacks=Silk.NET.Vulkan.AllocationCallbacks
 VkBindBufferMemoryInfo=Silk.NET.Vulkan.BindBufferMemoryInfo
 VkBindImageMemoryInfo=Silk.NET.Vulkan.BindImageMemoryInfo
