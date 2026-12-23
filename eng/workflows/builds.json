@@ -165,7 +165,7 @@
   "bindings": {
     "sharedDependencies": [
       "eng/silktouch/shared/**",
-      "sources/SilkTouch/**"
+      "sources/SilkTouch/SilkTouch/**"
     ],
     "jobs": {
       "Assimp": {
