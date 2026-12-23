@@ -17,5 +17,5 @@ public partial struct Budget
     public ulong Usage;
 
     [NativeName("budget")]
-    public ulong Budget;
+    public ulong Value;
 }

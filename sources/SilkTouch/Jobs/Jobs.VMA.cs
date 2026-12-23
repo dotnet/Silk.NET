@@ -44,6 +44,7 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
+                            NameOverrides = new() { ["VmaBudget.budget"] = "Value" },
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
