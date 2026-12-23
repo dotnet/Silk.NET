@@ -83,6 +83,8 @@
         <Project Path="sources/SPIRV/Reflect.Native/Silk.NET.SPIRV.Reflect.Native.csproj" />
         <Project Path="sources/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.csproj" />
         <Project Path="sources/SPIRV/SPIRV/Silk.NET.SPIRV.csproj" />
+        <Project Path="sources/SPIRV/Shaderc.Native/Silk.NET.Shaderc.Native.csproj" />
+        <Project Path="sources/SPIRV/Shaderc/Silk.NET.Shaderc.csproj" />
         <Project Path="sources/SPIRV/Tools.Native/Silk.NET.SPIRV.Tools.Native.csproj" />
         <Project Path="sources/SPIRV/Tools/Silk.NET.SPIRV.Tools.csproj" />
     </Folder>
@@ -91,6 +93,8 @@
         <Project Path="sources/SilkTouch/SilkTouch/Silk.NET.SilkTouch.csproj" />
     </Folder>
     <Folder Name="/sources/Vulkan/">
+        <Project Path="sources/Vulkan/VMA.Native/Silk.NET.Vulkan.VMA.Native.csproj" />
+        <Project Path="sources/Vulkan/VMA/Silk.NET.Vulkan.VMA.csproj" />
         <Project Path="sources/Vulkan/Vulkan/Silk.NET.Vulkan.csproj" />
     </Folder>
     <Folder Name="/sources/Win32/" />
@@ -129,12 +133,14 @@
         <Project Path="tests/SPIRV/Cross/Silk.NET.SPIRV.Cross.UnitTests.csproj" />
         <Project Path="tests/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.UnitTests.csproj" />
         <Project Path="tests/SPIRV/SPIRV/Silk.NET.SPIRV.UnitTests.csproj" />
+        <Project Path="tests/SPIRV/Shaderc/Silk.NET.Shaderc.UnitTests.csproj" />
         <Project Path="tests/SPIRV/Tools/Silk.NET.SPIRV.Tools.UnitTests.csproj" />
     </Folder>
     <Folder Name="/tests/SilkTouch/">
         <Project Path="tests/SilkTouch/SilkTouch/Silk.NET.SilkTouch.UnitTests.csproj" />
     </Folder>
     <Folder Name="/tests/Vulkan/">
+        <Project Path="tests/Vulkan/VMA/Silk.NET.Vulkan.VMA.UnitTests.csproj" />
         <Project Path="tests/Vulkan/Vulkan/Silk.NET.Vulkan.UnitTests.csproj" />
     </Folder>
 </Solution>
