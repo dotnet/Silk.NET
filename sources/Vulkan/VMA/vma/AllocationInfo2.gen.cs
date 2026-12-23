@@ -17,5 +17,5 @@ public partial struct AllocationInfo2
     public ulong BlockSize;
 
     [NativeName("dedicatedMemory")]
-    public uint DedicatedMemory;
+    public MaybeBool<uint> DedicatedMemory;
 }

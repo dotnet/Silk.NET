@@ -219,7 +219,7 @@ public unsafe partial interface IVma
         static abstract void BuildStatsString(
             AllocatorHandle allocator,
             Ref2D<sbyte> ppStatsString,
-            uint detailedMap
+            MaybeBool<uint> detailedMap
         );
 
         [NativeName("vmaBuildVirtualBlockStatsString")]
@@ -235,7 +235,7 @@ public unsafe partial interface IVma
         static abstract void BuildVirtualBlockStatsString(
             VirtualBlockHandle virtualBlock,
             Ref2D<sbyte> ppStatsString,
-            uint detailedMap
+            MaybeBool<uint> detailedMap
         );
 
         [NativeName("vmaCalculatePoolStatistics")]
@@ -968,7 +968,11 @@ public unsafe partial interface IVma
 
         [NativeName("vmaIsVirtualBlockEmpty")]
         [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
-        static abstract uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock);
+        static abstract MaybeBool<uint> IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock);
+
+        [NativeName("vmaIsVirtualBlockEmpty")]
+        [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
+        static abstract uint IsVirtualBlockEmptyRaw(VirtualBlockHandle virtualBlock);
 
         [NativeName("vmaMapMemory")]
         [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
@@ -1278,7 +1282,11 @@ public unsafe partial interface IVma
 
     [NativeName("vmaBuildStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaBuildStatsString")]
-    void BuildStatsString(AllocatorHandle allocator, Ref2D<sbyte> ppStatsString, uint detailedMap);
+    void BuildStatsString(
+        AllocatorHandle allocator,
+        Ref2D<sbyte> ppStatsString,
+        MaybeBool<uint> detailedMap
+    );
 
     [NativeName("vmaBuildVirtualBlockStatsString")]
     [NativeFunction("vma", EntryPoint = "vmaBuildVirtualBlockStatsString")]
@@ -1293,7 +1301,7 @@ public unsafe partial interface IVma
     void BuildVirtualBlockStatsString(
         VirtualBlockHandle virtualBlock,
         Ref2D<sbyte> ppStatsString,
-        uint detailedMap
+        MaybeBool<uint> detailedMap
     );
 
     [NativeName("vmaCalculatePoolStatistics")]
@@ -1980,7 +1988,11 @@ public unsafe partial interface IVma
 
     [NativeName("vmaIsVirtualBlockEmpty")]
     [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
-    uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock);
+    MaybeBool<uint> IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock);
+
+    [NativeName("vmaIsVirtualBlockEmpty")]
+    [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
+    uint IsVirtualBlockEmptyRaw(VirtualBlockHandle virtualBlock);
 
     [NativeName("vmaMapMemory")]
     [NativeFunction("vma", EntryPoint = "vmaMapMemory")]

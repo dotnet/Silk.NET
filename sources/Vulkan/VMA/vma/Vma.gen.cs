@@ -379,12 +379,12 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void BuildStatsString(
             AllocatorHandle allocator,
             Ref2D<sbyte> ppStatsString,
-            uint detailedMap
+            MaybeBool<uint> detailedMap
         )
         {
             fixed (sbyte** __dsl_ppStatsString = ppStatsString)
             {
-                BuildStatsString(allocator, __dsl_ppStatsString, detailedMap);
+                BuildStatsString(allocator, __dsl_ppStatsString, (uint)detailedMap);
             }
         }
 
@@ -404,12 +404,12 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void BuildVirtualBlockStatsString(
             VirtualBlockHandle virtualBlock,
             Ref2D<sbyte> ppStatsString,
-            uint detailedMap
+            MaybeBool<uint> detailedMap
         )
         {
             fixed (sbyte** __dsl_ppStatsString = ppStatsString)
             {
-                BuildVirtualBlockStatsString(virtualBlock, __dsl_ppStatsString, detailedMap);
+                BuildVirtualBlockStatsString(virtualBlock, __dsl_ppStatsString, (uint)detailedMap);
             }
         }
 
@@ -1650,8 +1650,13 @@ public unsafe partial class Vma : IVma, IVma.Static
         }
 
         [NativeName("vmaIsVirtualBlockEmpty")]
+        [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
+        public static MaybeBool<uint> IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
+            (MaybeBool<uint>)(uint)IsVirtualBlockEmptyRaw(virtualBlock);
+
+        [NativeName("vmaIsVirtualBlockEmpty")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaIsVirtualBlockEmpty")]
-        public static extern uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock);
+        public static extern uint IsVirtualBlockEmptyRaw(VirtualBlockHandle virtualBlock);
 
         [NativeName("vmaMapMemory")]
         [DllImport("vma", ExactSpelling = true, EntryPoint = "vmaMapMemory")]
@@ -2149,7 +2154,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public void BuildStatsString(
             AllocatorHandle allocator,
             Ref2D<sbyte> ppStatsString,
-            uint detailedMap
+            MaybeBool<uint> detailedMap
         ) => T.BuildStatsString(allocator, ppStatsString, detailedMap);
 
         [NativeName("vmaBuildVirtualBlockStatsString")]
@@ -2171,7 +2176,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public void BuildVirtualBlockStatsString(
             VirtualBlockHandle virtualBlock,
             Ref2D<sbyte> ppStatsString,
-            uint detailedMap
+            MaybeBool<uint> detailedMap
         ) => T.BuildVirtualBlockStatsString(virtualBlock, ppStatsString, detailedMap);
 
         [NativeName("vmaCalculatePoolStatistics")]
@@ -3348,8 +3353,16 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
+        public MaybeBool<uint> IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
             T.IsVirtualBlockEmpty(virtualBlock);
+
+        [NativeName("vmaIsVirtualBlockEmpty")]
+        [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public uint IsVirtualBlockEmptyRaw(VirtualBlockHandle virtualBlock) =>
+            T.IsVirtualBlockEmptyRaw(virtualBlock);
 
         [NativeName("vmaMapMemory")]
         [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
@@ -3960,12 +3973,12 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void BuildStatsString(
             AllocatorHandle allocator,
             Ref2D<sbyte> ppStatsString,
-            uint detailedMap
+            MaybeBool<uint> detailedMap
         )
         {
             fixed (sbyte** __dsl_ppStatsString = ppStatsString)
             {
-                BuildStatsString(allocator, __dsl_ppStatsString, detailedMap);
+                BuildStatsString(allocator, __dsl_ppStatsString, (uint)detailedMap);
             }
         }
 
@@ -3993,12 +4006,12 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void BuildVirtualBlockStatsString(
             VirtualBlockHandle virtualBlock,
             Ref2D<sbyte> ppStatsString,
-            uint detailedMap
+            MaybeBool<uint> detailedMap
         )
         {
             fixed (sbyte** __dsl_ppStatsString = ppStatsString)
             {
-                BuildVirtualBlockStatsString(virtualBlock, __dsl_ppStatsString, detailedMap);
+                BuildVirtualBlockStatsString(virtualBlock, __dsl_ppStatsString, (uint)detailedMap);
             }
         }
 
@@ -5507,8 +5520,16 @@ public unsafe partial class Vma : IVma, IVma.Static
         [MethodImpl(
             MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
         )]
-        public static uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
+        public static MaybeBool<uint> IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
             Underlying.Value!.IsVirtualBlockEmpty(virtualBlock);
+
+        [NativeName("vmaIsVirtualBlockEmpty")]
+        [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
+        [MethodImpl(
+            MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization
+        )]
+        public static uint IsVirtualBlockEmptyRaw(VirtualBlockHandle virtualBlock) =>
+            Underlying.Value!.IsVirtualBlockEmptyRaw(virtualBlock);
 
         [NativeName("vmaMapMemory")]
         [NativeFunction("vma", EntryPoint = "vmaMapMemory")]
@@ -6557,12 +6578,12 @@ public unsafe partial class Vma : IVma, IVma.Static
     void IVma.BuildStatsString(
         AllocatorHandle allocator,
         Ref2D<sbyte> ppStatsString,
-        uint detailedMap
+        MaybeBool<uint> detailedMap
     )
     {
         fixed (sbyte** __dsl_ppStatsString = ppStatsString)
         {
-            ((IVma)this).BuildStatsString(allocator, __dsl_ppStatsString, detailedMap);
+            ((IVma)this).BuildStatsString(allocator, __dsl_ppStatsString, (uint)detailedMap);
         }
     }
 
@@ -6572,7 +6593,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     public static void BuildStatsString(
         AllocatorHandle allocator,
         Ref2D<sbyte> ppStatsString,
-        uint detailedMap
+        MaybeBool<uint> detailedMap
     ) => DllImport.BuildStatsString(allocator, ppStatsString, detailedMap);
 
     [NativeName("vmaBuildVirtualBlockStatsString")]
@@ -6609,7 +6630,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     void IVma.BuildVirtualBlockStatsString(
         VirtualBlockHandle virtualBlock,
         Ref2D<sbyte> ppStatsString,
-        uint detailedMap
+        MaybeBool<uint> detailedMap
     )
     {
         fixed (sbyte** __dsl_ppStatsString = ppStatsString)
@@ -6617,7 +6638,7 @@ public unsafe partial class Vma : IVma, IVma.Static
             ((IVma)this).BuildVirtualBlockStatsString(
                 virtualBlock,
                 __dsl_ppStatsString,
-                detailedMap
+                (uint)detailedMap
             );
         }
     }
@@ -6628,7 +6649,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     public static void BuildVirtualBlockStatsString(
         VirtualBlockHandle virtualBlock,
         Ref2D<sbyte> ppStatsString,
-        uint detailedMap
+        MaybeBool<uint> detailedMap
     ) => DllImport.BuildVirtualBlockStatsString(virtualBlock, ppStatsString, detailedMap);
 
     [NativeName("vmaCalculatePoolStatistics")]
@@ -9360,7 +9381,19 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaIsVirtualBlockEmpty")]
     [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    uint IVma.IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
+    MaybeBool<uint> IVma.IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
+        (MaybeBool<uint>)(uint)((IVma)this).IsVirtualBlockEmptyRaw(virtualBlock);
+
+    [NativeName("vmaIsVirtualBlockEmpty")]
+    [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    public static MaybeBool<uint> IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
+        DllImport.IsVirtualBlockEmpty(virtualBlock);
+
+    [NativeName("vmaIsVirtualBlockEmpty")]
+    [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
+    [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
+    uint IVma.IsVirtualBlockEmptyRaw(VirtualBlockHandle virtualBlock) =>
         (
             (delegate* unmanaged<VirtualBlockHandle, uint>)(
                 _slots[63] is not null and var loadedFnPtr
@@ -9372,8 +9405,8 @@ public unsafe partial class Vma : IVma, IVma.Static
     [NativeName("vmaIsVirtualBlockEmpty")]
     [NativeFunction("vma", EntryPoint = "vmaIsVirtualBlockEmpty")]
     [MethodImpl(MethodImplOptions.AggressiveInlining | MethodImplOptions.AggressiveOptimization)]
-    public static uint IsVirtualBlockEmpty(VirtualBlockHandle virtualBlock) =>
-        DllImport.IsVirtualBlockEmpty(virtualBlock);
+    public static uint IsVirtualBlockEmptyRaw(VirtualBlockHandle virtualBlock) =>
+        DllImport.IsVirtualBlockEmptyRaw(virtualBlock);
 
     [NativeName("vmaMapMemory")]
     [NativeFunction("vma", EntryPoint = "vmaMapMemory")]

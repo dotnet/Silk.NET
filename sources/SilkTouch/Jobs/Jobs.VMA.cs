@@ -21,7 +21,9 @@ internal static partial class Jobs
             },
             context =>
                 context
-                    .WithDefaultFunctionTransformers()
+                    .WithDefaultFunctionTransformers(
+                        new() { BoolTypes = new() { ["VkBool32"] = null } }
+                    )
                     .AddIncludes()
                     .ClangScraper(
                         new()
@@ -40,7 +42,7 @@ internal static partial class Jobs
                     .ExtractFunctionPointers()
                     .TransformHandles(new() { UseDsl = true })
                     .TransformFunctions()
-                    .TransformProperties()
+                    .TransformProperties(new() { BoolTypes = new() { ["VkBool32"] = null } })
                     .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["vma"] })
                     .IdentifyAffixes(
                         new()
