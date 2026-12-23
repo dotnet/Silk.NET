@@ -8,5 +8,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\Core\Silk.NET.Core.csproj" />
     <ProjectReference Include="..\VMA.Native\Silk.NET.Vulkan.VMA.Native.csproj" />
+    <ProjectReference Include="..\Vulkan\Silk.NET.Vulkan.csproj" />
   </ItemGroup>
 </Project>
