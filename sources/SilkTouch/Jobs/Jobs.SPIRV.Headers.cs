@@ -55,7 +55,7 @@ internal static partial class Jobs
                         new()
                         {
                             GlobalPrefixHints = ["spv"],
-                            PrefixOverrides = new Dictionary<string, string>()
+                            PrefixOverrides = new()
                             {
                                 [""] = "Spv",
                                 ["SpvPackedVectorFormat_"] = "SpvPackedVectorFormatPackedVector",
@@ -122,7 +122,7 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
-                            NameOverrides = new Dictionary<string, string>() { ["Spv"] = "Spv" },
+                            NameOverrides = new() { ["Spv"] = "Spv" },
                             Affixes = new()
                             {
                                 [NameAffixes.KhronosVendor] = new() { Order = -1 },

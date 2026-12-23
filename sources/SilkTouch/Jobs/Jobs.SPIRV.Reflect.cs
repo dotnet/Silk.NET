@@ -85,7 +85,7 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
-                            NameOverrides = new Dictionary<string, string>()
+                            NameOverrides = new()
                             {
                                 ["SpvReflect"] = "SpvReflect",
                                 ["SpvReflectShaderModule"] = "ReflectShaderModule",

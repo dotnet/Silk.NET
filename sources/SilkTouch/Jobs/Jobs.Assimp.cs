@@ -43,7 +43,7 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
-                            NameOverrides = new Dictionary<string, string>()
+                            NameOverrides = new()
                             {
                                 ["aiReturn_OUTOFMEMORY"] = "OutOfMemory",
                                 ["aiString"] = "AssimpString",
