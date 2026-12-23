@@ -17,20 +17,26 @@ public readonly unsafe struct DeviceMemoryCallbacksPfnFree : IDisposable
     public ref delegate* unmanaged<
         AllocatorTHandle,
         uint,
-        VkDeviceMemoryTHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
         void*,
         void> Handle =>
         ref *(delegate* unmanaged<
             AllocatorTHandle,
             uint,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             void*,
             void>*)Pointer;
 
     public DeviceMemoryCallbacksPfnFree(
-        delegate* unmanaged<AllocatorTHandle, uint, VkDeviceMemoryTHandle, ulong, void*, void> ptr
+        delegate* unmanaged<
+            AllocatorTHandle,
+            uint,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            ulong,
+            void*,
+            void> ptr
     ) => Pointer = ptr;
 
     public DeviceMemoryCallbacksPfnFree(DeviceMemoryCallbacksPfnFreeDelegate proc) =>
@@ -39,16 +45,28 @@ public readonly unsafe struct DeviceMemoryCallbacksPfnFree : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator DeviceMemoryCallbacksPfnFree(
-        delegate* unmanaged<AllocatorTHandle, uint, VkDeviceMemoryTHandle, ulong, void*, void> pfn
+        delegate* unmanaged<
+            AllocatorTHandle,
+            uint,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            ulong,
+            void*,
+            void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
         AllocatorTHandle,
         uint,
-        VkDeviceMemoryTHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
         void*,
         void>(DeviceMemoryCallbacksPfnFree pfn) =>
-        (delegate* unmanaged<AllocatorTHandle, uint, VkDeviceMemoryTHandle, ulong, void*, void>)
+        (delegate* unmanaged<
+            AllocatorTHandle,
+            uint,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            ulong,
+            void*,
+            void>)
             pfn.Pointer;
 }

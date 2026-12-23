@@ -15,25 +15,25 @@ public readonly unsafe struct VulkanFunctionsVkCreateImage : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkImageCreateInfoHandle,
-        VkAllocationCallbacksHandle,
-        VkImageTHandle*,
-        VkResult> Handle =>
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.ImageCreateInfo*,
+        Silk.NET.Vulkan.AllocationCallbacks*,
+        Silk.NET.Vulkan.ImageHandle*,
+        Silk.NET.Vulkan.Result> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageCreateInfoHandle,
-            VkAllocationCallbacksHandle,
-            VkImageTHandle*,
-            VkResult>*)Pointer;
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageCreateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.ImageHandle*,
+            Silk.NET.Vulkan.Result>*)Pointer;
 
     public VulkanFunctionsVkCreateImage(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageCreateInfoHandle,
-            VkAllocationCallbacksHandle,
-            VkImageTHandle*,
-            VkResult> ptr
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageCreateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.ImageHandle*,
+            Silk.NET.Vulkan.Result> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkCreateImage(VulkanFunctionsVkCreateImageDelegate proc) =>
@@ -43,24 +43,24 @@ public readonly unsafe struct VulkanFunctionsVkCreateImage : IDisposable
 
     public static implicit operator VulkanFunctionsVkCreateImage(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageCreateInfoHandle,
-            VkAllocationCallbacksHandle,
-            VkImageTHandle*,
-            VkResult> pfn
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageCreateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.ImageHandle*,
+            Silk.NET.Vulkan.Result> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkImageCreateInfoHandle,
-        VkAllocationCallbacksHandle,
-        VkImageTHandle*,
-        VkResult>(VulkanFunctionsVkCreateImage pfn) =>
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.ImageCreateInfo*,
+        Silk.NET.Vulkan.AllocationCallbacks*,
+        Silk.NET.Vulkan.ImageHandle*,
+        Silk.NET.Vulkan.Result>(VulkanFunctionsVkCreateImage pfn) =>
         (delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageCreateInfoHandle,
-            VkAllocationCallbacksHandle,
-            VkImageTHandle*,
-            VkResult>)
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageCreateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.ImageHandle*,
+            Silk.NET.Vulkan.Result>)
             pfn.Pointer;
 }

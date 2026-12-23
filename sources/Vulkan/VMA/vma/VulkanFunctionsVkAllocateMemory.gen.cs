@@ -15,25 +15,25 @@ public readonly unsafe struct VulkanFunctionsVkAllocateMemory : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkMemoryAllocateInfo*,
-        VkAllocationCallbacksHandle,
-        VkDeviceMemoryTHandle*,
-        VkResult> Handle =>
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.MemoryAllocateInfo*,
+        Silk.NET.Vulkan.AllocationCallbacks*,
+        Silk.NET.Vulkan.DeviceMemoryHandle*,
+        Silk.NET.Vulkan.Result> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkMemoryAllocateInfo*,
-            VkAllocationCallbacksHandle,
-            VkDeviceMemoryTHandle*,
-            VkResult>*)Pointer;
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.MemoryAllocateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.DeviceMemoryHandle*,
+            Silk.NET.Vulkan.Result>*)Pointer;
 
     public VulkanFunctionsVkAllocateMemory(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkMemoryAllocateInfo*,
-            VkAllocationCallbacksHandle,
-            VkDeviceMemoryTHandle*,
-            VkResult> ptr
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.MemoryAllocateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.DeviceMemoryHandle*,
+            Silk.NET.Vulkan.Result> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkAllocateMemory(VulkanFunctionsVkAllocateMemoryDelegate proc) =>
@@ -43,24 +43,24 @@ public readonly unsafe struct VulkanFunctionsVkAllocateMemory : IDisposable
 
     public static implicit operator VulkanFunctionsVkAllocateMemory(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkMemoryAllocateInfo*,
-            VkAllocationCallbacksHandle,
-            VkDeviceMemoryTHandle*,
-            VkResult> pfn
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.MemoryAllocateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.DeviceMemoryHandle*,
+            Silk.NET.Vulkan.Result> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkMemoryAllocateInfo*,
-        VkAllocationCallbacksHandle,
-        VkDeviceMemoryTHandle*,
-        VkResult>(VulkanFunctionsVkAllocateMemory pfn) =>
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.MemoryAllocateInfo*,
+        Silk.NET.Vulkan.AllocationCallbacks*,
+        Silk.NET.Vulkan.DeviceMemoryHandle*,
+        Silk.NET.Vulkan.Result>(VulkanFunctionsVkAllocateMemory pfn) =>
         (delegate* unmanaged<
-            VkDeviceTHandle,
-            VkMemoryAllocateInfo*,
-            VkAllocationCallbacksHandle,
-            VkDeviceMemoryTHandle*,
-            VkResult>)
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.MemoryAllocateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.DeviceMemoryHandle*,
+            Silk.NET.Vulkan.Result>)
             pfn.Pointer;
 }

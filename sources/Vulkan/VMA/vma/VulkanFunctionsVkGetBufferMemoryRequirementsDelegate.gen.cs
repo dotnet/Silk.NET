@@ -10,7 +10,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkGetBufferMemoryRequirements")]
 public unsafe delegate void VulkanFunctionsVkGetBufferMemoryRequirementsDelegate(
-    VkDeviceTHandle arg0,
-    VkBufferTHandle arg1,
-    VkMemoryRequirementsHandle arg2
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.BufferHandle arg1,
+    Silk.NET.Vulkan.MemoryRequirements* arg2
 );

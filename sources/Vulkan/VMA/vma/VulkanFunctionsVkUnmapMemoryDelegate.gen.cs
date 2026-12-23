@@ -10,6 +10,6 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkUnmapMemory")]
 public unsafe delegate void VulkanFunctionsVkUnmapMemoryDelegate(
-    VkDeviceTHandle arg0,
-    VkDeviceMemoryTHandle arg1
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.DeviceMemoryHandle arg1
 );

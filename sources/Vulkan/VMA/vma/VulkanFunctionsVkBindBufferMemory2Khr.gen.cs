@@ -15,18 +15,22 @@ public readonly unsafe struct VulkanFunctionsVkBindBufferMemory2Khr : IDisposabl
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
         uint,
-        VkBindBufferMemoryInfo*,
-        VkResult> Handle =>
+        Silk.NET.Vulkan.BindBufferMemoryInfo*,
+        Silk.NET.Vulkan.Result> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
             uint,
-            VkBindBufferMemoryInfo*,
-            VkResult>*)Pointer;
+            Silk.NET.Vulkan.BindBufferMemoryInfo*,
+            Silk.NET.Vulkan.Result>*)Pointer;
 
     public VulkanFunctionsVkBindBufferMemory2Khr(
-        delegate* unmanaged<VkDeviceTHandle, uint, VkBindBufferMemoryInfo*, VkResult> ptr
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            uint,
+            Silk.NET.Vulkan.BindBufferMemoryInfo*,
+            Silk.NET.Vulkan.Result> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkBindBufferMemory2Khr(
@@ -36,13 +40,22 @@ public readonly unsafe struct VulkanFunctionsVkBindBufferMemory2Khr : IDisposabl
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator VulkanFunctionsVkBindBufferMemory2Khr(
-        delegate* unmanaged<VkDeviceTHandle, uint, VkBindBufferMemoryInfo*, VkResult> pfn
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            uint,
+            Silk.NET.Vulkan.BindBufferMemoryInfo*,
+            Silk.NET.Vulkan.Result> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
         uint,
-        VkBindBufferMemoryInfo*,
-        VkResult>(VulkanFunctionsVkBindBufferMemory2Khr pfn) =>
-        (delegate* unmanaged<VkDeviceTHandle, uint, VkBindBufferMemoryInfo*, VkResult>)pfn.Pointer;
+        Silk.NET.Vulkan.BindBufferMemoryInfo*,
+        Silk.NET.Vulkan.Result>(VulkanFunctionsVkBindBufferMemory2Khr pfn) =>
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            uint,
+            Silk.NET.Vulkan.BindBufferMemoryInfo*,
+            Silk.NET.Vulkan.Result>)
+            pfn.Pointer;
 }

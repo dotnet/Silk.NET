@@ -14,7 +14,7 @@ public unsafe partial struct AllocationInfo
     public uint MemoryType;
 
     [NativeName("deviceMemory")]
-    public VkDeviceMemoryTHandle DeviceMemory;
+    public Silk.NET.Vulkan.DeviceMemoryHandle DeviceMemory;
 
     [NativeName("offset")]
     public ulong Offset;

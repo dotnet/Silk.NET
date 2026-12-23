@@ -15,25 +15,25 @@ public readonly unsafe struct VulkanFunctionsVkCreateBuffer : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkBufferCreateInfoHandle,
-        VkAllocationCallbacksHandle,
-        VkBufferTHandle*,
-        VkResult> Handle =>
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.BufferCreateInfo*,
+        Silk.NET.Vulkan.AllocationCallbacks*,
+        Silk.NET.Vulkan.BufferHandle*,
+        Silk.NET.Vulkan.Result> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkBufferCreateInfoHandle,
-            VkAllocationCallbacksHandle,
-            VkBufferTHandle*,
-            VkResult>*)Pointer;
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.BufferCreateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.BufferHandle*,
+            Silk.NET.Vulkan.Result>*)Pointer;
 
     public VulkanFunctionsVkCreateBuffer(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkBufferCreateInfoHandle,
-            VkAllocationCallbacksHandle,
-            VkBufferTHandle*,
-            VkResult> ptr
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.BufferCreateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.BufferHandle*,
+            Silk.NET.Vulkan.Result> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkCreateBuffer(VulkanFunctionsVkCreateBufferDelegate proc) =>
@@ -43,24 +43,24 @@ public readonly unsafe struct VulkanFunctionsVkCreateBuffer : IDisposable
 
     public static implicit operator VulkanFunctionsVkCreateBuffer(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkBufferCreateInfoHandle,
-            VkAllocationCallbacksHandle,
-            VkBufferTHandle*,
-            VkResult> pfn
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.BufferCreateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.BufferHandle*,
+            Silk.NET.Vulkan.Result> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkBufferCreateInfoHandle,
-        VkAllocationCallbacksHandle,
-        VkBufferTHandle*,
-        VkResult>(VulkanFunctionsVkCreateBuffer pfn) =>
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.BufferCreateInfo*,
+        Silk.NET.Vulkan.AllocationCallbacks*,
+        Silk.NET.Vulkan.BufferHandle*,
+        Silk.NET.Vulkan.Result>(VulkanFunctionsVkCreateBuffer pfn) =>
         (delegate* unmanaged<
-            VkDeviceTHandle,
-            VkBufferCreateInfoHandle,
-            VkAllocationCallbacksHandle,
-            VkBufferTHandle*,
-            VkResult>)
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.BufferCreateInfo*,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            Silk.NET.Vulkan.BufferHandle*,
+            Silk.NET.Vulkan.Result>)
             pfn.Pointer;
 }

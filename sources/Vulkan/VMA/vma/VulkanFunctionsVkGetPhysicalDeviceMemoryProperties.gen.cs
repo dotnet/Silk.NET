@@ -15,18 +15,18 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceMemoryProperties
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkPhysicalDeviceTHandle,
-        VkPhysicalDeviceMemoryPropertiesHandle,
+        Silk.NET.Vulkan.PhysicalDeviceHandle,
+        Silk.NET.Vulkan.PhysicalDeviceMemoryProperties*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkPhysicalDeviceTHandle,
-            VkPhysicalDeviceMemoryPropertiesHandle,
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceMemoryProperties*,
             void>*)Pointer;
 
     public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties(
         delegate* unmanaged<
-            VkPhysicalDeviceTHandle,
-            VkPhysicalDeviceMemoryPropertiesHandle,
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceMemoryProperties*,
             void> ptr
     ) => Pointer = ptr;
 
@@ -38,15 +38,18 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceMemoryProperties
 
     public static implicit operator VulkanFunctionsVkGetPhysicalDeviceMemoryProperties(
         delegate* unmanaged<
-            VkPhysicalDeviceTHandle,
-            VkPhysicalDeviceMemoryPropertiesHandle,
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceMemoryProperties*,
             void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkPhysicalDeviceTHandle,
-        VkPhysicalDeviceMemoryPropertiesHandle,
+        Silk.NET.Vulkan.PhysicalDeviceHandle,
+        Silk.NET.Vulkan.PhysicalDeviceMemoryProperties*,
         void>(VulkanFunctionsVkGetPhysicalDeviceMemoryProperties pfn) =>
-        (delegate* unmanaged<VkPhysicalDeviceTHandle, VkPhysicalDeviceMemoryPropertiesHandle, void>)
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceMemoryProperties*,
+            void>)
             pfn.Pointer;
 }

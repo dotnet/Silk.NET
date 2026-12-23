@@ -15,18 +15,22 @@ public readonly unsafe struct VulkanFunctionsVkDestroyImage : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkImageTHandle,
-        VkAllocationCallbacksHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.ImageHandle,
+        Silk.NET.Vulkan.AllocationCallbacks*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageTHandle,
-            VkAllocationCallbacksHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
             void>*)Pointer;
 
     public VulkanFunctionsVkDestroyImage(
-        delegate* unmanaged<VkDeviceTHandle, VkImageTHandle, VkAllocationCallbacksHandle, void> ptr
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            void> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkDestroyImage(VulkanFunctionsVkDestroyImageDelegate proc) =>
@@ -35,14 +39,22 @@ public readonly unsafe struct VulkanFunctionsVkDestroyImage : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator VulkanFunctionsVkDestroyImage(
-        delegate* unmanaged<VkDeviceTHandle, VkImageTHandle, VkAllocationCallbacksHandle, void> pfn
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkImageTHandle,
-        VkAllocationCallbacksHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.ImageHandle,
+        Silk.NET.Vulkan.AllocationCallbacks*,
         void>(VulkanFunctionsVkDestroyImage pfn) =>
-        (delegate* unmanaged<VkDeviceTHandle, VkImageTHandle, VkAllocationCallbacksHandle, void>)
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            void>)
             pfn.Pointer;
 }

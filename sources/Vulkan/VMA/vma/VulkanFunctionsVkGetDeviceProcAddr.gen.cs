@@ -15,16 +15,19 @@ public readonly unsafe struct VulkanFunctionsVkGetDeviceProcAddr : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
         sbyte*,
         VulkanFunctionsVkGetDeviceProcAddrP2> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
             sbyte*,
             VulkanFunctionsVkGetDeviceProcAddrP2>*)Pointer;
 
     public VulkanFunctionsVkGetDeviceProcAddr(
-        delegate* unmanaged<VkDeviceTHandle, sbyte*, VulkanFunctionsVkGetDeviceProcAddrP2> ptr
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            sbyte*,
+            VulkanFunctionsVkGetDeviceProcAddrP2> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkGetDeviceProcAddr(VulkanFunctionsVkGetDeviceProcAddrDelegate proc) =>
@@ -33,13 +36,19 @@ public readonly unsafe struct VulkanFunctionsVkGetDeviceProcAddr : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator VulkanFunctionsVkGetDeviceProcAddr(
-        delegate* unmanaged<VkDeviceTHandle, sbyte*, VulkanFunctionsVkGetDeviceProcAddrP2> pfn
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            sbyte*,
+            VulkanFunctionsVkGetDeviceProcAddrP2> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
         sbyte*,
         VulkanFunctionsVkGetDeviceProcAddrP2>(VulkanFunctionsVkGetDeviceProcAddr pfn) =>
-        (delegate* unmanaged<VkDeviceTHandle, sbyte*, VulkanFunctionsVkGetDeviceProcAddrP2>)
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            sbyte*,
+            VulkanFunctionsVkGetDeviceProcAddrP2>)
             pfn.Pointer;
 }

@@ -15,16 +15,19 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceProperties : IDi
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkPhysicalDeviceTHandle,
-        VkPhysicalDevicePropertiesHandle,
+        Silk.NET.Vulkan.PhysicalDeviceHandle,
+        Silk.NET.Vulkan.PhysicalDeviceProperties*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkPhysicalDeviceTHandle,
-            VkPhysicalDevicePropertiesHandle,
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceProperties*,
             void>*)Pointer;
 
     public VulkanFunctionsVkGetPhysicalDeviceProperties(
-        delegate* unmanaged<VkPhysicalDeviceTHandle, VkPhysicalDevicePropertiesHandle, void> ptr
+        delegate* unmanaged<
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceProperties*,
+            void> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkGetPhysicalDeviceProperties(
@@ -34,13 +37,19 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceProperties : IDi
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator VulkanFunctionsVkGetPhysicalDeviceProperties(
-        delegate* unmanaged<VkPhysicalDeviceTHandle, VkPhysicalDevicePropertiesHandle, void> pfn
+        delegate* unmanaged<
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceProperties*,
+            void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkPhysicalDeviceTHandle,
-        VkPhysicalDevicePropertiesHandle,
+        Silk.NET.Vulkan.PhysicalDeviceHandle,
+        Silk.NET.Vulkan.PhysicalDeviceProperties*,
         void>(VulkanFunctionsVkGetPhysicalDeviceProperties pfn) =>
-        (delegate* unmanaged<VkPhysicalDeviceTHandle, VkPhysicalDevicePropertiesHandle, void>)
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceProperties*,
+            void>)
             pfn.Pointer;
 }

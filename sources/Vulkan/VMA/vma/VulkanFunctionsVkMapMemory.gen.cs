@@ -15,31 +15,31 @@ public readonly unsafe struct VulkanFunctionsVkMapMemory : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkDeviceMemoryTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
         ulong,
         uint,
         void**,
-        VkResult> Handle =>
+        Silk.NET.Vulkan.Result> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             ulong,
             uint,
             void**,
-            VkResult>*)Pointer;
+            Silk.NET.Vulkan.Result>*)Pointer;
 
     public VulkanFunctionsVkMapMemory(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             ulong,
             uint,
             void**,
-            VkResult> ptr
+            Silk.NET.Vulkan.Result> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkMapMemory(VulkanFunctionsVkMapMemoryDelegate proc) =>
@@ -49,30 +49,30 @@ public readonly unsafe struct VulkanFunctionsVkMapMemory : IDisposable
 
     public static implicit operator VulkanFunctionsVkMapMemory(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             ulong,
             uint,
             void**,
-            VkResult> pfn
+            Silk.NET.Vulkan.Result> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkDeviceMemoryTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
         ulong,
         uint,
         void**,
-        VkResult>(VulkanFunctionsVkMapMemory pfn) =>
+        Silk.NET.Vulkan.Result>(VulkanFunctionsVkMapMemory pfn) =>
         (delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             ulong,
             uint,
             void**,
-            VkResult>)
+            Silk.NET.Vulkan.Result>)
             pfn.Pointer;
 }

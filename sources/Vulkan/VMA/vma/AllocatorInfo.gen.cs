@@ -8,14 +8,14 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaAllocatorInfo")]
-public unsafe partial struct AllocatorInfo
+public partial struct AllocatorInfo
 {
     [NativeName("instance")]
-    public VkInstanceTHandle Instance;
+    public Silk.NET.Vulkan.InstanceHandle Instance;
 
     [NativeName("physicalDevice")]
-    public VkPhysicalDeviceTHandle PhysicalDevice;
+    public Silk.NET.Vulkan.PhysicalDeviceHandle PhysicalDevice;
 
     [NativeName("device")]
-    public VkDeviceTHandle Device;
+    public Silk.NET.Vulkan.DeviceHandle Device;
 }

@@ -10,7 +10,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkGetImageMemoryRequirements")]
 public unsafe delegate void VulkanFunctionsVkGetImageMemoryRequirementsDelegate(
-    VkDeviceTHandle arg0,
-    VkImageTHandle arg1,
-    VkMemoryRequirementsHandle arg2
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.ImageHandle arg1,
+    Silk.NET.Vulkan.MemoryRequirements* arg2
 );

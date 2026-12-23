@@ -10,7 +10,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkDestroyBuffer")]
 public unsafe delegate void VulkanFunctionsVkDestroyBufferDelegate(
-    VkDeviceTHandle arg0,
-    VkBufferTHandle arg1,
-    VkAllocationCallbacksHandle arg2
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.BufferHandle arg1,
+    Silk.NET.Vulkan.AllocationCallbacks* arg2
 );

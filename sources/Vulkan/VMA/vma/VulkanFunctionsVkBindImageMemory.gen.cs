@@ -15,25 +15,25 @@ public readonly unsafe struct VulkanFunctionsVkBindImageMemory : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkImageTHandle,
-        VkDeviceMemoryTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.ImageHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
-        VkResult> Handle =>
+        Silk.NET.Vulkan.Result> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageTHandle,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
-            VkResult>*)Pointer;
+            Silk.NET.Vulkan.Result>*)Pointer;
 
     public VulkanFunctionsVkBindImageMemory(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageTHandle,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
-            VkResult> ptr
+            Silk.NET.Vulkan.Result> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkBindImageMemory(VulkanFunctionsVkBindImageMemoryDelegate proc) =>
@@ -43,24 +43,24 @@ public readonly unsafe struct VulkanFunctionsVkBindImageMemory : IDisposable
 
     public static implicit operator VulkanFunctionsVkBindImageMemory(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageTHandle,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
-            VkResult> pfn
+            Silk.NET.Vulkan.Result> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkImageTHandle,
-        VkDeviceMemoryTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.ImageHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
-        VkResult>(VulkanFunctionsVkBindImageMemory pfn) =>
+        Silk.NET.Vulkan.Result>(VulkanFunctionsVkBindImageMemory pfn) =>
         (delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageTHandle,
-            VkDeviceMemoryTHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
-            VkResult>)
+            Silk.NET.Vulkan.Result>)
             pfn.Pointer;
 }

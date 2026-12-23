@@ -10,9 +10,9 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkCmdCopyBuffer")]
 public unsafe delegate void VulkanFunctionsVkCmdCopyBufferDelegate(
-    VkCommandBuffer_T* arg0,
-    VkBufferTHandle arg1,
-    VkBufferTHandle arg2,
+    Silk.NET.Vulkan.CommandBufferHandle arg0,
+    Silk.NET.Vulkan.BufferHandle arg1,
+    Silk.NET.Vulkan.BufferHandle arg2,
     uint arg3,
-    VkBufferCopy* arg4
+    Silk.NET.Vulkan.BufferCopy* arg4
 );

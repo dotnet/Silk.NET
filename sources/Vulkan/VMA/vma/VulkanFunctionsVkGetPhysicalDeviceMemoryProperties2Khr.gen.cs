@@ -15,16 +15,19 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceMemoryProperties
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkPhysicalDeviceTHandle,
-        VkPhysicalDeviceMemoryProperties2*,
+        Silk.NET.Vulkan.PhysicalDeviceHandle,
+        Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkPhysicalDeviceTHandle,
-            VkPhysicalDeviceMemoryProperties2*,
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
             void>*)Pointer;
 
     public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr(
-        delegate* unmanaged<VkPhysicalDeviceTHandle, VkPhysicalDeviceMemoryProperties2*, void> ptr
+        delegate* unmanaged<
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
+            void> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr(
@@ -34,13 +37,19 @@ public readonly unsafe struct VulkanFunctionsVkGetPhysicalDeviceMemoryProperties
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr(
-        delegate* unmanaged<VkPhysicalDeviceTHandle, VkPhysicalDeviceMemoryProperties2*, void> pfn
+        delegate* unmanaged<
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
+            void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkPhysicalDeviceTHandle,
-        VkPhysicalDeviceMemoryProperties2*,
+        Silk.NET.Vulkan.PhysicalDeviceHandle,
+        Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
         void>(VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2Khr pfn) =>
-        (delegate* unmanaged<VkPhysicalDeviceTHandle, VkPhysicalDeviceMemoryProperties2*, void>)
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.PhysicalDeviceHandle,
+            Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2*,
+            void>)
             pfn.Pointer;
 }

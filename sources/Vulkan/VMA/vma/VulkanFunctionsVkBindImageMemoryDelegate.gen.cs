@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkBindImageMemory")]
-public unsafe delegate VkResult VulkanFunctionsVkBindImageMemoryDelegate(
-    VkDeviceTHandle arg0,
-    VkImageTHandle arg1,
-    VkDeviceMemoryTHandle arg2,
+public unsafe delegate Silk.NET.Vulkan.Result VulkanFunctionsVkBindImageMemoryDelegate(
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.ImageHandle arg1,
+    Silk.NET.Vulkan.DeviceMemoryHandle arg2,
     ulong arg3
 );

@@ -15,21 +15,21 @@ public readonly unsafe struct VulkanFunctionsVkFreeMemory : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkDeviceMemoryTHandle,
-        VkAllocationCallbacksHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
+        Silk.NET.Vulkan.AllocationCallbacks*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceMemoryTHandle,
-            VkAllocationCallbacksHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
             void>*)Pointer;
 
     public VulkanFunctionsVkFreeMemory(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceMemoryTHandle,
-            VkAllocationCallbacksHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
             void> ptr
     ) => Pointer = ptr;
 
@@ -40,21 +40,21 @@ public readonly unsafe struct VulkanFunctionsVkFreeMemory : IDisposable
 
     public static implicit operator VulkanFunctionsVkFreeMemory(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceMemoryTHandle,
-            VkAllocationCallbacksHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
             void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkDeviceMemoryTHandle,
-        VkAllocationCallbacksHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
+        Silk.NET.Vulkan.AllocationCallbacks*,
         void>(VulkanFunctionsVkFreeMemory pfn) =>
         (delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceMemoryTHandle,
-            VkAllocationCallbacksHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
             void>)
             pfn.Pointer;
 }

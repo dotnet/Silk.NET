@@ -14,16 +14,16 @@ public unsafe partial struct AllocatorCreateInfo
     public uint Flags;
 
     [NativeName("physicalDevice")]
-    public VkPhysicalDeviceTHandle PhysicalDevice;
+    public Silk.NET.Vulkan.PhysicalDeviceHandle PhysicalDevice;
 
     [NativeName("device")]
-    public VkDeviceTHandle Device;
+    public Silk.NET.Vulkan.DeviceHandle Device;
 
     [NativeName("preferredLargeHeapBlockSize")]
     public ulong PreferredLargeHeapBlockSize;
 
     [NativeName("pAllocationCallbacks")]
-    public VkAllocationCallbacksHandle PAllocationCallbacks;
+    public Silk.NET.Vulkan.AllocationCallbacks* PAllocationCallbacks;
 
     [NativeName("pDeviceMemoryCallbacks")]
     public DeviceMemoryCallbacks* PDeviceMemoryCallbacks;
@@ -35,7 +35,7 @@ public unsafe partial struct AllocatorCreateInfo
     public VulkanFunctions* PVulkanFunctions;
 
     [NativeName("instance")]
-    public VkInstanceTHandle Instance;
+    public Silk.NET.Vulkan.InstanceHandle Instance;
 
     [NativeName("vulkanApiVersion")]
     public uint VulkanApiVersion;

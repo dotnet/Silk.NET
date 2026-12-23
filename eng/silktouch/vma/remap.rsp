@@ -1,1 +1,3 @@
 @../../shared/remap-stdint.rsp
+
+@../../shared/remap-vulkan-to-silk.rsp

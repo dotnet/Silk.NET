@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkCreateBuffer")]
-public unsafe delegate VkResult VulkanFunctionsVkCreateBufferDelegate(
-    VkDeviceTHandle arg0,
-    VkBufferCreateInfoHandle arg1,
-    VkAllocationCallbacksHandle arg2,
-    VkBufferTHandle* arg3
+public unsafe delegate Silk.NET.Vulkan.Result VulkanFunctionsVkCreateBufferDelegate(
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.BufferCreateInfo* arg1,
+    Silk.NET.Vulkan.AllocationCallbacks* arg2,
+    Silk.NET.Vulkan.BufferHandle* arg3
 );

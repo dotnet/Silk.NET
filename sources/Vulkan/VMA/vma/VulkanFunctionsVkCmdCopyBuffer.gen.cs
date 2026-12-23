@@ -15,27 +15,27 @@ public readonly unsafe struct VulkanFunctionsVkCmdCopyBuffer : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkCommandBuffer_T*,
-        VkBufferTHandle,
-        VkBufferTHandle,
+        Silk.NET.Vulkan.CommandBufferHandle,
+        Silk.NET.Vulkan.BufferHandle,
+        Silk.NET.Vulkan.BufferHandle,
         uint,
-        VkBufferCopy*,
+        Silk.NET.Vulkan.BufferCopy*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkCommandBuffer_T*,
-            VkBufferTHandle,
-            VkBufferTHandle,
+            Silk.NET.Vulkan.CommandBufferHandle,
+            Silk.NET.Vulkan.BufferHandle,
+            Silk.NET.Vulkan.BufferHandle,
             uint,
-            VkBufferCopy*,
+            Silk.NET.Vulkan.BufferCopy*,
             void>*)Pointer;
 
     public VulkanFunctionsVkCmdCopyBuffer(
         delegate* unmanaged<
-            VkCommandBuffer_T*,
-            VkBufferTHandle,
-            VkBufferTHandle,
+            Silk.NET.Vulkan.CommandBufferHandle,
+            Silk.NET.Vulkan.BufferHandle,
+            Silk.NET.Vulkan.BufferHandle,
             uint,
-            VkBufferCopy*,
+            Silk.NET.Vulkan.BufferCopy*,
             void> ptr
     ) => Pointer = ptr;
 
@@ -46,27 +46,27 @@ public readonly unsafe struct VulkanFunctionsVkCmdCopyBuffer : IDisposable
 
     public static implicit operator VulkanFunctionsVkCmdCopyBuffer(
         delegate* unmanaged<
-            VkCommandBuffer_T*,
-            VkBufferTHandle,
-            VkBufferTHandle,
+            Silk.NET.Vulkan.CommandBufferHandle,
+            Silk.NET.Vulkan.BufferHandle,
+            Silk.NET.Vulkan.BufferHandle,
             uint,
-            VkBufferCopy*,
+            Silk.NET.Vulkan.BufferCopy*,
             void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkCommandBuffer_T*,
-        VkBufferTHandle,
-        VkBufferTHandle,
+        Silk.NET.Vulkan.CommandBufferHandle,
+        Silk.NET.Vulkan.BufferHandle,
+        Silk.NET.Vulkan.BufferHandle,
         uint,
-        VkBufferCopy*,
+        Silk.NET.Vulkan.BufferCopy*,
         void>(VulkanFunctionsVkCmdCopyBuffer pfn) =>
         (delegate* unmanaged<
-            VkCommandBuffer_T*,
-            VkBufferTHandle,
-            VkBufferTHandle,
+            Silk.NET.Vulkan.CommandBufferHandle,
+            Silk.NET.Vulkan.BufferHandle,
+            Silk.NET.Vulkan.BufferHandle,
             uint,
-            VkBufferCopy*,
+            Silk.NET.Vulkan.BufferCopy*,
             void>)
             pfn.Pointer;
 }

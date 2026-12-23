@@ -17,5 +17,5 @@ public unsafe partial struct VirtualBlockCreateInfo
     public uint Flags;
 
     [NativeName("pAllocationCallbacks")]
-    public VkAllocationCallbacksHandle PAllocationCallbacks;
+    public Silk.NET.Vulkan.AllocationCallbacks* PAllocationCallbacks;
 }

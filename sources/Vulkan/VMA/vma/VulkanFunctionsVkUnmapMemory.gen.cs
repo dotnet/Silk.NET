@@ -14,11 +14,20 @@ public readonly unsafe struct VulkanFunctionsVkUnmapMemory : IDisposable
     private readonly void* Pointer;
 
     [UnscopedRef]
-    public ref delegate* unmanaged<VkDeviceTHandle, VkDeviceMemoryTHandle, void> Handle =>
-        ref *(delegate* unmanaged<VkDeviceTHandle, VkDeviceMemoryTHandle, void>*)Pointer;
+    public ref delegate* unmanaged<
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
+        void> Handle =>
+        ref *(delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            void>*)Pointer;
 
     public VulkanFunctionsVkUnmapMemory(
-        delegate* unmanaged<VkDeviceTHandle, VkDeviceMemoryTHandle, void> ptr
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            void> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkUnmapMemory(VulkanFunctionsVkUnmapMemoryDelegate proc) =>
@@ -27,12 +36,19 @@ public readonly unsafe struct VulkanFunctionsVkUnmapMemory : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator VulkanFunctionsVkUnmapMemory(
-        delegate* unmanaged<VkDeviceTHandle, VkDeviceMemoryTHandle, void> pfn
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkDeviceMemoryTHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.DeviceMemoryHandle,
         void>(VulkanFunctionsVkUnmapMemory pfn) =>
-        (delegate* unmanaged<VkDeviceTHandle, VkDeviceMemoryTHandle, void>)pfn.Pointer;
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceMemoryHandle,
+            void>)
+            pfn.Pointer;
 }

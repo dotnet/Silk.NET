@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkMapMemory")]
-public unsafe delegate VkResult VulkanFunctionsVkMapMemoryDelegate(
-    VkDeviceTHandle arg0,
-    VkDeviceMemoryTHandle arg1,
+public unsafe delegate Silk.NET.Vulkan.Result VulkanFunctionsVkMapMemoryDelegate(
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.DeviceMemoryHandle arg1,
     ulong arg2,
     ulong arg3,
     uint arg4,

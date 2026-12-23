@@ -15,21 +15,21 @@ public readonly unsafe struct VulkanFunctionsVkGetDeviceBufferMemoryRequirements
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkDeviceBufferMemoryRequirements*,
-        VkMemoryRequirements2*,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.DeviceBufferMemoryRequirements*,
+        Silk.NET.Vulkan.MemoryRequirements2*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceBufferMemoryRequirements*,
-            VkMemoryRequirements2*,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceBufferMemoryRequirements*,
+            Silk.NET.Vulkan.MemoryRequirements2*,
             void>*)Pointer;
 
     public VulkanFunctionsVkGetDeviceBufferMemoryRequirements(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceBufferMemoryRequirements*,
-            VkMemoryRequirements2*,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceBufferMemoryRequirements*,
+            Silk.NET.Vulkan.MemoryRequirements2*,
             void> ptr
     ) => Pointer = ptr;
 
@@ -41,21 +41,21 @@ public readonly unsafe struct VulkanFunctionsVkGetDeviceBufferMemoryRequirements
 
     public static implicit operator VulkanFunctionsVkGetDeviceBufferMemoryRequirements(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceBufferMemoryRequirements*,
-            VkMemoryRequirements2*,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceBufferMemoryRequirements*,
+            Silk.NET.Vulkan.MemoryRequirements2*,
             void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkDeviceBufferMemoryRequirements*,
-        VkMemoryRequirements2*,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.DeviceBufferMemoryRequirements*,
+        Silk.NET.Vulkan.MemoryRequirements2*,
         void>(VulkanFunctionsVkGetDeviceBufferMemoryRequirements pfn) =>
         (delegate* unmanaged<
-            VkDeviceTHandle,
-            VkDeviceBufferMemoryRequirements*,
-            VkMemoryRequirements2*,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.DeviceBufferMemoryRequirements*,
+            Silk.NET.Vulkan.MemoryRequirements2*,
             void>)
             pfn.Pointer;
 }

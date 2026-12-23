@@ -10,7 +10,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkFreeMemory")]
 public unsafe delegate void VulkanFunctionsVkFreeMemoryDelegate(
-    VkDeviceTHandle arg0,
-    VkDeviceMemoryTHandle arg1,
-    VkAllocationCallbacksHandle arg2
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.DeviceMemoryHandle arg1,
+    Silk.NET.Vulkan.AllocationCallbacks* arg2
 );

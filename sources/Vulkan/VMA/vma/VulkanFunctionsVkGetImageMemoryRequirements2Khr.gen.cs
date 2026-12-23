@@ -15,21 +15,21 @@ public readonly unsafe struct VulkanFunctionsVkGetImageMemoryRequirements2Khr : 
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkImageMemoryRequirementsInfo2*,
-        VkMemoryRequirements2*,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+        Silk.NET.Vulkan.MemoryRequirements2*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageMemoryRequirementsInfo2*,
-            VkMemoryRequirements2*,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+            Silk.NET.Vulkan.MemoryRequirements2*,
             void>*)Pointer;
 
     public VulkanFunctionsVkGetImageMemoryRequirements2Khr(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageMemoryRequirementsInfo2*,
-            VkMemoryRequirements2*,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+            Silk.NET.Vulkan.MemoryRequirements2*,
             void> ptr
     ) => Pointer = ptr;
 
@@ -41,21 +41,21 @@ public readonly unsafe struct VulkanFunctionsVkGetImageMemoryRequirements2Khr : 
 
     public static implicit operator VulkanFunctionsVkGetImageMemoryRequirements2Khr(
         delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageMemoryRequirementsInfo2*,
-            VkMemoryRequirements2*,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+            Silk.NET.Vulkan.MemoryRequirements2*,
             void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkImageMemoryRequirementsInfo2*,
-        VkMemoryRequirements2*,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+        Silk.NET.Vulkan.MemoryRequirements2*,
         void>(VulkanFunctionsVkGetImageMemoryRequirements2Khr pfn) =>
         (delegate* unmanaged<
-            VkDeviceTHandle,
-            VkImageMemoryRequirementsInfo2*,
-            VkMemoryRequirements2*,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.ImageMemoryRequirementsInfo2*,
+            Silk.NET.Vulkan.MemoryRequirements2*,
             void>)
             pfn.Pointer;
 }

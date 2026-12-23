@@ -10,6 +10,6 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkGetPhysicalDeviceMemoryProperties2KHR")]
 public unsafe delegate void VulkanFunctionsVkGetPhysicalDeviceMemoryProperties2KhrDelegate(
-    VkPhysicalDeviceTHandle arg0,
-    VkPhysicalDeviceMemoryProperties2* arg1
+    Silk.NET.Vulkan.PhysicalDeviceHandle arg0,
+    Silk.NET.Vulkan.PhysicalDeviceMemoryProperties2* arg1
 );

@@ -9,8 +9,8 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkFlushMappedMemoryRanges")]
-public unsafe delegate VkResult VulkanFunctionsVkFlushMappedMemoryRangesDelegate(
-    VkDeviceTHandle arg0,
+public unsafe delegate Silk.NET.Vulkan.Result VulkanFunctionsVkFlushMappedMemoryRangesDelegate(
+    Silk.NET.Vulkan.DeviceHandle arg0,
     uint arg1,
-    VkMappedMemoryRange* arg2
+    Silk.NET.Vulkan.MappedMemoryRange* arg2
 );

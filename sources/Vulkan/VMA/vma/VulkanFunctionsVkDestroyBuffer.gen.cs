@@ -15,18 +15,22 @@ public readonly unsafe struct VulkanFunctionsVkDestroyBuffer : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkDeviceTHandle,
-        VkBufferTHandle,
-        VkAllocationCallbacksHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.BufferHandle,
+        Silk.NET.Vulkan.AllocationCallbacks*,
         void> Handle =>
         ref *(delegate* unmanaged<
-            VkDeviceTHandle,
-            VkBufferTHandle,
-            VkAllocationCallbacksHandle,
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.BufferHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
             void>*)Pointer;
 
     public VulkanFunctionsVkDestroyBuffer(
-        delegate* unmanaged<VkDeviceTHandle, VkBufferTHandle, VkAllocationCallbacksHandle, void> ptr
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.BufferHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            void> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkDestroyBuffer(VulkanFunctionsVkDestroyBufferDelegate proc) =>
@@ -35,14 +39,22 @@ public readonly unsafe struct VulkanFunctionsVkDestroyBuffer : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator VulkanFunctionsVkDestroyBuffer(
-        delegate* unmanaged<VkDeviceTHandle, VkBufferTHandle, VkAllocationCallbacksHandle, void> pfn
+        delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.BufferHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            void> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkDeviceTHandle,
-        VkBufferTHandle,
-        VkAllocationCallbacksHandle,
+        Silk.NET.Vulkan.DeviceHandle,
+        Silk.NET.Vulkan.BufferHandle,
+        Silk.NET.Vulkan.AllocationCallbacks*,
         void>(VulkanFunctionsVkDestroyBuffer pfn) =>
-        (delegate* unmanaged<VkDeviceTHandle, VkBufferTHandle, VkAllocationCallbacksHandle, void>)
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.DeviceHandle,
+            Silk.NET.Vulkan.BufferHandle,
+            Silk.NET.Vulkan.AllocationCallbacks*,
+            void>)
             pfn.Pointer;
 }

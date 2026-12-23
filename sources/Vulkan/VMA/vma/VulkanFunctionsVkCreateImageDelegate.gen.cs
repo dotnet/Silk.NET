@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkCreateImage")]
-public unsafe delegate VkResult VulkanFunctionsVkCreateImageDelegate(
-    VkDeviceTHandle arg0,
-    VkImageCreateInfoHandle arg1,
-    VkAllocationCallbacksHandle arg2,
-    VkImageTHandle* arg3
+public unsafe delegate Silk.NET.Vulkan.Result VulkanFunctionsVkCreateImageDelegate(
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.ImageCreateInfo* arg1,
+    Silk.NET.Vulkan.AllocationCallbacks* arg2,
+    Silk.NET.Vulkan.ImageHandle* arg3
 );

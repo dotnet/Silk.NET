@@ -10,6 +10,6 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkGetDeviceProcAddr")]
 public unsafe delegate VulkanFunctionsVkGetDeviceProcAddrP2 VulkanFunctionsVkGetDeviceProcAddrDelegate(
-    VkDeviceTHandle arg0,
+    Silk.NET.Vulkan.DeviceHandle arg0,
     sbyte* arg1
 );

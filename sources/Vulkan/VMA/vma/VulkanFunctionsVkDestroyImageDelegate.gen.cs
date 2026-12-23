@@ -10,7 +10,7 @@ namespace Silk.NET.Vulkan.VMA;
 
 [NativeName("VmaVulkanFunctions_vkDestroyImage")]
 public unsafe delegate void VulkanFunctionsVkDestroyImageDelegate(
-    VkDeviceTHandle arg0,
-    VkImageTHandle arg1,
-    VkAllocationCallbacksHandle arg2
+    Silk.NET.Vulkan.DeviceHandle arg0,
+    Silk.NET.Vulkan.ImageHandle arg1,
+    Silk.NET.Vulkan.AllocationCallbacks* arg2
 );

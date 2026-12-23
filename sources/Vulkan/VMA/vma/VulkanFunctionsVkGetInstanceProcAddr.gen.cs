@@ -15,16 +15,19 @@ public readonly unsafe struct VulkanFunctionsVkGetInstanceProcAddr : IDisposable
 
     [UnscopedRef]
     public ref delegate* unmanaged<
-        VkInstanceTHandle,
+        Silk.NET.Vulkan.InstanceHandle,
         sbyte*,
         VulkanFunctionsVkGetInstanceProcAddrP2> Handle =>
         ref *(delegate* unmanaged<
-            VkInstanceTHandle,
+            Silk.NET.Vulkan.InstanceHandle,
             sbyte*,
             VulkanFunctionsVkGetInstanceProcAddrP2>*)Pointer;
 
     public VulkanFunctionsVkGetInstanceProcAddr(
-        delegate* unmanaged<VkInstanceTHandle, sbyte*, VulkanFunctionsVkGetInstanceProcAddrP2> ptr
+        delegate* unmanaged<
+            Silk.NET.Vulkan.InstanceHandle,
+            sbyte*,
+            VulkanFunctionsVkGetInstanceProcAddrP2> ptr
     ) => Pointer = ptr;
 
     public VulkanFunctionsVkGetInstanceProcAddr(
@@ -34,13 +37,19 @@ public readonly unsafe struct VulkanFunctionsVkGetInstanceProcAddr : IDisposable
     public void Dispose() => SilkMarshal.Free(Pointer);
 
     public static implicit operator VulkanFunctionsVkGetInstanceProcAddr(
-        delegate* unmanaged<VkInstanceTHandle, sbyte*, VulkanFunctionsVkGetInstanceProcAddrP2> pfn
+        delegate* unmanaged<
+            Silk.NET.Vulkan.InstanceHandle,
+            sbyte*,
+            VulkanFunctionsVkGetInstanceProcAddrP2> pfn
     ) => new(pfn);
 
     public static implicit operator delegate* unmanaged<
-        VkInstanceTHandle,
+        Silk.NET.Vulkan.InstanceHandle,
         sbyte*,
         VulkanFunctionsVkGetInstanceProcAddrP2>(VulkanFunctionsVkGetInstanceProcAddr pfn) =>
-        (delegate* unmanaged<VkInstanceTHandle, sbyte*, VulkanFunctionsVkGetInstanceProcAddrP2>)
+        (delegate* unmanaged<
+            Silk.NET.Vulkan.InstanceHandle,
+            sbyte*,
+            VulkanFunctionsVkGetInstanceProcAddrP2>)
             pfn.Pointer;
 }
