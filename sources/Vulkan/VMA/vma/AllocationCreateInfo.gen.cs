@@ -17,10 +17,10 @@ public unsafe partial struct AllocationCreateInfo
     public MemoryUsage Usage;
 
     [NativeName("requiredFlags")]
-    public uint RequiredFlags;
+    public Silk.NET.Vulkan.MemoryPropertyFlags RequiredFlags;
 
     [NativeName("preferredFlags")]
-    public uint PreferredFlags;
+    public Silk.NET.Vulkan.MemoryPropertyFlags PreferredFlags;
 
     [NativeName("memoryTypeBits")]
     public uint MemoryTypeBits;

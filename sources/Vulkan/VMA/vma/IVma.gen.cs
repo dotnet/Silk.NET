@@ -798,7 +798,7 @@ public unsafe partial interface IVma
         static abstract void GetAllocationMemoryProperties(
             AllocatorHandle allocator,
             AllocationHandle allocation,
-            uint* pFlags
+            Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
         );
 
         [NativeName("vmaGetAllocationMemoryProperties")]
@@ -806,7 +806,7 @@ public unsafe partial interface IVma
         static abstract void GetAllocationMemoryProperties(
             AllocatorHandle allocator,
             AllocationHandle allocation,
-            Ref<uint> pFlags
+            Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
         );
 
         [NativeName("vmaGetAllocatorInfo")]
@@ -850,7 +850,7 @@ public unsafe partial interface IVma
         static abstract void GetMemoryTypeProperties(
             AllocatorHandle allocator,
             uint memoryTypeIndex,
-            uint* pFlags
+            Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
         );
 
         [NativeName("vmaGetMemoryTypeProperties")]
@@ -858,7 +858,7 @@ public unsafe partial interface IVma
         static abstract void GetMemoryTypeProperties(
             AllocatorHandle allocator,
             uint memoryTypeIndex,
-            Ref<uint> pFlags
+            Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
         );
 
         [NativeName("vmaGetPhysicalDeviceProperties")]
@@ -1838,7 +1838,7 @@ public unsafe partial interface IVma
     void GetAllocationMemoryProperties(
         AllocatorHandle allocator,
         AllocationHandle allocation,
-        uint* pFlags
+        Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
     );
 
     [NativeName("vmaGetAllocationMemoryProperties")]
@@ -1846,7 +1846,7 @@ public unsafe partial interface IVma
     void GetAllocationMemoryProperties(
         AllocatorHandle allocator,
         AllocationHandle allocation,
-        Ref<uint> pFlags
+        Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
     );
 
     [NativeName("vmaGetAllocatorInfo")]
@@ -1881,11 +1881,19 @@ public unsafe partial interface IVma
 
     [NativeName("vmaGetMemoryTypeProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
-    void GetMemoryTypeProperties(AllocatorHandle allocator, uint memoryTypeIndex, uint* pFlags);
+    void GetMemoryTypeProperties(
+        AllocatorHandle allocator,
+        uint memoryTypeIndex,
+        Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
+    );
 
     [NativeName("vmaGetMemoryTypeProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetMemoryTypeProperties")]
-    void GetMemoryTypeProperties(AllocatorHandle allocator, uint memoryTypeIndex, Ref<uint> pFlags);
+    void GetMemoryTypeProperties(
+        AllocatorHandle allocator,
+        uint memoryTypeIndex,
+        Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
+    );
 
     [NativeName("vmaGetPhysicalDeviceProperties")]
     [NativeFunction("vma", EntryPoint = "vmaGetPhysicalDeviceProperties")]

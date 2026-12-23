@@ -14,6 +14,6 @@ public unsafe delegate Silk.NET.Vulkan.Result VulkanFunctionsMapMemoryDelegate(
     Silk.NET.Vulkan.DeviceMemoryHandle arg1,
     ulong arg2,
     ulong arg3,
-    uint arg4,
+    Silk.NET.Vulkan.MemoryMapFlags arg4,
     void** arg5
 );

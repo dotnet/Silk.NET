@@ -41,5 +41,5 @@ public unsafe partial struct AllocatorCreateInfo
     public uint VulkanApiVersion;
 
     [NativeName("pTypeExternalMemoryHandleTypes")]
-    public uint* PTypeExternalMemoryHandleTypes;
+    public Silk.NET.Vulkan.ExternalMemoryHandleTypeFlags* PTypeExternalMemoryHandleTypes;
 }

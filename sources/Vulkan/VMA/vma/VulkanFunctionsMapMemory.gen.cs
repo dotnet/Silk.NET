@@ -19,7 +19,7 @@ public readonly unsafe struct VulkanFunctionsMapMemory : IDisposable
         Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
         ulong,
-        uint,
+        Silk.NET.Vulkan.MemoryMapFlags,
         void**,
         Silk.NET.Vulkan.Result> Handle =>
         ref *(delegate* unmanaged<
@@ -27,7 +27,7 @@ public readonly unsafe struct VulkanFunctionsMapMemory : IDisposable
             Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             ulong,
-            uint,
+            Silk.NET.Vulkan.MemoryMapFlags,
             void**,
             Silk.NET.Vulkan.Result>*)Pointer;
 
@@ -37,7 +37,7 @@ public readonly unsafe struct VulkanFunctionsMapMemory : IDisposable
             Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             ulong,
-            uint,
+            Silk.NET.Vulkan.MemoryMapFlags,
             void**,
             Silk.NET.Vulkan.Result> ptr
     ) => Pointer = ptr;
@@ -53,7 +53,7 @@ public readonly unsafe struct VulkanFunctionsMapMemory : IDisposable
             Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             ulong,
-            uint,
+            Silk.NET.Vulkan.MemoryMapFlags,
             void**,
             Silk.NET.Vulkan.Result> pfn
     ) => new(pfn);
@@ -63,7 +63,7 @@ public readonly unsafe struct VulkanFunctionsMapMemory : IDisposable
         Silk.NET.Vulkan.DeviceMemoryHandle,
         ulong,
         ulong,
-        uint,
+        Silk.NET.Vulkan.MemoryMapFlags,
         void**,
         Silk.NET.Vulkan.Result>(VulkanFunctionsMapMemory pfn) =>
         (delegate* unmanaged<
@@ -71,7 +71,7 @@ public readonly unsafe struct VulkanFunctionsMapMemory : IDisposable
             Silk.NET.Vulkan.DeviceMemoryHandle,
             ulong,
             ulong,
-            uint,
+            Silk.NET.Vulkan.MemoryMapFlags,
             void**,
             Silk.NET.Vulkan.Result>)
             pfn.Pointer;

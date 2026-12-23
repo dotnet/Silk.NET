@@ -1368,7 +1368,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static extern void GetAllocationMemoryProperties(
             AllocatorHandle allocator,
             AllocationHandle allocation,
-            uint* pFlags
+            Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
         );
 
         [NativeName("vmaGetAllocationMemoryProperties")]
@@ -1379,10 +1379,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void GetAllocationMemoryProperties(
             AllocatorHandle allocator,
             AllocationHandle allocation,
-            Ref<uint> pFlags
+            Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
         )
         {
-            fixed (uint* __dsl_pFlags = pFlags)
+            fixed (Silk.NET.Vulkan.MemoryPropertyFlags* __dsl_pFlags = pFlags)
             {
                 GetAllocationMemoryProperties(allocator, allocation, __dsl_pFlags);
             }
@@ -1459,7 +1459,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static extern void GetMemoryTypeProperties(
             AllocatorHandle allocator,
             uint memoryTypeIndex,
-            uint* pFlags
+            Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
         );
 
         [NativeName("vmaGetMemoryTypeProperties")]
@@ -1470,10 +1470,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void GetMemoryTypeProperties(
             AllocatorHandle allocator,
             uint memoryTypeIndex,
-            Ref<uint> pFlags
+            Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
         )
         {
-            fixed (uint* __dsl_pFlags = pFlags)
+            fixed (Silk.NET.Vulkan.MemoryPropertyFlags* __dsl_pFlags = pFlags)
             {
                 GetMemoryTypeProperties(allocator, memoryTypeIndex, __dsl_pFlags);
             }
@@ -3115,7 +3115,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public void GetAllocationMemoryProperties(
             AllocatorHandle allocator,
             AllocationHandle allocation,
-            uint* pFlags
+            Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
         ) => T.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
         [NativeName("vmaGetAllocationMemoryProperties")]
@@ -3126,7 +3126,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public void GetAllocationMemoryProperties(
             AllocatorHandle allocator,
             AllocationHandle allocation,
-            Ref<uint> pFlags
+            Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
         ) => T.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
         [NativeName("vmaGetAllocatorInfo")]
@@ -3191,7 +3191,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public void GetMemoryTypeProperties(
             AllocatorHandle allocator,
             uint memoryTypeIndex,
-            uint* pFlags
+            Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
         ) => T.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
 
         [NativeName("vmaGetMemoryTypeProperties")]
@@ -3202,7 +3202,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public void GetMemoryTypeProperties(
             AllocatorHandle allocator,
             uint memoryTypeIndex,
-            Ref<uint> pFlags
+            Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
         ) => T.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
 
         [NativeName("vmaGetPhysicalDeviceProperties")]
@@ -5179,7 +5179,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void GetAllocationMemoryProperties(
             AllocatorHandle allocator,
             AllocationHandle allocation,
-            uint* pFlags
+            Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
         ) => Underlying.Value!.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
         [NativeName("vmaGetAllocationMemoryProperties")]
@@ -5190,10 +5190,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void GetAllocationMemoryProperties(
             AllocatorHandle allocator,
             AllocationHandle allocation,
-            Ref<uint> pFlags
+            Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
         )
         {
-            fixed (uint* __dsl_pFlags = pFlags)
+            fixed (Silk.NET.Vulkan.MemoryPropertyFlags* __dsl_pFlags = pFlags)
             {
                 GetAllocationMemoryProperties(allocator, allocation, __dsl_pFlags);
             }
@@ -5283,7 +5283,7 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void GetMemoryTypeProperties(
             AllocatorHandle allocator,
             uint memoryTypeIndex,
-            uint* pFlags
+            Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
         ) => Underlying.Value!.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
 
         [NativeName("vmaGetMemoryTypeProperties")]
@@ -5294,10 +5294,10 @@ public unsafe partial class Vma : IVma, IVma.Static
         public static void GetMemoryTypeProperties(
             AllocatorHandle allocator,
             uint memoryTypeIndex,
-            Ref<uint> pFlags
+            Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
         )
         {
-            fixed (uint* __dsl_pFlags = pFlags)
+            fixed (Silk.NET.Vulkan.MemoryPropertyFlags* __dsl_pFlags = pFlags)
             {
                 GetMemoryTypeProperties(allocator, memoryTypeIndex, __dsl_pFlags);
             }
@@ -8790,10 +8790,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     void IVma.GetAllocationMemoryProperties(
         AllocatorHandle allocator,
         AllocationHandle allocation,
-        uint* pFlags
+        Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
     ) =>
         (
-            (delegate* unmanaged<AllocatorHandle, AllocationHandle, uint*, void>)(
+            (delegate* unmanaged<
+                AllocatorHandle,
+                AllocationHandle,
+                Silk.NET.Vulkan.MemoryPropertyFlags*,
+                void>)(
                 _slots[51] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[51] = nativeContext.LoadFunction(
@@ -8809,7 +8813,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     public static void GetAllocationMemoryProperties(
         AllocatorHandle allocator,
         AllocationHandle allocation,
-        uint* pFlags
+        Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
     ) => DllImport.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
     [NativeName("vmaGetAllocationMemoryProperties")]
@@ -8818,10 +8822,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     void IVma.GetAllocationMemoryProperties(
         AllocatorHandle allocator,
         AllocationHandle allocation,
-        Ref<uint> pFlags
+        Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
     )
     {
-        fixed (uint* __dsl_pFlags = pFlags)
+        fixed (Silk.NET.Vulkan.MemoryPropertyFlags* __dsl_pFlags = pFlags)
         {
             ((IVma)this).GetAllocationMemoryProperties(allocator, allocation, __dsl_pFlags);
         }
@@ -8833,7 +8837,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     public static void GetAllocationMemoryProperties(
         AllocatorHandle allocator,
         AllocationHandle allocation,
-        Ref<uint> pFlags
+        Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
     ) => DllImport.GetAllocationMemoryProperties(allocator, allocation, pFlags);
 
     [NativeName("vmaGetAllocatorInfo")]
@@ -8965,10 +8969,14 @@ public unsafe partial class Vma : IVma, IVma.Static
     void IVma.GetMemoryTypeProperties(
         AllocatorHandle allocator,
         uint memoryTypeIndex,
-        uint* pFlags
+        Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
     ) =>
         (
-            (delegate* unmanaged<AllocatorHandle, uint, uint*, void>)(
+            (delegate* unmanaged<
+                AllocatorHandle,
+                uint,
+                Silk.NET.Vulkan.MemoryPropertyFlags*,
+                void>)(
                 _slots[55] is not null and var loadedFnPtr
                     ? loadedFnPtr
                     : _slots[55] = nativeContext.LoadFunction("vmaGetMemoryTypeProperties", "vma")
@@ -8981,7 +8989,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     public static void GetMemoryTypeProperties(
         AllocatorHandle allocator,
         uint memoryTypeIndex,
-        uint* pFlags
+        Silk.NET.Vulkan.MemoryPropertyFlags* pFlags
     ) => DllImport.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
 
     [NativeName("vmaGetMemoryTypeProperties")]
@@ -8990,10 +8998,10 @@ public unsafe partial class Vma : IVma, IVma.Static
     void IVma.GetMemoryTypeProperties(
         AllocatorHandle allocator,
         uint memoryTypeIndex,
-        Ref<uint> pFlags
+        Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
     )
     {
-        fixed (uint* __dsl_pFlags = pFlags)
+        fixed (Silk.NET.Vulkan.MemoryPropertyFlags* __dsl_pFlags = pFlags)
         {
             ((IVma)this).GetMemoryTypeProperties(allocator, memoryTypeIndex, __dsl_pFlags);
         }
@@ -9005,7 +9013,7 @@ public unsafe partial class Vma : IVma, IVma.Static
     public static void GetMemoryTypeProperties(
         AllocatorHandle allocator,
         uint memoryTypeIndex,
-        Ref<uint> pFlags
+        Ref<Silk.NET.Vulkan.MemoryPropertyFlags> pFlags
     ) => DllImport.GetMemoryTypeProperties(allocator, memoryTypeIndex, pFlags);
 
     [NativeName("vmaGetPhysicalDeviceProperties")]
