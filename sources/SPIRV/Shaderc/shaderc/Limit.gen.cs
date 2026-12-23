@@ -260,59 +260,59 @@ public enum Limit
     MaxSamples = 82,
 
     [NativeName("shaderc_limit_max_mesh_output_vertices_nv")]
-    MaxMeshOutputVerticesNv = 83,
+    MaxMeshOutputVerticesNV = 83,
 
     [NativeName("shaderc_limit_max_mesh_output_primitives_nv")]
-    MaxMeshOutputPrimitivesNv = 84,
+    MaxMeshOutputPrimitivesNV = 84,
 
     [NativeName("shaderc_limit_max_mesh_work_group_size_x_nv")]
-    MaxMeshWorkGroupSizeXNv = 85,
+    MaxMeshWorkGroupSizeXNV = 85,
 
     [NativeName("shaderc_limit_max_mesh_work_group_size_y_nv")]
-    MaxMeshWorkGroupSizeYNv = 86,
+    MaxMeshWorkGroupSizeYNV = 86,
 
     [NativeName("shaderc_limit_max_mesh_work_group_size_z_nv")]
-    MaxMeshWorkGroupSizeZNv = 87,
+    MaxMeshWorkGroupSizeZNV = 87,
 
     [NativeName("shaderc_limit_max_task_work_group_size_x_nv")]
-    MaxTaskWorkGroupSizeXNv = 88,
+    MaxTaskWorkGroupSizeXNV = 88,
 
     [NativeName("shaderc_limit_max_task_work_group_size_y_nv")]
-    MaxTaskWorkGroupSizeYNv = 89,
+    MaxTaskWorkGroupSizeYNV = 89,
 
     [NativeName("shaderc_limit_max_task_work_group_size_z_nv")]
-    MaxTaskWorkGroupSizeZNv = 90,
+    MaxTaskWorkGroupSizeZNV = 90,
 
     [NativeName("shaderc_limit_max_mesh_view_count_nv")]
-    MaxMeshViewCountNv = 91,
+    MaxMeshViewCountNV = 91,
 
     [NativeName("shaderc_limit_max_mesh_output_vertices_ext")]
-    MaxMeshOutputVerticesExt = 92,
+    MaxMeshOutputVerticesEXT = 92,
 
     [NativeName("shaderc_limit_max_mesh_output_primitives_ext")]
-    MaxMeshOutputPrimitivesExt = 93,
+    MaxMeshOutputPrimitivesEXT = 93,
 
     [NativeName("shaderc_limit_max_mesh_work_group_size_x_ext")]
-    MaxMeshWorkGroupSizeXExt = 94,
+    MaxMeshWorkGroupSizeXEXT = 94,
 
     [NativeName("shaderc_limit_max_mesh_work_group_size_y_ext")]
-    MaxMeshWorkGroupSizeYExt = 95,
+    MaxMeshWorkGroupSizeYEXT = 95,
 
     [NativeName("shaderc_limit_max_mesh_work_group_size_z_ext")]
-    MaxMeshWorkGroupSizeZExt = 96,
+    MaxMeshWorkGroupSizeZEXT = 96,
 
     [NativeName("shaderc_limit_max_task_work_group_size_x_ext")]
-    MaxTaskWorkGroupSizeXExt = 97,
+    MaxTaskWorkGroupSizeXEXT = 97,
 
     [NativeName("shaderc_limit_max_task_work_group_size_y_ext")]
-    MaxTaskWorkGroupSizeYExt = 98,
+    MaxTaskWorkGroupSizeYEXT = 98,
 
     [NativeName("shaderc_limit_max_task_work_group_size_z_ext")]
-    MaxTaskWorkGroupSizeZExt = 99,
+    MaxTaskWorkGroupSizeZEXT = 99,
 
     [NativeName("shaderc_limit_max_mesh_view_count_ext")]
-    MaxMeshViewCountExt = 100,
+    MaxMeshViewCountEXT = 100,
 
     [NativeName("shaderc_limit_max_dual_source_draw_buffers_ext")]
-    MaxDualSourceDrawBuffersExt = 101,
+    MaxDualSourceDrawBuffersEXT = 101,
 }

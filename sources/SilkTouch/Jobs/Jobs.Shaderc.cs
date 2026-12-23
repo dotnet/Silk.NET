@@ -39,6 +39,16 @@ internal static partial class Jobs
                     .TransformHandles(new() { UseDsl = true })
                     .TransformFunctions()
                     .TransformProperties()
+                    .IdentifyAffixes(
+                        new()
+                        {
+                            IdentifyAffixes = context =>
+                            {
+                                var name = context.UnaffixedName;
+                                KhronosBindings.IdentifyVendorSuffix(context, ref name);
+                            },
+                        }
+                    )
                     .IdentifySharedPrefixes(new() { GlobalPrefixHints = ["shaderc_"] })
                     .PrettifyNames(
                         new()
@@ -46,6 +56,7 @@ internal static partial class Jobs
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
+                                [NameAffixes.KhronosVendor] = new() { Capitalize = true },
                             },
                         }
                     )

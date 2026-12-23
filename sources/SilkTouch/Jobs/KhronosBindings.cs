@@ -20,10 +20,13 @@ internal static partial class KhronosBindings
     public const string KhronosFlagBits = nameof(KhronosFlagBits);
     public const string KhronosFlags = nameof(KhronosFlags);
 
-    [GeneratedRegex("(?<Suffix>KHR|EXT|ALTERA|AMD|AMDX|ARM|GOOGLE|INTEL|NV|QCOM|VALVE)$")]
+    [GeneratedRegex(
+        "(?<Suffix>KHR|EXT|ALTERA|AMD|AMDX|ARM|GOOGLE|INTEL|NV|QCOM|VALVE)$",
+        RegexOptions.IgnoreCase
+    )]
     public static partial Regex VendorSuffixes();
 
-    [GeneratedRegex("(Conv|CONV|Context|CONTEXT)$")]
+    [GeneratedRegex("(Conv|CONV|Context|CONTEXT|_env|_text)$")]
     public static partial Regex NotVendorSuffixes();
 
     public static void IdentifyVendorSuffix(
