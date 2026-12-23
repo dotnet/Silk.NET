@@ -20,11 +20,15 @@ $supportedDependencies = @(
 
   "sdl",
 
+  "shaderc",
+
   "spirv",
   "spirv-cross",
   "spirv-headers",
   "spirv-reflect",
-  "spirv-tools"
+  "spirv-tools",
+
+  "vma"
 )
 
 # Utilities
@@ -213,6 +217,21 @@ try {
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
   }
 
+  # Shaderc
+  if ($dependency -in @("all", "shaderc")) {
+    $submodulePath = Join-Path $repoRoot "eng/submodules/shaderc"
+    $versionFile = Join-Path $repoRoot "sources/SPIRV/Shaderc.Native/version.txt"
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      release = @{
+       regex = "v(?<version>[0-9.]+)"
+        suffix = ""
+      }
+    }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
+  }
+
   # SPIRV Cross
   if ($dependency -in @("all", "spirv", "spirv-cross")) {
     $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-cross"
@@ -266,6 +285,21 @@ try {
     $channels = [ordered]@{
       release = @{
         regex = "vulkan-sdk-(?<version>[0-9.]+)"
+        suffix = ""
+      }
+    }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
+  }
+
+  # VMA
+  if ($dependency -in @("all", "vma")) {
+    $submodulePath = Join-Path $repoRoot "eng/submodules/vulkan-memory-allocator"
+    $versionFile = Join-Path $repoRoot "sources/Vulkan/VMA.Native/version.txt"
+    $defaultBranch = "master"
+    $channels = [ordered]@{
+      release = @{
+       regex = "v(?<version>[0-9.]+)"
         suffix = ""
       }
     }
