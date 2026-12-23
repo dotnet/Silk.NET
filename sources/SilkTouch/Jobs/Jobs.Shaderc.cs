@@ -24,8 +24,7 @@ internal static partial class Jobs
                     .ClangScraper(
                         new()
                         {
-                            // TODO
-                            // ScrapeIf = static () => OperatingSystem.IsWindows(),
+                            ScrapeIf = static () => OperatingSystem.IsWindows(),
 
                             ClangSharpResponseFiles = ["eng/silktouch/shaderc/**/generate.rsp"],
                             InputSourceRoot = "sources/SPIRV/Shaderc",

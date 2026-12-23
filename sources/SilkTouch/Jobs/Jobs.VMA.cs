@@ -26,8 +26,7 @@ internal static partial class Jobs
                     .ClangScraper(
                         new()
                         {
-                            // TODO
-                            // ScrapeIf = static () => OperatingSystem.IsWindows(),
+                            ScrapeIf = static () => OperatingSystem.IsWindows(),
 
                             ClangSharpResponseFiles = ["eng/silktouch/vma/**/generate.rsp"],
                             InputSourceRoot = "sources/Vulkan/VMA",
