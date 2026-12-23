@@ -11,7 +11,7 @@ namespace Silk.NET.Vulkan.VMA;
 public unsafe partial struct DefragmentationInfo
 {
     [NativeName("flags")]
-    public uint Flags;
+    public DefragmentationFlags Flags;
 
     [NativeName("pool")]
     public PoolHandle Pool;

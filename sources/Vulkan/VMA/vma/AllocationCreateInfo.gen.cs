@@ -11,7 +11,7 @@ namespace Silk.NET.Vulkan.VMA;
 public unsafe partial struct AllocationCreateInfo
 {
     [NativeName("flags")]
-    public uint Flags;
+    public AllocationCreateFlags Flags;
 
     [NativeName("usage")]
     public MemoryUsage Usage;

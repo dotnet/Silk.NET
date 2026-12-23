@@ -14,7 +14,7 @@ public unsafe partial struct PoolCreateInfo
     public uint MemoryTypeIndex;
 
     [NativeName("flags")]
-    public uint Flags;
+    public PoolCreateFlags Flags;
 
     [NativeName("blockSize")]
     public ulong BlockSize;

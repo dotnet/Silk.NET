@@ -11,7 +11,7 @@ namespace Silk.NET.Vulkan.VMA;
 public unsafe partial struct AllocatorCreateInfo
 {
     [NativeName("flags")]
-    public uint Flags;
+    public AllocatorCreateFlags Flags;
 
     [NativeName("physicalDevice")]
     public Silk.NET.Vulkan.PhysicalDeviceHandle PhysicalDevice;

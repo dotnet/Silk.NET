@@ -17,7 +17,7 @@ public unsafe partial struct VirtualAllocationCreateInfo
     public ulong Alignment;
 
     [NativeName("flags")]
-    public uint Flags;
+    public VirtualAllocationCreateFlags Flags;
 
     [NativeName("pUserData")]
     public void* PUserData;
