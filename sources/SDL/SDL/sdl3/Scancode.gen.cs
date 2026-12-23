@@ -488,6 +488,9 @@ public enum Scancode
     [NativeName("SDL_SCANCODE_EXSEL")]
     ScancodeExsel = 164,
 
+    [NativeName("SDL_SCANCODE_FRONT")]
+    ScancodeFront = 165,
+
     [NativeName("SDL_SCANCODE_KP_00")]
     ScancodeKp00 = 176,
 

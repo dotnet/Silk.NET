@@ -40,4 +40,7 @@ public partial struct PenAxisEvent
 
     [NativeName("value")]
     public float Value;
+
+    [NativeName("device_type")]
+    public PenDeviceType DeviceType;
 }

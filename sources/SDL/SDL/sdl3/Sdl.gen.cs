@@ -58218,6 +58218,9 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     [NativeName("SDLK_EXSEL")]
     public const uint KExsel = 0x400000a4U;
 
+    [NativeName("SDLK_FRONT")]
+    public const uint KFront = 0x400000a5U;
+
     [NativeName("SDLK_KP_00")]
     public const uint KKp00 = 0x400000b0U;
 
@@ -58948,6 +58951,9 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     [NativeName("SDL_HINT_ANDROID_LOW_LATENCY_AUDIO")]
     public static Utf8String HintAndroidLowLatencyAudio => "SDL_ANDROID_LOW_LATENCY_AUDIO"u8;
 
+    [NativeName("SDL_HINT_ANDROID_AAUDIO_INPUT_PRESET")]
+    public static Utf8String HintAndroidAaudioInputPreset => "SDL_ANDROID_AAUDIO_INPUT_PRESET"u8;
+
     [NativeName("SDL_HINT_ANDROID_TRAP_BACK_BUTTON")]
     public static Utf8String HintAndroidTrapBackButton => "SDL_ANDROID_TRAP_BACK_BUTTON"u8;
 
@@ -59058,6 +59064,9 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
 
     [NativeName("SDL_HINT_ENABLE_SCREEN_KEYBOARD")]
     public static Utf8String HintEnableScreenKeyboard => "SDL_ENABLE_SCREEN_KEYBOARD"u8;
+
+    [NativeName("SDL_HINT_ENABLE_STEAM_SCREEN_KEYBOARD")]
+    public static Utf8String HintEnableSteamScreenKeyboard => "SDL_ENABLE_STEAM_SCREEN_KEYBOARD"u8;
 
     [NativeName("SDL_HINT_EVDEV_DEVICES")]
     public static Utf8String HintEvdevDevices => "SDL_EVDEV_DEVICES"u8;
@@ -59536,6 +59545,9 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     [NativeName("SDL_HINT_PS2_GS_MODE")]
     public static Utf8String HintPs2GsMode => "SDL_PS2_GS_MODE"u8;
 
+    [NativeName("SDL_HINT_PS2_GS_COLOR_DEPTH")]
+    public static Utf8String HintPs2GsColorDepth => "SDL_PS2_GS_COLOR_DEPTH"u8;
+
     [NativeName("SDL_HINT_RPI_VIDEO_LAYER")]
     public static Utf8String HintRpiVideoLayer => "SDL_RPI_VIDEO_LAYER"u8;
 
@@ -59636,6 +59648,9 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
 
     [NativeName("SDL_HINT_VIDEO_WIN_D3DCOMPILER")]
     public static Utf8String HintVideoWinD3Dcompiler => "SDL_VIDEO_WIN_D3DCOMPILER"u8;
+
+    [NativeName("SDL_HINT_VIDEO_X11_ENABLE_XSYNC_EXT")]
+    public static Utf8String HintVideoX11EnableXsyncExt => "SDL_VIDEO_X11_ENABLE_XSYNC_EXT"u8;
 
     [NativeName("SDL_HINT_VIDEO_X11_EXTERNAL_WINDOW_INPUT")]
     public static Utf8String HintVideoX11ExternalWindowInput =>
@@ -60279,10 +60294,10 @@ public unsafe partial class Sdl : ISdl, ISdl.Static
     public const int MinorVersion = 4;
 
     [NativeName("SDL_MICRO_VERSION")]
-    public const int MicroVersion = 4;
+    public const int MicroVersion = 22;
 
     [NativeName("SDL_VERSION")]
-    public const int Version = ((3) * 1000000 + (4) * 1000 + (4));
+    public const int Version = ((3) * 1000000 + (4) * 1000 + (22));
 
     [NativeName("main")]
     public static delegate* <int, sbyte**, int> MainValue => &Main;

@@ -31,6 +31,6 @@ public static unsafe partial class SDL_PenProximityEventTests
     [Test]
     public static void SizeOfTest()
     {
-        Assert.That(sizeof(PenProximityEvent), Is.EqualTo(24));
+        Assert.That(sizeof(PenProximityEvent), Is.EqualTo(32));
     }
 }

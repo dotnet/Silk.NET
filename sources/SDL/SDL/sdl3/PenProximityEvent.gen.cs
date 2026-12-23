@@ -25,4 +25,10 @@ public partial struct PenProximityEvent
 
     [NativeName("which")]
     public uint Which;
+
+    [NativeName("pen_state")]
+    public uint PenState;
+
+    [NativeName("device_type")]
+    public PenDeviceType DeviceType;
 }

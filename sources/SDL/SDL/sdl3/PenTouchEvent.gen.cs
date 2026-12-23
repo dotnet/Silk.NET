@@ -40,4 +40,7 @@ public partial struct PenTouchEvent
 
     [NativeName("down")]
     public MaybeBool<byte> Down;
+
+    [NativeName("device_type")]
+    public PenDeviceType DeviceType;
 }
