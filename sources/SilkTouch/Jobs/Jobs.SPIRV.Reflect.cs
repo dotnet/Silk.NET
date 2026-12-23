@@ -104,6 +104,7 @@ internal static partial class Jobs
                             AddNoneMemberToFlags = true,
                             RewriteMemberValues = true,
                             SortMembers = true,
+
                             IdentifyFlags = true,
                             FlagsOverrides = new Dictionary<string, bool>()
                             {

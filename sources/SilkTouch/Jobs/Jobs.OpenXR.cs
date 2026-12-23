@@ -135,15 +135,17 @@ internal static partial class Jobs
                         new()
                         {
                             AddNoneMemberToFlags = true,
+                            RewriteMemberValues = true,
+                            SortMembers = true,
+
+                            CoerceBackingTypes = TransformEnums
+                                .EnumBackingTypePreference
+                                .PreferUnsigned,
+
                             RemoveMembers =
                             [
                                 new() { MemberName = "MaxEnum", MemberValue = "0x7FFFFFFF" },
                             ],
-                            CoerceBackingTypes = TransformEnums
-                                .EnumBackingTypePreference
-                                .PreferUnsigned,
-                            RewriteMemberValues = true,
-                            SortMembers = true,
                         }
                     )
                     .AddVTables(
