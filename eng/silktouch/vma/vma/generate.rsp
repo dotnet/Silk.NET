@@ -8,7 +8,7 @@ vma.h
 Vma
 
 --namespace
-Silk.NET.VMA
+Silk.NET.Vulkan.VMA
 
 --output
 ../../../../sources/Vulkan/VMA/vma
