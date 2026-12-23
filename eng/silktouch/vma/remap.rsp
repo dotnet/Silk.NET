@@ -1,3 +1,13 @@
 @../../shared/remap-stdint.rsp
 
 @../../shared/remap-vulkan-to-silk.rsp
+
+--remap
+VmaDefragmentationFlags=DefragmentationFlags
+VmaPoolCreateFlags=PoolCreateFlags
+VmaVirtualBlockCreateFlags=VirtualBlockCreateFlags
+VmaAllocationCreateFlags=AllocationCreateFlags
+VmaMemoryUsage=MemoryUsage
+VmaVirtualAllocationCreateFlags=VirtualAllocationCreateFlags
+VmaAllocatorCreateFlags=AllocatorCreateFlags
+VmaDefragmentationMoveOperation=DefragmentationMoveOperation
