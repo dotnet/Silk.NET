@@ -82,7 +82,10 @@
       "Shaderc": {
         "path": "sources/Shaderc/Shaderc.Native",
         "submodules": [
+          "eng/submodules/glslang",
           "eng/submodules/shaderc",
+          "eng/submodules/spirv-headers",
+          "eng/submodules/spirv-tools"
         ],
         "builds": {
           "win-arm64": { "runner": "windows-latest" },
