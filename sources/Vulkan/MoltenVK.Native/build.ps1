@@ -9,17 +9,6 @@ try {
   $repoRoot = Join-Path $PSScriptRoot "../../.."
   $submodulePath = Join-Path $repoRoot "eng/submodules/assimp"
   $supportedRuntimes = @(
-    "win-arm64",
-    "win-x64"
-
-    "android-arm64",
-    "android-arm",
-    "android-x64",
-    "android-x86",
-    "linux-arm64",
-    "linux-arm",
-    "linux-x64",
-
     "ios",
     "iossimulator",
     "osx",
@@ -35,91 +24,7 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DASSIMP_BUILD_TESTS=OFF", "-DASSIMP_WARNINGS_AS_ERRORS=OFF", "-DASSIMP_BUILD_ZLIB=ON") }
-  function Get-CMakeAndroidArgs { @("-DANDROID_PLATFORM=24") }
-  function Get-CMakeAppleArgs { @("-DASSIMP_BUILD_ZLIB=OFF") } # All Apple builds currently fail if ASSIMP_BUILD_ZLIB is enabled
-
-  switch ($true) {
-    $IsWindows {
-      $vsPath = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -products "*" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-
-      switch ($runtime) {
-        "win-arm64" {
-          # Build
-          & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch arm64 -SkipAutomaticLocation
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
-          New-Item -ItemType Directory -Force runtimes/win-arm64/native
-          Copy-Item (Get-ChildItem build/bin/assimp-*-mt.dll) runtimes/win-arm64/native/Assimp64.dll
-        }
-
-        "win-x64" {
-          # Build
-          & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch amd64 -SkipAutomaticLocation
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
-          New-Item -ItemType Directory -Force runtimes/win-x64/native
-          Copy-Item (Get-ChildItem build/bin/assimp-*-mt.dll) runtimes/win-x64/native/Assimp64.dll
-        }
-      }
-    }
-
-    $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/Assimp/Native/build.ps1"
-
-      switch ($runtime) {
-        "android-arm64" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-arm64-v8a.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-arm64/native
-          Copy-Item build/bin/libassimp.so runtimes/android-arm64/native
-        }
-
-        "android-arm" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-armeabi-v7a.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-arm/native
-          Copy-Item build/bin/libassimp.so runtimes/android-arm/native
-        }
-
-        "android-x64" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86_64.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-x64/native, android
-          Copy-Item build/bin/libassimp.so runtimes/android-x64/native
-        }
-
-        "android-x86" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-x86/native
-          Copy-Item build/bin/libassimp.so runtimes/android-x86/native
-        }
-
-        "linux-arm64" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-aarch64-linux-gnu.2.17.cmake"
-          New-Item -ItemType Directory -Force runtimes/linux-arm64/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-arm64/native
-        }
-
-        "linux-arm" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
-          New-Item -ItemType Directory -Force runtimes/linux-arm/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-arm/native
-        }
-
-        "linux-x64" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-x86_64-linux-gnu.2.17.cmake"
-          New-Item -ItemType Directory -Force runtimes/linux-x64/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-x64/native
-        }
-      }
-    }
+  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON") }
 
     $IsMacOS {
       switch ($runtime) {
