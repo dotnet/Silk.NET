@@ -11,8 +11,8 @@ internal static partial class Jobs
             new()
             {
                 Solution = "Silk.NET.slnx",
-                SourceProject = "sources/SPIRV/Shaderc/Silk.NET.Shaderc.csproj",
-                TestProject = "tests/SPIRV/Shaderc/Silk.NET.Shaderc.UnitTests.csproj",
+                SourceProject = "sources/Shaderc/Shaderc/Silk.NET.Shaderc.csproj",
+                TestProject = "tests/Shaderc/Shaderc/Silk.NET.Shaderc.UnitTests.csproj",
                 DefaultLicenseHeader = "eng/silktouch/shaderc/header.txt",
                 DefaultNamespace = "Silk.NET.Shaderc",
                 DefaultTestNamespace = "Silk.NET.Shaderc.UnitTests",
@@ -27,8 +27,8 @@ internal static partial class Jobs
                             ScrapeIf = static () => OperatingSystem.IsWindows(),
 
                             ClangSharpResponseFiles = ["eng/silktouch/shaderc/**/generate.rsp"],
-                            InputSourceRoot = "sources/SPIRV/Shaderc",
-                            InputTestRoot = "tests/SPIRV/Shaderc",
+                            InputSourceRoot = "sources/Shaderc/Shaderc",
+                            InputTestRoot = "tests/Shaderc/Shaderc",
                         }
                     )
                     .MarkNativeNames()

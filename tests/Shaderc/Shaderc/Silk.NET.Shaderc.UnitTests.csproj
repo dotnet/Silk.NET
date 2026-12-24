@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\sources\SPIRV\Shaderc\Silk.NET.Shaderc.csproj" />
+    <ProjectReference Include="..\..\..\sources\Shaderc\Shaderc\Silk.NET.Shaderc.csproj" />
   </ItemGroup>
 
   <ItemGroup>

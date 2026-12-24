@@ -220,7 +220,7 @@ try {
   # Shaderc
   if ($dependency -in @("all", "shaderc")) {
     $submodulePath = Join-Path $repoRoot "eng/submodules/shaderc"
-    $versionFile = Join-Path $repoRoot "sources/SPIRV/Shaderc.Native/version.txt"
+    $versionFile = Join-Path $repoRoot "sources/Shaderc/Shaderc.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
       release = @{

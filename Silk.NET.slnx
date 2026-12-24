@@ -74,6 +74,10 @@
         <Project Path="sources/SDL/Native/Silk.NET.SDL.Native.csproj" />
         <Project Path="sources/SDL/SDL/Silk.NET.SDL.csproj" />
     </Folder>
+    <Folder Name="/sources/Shaderc/">
+        <Project Path="sources/Shaderc/Shaderc.Native/Silk.NET.Shaderc.Native.csproj" />
+        <Project Path="sources/Shaderc/Shaderc/Silk.NET.Shaderc.csproj" />
+    </Folder>
     <Folder Name="/sources/Shadow/">
         <Project Path="sources/Shadow/AbiCompare/Silk.NET.Shadow.AbiCompare.csproj" />
     </Folder>
@@ -83,8 +87,6 @@
         <Project Path="sources/SPIRV/Reflect.Native/Silk.NET.SPIRV.Reflect.Native.csproj" />
         <Project Path="sources/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.csproj" />
         <Project Path="sources/SPIRV/SPIRV/Silk.NET.SPIRV.csproj" />
-        <Project Path="sources/SPIRV/Shaderc.Native/Silk.NET.Shaderc.Native.csproj" />
-        <Project Path="sources/SPIRV/Shaderc/Silk.NET.Shaderc.csproj" />
         <Project Path="sources/SPIRV/Tools.Native/Silk.NET.SPIRV.Tools.Native.csproj" />
         <Project Path="sources/SPIRV/Tools/Silk.NET.SPIRV.Tools.csproj" />
     </Folder>
@@ -129,11 +131,13 @@
     <Folder Name="/tests/SDL/">
         <Project Path="tests/SDL/SDL/Silk.NET.SDL.UnitTests.csproj" />
     </Folder>
+    <Folder Name="/tests/Shaderc/">
+        <Project Path="tests/Shaderc/Shaderc/Silk.NET.Shaderc.UnitTests.csproj" />
+    </Folder>
     <Folder Name="/tests/SPIRV/">
         <Project Path="tests/SPIRV/Cross/Silk.NET.SPIRV.Cross.UnitTests.csproj" />
         <Project Path="tests/SPIRV/Reflect/Silk.NET.SPIRV.Reflect.UnitTests.csproj" />
         <Project Path="tests/SPIRV/SPIRV/Silk.NET.SPIRV.UnitTests.csproj" />
-        <Project Path="tests/SPIRV/Shaderc/Silk.NET.Shaderc.UnitTests.csproj" />
         <Project Path="tests/SPIRV/Tools/Silk.NET.SPIRV.Tools.UnitTests.csproj" />
     </Folder>
     <Folder Name="/tests/SilkTouch/">

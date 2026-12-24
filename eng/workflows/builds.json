@@ -80,7 +80,7 @@
         }
       },
       "Shaderc": {
-        "path": "sources/SPIRV/Shaderc.Native",
+        "path": "sources/Shaderc/Shaderc.Native",
         "submodules": [
           "eng/submodules/shaderc",
         ],

@@ -11,10 +11,10 @@ Shaderc
 Silk.NET.Shaderc
 
 --output
-../../../../sources/SPIRV/Shaderc/shaderc
+../../../../sources/Shaderc/Shaderc/shaderc
 
 --test-output
-../../../../tests/SPIRV/Shaderc/shaderc
+../../../../tests/Shaderc/Shaderc/shaderc
 
 --traverse
 ../../../submodules/shaderc/libshaderc/include/shaderc/env.h
