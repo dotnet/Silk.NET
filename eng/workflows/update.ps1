@@ -16,6 +16,11 @@ $supportedDependencies = @(
 
   "assimp",
 
+  "mesa",
+  "kosmic-krisp",
+
+  "moltenvk",
+
   "openal-soft",
 
   "sdl",
@@ -35,10 +40,7 @@ $supportedDependencies = @(
 function Initialize-Submodule {
   $submodulePath = $args[0]
 
-  if (-not (Test-Path "$submodulePath/CMakeLists.txt")) {
-    git submodule update --init --recursive --depth 1 $submodulePath
-  }
-
+  git submodule update --init --recursive --depth 1 $submodulePath
   git fetch --all --tags --force
 }
 
@@ -168,6 +170,36 @@ try {
   if ($dependency -in @("all", "assimp")) {
     $submodulePath = Join-Path $repoRoot "eng/submodules/assimp"
     $versionFile = Join-Path $repoRoot "sources/Assimp/Native/version.txt"
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      release = @{
+        regex = "v(?<version>[0-9.]+)"
+        suffix = ""
+      }
+    }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
+  }
+
+  # Mesa/KosmicKrisp
+  if ($dependency -in @("all", "mesa", "kosmic-krisp")) {
+    $submodulePath = Join-Path $repoRoot "eng/submodules/mesa"
+    $versionFile = Join-Path $repoRoot "sources/Vulkan/KosmicKrisp.Native/version.txt"
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      release = @{
+        regex = "mesa-(?<version>[0-9.]+)"
+        suffix = ""
+      }
+    }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
+  }
+
+  # MoltenVK
+  if ($dependency -in @("all", "moltenvk")) {
+    $submodulePath = Join-Path $repoRoot "eng/submodules/moltenvk"
+    $versionFile = Join-Path $repoRoot "sources/Vulkan/MoltenVK.Native/version.txt"
     $defaultBranch = "main"
     $channels = [ordered]@{
       release = @{
