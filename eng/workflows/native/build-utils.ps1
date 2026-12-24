@@ -40,7 +40,7 @@ function Enter-SilkDebianContainer {
     $name = "silk-native-$PID"
     try {
       & $docker build -t silkdotnet-builder:latest --platform=linux/amd64 -f $repoRoot/eng/workflows/dependencies/debian/Dockerfile $repoRoot/eng/workflows
-      & $docker run --rm --init --name $name -e SILKDOTNET_DOCKER=1 -e CHOSEN_RUNTIME=$runtime -v "${repoRoot}:/data/repo" silkdotnet-builder:latest bash -c "/data/repo/$repoRelativeScriptPath"
+      & $docker run --rm --init --name $name -e SILKDOTNET_DOCKER=1 -e CHOSEN_RUNTIME=$runtime -e CI -v"${repoRoot}:/data/repo" silkdotnet-builder:latest bash -c "/data/repo/$repoRelativeScriptPath"
     } finally {
       & $docker rm -f $name
     }
@@ -55,5 +55,8 @@ function Build-CMake {
   Remove-Item -Recurse -Force build -ErrorAction Ignore
   New-Item -ItemType Directory build
   cmake $submodulePath -B build -G Ninja ($args | ForEach-Object { $_ })
-  cmake --build build --parallel
+
+  # Builds keep running out of memory in Github Actions, so this tries to avoid that issue by limiting parallelism
+  $parallelArgs = $env:CI ? @("--parallel", "1") : @("--parallel")
+  cmake --build build $parallelArgs
 }
