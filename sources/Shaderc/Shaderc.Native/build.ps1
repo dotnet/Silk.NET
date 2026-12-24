@@ -8,6 +8,9 @@ try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
   $submodulePath = Join-Path $repoRoot "eng/submodules/shaderc"
+  $glslangSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-glslang")).Replace("\", "/")
+  $spirvHeadersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/")
+  $spirvToolsSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-tools")).Replace("\", "/")
   $supportedRuntimes = @(
     "win-arm64",
     "win-x64"
@@ -27,7 +30,7 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DSPIRV_CROSS_STATIC=OFF", "-DSPIRV_CROSS_SHARED=ON", "-DSPIRV_CROSS_CLI=OFF", "-DSPIRV_CROSS_ENABLE_TESTS=OFF") }
+  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DSHADERC_SKIP_TESTS=ON", "-DSHADERC_SKIP_EXAMPLES=ON", "-DSHADERC_SKIP_EXECUTABLES=ON", "-DSHADERC_GLSLANG_DIR=$glslangSubmodulePath", "-DSPIRV-Headers_SOURCE_DIR=$spirvHeadersSubmodulePath", "-DSHADERC_SPIRV_TOOLS_DIR=$spirvToolsSubmodulePath") }
 
   switch ($true) {
     $IsWindows {

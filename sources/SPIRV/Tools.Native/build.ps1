@@ -7,7 +7,7 @@ Push-Location $PSScriptRoot
 try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
-  $headersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/") # SPIRV-Tools's CMakeLists parses this path and expects '/' separators
+  $headersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/")
   $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-tools"
   $supportedRuntimes = @(
     "win-arm64",
