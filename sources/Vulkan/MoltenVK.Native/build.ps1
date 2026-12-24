@@ -13,6 +13,7 @@ try {
   $supportedRuntimes = @(
     "ios",
     "iossimulator",
+    "maccatalyst",
     "osx",
     "tvos",
     "tvossimulator"
@@ -56,6 +57,13 @@ try {
           Build-MoltenVK "iossim"
           New-Item -ItemType Directory -Force runtimes/iossimulator/native
           Copy-Item $xcFrameworkPath/ios-arm64_x86_64-simulator/libMoltenVK.a runtimes/iossimulator/native
+        }
+
+        "maccatalyst" {
+          # Build
+          Build-MoltenVK "maccat"
+          New-Item -ItemType Directory -Force runtimes/maccatalyst/native
+          Copy-Item $xcFrameworkPath/ios-arm64_x86_64-maccatalyst/libMoltenVK.a runtimes/maccatalyst/native
         }
 
         "osx" {

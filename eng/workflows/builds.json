@@ -180,6 +180,7 @@
         "builds": {
           "ios": { "runner": "macos-latest" },
           "iossimulator": { "runner": "macos-latest" },
+          "maccatalyst": { "runner": "macos-latest" },
           "osx": { "runner": "macos-latest" },
           "tvos": { "runner": "macos-latest" },
           "tvossimulator": { "runner": "macos-latest" }
