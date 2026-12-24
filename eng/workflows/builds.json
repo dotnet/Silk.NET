@@ -145,7 +145,7 @@
         }
       },
       "VMA": {
-        "path": "sources/SPIRV/VMA.Native",
+        "path": "sources/Vulkan/VMA.Native",
         "submodules": [
           "eng/submodules/vulkan-memory-allocator",
         ],
