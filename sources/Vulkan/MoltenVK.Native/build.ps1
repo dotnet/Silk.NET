@@ -3,6 +3,8 @@ $ErrorActionPreference = "Stop"
 $PSNativeCommandUseErrorActionPreference = $true
 Set-StrictMode -Version Latest
 
+# Based on https://github.com/dotnet/Silk.NET/blob/main/build/nuke/Native/MoltenVK.cs
+
 Push-Location $PSScriptRoot
 try {
   # Config
@@ -23,50 +25,63 @@ try {
   $runtime = ($args.Count -gt 0 -and $args[0]) ? $args[0] : $env:CHOSEN_RUNTIME
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
-  # CMake
-  function Get-CMakeSharedArgs {
-    @(
-      "-DCMAKE_BUILD_TYPE=Release",
-      "-DBUILD_SHARED_LIBS=ON"
-    )
+  # Build
+  function Build-MoltenVK {
+    param([string]$platform)
+
+    Push-Location $submodulePath
+    try {
+      ./fetchDependencies "--$platform"
+      make $platform
+    } finally {
+      Pop-Location
+    }
   }
+
+  $packagePath = "$submodulePath/Package/Release/MoltenVK"
+  $xcFrameworkPath = "$packagePath/static/MoltenVK.xcframework"
 
   switch ($true) {
     $IsMacOS {
       switch ($runtime) {
         "ios" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
+          Build-MoltenVK "ios"
           New-Item -ItemType Directory -Force runtimes/ios/native
-          Copy-Item build/lib/libassimp.a runtimes/ios/native
+          Copy-Item $xcFrameworkPath/ios-arm64/libMoltenVK.a runtimes/ios/native
         }
 
         "iossimulator" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
+          Build-MoltenVK "iossim"
           New-Item -ItemType Directory -Force runtimes/iossimulator/native
-          Copy-Item build/lib/libassimp.a runtimes/iossimulator/native
+          Copy-Item $xcFrameworkPath/ios-arm64_x86_64-simulator/libMoltenVK.a runtimes/iossimulator/native
         }
 
         "osx" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
+          Build-MoltenVK "macos"
           New-Item -ItemType Directory -Force runtimes/osx/native
-          Copy-Item build/bin/libassimp.dylib runtimes/osx/native
+          Copy-Item $packagePath/dynamic/dylib/macOS/libMoltenVK.dylib runtimes/osx/native
+          Copy-Item $packagePath/dynamic/dylib/macOS/MoltenVK_icd.json runtimes/osx/native
+
+          strip -Sx -no_code_signature_warning runtimes/osx/native/libMoltenVK.dylib
+          codesign --remove-signature runtimes/osx/native/libMoltenVK.dylib
+          codesign --sign - runtimes/osx/native/libMoltenVK.dylib
         }
 
         "tvos" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
+          Build-MoltenVK "tvos"
           New-Item -ItemType Directory -Force runtimes/tvos/native
-          Copy-Item build/lib/libassimp.a runtimes/tvos/native
+          Copy-Item $xcFrameworkPath/tvos-arm64_arm64e/libMoltenVK.a runtimes/tvos/native
         }
 
         "tvossimulator" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
+          Build-MoltenVK "tvossim"
           New-Item -ItemType Directory -Force runtimes/tvossimulator/native
-          Copy-Item build/lib/libassimp.a runtimes/tvossimulator/native
+          Copy-Item $xcFrameworkPath/tvos-arm64_x86_64-simulator/libMoltenVK.a runtimes/tvossimulator/native
         }
       }
     }
