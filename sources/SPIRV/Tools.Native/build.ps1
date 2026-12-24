@@ -66,7 +66,7 @@ try {
     }
 
     $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/SPIRV/Tools.Native/build.ps1"
+      Enter-SilkDebianContainer $runtime $PSCommandPath
 
       switch ($runtime) {
         "linux-arm64" {

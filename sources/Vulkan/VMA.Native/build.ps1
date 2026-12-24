@@ -66,7 +66,7 @@ try {
     }
 
     $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/Assimp/Native/build.ps1"
+      Enter-SilkDebianContainer $runtime $PSCommandPath
 
       switch ($runtime) {
         "android-arm64" {

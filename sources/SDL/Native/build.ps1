@@ -76,7 +76,7 @@ try {
     }
 
     $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/SDL/Native/build.ps1"
+      Enter-SilkDebianContainer $runtime $PSCommandPath
 
       if ($runtime -like "linux*") {
         $arch = switch ($runtime) {
