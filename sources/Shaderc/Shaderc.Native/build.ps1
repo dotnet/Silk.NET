@@ -98,7 +98,7 @@ try {
       switch ($runtime) {
         "osx" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.15"
           New-Item -ItemType Directory -Force runtimes/osx/native
           Copy-Item build/libshaderc/libshaderc_shared.dylib  runtimes/osx/native/libshaderc_shared.dylib
         }
