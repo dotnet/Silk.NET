@@ -27,7 +27,16 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DSPIRV_REFLECT_STATIC_LIB=OFF", "-DSPIRV_REFLECT_SHARED_LIB=ON", "-DSPIRV_REFLECT_EXECUTABLE=OFF", "-DSPIRV_REFLECT_EXAMPLES=OFF") }
+  function Get-CMakeSharedArgs {
+    @(
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DSPIRV_REFLECT_STATIC_LIB=OFF",
+      "-DSPIRV_REFLECT_SHARED_LIB=ON",
+
+      "-DSPIRV_REFLECT_EXECUTABLE=OFF",
+      "-DSPIRV_REFLECT_EXAMPLES=OFF"
+    )
+  }
 
   switch ($true) {
     $IsWindows {

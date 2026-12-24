@@ -30,7 +30,19 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DSHADERC_SKIP_TESTS=ON", "-DSHADERC_SKIP_EXAMPLES=ON", "-DSHADERC_SKIP_EXECUTABLES=ON", "-DSHADERC_GLSLANG_DIR=$glslangSubmodulePath", "-DSPIRV-Headers_SOURCE_DIR=$spirvHeadersSubmodulePath", "-DSHADERC_SPIRV_TOOLS_DIR=$spirvToolsSubmodulePath") }
+  function Get-CMakeSharedArgs {
+    @(
+      "-DCMAKE_BUILD_TYPE=Release",
+
+      "-DSHADERC_SKIP_TESTS=ON",
+      "-DSHADERC_SKIP_EXAMPLES=ON",
+      "-DSHADERC_SKIP_EXECUTABLES=ON",
+
+      "-DSHADERC_GLSLANG_DIR=$glslangSubmodulePath",
+      "-DSPIRV-Headers_SOURCE_DIR=$spirvHeadersSubmodulePath",
+      "-DSHADERC_SPIRV_TOOLS_DIR=$spirvToolsSubmodulePath"
+    )
+  }
 
   switch ($true) {
     $IsWindows {

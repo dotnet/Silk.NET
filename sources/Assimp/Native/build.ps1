@@ -35,9 +35,30 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DASSIMP_BUILD_TESTS=OFF", "-DASSIMP_WARNINGS_AS_ERRORS=OFF", "-DASSIMP_BUILD_ZLIB=ON") }
-  function Get-CMakeAndroidArgs { @("-DANDROID_PLATFORM=24") }
-  function Get-CMakeAppleArgs { @("-DASSIMP_BUILD_ZLIB=OFF") } # All Apple builds currently fail if ASSIMP_BUILD_ZLIB is enabled
+  function Get-CMakeSharedArgs {
+    @(
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+
+      "-DASSIMP_BUILD_TESTS=OFF",
+      "-DASSIMP_WARNINGS_AS_ERRORS=OFF",
+
+      "-DASSIMP_BUILD_ZLIB=ON"
+    )
+  }
+
+  function Get-CMakeAndroidArgs {
+    @(
+      "-DANDROID_PLATFORM=24"
+    )
+  }
+
+  function Get-CMakeAppleArgs {
+    @(
+      # All Apple builds currently fail if ASSIMP_BUILD_ZLIB is enabled
+      "-DASSIMP_BUILD_ZLIB=OFF"
+    )
+  }
 
   switch ($true) {
     $IsWindows {

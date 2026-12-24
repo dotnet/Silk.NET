@@ -27,7 +27,16 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DSPIRV_CROSS_STATIC=OFF", "-DSPIRV_CROSS_SHARED=ON", "-DSPIRV_CROSS_CLI=OFF", "-DSPIRV_CROSS_ENABLE_TESTS=OFF") }
+  function Get-CMakeSharedArgs {
+    @(
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DSPIRV_CROSS_STATIC=OFF",
+      "-DSPIRV_CROSS_SHARED=ON",
+
+      "-DSPIRV_CROSS_CLI=OFF",
+      "-DSPIRV_CROSS_ENABLE_TESTS=OFF"
+    )
+  }
 
   switch ($true) {
     $IsWindows {
