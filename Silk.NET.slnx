@@ -95,6 +95,8 @@
         <Project Path="sources/SilkTouch/SilkTouch/Silk.NET.SilkTouch.csproj" />
     </Folder>
     <Folder Name="/sources/Vulkan/">
+        <Project Path="sources/Vulkan/KosmicKrisp.Native/Silk.NET.Vulkan.KosmicKrisp.Native.csproj" />
+        <Project Path="sources/Vulkan/MoltenVK.Native/Silk.NET.Vulkan.MoltenVK.Native.csproj" />
         <Project Path="sources/Vulkan/VMA.Native/Silk.NET.Vulkan.VMA.Native.csproj" />
         <Project Path="sources/Vulkan/VMA/Silk.NET.Vulkan.VMA.csproj" />
         <Project Path="sources/Vulkan/Vulkan/Silk.NET.Vulkan.csproj" />
