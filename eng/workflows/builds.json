@@ -159,6 +159,32 @@
 
           "osx": { "runner": "macos-latest" }
         }
+      },
+      "KosmicKrisp": {
+        "path": "sources/Vulkan/KosmicKrisp.Native",
+        "submodules": [
+          "eng/submodules/mesa"
+        ],
+        "builds": {
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
+          "osx": { "runner": "macos-latest" },
+          "tvos": { "runner": "macos-latest" },
+          "tvossimulator": { "runner": "macos-latest" }
+        }
+      },
+      "MoltenVK": {
+        "path": "sources/Vulkan/MoltenVK.Native",
+        "submodules": [
+          "eng/submodules/moltenvk"
+        ],
+        "builds": {
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
+          "osx": { "runner": "macos-latest" },
+          "tvos": { "runner": "macos-latest" },
+          "tvossimulator": { "runner": "macos-latest" }
+        }
       }
     }
   },
