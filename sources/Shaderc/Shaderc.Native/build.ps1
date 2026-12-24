@@ -8,7 +8,7 @@ try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
   $submodulePath = Join-Path $repoRoot "eng/submodules/shaderc"
-  $glslangSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-glslang")).Replace("\", "/")
+  $glslangSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/glslang")).Replace("\", "/")
   $spirvHeadersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/")
   $spirvToolsSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-tools")).Replace("\", "/")
   $supportedRuntimes = @(
