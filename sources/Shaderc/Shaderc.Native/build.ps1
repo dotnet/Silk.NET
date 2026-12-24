@@ -7,24 +7,16 @@ Push-Location $PSScriptRoot
 try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
-  $submodulePath = Join-Path $repoRoot "eng/submodules/assimp"
+  $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-cross"
   $supportedRuntimes = @(
     "win-arm64",
     "win-x64"
 
-    "android-arm64",
-    "android-arm",
-    "android-x64",
-    "android-x86",
     "linux-arm64",
     "linux-arm",
     "linux-x64",
 
-    "ios",
-    "iossimulator",
-    "osx",
-    "tvos",
-    "tvossimulator"
+    "osx"
   )
 
   # Imports
@@ -35,9 +27,7 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DASSIMP_BUILD_TESTS=OFF", "-DASSIMP_WARNINGS_AS_ERRORS=OFF", "-DASSIMP_BUILD_ZLIB=ON") }
-  function Get-CMakeAndroidArgs { @("-DANDROID_PLATFORM=24") }
-  function Get-CMakeAppleArgs { @("-DASSIMP_BUILD_ZLIB=OFF") } # All Apple builds currently fail if ASSIMP_BUILD_ZLIB is enabled
+  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DSPIRV_CROSS_STATIC=OFF", "-DSPIRV_CROSS_SHARED=ON", "-DSPIRV_CROSS_CLI=OFF", "-DSPIRV_CROSS_ENABLE_TESTS=OFF") }
 
   switch ($true) {
     $IsWindows {
@@ -49,7 +39,7 @@ try {
           & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch arm64 -SkipAutomaticLocation
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
           New-Item -ItemType Directory -Force runtimes/win-arm64/native
-          Copy-Item (Get-ChildItem build/bin/assimp-*-mt.dll) runtimes/win-arm64/native/Assimp64.dll
+          Copy-Item build/spirv-cross-c-shared.dll  runtimes/win-arm64/native/spirv-cross.dll
         }
 
         "win-x64" {
@@ -57,105 +47,45 @@ try {
           & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch amd64 -SkipAutomaticLocation
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
           New-Item -ItemType Directory -Force runtimes/win-x64/native
-          Copy-Item (Get-ChildItem build/bin/assimp-*-mt.dll) runtimes/win-x64/native/Assimp64.dll
+          Copy-Item build/spirv-cross-c-shared.dll  runtimes/win-x64/native/spirv-cross.dll
         }
       }
     }
 
     $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/Assimp/Native/build.ps1"
+      Enter-SilkDebianContainer $runtime "sources/SPIRV/Cross.Native/build.ps1"
 
       switch ($runtime) {
-        "android-arm64" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-arm64-v8a.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-arm64/native
-          Copy-Item build/bin/libassimp.so runtimes/android-arm64/native
-        }
-
-        "android-arm" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-armeabi-v7a.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-arm/native
-          Copy-Item build/bin/libassimp.so runtimes/android-arm/native
-        }
-
-        "android-x64" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86_64.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-x64/native, android
-          Copy-Item build/bin/libassimp.so runtimes/android-x64/native
-        }
-
-        "android-x86" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
-          cmake --install build
-          New-Item -ItemType Directory -Force runtimes/android-x86/native
-          Copy-Item build/bin/libassimp.so runtimes/android-x86/native
-        }
-
         "linux-arm64" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-aarch64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm64/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-arm64/native
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-arm64/native/libspirv-cross.so
         }
 
         "linux-arm" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-arm/native
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-arm/native/libspirv-cross.so
         }
 
         "linux-x64" {
           # Build
           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-x86_64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-x64/native
-          Copy-Item build/bin/libassimp.so runtimes/linux-x64/native
+          Copy-Item build/libspirv-cross-c-shared.so  runtimes/linux-x64/native/libspirv-cross.so
         }
       }
     }
 
     $IsMacOS {
       switch ($runtime) {
-        "ios" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
-          New-Item -ItemType Directory -Force runtimes/ios/native
-          Copy-Item build/lib/libassimp.a runtimes/ios/native
-        }
-
-        "iossimulator" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
-          New-Item -ItemType Directory -Force runtimes/iossimulator/native
-          Copy-Item build/lib/libassimp.a runtimes/iossimulator/native
-        }
-
         "osx" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
           New-Item -ItemType Directory -Force runtimes/osx/native
-          Copy-Item build/bin/libassimp.dylib runtimes/osx/native
-        }
-
-        "tvos" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
-          New-Item -ItemType Directory -Force runtimes/tvos/native
-          Copy-Item build/lib/libassimp.a runtimes/tvos/native
-        }
-
-        "tvossimulator" {
-          # Build
-          Build-CMake (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
-          New-Item -ItemType Directory -Force runtimes/tvossimulator/native
-          Copy-Item build/lib/libassimp.a runtimes/tvossimulator/native
+          Copy-Item build/libspirv-cross-c-shared.dylib  runtimes/osx/native/libspirv-cross.dylib
         }
       }
     }
