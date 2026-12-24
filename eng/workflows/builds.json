@@ -166,11 +166,7 @@
           "eng/submodules/mesa"
         ],
         "builds": {
-          "ios": { "runner": "macos-latest" },
-          "iossimulator": { "runner": "macos-latest" },
-          "osx": { "runner": "macos-latest" },
-          "tvos": { "runner": "macos-latest" },
-          "tvossimulator": { "runner": "macos-latest" }
+          "osx-arm64": { "runner": "macos-latest" }
         }
       },
       "MoltenVK": {
