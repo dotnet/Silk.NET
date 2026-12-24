@@ -7,7 +7,7 @@ Push-Location $PSScriptRoot
 try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
-  $submodulePath = Join-Path $repoRoot "eng/submodules/assimp"
+  $submodulePath = Join-Path $repoRoot "eng/submodules/moltenvk"
   $supportedRuntimes = @(
     "ios",
     "iossimulator",

@@ -7,7 +7,7 @@ Push-Location $PSScriptRoot
 try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
-  $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-cross"
+  $submodulePath = Join-Path $repoRoot "eng/submodules/shaderc"
   $supportedRuntimes = @(
     "win-arm64",
     "win-x64"
