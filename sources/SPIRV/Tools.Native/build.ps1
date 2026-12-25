@@ -7,7 +7,7 @@ Push-Location $PSScriptRoot
 try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
-  $headersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/") # SPIRV-Tools's CMakeLists parses this path and expects '/' separators
+  $headersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/")
   $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-tools"
   $supportedRuntimes = @(
     "win-arm64",
@@ -28,8 +28,19 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  # The shared library build depends on the static library build
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DSPIRV_TOOLS_BUILD_STATIC=ON", "-DSPIRV_SKIP_EXECUTABLES=ON", "-DSPIRV_SKIP_TESTS=ON", "-DSPIRV-Headers_SOURCE_DIR=$headersSubmodulePath") }
+  function Get-CMakeSharedArgs {
+    @(
+      # The shared library build depends on the static library build
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DSPIRV_TOOLS_BUILD_STATIC=ON",
+
+      "-DSPIRV_SKIP_EXECUTABLES=ON",
+      "-DSPIRV_SKIP_TESTS=ON",
+
+      "-DSPIRV-Headers_SOURCE_DIR=$headersSubmodulePath"
+    )
+  }
 
   switch ($true) {
     $IsWindows {
@@ -55,7 +66,7 @@ try {
     }
 
     $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/SPIRV/Tools.Native/build.ps1"
+      Enter-SilkDebianContainer $runtime $PSCommandPath
 
       switch ($runtime) {
         "linux-arm64" {

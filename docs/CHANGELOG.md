@@ -16,11 +16,23 @@ Silk.NET 3.0 Preview 1
 - Added OpenCL bindings using the 3.0 bindings style.
 - Added OpenXR bindings using the 3.0 bindings style.
 - Added SDL3 bindings using the 3.0 bindings style.
+- Added Shaderc bindings using the 3.0 bindings style.
 - Added SPIRV bindings using the 3.0 bindings style.
 - Added SPIRV Cross bindings using the 3.0 bindings style.
 - Added SPIRV Reflect bindings using the 3.0 bindings style.
 - Added SPIRV Tools bindings using the 3.0 bindings style.
+- Added Vulkan Memory Allocator bindings using the 3.0 bindings style.
 - Added Vulkan bindings using the 3.0 bindings style.
+- Added Assimp native binaries.
+- Added KosmicKrisp native binaries.
+- Added MoltenVK native binaries.
+- Added OpenAL-Soft native binaries.
+- Added SDL3 native binaries.
+- Added SPIRV Cross native binaries.
+- Added SPIRV Reflect native binaries.
+- Added SPIRV Tools native binaries.
+- Added Shaderc native binaries.
+- Added Vulkan Memory Allocator native binaries.
 - Improved the bindings style to be more accessible, IDE-friendly, and AOT-friendly. Learn more at **TODO ADD A LINK TO DOCUMENTATION HERE**.
 - Improved Silk.NET.Maths by using .NET 7+ Generic Maths
 - Removed SDL2 bindings.

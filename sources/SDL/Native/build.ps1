@@ -35,8 +35,22 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DSDL_TEST_LIBRARY=OFF") }
-  function Get-CMakeAndroidArgs { @("-DANDROID_PLATFORM=21", "-DSDL_ANDROID_JAR=ON", "-DCMAKE_INSTALL_PREFIX=$PWD/build/install") }
+  function Get-CMakeSharedArgs {
+    @(
+      "-DCMAKE_BUILD_TYPE=Release",
+
+      "-DSDL_TEST_LIBRARY=OFF"
+    )
+  }
+
+  function Get-CMakeAndroidArgs {
+    @(
+      "-DANDROID_PLATFORM=21",
+      "-DSDL_ANDROID_JAR=ON",
+
+      "-DCMAKE_INSTALL_PREFIX=$PWD/build/install"
+    )
+  }
 
   switch ($true) {
     $IsWindows {
@@ -62,7 +76,7 @@ try {
     }
 
     $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/SDL/Native/build.ps1"
+      Enter-SilkDebianContainer $runtime $PSCommandPath
 
       if ($runtime -like "linux*") {
         $arch = switch ($runtime) {

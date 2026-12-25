@@ -55,7 +55,7 @@ internal static partial class Jobs
                         new()
                         {
                             GlobalPrefixHints = ["spv"],
-                            PrefixOverrides = new Dictionary<string, string>()
+                            PrefixOverrides = new()
                             {
                                 [""] = "Spv",
                                 ["SpvPackedVectorFormat_"] = "SpvPackedVectorFormatPackedVector",
@@ -93,7 +93,7 @@ internal static partial class Jobs
                                     }
                                 }
 
-                                SpirvBindings.IdentifyVendorSuffix(context, ref name);
+                                KhronosBindings.IdentifyVendorSuffix(context, ref name);
 
                                 if (context.Node is EnumMemberDeclarationSyntax)
                                 {
@@ -115,14 +115,14 @@ internal static partial class Jobs
                                 // Sometimes the vendor suffix is after the Mask/Shift
                                 // Eg: SpvOpSubgroupAvcSicGetMotionVectorMaskINTEL (rare case)
                                 // Eg: SpvCooperativeMatrixOperandsMatrixASignedComponentsKHRMask (usual case)
-                                SpirvBindings.IdentifyVendorSuffix(context, ref name);
+                                KhronosBindings.IdentifyVendorSuffix(context, ref name);
                             },
                         }
                     )
                     .PrettifyNames(
                         new()
                         {
-                            NameOverrides = new Dictionary<string, string>() { ["Spv"] = "Spv" },
+                            NameOverrides = new() { ["Spv"] = "Spv" },
                             Affixes = new()
                             {
                                 [NameAffixes.KhronosVendor] = new() { Order = -1 },
@@ -141,6 +141,7 @@ internal static partial class Jobs
                             AddNoneMemberToFlags = true,
                             RewriteMemberValues = true,
                             SortMembers = true,
+
                             IdentifyFlags = true,
                             FlagsOverrides = new Dictionary<string, bool>()
                             {

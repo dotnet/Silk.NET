@@ -35,13 +35,56 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  # C++ modules needs clang-scan-deps, and gets auto-enabled when using Ninja, which leads to the Linux Zig builds failing
-  # C++ modules is disabled for all builds for consistency
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DALSOFT_UTILS=OFF", "-DALSOFT_EXAMPLES=OFF", "-DALSOFT_ENABLE_MODULES=OFF", "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF") }
-  function Get-CMakeWindowsArgs { @("-DALSOFT_BUILD_ROUTER=ON", "-DALSOFT_REQUIRE_WINMM=ON", "-DALSOFT_REQUIRE_DSOUND=ON", "-DALSOFT_REQUIRE_WASAPI=ON") }
-  function Get-CMakeAndroidArgs { @("-DANDROID_PLATFORM=21", "-DALSOFT_EMBED_HRTF_DATA=TRUE", "-DALSOFT_REQUIRE_OPENSL=ON") }
-  function Get-CMakeLinuxArgs { @("-DALSOFT_REQUIRE_RTKIT=ON", "-DALSOFT_REQUIRE_ALSA=ON", "-DALSOFT_REQUIRE_OSS=ON", "-DALSOFT_REQUIRE_PORTAUDIO=ON", "-DALSOFT_REQUIRE_PULSEAUDIO=ON", "-DALSOFT_REQUIRE_JACK=ON", "-DALSOFT_REQUIRE_PIPEWIRE=ON") }
-  function Get-CMakeAppleArgs { @("-DALSOFT_REQUIRE_COREAUDIO=ON") }
+  function Get-CMakeSharedArgs {
+    @(
+      "-DCMAKE_BUILD_TYPE=Release",
+
+      "-DALSOFT_UTILS=OFF",
+      "-DALSOFT_EXAMPLES=OFF",
+
+      # C++ modules needs clang-scan-deps, and gets auto-enabled when using Ninja, which leads to the Linux Zig builds failing
+      # C++ modules is disabled for all builds for consistency
+      "-DALSOFT_ENABLE_MODULES=OFF",
+      "-DCMAKE_CXX_SCAN_FOR_MODULES=OFF"
+    )
+  }
+
+  function Get-CMakeWindowsArgs {
+    @(
+      "-DALSOFT_BUILD_ROUTER=ON",
+
+      "-DALSOFT_REQUIRE_WINMM=ON",
+      "-DALSOFT_REQUIRE_DSOUND=ON",
+      "-DALSOFT_REQUIRE_WASAPI=ON"
+    )
+  }
+
+  function Get-CMakeAndroidArgs {
+    @(
+      "-DANDROID_PLATFORM=21",
+
+      "-DALSOFT_EMBED_HRTF_DATA=TRUE",
+      "-DALSOFT_REQUIRE_OPENSL=ON"
+    )
+  }
+
+  function Get-CMakeLinuxArgs {
+    @(
+      "-DALSOFT_REQUIRE_RTKIT=ON",
+      "-DALSOFT_REQUIRE_ALSA=ON",
+      "-DALSOFT_REQUIRE_OSS=ON",
+      "-DALSOFT_REQUIRE_PORTAUDIO=ON",
+      "-DALSOFT_REQUIRE_PULSEAUDIO=ON",
+      "-DALSOFT_REQUIRE_JACK=ON",
+      "-DALSOFT_REQUIRE_PIPEWIRE=ON"
+    )
+  }
+
+  function Get-CMakeAppleArgs {
+    @(
+      "-DALSOFT_REQUIRE_COREAUDIO=ON"
+    )
+  }
 
   switch ($true) {
     $IsWindows {
@@ -70,7 +113,7 @@ try {
 
     $IsLinux {
       # Enter Debian container
-      Enter-SilkDebianContainer $runtime "sources/OpenAL/Soft.Native/build.ps1"
+      Enter-SilkDebianContainer $runtime $PSCommandPath
 
       if ($runtime -like "linux*") {
         $arch = switch ($runtime) {

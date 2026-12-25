@@ -16,25 +16,31 @@ $supportedDependencies = @(
 
   "assimp",
 
+  "mesa",
+  "kosmic-krisp",
+
+  "moltenvk",
+
   "openal-soft",
 
   "sdl",
+
+  "shaderc",
 
   "spirv",
   "spirv-cross",
   "spirv-headers",
   "spirv-reflect",
-  "spirv-tools"
+  "spirv-tools",
+
+  "vma"
 )
 
 # Utilities
 function Initialize-Submodule {
   $submodulePath = $args[0]
 
-  if (-not (Test-Path "$submodulePath/CMakeLists.txt")) {
-    git submodule update --init --recursive --depth 1 $submodulePath
-  }
-
+  git submodule update --init --recursive --depth 1 $submodulePath
   git fetch --all --tags --force
 }
 
@@ -100,7 +106,7 @@ function Update-TrackedCommit {
     git checkout "$(git rev-parse "origin/$defaultBranch")"
   } else {
     $regex = $channels[$channel].regex
-    $latest = (git for-each-ref --sort=-committerdate) | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/$regex$" } | ForEach-Object { $matches } | Select-Object -first 1
+    $latest = (git for-each-ref --sort=-version:refname) | Where-Object { $_ -match "^(?<commit>.+) .+refs/tags/$regex$" } | ForEach-Object { $matches } | Select-Object -first 1
     git checkout $latest.commit
   }
 }
@@ -175,6 +181,36 @@ try {
     Update-Submodule $submodulePath $versionFile $defaultBranch $channels
   }
 
+  # Mesa/KosmicKrisp
+  if ($dependency -in @("all", "mesa", "kosmic-krisp")) {
+    $submodulePath = Join-Path $repoRoot "eng/submodules/mesa"
+    $versionFile = Join-Path $repoRoot "sources/Vulkan/KosmicKrisp.Native/version.txt"
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      release = @{
+        regex = "mesa-(?<version>[0-9.]+)"
+        suffix = ""
+      }
+    }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
+  }
+
+  # MoltenVK
+  if ($dependency -in @("all", "moltenvk")) {
+    $submodulePath = Join-Path $repoRoot "eng/submodules/moltenvk"
+    $versionFile = Join-Path $repoRoot "sources/Vulkan/MoltenVK.Native/version.txt"
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      release = @{
+        regex = "v(?<version>[0-9.]+)"
+        suffix = ""
+      }
+    }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
+  }
+
   # OpenAL-Soft
   if ($dependency -in @("all", "openal-soft")) {
     $submodulePath = Join-Path $repoRoot "eng/submodules/openal-soft"
@@ -207,6 +243,21 @@ try {
       preview = @{
         regex = "preview-(?<version>3\.[0-9.]+)"
         suffix = "-preview"
+      }
+    }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
+  }
+
+  # Shaderc
+  if ($dependency -in @("all", "shaderc")) {
+    $submodulePath = Join-Path $repoRoot "eng/submodules/shaderc"
+    $versionFile = Join-Path $repoRoot "sources/Shaderc/Shaderc.Native/version.txt"
+    $defaultBranch = "main"
+    $channels = [ordered]@{
+      release = @{
+       regex = "v(?<version>[0-9.]+)"
+        suffix = ""
       }
     }
 
@@ -266,6 +317,21 @@ try {
     $channels = [ordered]@{
       release = @{
         regex = "vulkan-sdk-(?<version>[0-9.]+)"
+        suffix = ""
+      }
+    }
+
+    Update-Submodule $submodulePath $versionFile $defaultBranch $channels
+  }
+
+  # VMA
+  if ($dependency -in @("all", "vma")) {
+    $submodulePath = Join-Path $repoRoot "eng/submodules/vulkan-memory-allocator"
+    $versionFile = Join-Path $repoRoot "sources/Vulkan/VMA.Native/version.txt"
+    $defaultBranch = "master"
+    $channels = [ordered]@{
+      release = @{
+       regex = "v(?<version>[0-9.]+)"
         suffix = ""
       }
     }

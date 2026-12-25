@@ -74,10 +74,7 @@ internal static partial class Jobs
                     .PrettifyNames(
                         new()
                         {
-                            NameOverrides = new Dictionary<string, string>()
-                            {
-                                ["SpvTools"] = "SpvTools",
-                            },
+                            NameOverrides = new() { ["SpvTools"] = "SpvTools" },
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
@@ -91,6 +88,7 @@ internal static partial class Jobs
                             AddNoneMemberToFlags = true,
                             RewriteMemberValues = true,
                             SortMembers = true,
+
                             IdentifyFlags = true,
                         }
                     )

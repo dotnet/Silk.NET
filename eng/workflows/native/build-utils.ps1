@@ -24,7 +24,7 @@ function Validate-ChosenRuntime {
 # This is especially important for Linux because distros differ drastically when it comes to cross compilation
 function Enter-SilkDebianContainer {
   # $runtime - Eg: linux-x64
-  # $script - Eg: sources/SDL/Native/build.ps1
+  # $script - Eg: sources/SDL/Native/build.ps1 or $PSCommandPath
   param([string]$runtime, [string]$script)
 
   # Config
@@ -36,10 +36,11 @@ function Enter-SilkDebianContainer {
       $docker = "podman"
     }
 
+    $repoRelativeScriptPath = [System.IO.Path]::GetRelativePath($repoRoot, $script)
     $name = "silk-native-$PID"
     try {
       & $docker build -t silkdotnet-builder:latest --platform=linux/amd64 -f $repoRoot/eng/workflows/dependencies/debian/Dockerfile $repoRoot/eng/workflows
-      & $docker run --rm --init --name $name -e SILKDOTNET_DOCKER=1 -e CHOSEN_RUNTIME=$runtime -v "${repoRoot}:/data/repo" silkdotnet-builder:latest bash -c "/data/repo/$script"
+      & $docker run --rm --init --name $name -e SILKDOTNET_DOCKER=1 -e CHOSEN_RUNTIME=$runtime -e CI -v"${repoRoot}:/data/repo" silkdotnet-builder:latest bash -c "/data/repo/$repoRelativeScriptPath"
     } finally {
       & $docker rm -f $name
     }
@@ -54,5 +55,8 @@ function Build-CMake {
   Remove-Item -Recurse -Force build -ErrorAction Ignore
   New-Item -ItemType Directory build
   cmake $submodulePath -B build -G Ninja ($args | ForEach-Object { $_ })
-  cmake --build build --parallel
+
+  # Avoid CI memory limitations by limiting parallelism
+  $parallelArgs = $env:CI ? @("--parallel", "1") : @("--parallel")
+  cmake --build build $parallelArgs
 }

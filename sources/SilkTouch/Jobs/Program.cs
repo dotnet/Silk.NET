@@ -19,10 +19,12 @@ internal static class Program
             .DefineOpenGLJob()
             .DefineOpenXRJob()
             .DefineSDLJob()
+            .DefineShadercJob()
             .DefineSpirvCrossJob()
             .DefineSpirvHeadersJob()
             .DefineSpirvReflectJob()
             .DefineSpirvToolsJob()
+            .DefineVMAJob()
             .DefineVulkanJob()
             .RunAsync(args);
 }
