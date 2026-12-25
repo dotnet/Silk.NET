@@ -56,7 +56,7 @@ function Build-CMake {
   New-Item -ItemType Directory build
   cmake $submodulePath -B build -G Ninja ($args | ForEach-Object { $_ })
 
-  # Builds keep running out of memory in Github Actions, so this tries to avoid that issue by limiting parallelism
+  # Avoid CI memory limitations by limitting parallelism
   $parallelArgs = $env:CI ? @("--parallel", "1") : @("--parallel")
   cmake --build build $parallelArgs
 }
