@@ -78,13 +78,14 @@ try {
           Copy-Item build/libshaderc/libshaderc_shared.so  runtimes/linux-arm64/native/libshaderc_shared.so
         }
 
+        # Note: This build is not defined in builds.json
         # https://github.com/KhronosGroup/glslang/blob/main/SPIRV/doc.cpp takes 27 GB of RAM to compile...
-#         "linux-arm" {
-#           # Build
-#           Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
-#           New-Item -ItemType Directory -Force runtimes/linux-arm/native
-#           Copy-Item build/libshaderc/libshaderc_shared.so  runtimes/linux-arm/native/libshaderc_shared.so
-#         }
+        "linux-arm" {
+          # Build
+          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
+          New-Item -ItemType Directory -Force runtimes/linux-arm/native
+          Copy-Item build/libshaderc/libshaderc_shared.so  runtimes/linux-arm/native/libshaderc_shared.so
+        }
 
         "linux-x64" {
           # Build
