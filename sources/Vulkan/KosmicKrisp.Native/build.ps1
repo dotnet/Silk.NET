@@ -33,7 +33,7 @@ try {
           Remove-Item -Recurse -Force build -ErrorAction Ignore
           meson setup build $submodulePath "--buildtype=release" "-Dplatforms=macos" "-Dvulkan-drivers=kosmickrisp" "-Dgallium-drivers=" "-Dopengl=false" "-Dzstd=disabled" "--prefer-static"
 
-          # Avoid CI memory limitations by limitting parallelism
+          # Avoid CI memory limitations by limiting parallelism
           $parallelArgs = $env:CI ? @("-j", "1") : @()
           meson compile -C build $parallelArgs
 

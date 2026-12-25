@@ -56,7 +56,7 @@ function Build-CMake {
   New-Item -ItemType Directory build
   cmake $submodulePath -B build -G Ninja ($args | ForEach-Object { $_ })
 
-  # Avoid CI memory limitations by limitting parallelism
+  # Avoid CI memory limitations by limiting parallelism
   $parallelArgs = $env:CI ? @("--parallel", "1") : @("--parallel")
   cmake --build build $parallelArgs
 }
