@@ -92,7 +92,6 @@
           "win-x64": { "runner": "windows-latest" },
 
           "linux-arm64": { "runner": "ubuntu-latest" },
-          "linux-arm": { "runner": "ubuntu-latest" },
           "linux-x64": { "runner": "ubuntu-latest" },
 
           "osx": { "runner": "macos-latest" }
