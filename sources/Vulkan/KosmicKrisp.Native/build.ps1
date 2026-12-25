@@ -45,6 +45,12 @@ try {
           strip -Sx -no_code_signature_warning runtimes/osx-arm64/native/libvulkan_kosmickrisp.dylib
           codesign --remove-signature runtimes/osx-arm64/native/libvulkan_kosmickrisp.dylib
           codesign --sign - runtimes/osx-arm64/native/libvulkan_kosmickrisp.dylib
+
+          # ICD
+          $manifestPath = "runtimes/osx-arm64/native/kosmickrisp_mesa_icd.json"
+          $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
+          $manifest.ICD.library_path = "./libvulkan_kosmickrisp.dylib"
+          $manifest | ConvertTo-Json | Set-Content $manifestPath
         }
       }
     }
