@@ -49,6 +49,9 @@
         <Project Path="sources/Core/Core/Silk.NET.Core.csproj" />
         <Project Path="sources/Core/Silk.NET/Silk.NET.csproj" />
     </Folder>
+    <Folder Name="/sources/Input/">
+        <Project Path="sources/Input/Input/Silk.NET.Input.csproj" />
+    </Folder>
     <Folder Name="/sources/Maths/">
         <Project Path="sources/Maths/Generator/Silk.NET.Maths.Generator.csproj" />
         <Project Path="sources/Maths/Maths/Silk.NET.Maths.csproj" />
