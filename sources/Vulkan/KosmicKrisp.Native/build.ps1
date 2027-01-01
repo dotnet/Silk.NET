@@ -25,7 +25,13 @@ try {
     $IsMacOS {
       switch ($runtime) {
         "osx-arm64" {
-          # Env
+          # Dependencies
+          brew install meson cmake pkg-config libclc llvm spirv-llvm-translator spirv-tools
+
+          python3 -m venv .venv
+          . .venv/bin/activate.ps1
+          pip install mako packaging pyyaml
+
           $env:PATH = "$(brew --prefix llvm)/bin:$env:PATH"
           $env:MACOSX_DEPLOYMENT_TARGET = "26.0"
 
