@@ -78,7 +78,7 @@ try {
       switch ($runtime) {
         "android-arm64" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-arm64-v8a.cmake"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-arm64-v8a.cmake"
           cmake --install build
           New-Item -ItemType Directory -Force runtimes/android-arm64/native
           Copy-Item build/libvma.so runtimes/android-arm64/native
@@ -86,7 +86,7 @@ try {
 
         "android-arm" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-armeabi-v7a.cmake"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-armeabi-v7a.cmake"
           cmake --install build
           New-Item -ItemType Directory -Force runtimes/android-arm/native
           Copy-Item build/libvma.so runtimes/android-arm/native
@@ -94,7 +94,7 @@ try {
 
         "android-x64" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86_64.cmake"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86_64.cmake"
           cmake --install build
           New-Item -ItemType Directory -Force runtimes/android-x64/native, android
           Copy-Item build/libvma.so runtimes/android-x64/native
@@ -102,7 +102,7 @@ try {
 
         "android-x86" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAndroidArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/android-toolchain-x86.cmake"
           cmake --install build
           New-Item -ItemType Directory -Force runtimes/android-x86/native
           Copy-Item build/libvma.so runtimes/android-x86/native
@@ -135,35 +135,35 @@ try {
       switch ($runtime) {
         "ios" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
           New-Item -ItemType Directory -Force runtimes/ios/native
           Copy-Item build/libvma.a runtimes/ios/native
         }
 
         "iossimulator" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-ios-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
           New-Item -ItemType Directory -Force runtimes/iossimulator/native
           Copy-Item build/libvma.a runtimes/iossimulator/native
         }
 
         "osx" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
           New-Item -ItemType Directory -Force runtimes/osx/native
           Copy-Item build/bin/libassimp.dylib runtimes/osx/native
         }
 
         "tvos" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
           New-Item -ItemType Directory -Force runtimes/tvos/native
           Copy-Item build/libvma.a runtimes/tvos/native
         }
 
         "tvossimulator" {
           # Build
-          Build-CMake $cmakePath (Get-CMakeSharedArgs) (Get-CMakeAppleArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
+          Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-tvos-simulator.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=9.0" "-DBUILD_SHARED_LIBS=OFF"
           New-Item -ItemType Directory -Force runtimes/tvossimulator/native
           Copy-Item build/libvma.a runtimes/tvossimulator/native
         }
