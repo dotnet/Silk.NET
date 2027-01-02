@@ -156,8 +156,13 @@ namespace Silk.NET.Maths
         /// </summary>
         /// <param name="other">The other sphere.</param>
         /// <returns>A value indicating whether spheres contain any intersecting points.</returns>
-        public bool Intersects(Sphere<T> other) =>
-            Intersects(other.Center) || other.Intersects(Center);
+        /// <remarks>This does consider spheres touching on the edge as intersected.</remarks>
+        public bool Intersects(Sphere<T> other)
+        {
+            var centersDistanceSquared = Vector3D.DistanceSquared(Center, other.Center);
+            var radiusSum = Radius + other.Radius;
+            return centersDistanceSquared <= radiusSum * radiusSum;
+        }
 
         /// <summary>Returns a boolean indicating whether the given Sphere is equal to this Sphere instance.</summary>
         /// <param name="other">The Sphere to compare this instance to.</param>

@@ -161,8 +161,13 @@ namespace Silk.NET.Maths
         /// </summary>
         /// <param name="other">The other circle.</param>
         /// <returns>A value indicating whether circles contain any intersecting points.</returns>
-        public bool Intersects(Circle<T> other) =>
-            Intersects(other.Center) || other.Intersects(Center);
+        /// <remarks>This does consider circles touching on the edge as intersected.</remarks>
+        public bool Intersects(Circle<T> other)
+        {
+            var centersDistanceSquared = Vector2D.DistanceSquared(Center, other.Center);
+            var radiusSum = Radius + other.Radius;
+            return centersDistanceSquared <= radiusSum * radiusSum;
+        }
 
         /// <summary>Returns a boolean indicating whether the given Circle is equal to this Circle instance.</summary>
         /// <param name="other">The Circle to compare this instance to.</param>
