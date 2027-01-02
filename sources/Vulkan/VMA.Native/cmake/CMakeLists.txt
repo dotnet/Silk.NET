@@ -6,7 +6,7 @@ add_library(vulkan_headers INTERFACE)
 target_include_directories(vulkan_headers INTERFACE ${VULKAN_HEADERS_SOURCE}/include)
 
 # VMA
-add_library(vulkan_memory_allocator SHARED)
+add_library(vulkan_memory_allocator)
 set_target_properties(vulkan_memory_allocator
     PROPERTIES
         CXX_STANDARD 23

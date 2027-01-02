@@ -151,7 +151,7 @@ try {
           # Build
           Build-CMake $cmakePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
           New-Item -ItemType Directory -Force runtimes/osx/native
-          Copy-Item build/bin/libassimp.dylib runtimes/osx/native
+          Copy-Item build/libvma.dylib runtimes/osx/native
         }
 
         "tvos" {
