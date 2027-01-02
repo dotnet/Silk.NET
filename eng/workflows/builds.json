@@ -149,7 +149,8 @@
       "VMA": {
         "path": "sources/Vulkan/VMA.Native",
         "submodules": [
-          "eng/submodules/vulkan-memory-allocator",
+          "eng/submodules/vulkan-headers",
+          "eng/submodules/vulkan-memory-allocator"
         ],
         "builds": {
           "win-arm64": { "runner": "windows-latest" },
