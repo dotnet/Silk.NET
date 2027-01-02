@@ -159,7 +159,11 @@
           "linux-arm": { "runner": "ubuntu-latest" },
           "linux-x64": { "runner": "ubuntu-latest" },
 
-          "osx": { "runner": "macos-latest" }
+          "ios": { "runner": "macos-latest" },
+          "iossimulator": { "runner": "macos-latest" },
+          "osx": { "runner": "macos-latest" },
+          "tvos": { "runner": "macos-latest" },
+          "tvossimulator": { "runner": "macos-latest" }
         }
       },
       "KosmicKrisp": {
