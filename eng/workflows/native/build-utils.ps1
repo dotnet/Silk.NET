@@ -52,9 +52,11 @@ function Enter-SilkDebianContainer {
 }
 
 function Build-CMake {
+  param([string]$projectPath, [Parameter(ValueFromRemainingArguments)]$remainingArgs)
+
   Remove-Item -Recurse -Force build -ErrorAction Ignore
   New-Item -ItemType Directory build
-  cmake $submodulePath -B build -G Ninja ($args | ForEach-Object { $_ })
+  cmake $projectPath -B build -G Ninja ($remainingArgs | ForEach-Object { $_ })
 
   # Avoid CI memory limitations by limiting parallelism
   $parallelArgs = $env:CI ? @("--parallel", "1") : @("--parallel")
