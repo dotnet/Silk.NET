@@ -156,6 +156,10 @@
           "win-arm64": { "runner": "windows-latest" },
           "win-x64": { "runner": "windows-latest" },
 
+          "android-arm64": { "runner": "ubuntu-latest" },
+          "android-arm": { "runner": "ubuntu-latest" },
+          "android-x64": { "runner": "ubuntu-latest" },
+          "android-x86": { "runner": "ubuntu-latest" },
           "linux-arm64": { "runner": "ubuntu-latest" },
           "linux-arm": { "runner": "ubuntu-latest" },
           "linux-x64": { "runner": "ubuntu-latest" },
