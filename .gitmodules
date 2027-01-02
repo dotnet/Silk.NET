@@ -58,3 +58,6 @@
 [submodule "eng/submodules/opencl-headers"]
 	path = eng/submodules/opencl-headers
 	url = https://github.com/KhronosGroup/OpenCL-Headers.git
+[submodule "eng/submodules/mesa"]
+	path = eng/submodules/mesa
+	url = https://gitlab.freedesktop.org/mesa/mesa.git

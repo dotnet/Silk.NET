@@ -9,20 +9,23 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiPrimitiveType")]
+[Flags]
 public enum PrimitiveType
 {
+    None = 0x0,
+
     [NativeName("aiPrimitiveType_POINT")]
-    Point = 1,
+    Point = 0x1,
 
     [NativeName("aiPrimitiveType_LINE")]
-    Line = 2,
+    Line = 0x2,
 
     [NativeName("aiPrimitiveType_TRIANGLE")]
-    Triangle = 4,
+    Triangle = 0x4,
 
     [NativeName("aiPrimitiveType_POLYGON")]
-    Polygon = 8,
+    Polygon = 0x8,
 
     [NativeName("aiPrimitiveType_NGONEncodingFlag")]
-    NgonEncodingFlag = 16,
+    NgonEncodingFlag = 0x10,
 }

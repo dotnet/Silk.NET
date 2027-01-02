@@ -7,7 +7,7 @@ Push-Location $PSScriptRoot
 try {
   # Config
   $repoRoot = Join-Path $PSScriptRoot "../../.."
-  $headersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/") # SPIRV-Tools's CMakeLists parses this path and expects '/' separators
+  $headersSubmodulePath = ([string](Resolve-Path "$repoRoot/eng/submodules/spirv-headers")).Replace("\", "/")
   $submodulePath = Join-Path $repoRoot "eng/submodules/spirv-tools"
   $supportedRuntimes = @(
     "win-arm64",
@@ -28,8 +28,19 @@ try {
   Validate-ChosenRuntime $supportedRuntimes $runtime
 
   # CMake
-  # The shared library build depends on the static library build
-  function Get-CMakeSharedArgs { @("-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DSPIRV_TOOLS_BUILD_STATIC=ON", "-DSPIRV_SKIP_EXECUTABLES=ON", "-DSPIRV_SKIP_TESTS=ON", "-DSPIRV-Headers_SOURCE_DIR=$headersSubmodulePath") }
+  function Get-CMakeSharedArgs {
+    @(
+      # The shared library build depends on the static library build
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DSPIRV_TOOLS_BUILD_STATIC=ON",
+
+      "-DSPIRV_SKIP_EXECUTABLES=ON",
+      "-DSPIRV_SKIP_TESTS=ON",
+
+      "-DSPIRV-Headers_SOURCE_DIR=$headersSubmodulePath"
+    )
+  }
 
   switch ($true) {
     $IsWindows {
@@ -39,7 +50,7 @@ try {
         "win-arm64" {
           # Build
           & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch arm64 -SkipAutomaticLocation
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
+          Build-CMake $submodulePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
           New-Item -ItemType Directory -Force runtimes/win-arm64/native
           Copy-Item build/source/SPIRV-Tools-shared.dll  runtimes/win-arm64/native/spirv-tools.dll
         }
@@ -47,7 +58,7 @@ try {
         "win-x64" {
           # Build
           & "$vsPath/Common7/Tools/Launch-VsDevShell.ps1" -HostArch amd64 -Arch amd64 -SkipAutomaticLocation
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
+          Build-CMake $submodulePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/shared-toolchain.cmake"
           New-Item -ItemType Directory -Force runtimes/win-x64/native
           Copy-Item build/source/SPIRV-Tools-shared.dll  runtimes/win-x64/native/spirv-tools.dll
         }
@@ -55,26 +66,26 @@ try {
     }
 
     $IsLinux {
-      Enter-SilkDebianContainer $runtime "sources/SPIRV/Tools.Native/build.ps1"
+      Enter-SilkDebianContainer $runtime $PSCommandPath
 
       switch ($runtime) {
         "linux-arm64" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-aarch64-linux-gnu.2.17.cmake"
+          Build-CMake $submodulePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-aarch64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm64/native
           Copy-Item build/source/libSPIRV-Tools-shared.so  runtimes/linux-arm64/native/libspirv-tools.so
         }
 
         "linux-arm" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
+          Build-CMake $submodulePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-arm-linux-gnueabihf.2.34.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-arm/native
           Copy-Item build/source/libSPIRV-Tools-shared.so  runtimes/linux-arm/native/libspirv-tools.so
         }
 
         "linux-x64" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-x86_64-linux-gnu.2.17.cmake"
+          Build-CMake $submodulePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/zig-toolchain-x86_64-linux-gnu.2.17.cmake"
           New-Item -ItemType Directory -Force runtimes/linux-x64/native
           Copy-Item build/source/libSPIRV-Tools-shared.so  runtimes/linux-x64/native/libspirv-tools.so
         }
@@ -85,7 +96,7 @@ try {
       switch ($runtime) {
         "osx" {
           # Build
-          Build-CMake (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
+          Build-CMake $submodulePath (Get-CMakeSharedArgs) "-DCMAKE_TOOLCHAIN_FILE=$repoRoot/eng/native/cmake/apple-toolchain-osx.cmake" "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64" "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.11"
           New-Item -ItemType Directory -Force runtimes/osx/native
           Copy-Item build/source/libSPIRV-Tools-shared.dylib  runtimes/osx/native/libspirv-tools.dylib
         }

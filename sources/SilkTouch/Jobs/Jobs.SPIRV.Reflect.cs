@@ -66,26 +66,26 @@ internal static partial class Jobs
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
-                                        SpirvBindings.SpirvFlagBits,
+                                        KhronosBindings.KhronosFlagBits,
                                         "FlagBits"
                                     );
 
                                     context.AddNameAffix(
                                         NameAffixPosition.Inner,
                                         NameAffixType.Suffix,
-                                        SpirvBindings.SpirvFlags,
+                                        KhronosBindings.KhronosFlags,
                                         "Flags"
                                     );
                                 }
 
-                                SpirvBindings.IdentifyVendorSuffix(context, ref name);
+                                KhronosBindings.IdentifyVendorSuffix(context, ref name);
                             },
                         }
                     )
                     .PrettifyNames(
                         new()
                         {
-                            NameOverrides = new Dictionary<string, string>()
+                            NameOverrides = new()
                             {
                                 ["SpvReflect"] = "SpvReflect",
                                 ["SpvReflectShaderModule"] = "ReflectShaderModule",
@@ -94,7 +94,7 @@ internal static partial class Jobs
                             Affixes = new()
                             {
                                 [NameAffixes.SharedPrefix] = new() { Remove = true },
-                                [SpirvBindings.SpirvFlagBits] = new() { Remove = true },
+                                [KhronosBindings.KhronosFlagBits] = new() { Remove = true },
                             },
                         }
                     )
@@ -104,6 +104,7 @@ internal static partial class Jobs
                             AddNoneMemberToFlags = true,
                             RewriteMemberValues = true,
                             SortMembers = true,
+
                             IdentifyFlags = true,
                             FlagsOverrides = new Dictionary<string, bool>()
                             {

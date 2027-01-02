@@ -9,14 +9,17 @@ using System.Runtime.InteropServices;
 namespace Silk.NET.Assimp;
 
 [NativeName("aiTextureFlags")]
+[Flags]
 public enum TextureFlags
 {
+    None = 0x0,
+
     [NativeName("aiTextureFlags_Invert")]
-    Invert = 1,
+    Invert = 0x1,
 
     [NativeName("aiTextureFlags_UseAlpha")]
-    UseAlpha = 2,
+    UseAlpha = 0x2,
 
     [NativeName("aiTextureFlags_IgnoreAlpha")]
-    IgnoreAlpha = 4,
+    IgnoreAlpha = 0x4,
 }
